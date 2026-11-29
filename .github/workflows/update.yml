@@ -41,7 +41,7 @@ jobs:
           # Rebase the generated data onto the latest main branch. This matters
           # when a workflow is rerun from an older commit.
           git fetch origin main
-          git reset --soft origin/main
+          git reset origin/main
           for f in data.json fundamentals_cache.json history.csv nifty500.csv universe.csv; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
