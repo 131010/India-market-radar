@@ -26,6 +26,9 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python radar_data.py
+      - name: Sync historical data to Supabase
+        run: python scripts/supabase_sync.py
+        continue-on-error: true
       - name: Save updated data
         run: |
           git config user.name "github-actions[bot]"
