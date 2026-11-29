@@ -113,7 +113,7 @@ def upsert_price_bars(client, symbol, frame, provider="yahoo_finance"):
     return len(rows)
 
 
-def persist_signal(client, record, benchmark_by_date, retrieved_at):
+def persist_signal(client, record, benchmark_by_date, retrieved_at, price_frames):
     symbol = record.get("symbol")
     headlines = record.get("headlines") or []
     if not symbol or not headlines:
@@ -149,7 +149,7 @@ def persist_signal(client, record, benchmark_by_date, retrieved_at):
 
     # The most recent completed daily close is the reproducible signal baseline.
     # It is not presented as the price at publication time.
-    price_frame = fetch_prices(symbol)
+    price_frame = price_frames.get(symbol)
     entry_price = None
     entry_at = None
     benchmark_entry = None
@@ -224,31 +224,35 @@ def main():
             stock_rows = list({r["symbol"]: r for r in stock_rows}.values())
             client.table("stocks").upsert(stock_rows, on_conflict="symbol").execute()
 
+        # Create the benchmark stock row before inserting its bars (price_bars
+        # has a foreign key to stocks.symbol).
+        client.table("stocks").upsert([{
+            "symbol": "NIFTY50",
+            "company_name": "Nifty 50",
+            "exchange": "INDEX",
+            "sector": "Index",
+            "active": True,
+        }], on_conflict="symbol").execute()
+
         nifty = fetch_prices("^NSEI")
         benchmark_by_date = {}
         if nifty is not None:
             for idx, row in nifty.iterrows():
                 benchmark_by_date[pd.Timestamp(idx).date().isoformat()] = safe_float(row.get("Close"))
-            nifty_count = upsert_price_bars(client, "NIFTY50", nifty)
-            client.table("stocks").upsert([{
-                "symbol": "NIFTY50",
-                "company_name": "Nifty 50",
-                "exchange": "INDEX",
-                "sector": "Index",
-                "active": True,
-            }], on_conflict="symbol").execute()
-        else:
-            nifty_count = 0
 
-        price_count = nifty_count
+        price_frames = {}
         for symbol in symbols:
             frame = fetch_prices(symbol)
             if frame is not None:
-                price_count += upsert_price_bars(client, symbol, frame)
+                price_frames[symbol] = frame
+
+        price_count = upsert_price_bars(client, "NIFTY50", nifty)
+        for symbol, frame in price_frames.items():
+            price_count += upsert_price_bars(client, symbol, frame)
 
         new_signals = 0
         for record in records:
-            if persist_signal(client, record, benchmark_by_date, started):
+            if persist_signal(client, record, benchmark_by_date, started, price_frames):
                 new_signals += 1
 
         processed = len(records) + price_count
