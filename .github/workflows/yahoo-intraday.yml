@@ -1,0 +1,33 @@
+name: Collect Yahoo intraday prices
+
+on:
+  # GitHub Actions schedules are best-effort. The collector itself checks
+  # NSE weekday market hours in Asia/Kolkata before requesting any data.
+  schedule:
+    - cron: '*/5 3-10 * * 1-5'
+  workflow_dispatch:
+
+concurrency:
+  group: market-radar-yahoo-intraday
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Collect Yahoo 15-minute candles
+        run: python scripts/yahoo_intraday.py
