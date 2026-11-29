@@ -31,6 +31,7 @@ LOOKBACK_DAYS = 3
 TOP_N = 15
 UA = {"User-Agent": "Mozilla/5.0 (compatible; IndiaMarketRadar/0.1)"}
 EQUITY_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+CACHE_FILE = "fundamentals_cache.json"
 
 # Feed addresses change over time. Open each in a browser first; if it does
 # not show XML, find the site's current RSS page and replace the address.
