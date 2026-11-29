@@ -7,7 +7,6 @@ verified exchange-delay/licence.
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, time, timezone
 from zoneinfo import ZoneInfo
 
