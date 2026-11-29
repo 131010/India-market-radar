@@ -113,14 +113,12 @@ def upsert_price_bars(client, symbol, frame, provider="yahoo_finance"):
     return len(rows)
 
 
-def persist_signal(client, record, benchmark_by_date, retrieved_at, price_frames):
+def persist_signal(client, record, retrieved_at):
     symbol = record.get("symbol")
     headlines = record.get("headlines") or []
     if not symbol or not headlines:
         return False
 
-    # Use the earliest headline currently attached to this stock as the event
-    # anchor; the original article timestamp and URL remain in the event record.
     headline = min(headlines, key=lambda h: str(h.get("published", "")))
     published = headline.get("published")
     if not published:
@@ -147,19 +145,6 @@ def persist_signal(client, record, benchmark_by_date, retrieved_at, price_frames
         print(f"WARNING: could not resolve news event ID for {symbol}")
         return False
 
-    # The most recent completed daily close is the reproducible signal baseline.
-    # It is not presented as the price at publication time.
-    price_frame = price_frames.get(symbol)
-    entry_price = None
-    entry_at = None
-    benchmark_entry = None
-    if price_frame is not None and not price_frame.empty:
-        last_index = price_frame.index[-1]
-        last_date = pd.Timestamp(last_index).date().isoformat()
-        entry_price = safe_float(price_frame["Close"].iloc[-1])
-        entry_at = as_iso(last_index)
-        benchmark_entry = benchmark_by_date.get(last_date)
-
     already = (
         client.table("signal_snapshots")
         .select("id")
@@ -171,13 +156,15 @@ def persist_signal(client, record, benchmark_by_date, retrieved_at, price_frames
     if already.data:
         return False
 
+    # Wait for a daily close on/after signal generation; the prior close would
+    # be a pre-signal baseline and would introduce look-ahead bias.
     snapshot = {
         "news_event_id": event_id,
         "symbol": symbol,
         "signal_at": retrieved_at,
-        "entry_at": entry_at,
-        "entry_price": entry_price,
-        "benchmark_entry": benchmark_entry,
+        "entry_at": None,
+        "entry_price": None,
+        "benchmark_entry": None,
         "quality_score": record.get("quality_score"),
         "timing_score": record.get("timing_score"),
         "priced_in": record.get("priced_in"),
@@ -188,6 +175,111 @@ def persist_signal(client, record, benchmark_by_date, retrieved_at, price_frames
     }
     client.table("signal_snapshots").insert(snapshot).execute()
     return True
+
+
+def price_value(row):
+    """Prefer adjusted close; fall back to close when adjustment is unavailable."""
+    adjusted = safe_float(row.get("adjusted_close"))
+    return adjusted if adjusted is not None else safe_float(row.get("close"))
+
+
+def load_price_map(client, symbol):
+    response = (
+        client.table("price_bars")
+        .select("trading_date,close,adjusted_close")
+        .eq("symbol", symbol)
+        .eq("provider", "yahoo_finance")
+        .order("trading_date")
+        .limit(1000)
+        .execute()
+    )
+    return {
+        row["trading_date"]: row
+        for row in (response.data or [])
+        if row.get("trading_date")
+    }
+
+
+def calculate_signal_outcomes(client):
+    """Calculate 1/5/10/20-session outcomes from the first eligible signal close."""
+    snapshots_response = (
+        client.table("signal_snapshots")
+        .select("id,symbol,signal_at")
+        .order("signal_at")
+        .limit(1000)
+        .execute()
+    )
+    snapshots = snapshots_response.data or []
+    symbols = sorted({row["symbol"] for row in snapshots if row.get("symbol")})
+    if not snapshots:
+        return 0
+
+    benchmark = load_price_map(client, "NIFTY50")
+    stock_maps = {symbol: load_price_map(client, symbol) for symbol in symbols}
+    written = 0
+
+    for snapshot in snapshots:
+        symbol = snapshot.get("symbol")
+        signal_at = snapshot.get("signal_at")
+        prices = stock_maps.get(symbol, {})
+        if not signal_at or not prices:
+            continue
+
+        signal_date = (
+            pd.Timestamp(signal_at).tz_convert("Asia/Kolkata").date().isoformat()
+        )
+        sessions = sorted(day for day in prices if day >= signal_date)
+        if not sessions:
+            continue
+        entry_date = sessions[0]
+        if entry_date not in benchmark:
+            # A missing benchmark is not a zero return.
+            continue
+
+        entry_stock = price_value(prices[entry_date])
+        entry_benchmark = price_value(benchmark[entry_date])
+        if entry_stock is None or entry_stock <= 0 or entry_benchmark is None or entry_benchmark <= 0:
+            continue
+
+        client.table("signal_snapshots").update({
+            "entry_at": f"{entry_date}T15:30:00+05:30",
+            "entry_price": entry_stock,
+            "benchmark_entry": entry_benchmark,
+        }).eq("id", snapshot["id"]).execute()
+
+        for horizon in (1, 5, 10, 20):
+            exit_index = sessions.index(entry_date) + horizon
+            if exit_index >= len(sessions):
+                continue
+            exit_date = sessions[exit_index]
+            if exit_date not in benchmark:
+                continue
+            exit_stock = price_value(prices[exit_date])
+            exit_benchmark = price_value(benchmark[exit_date])
+            if exit_stock is None or exit_stock <= 0 or exit_benchmark is None or exit_benchmark <= 0:
+                continue
+
+            stock_return = (exit_stock / entry_stock - 1) * 100
+            nifty_return = (exit_benchmark / entry_benchmark - 1) * 100
+            outcome = {
+                "signal_id": snapshot["id"],
+                "horizon_days": horizon,
+                "entry_date": entry_date,
+                "exit_date": exit_date,
+                "stock_return": round(stock_return, 4),
+                "nifty_return": round(nifty_return, 4),
+                "excess_return": round(stock_return - nifty_return, 4),
+                "stock_provider": "yahoo_finance",
+                "benchmark_provider": "yahoo_finance",
+                "status": "completed",
+                "calculated_at": utc_now(),
+            }
+            client.table("signal_outcomes").upsert(
+                outcome, on_conflict="signal_id,horizon_days"
+            ).execute()
+            written += 1
+
+    return written
 
 
 def main():
@@ -252,10 +344,11 @@ def main():
 
         new_signals = 0
         for record in records:
-            if persist_signal(client, record, benchmark_by_date, started, price_frames):
+            if persist_signal(client, record, started):
                 new_signals += 1
 
-        processed = len(records) + price_count
+        outcomes_written = calculate_signal_outcomes(client)
+        processed = len(records) + price_count + outcomes_written
         if run_id is not None:
             client.table("ingestion_runs").update({
                 "finished_at": utc_now(),
@@ -266,7 +359,8 @@ def main():
 
         print(
             f"Supabase sync successful: {len(symbols)} stocks, "
-            f"{new_signals} new signal snapshots, {price_count} price bars."
+            f"{new_signals} new signal snapshots, {price_count} price bars, "
+            f"{outcomes_written} outcome rows."
         )
     except Exception as exc:
         if run_id is not None:
