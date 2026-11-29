@@ -866,7 +866,7 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
     <div class="sand-grid">
       <div class="spot-card">
         <h3 id="aboutFeedTitle">Live Data Sources &amp; Refresh Schedule</h3>
-        <p id="aboutFeedDesc" style="font-size:13.5px;color:var(--mut);margin:0 0 14px">Automated via GitHub Actions every 3 hours — pulling NSE equity lists, 5 public financial RSS feeds, and Yahoo Finance prices &amp; statements.</p>
+        <p id="aboutFeedDesc" style="font-size:13.5px;color:var(--mut);margin:0 0 14px">Automated via GitHub Actions every 90 minutes — pulling NSE equity lists, 5 public financial RSS feeds, and Yahoo Finance prices &amp; statements.</p>
         <div id="telemetryList"></div>
       </div>
 
@@ -2270,7 +2270,7 @@ function countUp(el){const t=+el.dataset.count,dec=String(el.dataset.count).incl
 
 /* Clock, market status and refresh countdown */
 function istNow(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return{wd:g("weekday"),h:+g("hour")%24,m:+g("minute")}}
-function nextRefresh(){const b=new Date();b.setSeconds(0,0);for(let i=1;i<1500;i++){const d=new Date(b.getTime()+i*60000),w=d.getUTCDay(),h=d.getUTCHours(),m=d.getUTCMinutes();if((w>=1&&w<=5&&h>=3&&h<=10&&(m===7||m===37))||(h%3===0&&m===23))return d}return b}
+function nextRefresh(){const b=new Date();b.setSeconds(0,0);for(let i=1;i<1500;i++){const d=new Date(b.getTime()+i*60000),h=d.getUTCHours(),m=d.getUTCMinutes();if((m===0&&h%3===0)||(m===30&&h%3===1))return d}return b}
 let nextAt=null;
 function tickClock(){const t=istNow(),mins=t.h*60+t.m,open=!["Sat","Sun"].includes(t.wd)&&mins>=555&&mins<930,hh=String(t.h).padStart(2,"0")+":"+String(t.m).padStart(2,"0");
 if($("pillTxt"))$("pillTxt").textContent="NSE "+(open?"open":"closed")+" · "+hh+" IST";
@@ -2433,7 +2433,7 @@ function applyLiveData(j){
   }
 
   // Update About page copy for live mode
-  PAGE_GUIDE.about.what = "How live data is gathered and refreshed every 3 hours via GitHub Actions, and the important notes you should read before using anything here.";
+  PAGE_GUIDE.about.what = "How live data is gathered and refreshed every 90 minutes via GitHub Actions, and the important notes you should read before using anything here.";
   PAGE_GUIDE.about.stats = () => [["@next", "until the next scheduled refresh"], [LIVE_META.universe_count.toLocaleString("en-IN"), "NSE companies scanned"]];
   const abBody = document.querySelector("#guide-about .g-what");
   if(abBody) abBody.textContent = PAGE_GUIDE.about.what;
