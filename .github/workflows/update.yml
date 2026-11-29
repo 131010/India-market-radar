@@ -5,6 +5,11 @@ on:
     - cron: '0 */3 * * *' # Runs every 3 hours
   workflow_dispatch:      # Lets you run it manually anytime
 
+# Prevent overlapping scheduled/manual runs from racing to push data.
+concurrency:
+  group: market-radar-update
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pages: write
@@ -33,11 +38,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Rebase the generated data onto the latest main branch. This matters
+          # when a workflow is rerun from an older commit.
+          git fetch origin main
+          git reset --soft origin/main
           for f in data.json fundamentals_cache.json history.csv nifty500.csv universe.csv; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           git diff --staged --quiet || git commit -m "Update radar data"
-          git push
+          git push origin HEAD:main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
