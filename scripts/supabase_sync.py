@@ -228,13 +228,13 @@ def calculate_signal_outcomes(client):
         signal_date = (
             pd.Timestamp(signal_at).tz_convert("Asia/Kolkata").date().isoformat()
         )
-        sessions = sorted(day for day in prices if day >= signal_date)
+        # Use only dates on which both the stock and benchmark have observations.
+        sessions = sorted(
+            day for day in set(prices).intersection(benchmark) if day >= signal_date
+        )
         if not sessions:
             continue
         entry_date = sessions[0]
-        if entry_date not in benchmark:
-            # A missing benchmark is not a zero return.
-            continue
 
         entry_stock = price_value(prices[entry_date])
         entry_benchmark = price_value(benchmark[entry_date])
