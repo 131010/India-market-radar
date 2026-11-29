@@ -17,7 +17,6 @@ Run:      python radar_data.py
 """
 import io
 import json
-import os
 import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -31,7 +30,6 @@ LOOKBACK_DAYS = 3
 TOP_N = 15
 UA = {"User-Agent": "Mozilla/5.0 (compatible; IndiaMarketRadar/0.1)"}
 EQUITY_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
-CACHE_FILE = "fundamentals_cache.json"
 
 # Feed addresses change over time. Open each in a browser first; if it does
 # not show XML, find the site's current RSS page and replace the address.
@@ -295,26 +293,158 @@ def get_history(symbol):
 
 
 def log_history(stocks, stamp):
-    """Append today's picks to history.csv (one row per day, symbol and event).
-    After a few weeks this file is used to measure how stocks really reacted
-    to each type of news."""
+    """Append today's picks to history.csv. After a few weeks this file is used
+    to measure how stocks really reacted to each type of news."""
     import csv, os
-    day, done = stamp[:10], set()
-    if os.path.exists("history.csv"):
-        with open("history.csv", newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                done.add((row["run_at"][:10], row["symbol"], row["event"]))
     new = not os.path.exists("history.csv")
     with open("history.csv", "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if new:
             w.writerow(["run_at", "symbol", "event", "first_news_utc", "price", "move_since_news", "priced_in"])
         for st in stocks:
-            if (day, st["symbol"], st["event"]) in done:
-                continue
             first = min(h["published"] for h in st["headlines"])
             w.writerow([stamp, st["symbol"], st["event"], first, st["price"],
                         st["move_since_news"], st["priced_in"]])
+
+
+# ---- Fundamentals (Yahoo Finance annual statements) ---------------------------
+import os
+import statistics
+import time
+
+CACHE_FILE = "fundamentals_cache.json"
+CACHE_DAYS = 30
+PEERS = 4
+NIFTY500_URL = "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv"
+LOWER_IS_BETTER = {"Debt to equity"}
+UNITS = {"Debt to equity": "\u00d7", "Cash flow \u00f7 profit": "\u00d7"}
+
+
+def _row(df, names):
+    """Values of the first matching row, newest year first."""
+    if df is None or getattr(df, "empty", True):
+        return None
+    for n in names:
+        if n in df.index:
+            return [None if pd.isna(v) else float(v) for v in df.loc[n].tolist()]
+    return None
+
+
+def _ratio(a, b, scale=1.0, positive_den=False):
+    if not a or not b:
+        return []
+    out = []
+    for x, y in zip(a, b):
+        ok = x is not None and y not in (None, 0) and (y > 0 or not positive_den)
+        out.append(round(x / y * scale, 2) if ok else None)
+    return out
+
+
+def fetch_fundamentals(symbol):
+    import yfinance as yf
+    t = yf.Ticker(symbol + ".NS")
+    def safe(fn):
+        try:
+            return fn()
+        except Exception:
+            return None
+    info = safe(lambda: t.info) or {}
+    inc, bs, cf = safe(lambda: t.financials), safe(lambda: t.balance_sheet), safe(lambda: t.cashflow)
+    rev = _row(inc, ["Total Revenue", "Operating Revenue"])
+    ebit = _row(inc, ["EBIT", "Operating Income"])
+    opinc = _row(inc, ["Operating Income", "EBIT"])
+    ni = _row(inc, ["Net Income", "Net Income Common Stockholders"])
+    assets = _row(bs, ["Total Assets"])
+    curl = _row(bs, ["Current Liabilities", "Total Current Liabilities"])
+    debt = _row(bs, ["Total Debt"])
+    eq = _row(bs, ["Stockholders Equity", "Common Stock Equity", "Total Equity Gross Minority Interest"])
+    ocf = _row(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"])
+    cap = [a - c if a is not None and c is not None else None for a, c in zip(assets, curl)] if assets and curl else None
+    fin = info.get("sector") == "Financial Services"
+    if fin:
+        series = {"Return on equity": _ratio(ni, eq, 100, True), "Return on assets": _ratio(ni, assets, 100, True),
+                  "Net profit margin": _ratio(ni, rev, 100, True)}
+    else:
+        series = {"ROCE": _ratio(ebit, cap, 100, True), "Debt to equity": _ratio(debt, eq, 1, True),
+                  "Cash flow \u00f7 profit": _ratio(ocf, ni, 1, True), "Operating margin": _ratio(opinc, rev, 100, True)}
+    pe = info.get("trailingPE")
+    return {"fin": fin, "series": series, "industry": info.get("industry"),
+            "pe": round(float(pe), 1) if isinstance(pe, (int, float)) and pe > 0 else None}
+
+
+def get_fund(symbol, cache):
+    c = cache.get(symbol)
+    if c and (datetime.now() - datetime.fromisoformat(c["date"])).days < CACHE_DAYS:
+        return c["data"]
+    try:
+        data = fetch_fundamentals(symbol)
+        time.sleep(0.4)
+    except Exception as exc:
+        print("  no fundamentals for", symbol, "-", exc)
+        return None
+    cache[symbol] = {"date": datetime.now().isoformat(), "data": data}
+    return data
+
+
+def load_peers_table():
+    try:
+        r = requests.get(NIFTY500_URL, headers=UA, timeout=30)
+        r.raise_for_status()
+        df = pd.read_csv(io.StringIO(r.text))
+        df.columns = [c.strip() for c in df.columns]
+        df.to_csv("nifty500.csv", index=False)
+    except Exception as exc:
+        print("could not download the Nifty 500 list:", exc)
+        df = pd.read_csv("nifty500.csv") if os.path.exists("nifty500.csv") else None
+    return df
+
+
+def peers_of(symbol, table):
+    if table is None or symbol not in set(table["Symbol"]):
+        return []
+    industry = table.loc[table["Symbol"] == symbol, "Industry"].iloc[0]
+    same = sorted(x for x in table.loc[table["Industry"] == industry, "Symbol"] if x != symbol)
+    return same[:PEERS]
+
+
+def quality(fund, peer_funds):
+    """Compare each measure with the company's own past and with peers."""
+    rows, pts, mx = [], 0, 0
+    bo = to = bp = tp = 0
+    for label, ser in fund["series"].items():
+        vals = [v for v in ser if v is not None]
+        if not vals:
+            continue
+        now = vals[0]
+        past = vals[1:4]
+        own = round(statistics.mean(past), 2) if past else None
+        pv = []
+        for pf in peer_funds:
+            pvals = [v for v in (pf or {}).get("series", {}).get(label, []) if v is not None]
+            if pvals:
+                pv.append(pvals[0])
+        peer = round(statistics.median(pv), 2) if len(pv) >= 2 else None
+        hi = label not in LOWER_IS_BETTER
+        better = (lambda a, b: a > b) if hi else (lambda a, b: a < b)
+        if own is not None:
+            to += 1; mx += 1
+            if better(now, own):
+                bo += 1; pts += 1
+        if peer is not None:
+            tp += 1; mx += 1
+            if better(now, peer):
+                bp += 1; pts += 1
+        rows.append({"label": label, "now": now, "own": own, "own_years": len(past), "peer": peer,
+                     "hi": hi, "unit": UNITS.get(label, "%")})
+    if mx < 3:
+        return None, rows, None
+    score = 10 * pts / mx
+    labels = {r["label"]: r["now"] for r in rows}
+    if any(labels.get(k, 1) < 0 for k in ("ROCE", "Return on equity")):
+        score = min(score, 3)
+    if labels.get("Debt to equity", 0) > 2.5:
+        score -= 1
+    return round(max(0, min(10, score)), 1), rows, {"bo": bo, "to": to, "bp": bp, "tp": tp}
 
 
 # ---- Main ------------------------------------------------------------------
