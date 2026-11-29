@@ -225,15 +225,30 @@ def calculate_signal_outcomes(client):
         if not signal_at or not prices:
             continue
 
-        signal_date = (
-            pd.Timestamp(signal_at).tz_convert("Asia/Kolkata").date().isoformat()
-        )
-        # Use only dates on which both the stock and benchmark have observations.
-        sessions = sorted(
-            day for day in set(prices).intersection(benchmark) if day >= signal_date
-        )
+        signal_ts = pd.Timestamp(signal_at)
+        if signal_ts.tzinfo is None:
+            signal_ts = signal_ts.tz_localize("UTC")
+        signal_ts = signal_ts.tz_convert("UTC")
+
+        # A daily close is eligible only if its 15:30 IST timestamp is at or
+        # after the signal timestamp. This prevents using a prior close, or
+        # the same day's close when the signal arrived after market close.
+        common_dates = sorted(set(prices).intersection(benchmark))
+        sessions = []
+        for day in common_dates:
+            session_close = pd.Timestamp(f"{day} 15:30:00", tz="Asia/Kolkata")
+            if session_close.tz_convert("UTC") >= signal_ts:
+                sessions.append(day)
+
         if not sessions:
+            # Clear stale entries left by older versions of the entry logic.
+            client.table("signal_snapshots").update({
+                "entry_at": None,
+                "entry_price": None,
+                "benchmark_entry": None,
+            }).eq("id", snapshot["id"]).execute()
             continue
+
         entry_date = sessions[0]
 
         entry_stock = price_value(prices[entry_date])
