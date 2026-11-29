@@ -3,217 +3,2480 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>India Market Radar</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#030307">
+<link rel="canonical" href="https://131010.github.io/India-market-radar/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📡%3C/text%3E%3C/svg%3E">
+<title>India Market Radar: Indian stock news, explained simply</title>
+<meta name="description" content="See which Indian stocks are in the news and whether the price has already reacted. Plain-English guides on every page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://131010.github.io/India-market-radar/">
+<meta property="og:title" content="India Market Radar — Has the price already reacted to the news?">
+<meta property="og:description" content="Which Indian stocks are in the news, and has the price already reacted? Explained simply.">
+<meta property="og:image" content="https://131010.github.io/India-market-radar/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--surf:#0c0c12;--line:#1d1d29;--ink:#f5f5f7;--mut:#9494a6;--red:#ff2b3a;--blue:#3b82ff;--amb:#ffb020;--h:"Unbounded","Trebuchet MS",sans-serif;--b:"Manrope",system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--b);overflow-x:hidden}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-#ld{position:fixed;inset:0;background:#000;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .9s cubic-bezier(.7,0,.2,1)}
-#ld.off{transform:translateY(-100%)}#ld b{font:800 clamp(60px,14vw,150px) var(--h);background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}#ld span{color:var(--mut)}
-#pg{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--blue));z-index:60}
-#gl{position:fixed;width:520px;height:520px;left:-260px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,255,.16),rgba(255,43,58,.07) 45%,transparent 70%);pointer-events:none;z-index:1;will-change:transform}
-nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;backdrop-filter:blur(14px);background:rgba(0,0,0,.55);border-bottom:1px solid var(--line)}
-.logo{font:800 15px var(--h);letter-spacing:-.02em}.logo i{font-style:normal;color:var(--red)}
-nav div a{margin-left:20px;text-decoration:none;color:var(--mut);font-weight:500;font-size:14px}nav div a:hover{color:var(--ink)}
-@media(max-width:640px){nav div a:not(.cta){display:none}}
-.cta{background:var(--ink);color:#000!important;border-radius:99px;padding:8px 16px;font-weight:700}
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
-.b1{width:420px;height:420px;background:var(--red);left:-120px;top:10%;opacity:.38}.b2{width:480px;height:480px;background:var(--blue);right:-140px;bottom:-10%;opacity:.4}
-.hg{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}@media(max-width:900px){.hg{grid-template-columns:1fr}}
-h1{font:800 clamp(34px,6.2vw,84px)/1.02 var(--h);letter-spacing:-.04em;margin:0 0 22px}
-.wl{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d)}.ready .w{transform:none}
-.g{background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mut);font-size:19px;max-width:48ch;margin:0 0 26px}
-.btn{display:inline-block;border-radius:99px;padding:14px 26px;font-weight:700;text-decoration:none;margin:0 10px 10px 0;transition:transform .25s,box-shadow .25s;background:var(--red);color:#fff}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(255,43,58,.45)}
-.btn.o{background:transparent;border:1px solid #3a3a4a}.btn.o:hover{box-shadow:0 10px 40px rgba(59,130,255,.4)}
-.radar{position:relative;aspect-ratio:1;width:100%;max-width:460px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#0f1220,#000 70%);box-shadow:0 0 0 1px #2a2a3a,0 0 90px rgba(59,130,255,.25);will-change:transform}
-.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 22%,rgba(255,255,255,.1) 22.4% 22.9%)}
-.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,rgba(255,43,58,.55) 100%);animation:sw 5s linear infinite}@keyframes sw{to{transform:rotate(360deg)}}
-.blip{position:absolute;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);padding:0;transition:transform .2s;animation:pl 2.4s ease-in-out infinite}.blip:hover,.blip[aria-pressed="true"]{transform:translate(-50%,-50%) scale(1.5);z-index:3}
-@keyframes pl{50%{box-shadow:0 0 0 12px rgba(255,255,255,.1)}}
-.rt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#000;font-weight:700;font-size:13px;padding:5px 10px;border-radius:8px;z-index:4;pointer-events:none;white-space:nowrap}
-.rl{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:12.5px;color:var(--mut)}
-.rl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 10px}
-.tape{position:relative;z-index:2;background:#07070b;border-block:1px solid var(--line);overflow:hidden;font-weight:500;font-size:14px}.tape div{display:flex;gap:36px;width:max-content;padding:11px 0;animation:mq 50s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
-.tk b{margin-right:7px}.up{color:#5fd68a}.dn{color:var(--red)}
-.rv{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-h2{font:800 clamp(28px,4.6vw,58px)/1.05 var(--h);letter-spacing:-.04em;margin:0 0 14px}.sub{color:var(--mut);max-width:60ch;margin:0 0 22px;font-size:17px}
-.how{padding:110px 0 40px}.stack{margin-top:30px}
-.card{position:sticky;height:62vh;min-height:360px;border-radius:28px;padding:clamp(24px,4vw,52px);margin-bottom:34px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid #262636;transform-origin:50% 0;will-change:transform}
-.card:nth-child(1){top:90px;background:radial-gradient(circle at 90% 0,rgba(255,43,58,.4),transparent 55%),#0b0b10}
-.card:nth-child(2){top:114px;background:radial-gradient(circle at 90% 0,rgba(59,130,255,.42),transparent 55%),#0a0b12}
-.card:nth-child(3){top:138px;background:radial-gradient(circle at 90% 0,rgba(255,43,58,.35),transparent 45%),radial-gradient(circle at 10% 100%,rgba(59,130,255,.35),transparent 50%),#0a0a10}
-.card .n{font:800 clamp(70px,13vw,170px)/.9 var(--h);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.35)}
-.card h3{font:800 clamp(24px,3.4vw,42px)/1.1 var(--h);letter-spacing:-.03em;margin:0 0 10px;max-width:20ch}.card p{color:#b9b9c8;max-width:52ch;margin:0;font-size:18px}
-.nums{padding:90px 0}.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.nm{border-top:1px solid #2a2a3a;padding-top:16px}.nm b{display:block;font:800 clamp(54px,8vw,100px)/1 var(--h);letter-spacing:-.05em}.nm:nth-child(odd) b{color:var(--blue)}.nm:nth-child(even) b{color:var(--red)}.nm span{color:var(--mut)}
-.hs{position:relative}.hin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
-.hh{padding:0 max(20px,calc((100vw - 1200px)/2 + 20px))}
-.chip{border:1px solid #2f2f40;background:transparent;border-radius:99px;padding:6px 16px;font-size:14px;margin:0 6px 8px 0}.chip[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
-.track{display:flex;gap:18px;padding:6px max(20px,calc((100vw - 1200px)/2 + 20px)) 20px;width:max-content;will-change:transform}
-.nc{flex:0 0 min(84vw,410px);background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:left;transition:border-color .25s,transform .25s;display:block}.nc:hover{border-color:var(--blue);transform:translateY(-6px)}.nc.sel{border-color:var(--red)}
-.nc.new{animation:fl 2.4s}@keyframes fl{0%{background:rgba(255,43,58,.35)}100%{background:var(--surf)}}
-.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
-.nc h4{font:700 21px/1.25 var(--b);margin:0 0 10px;letter-spacing:-.01em}.nc p{margin:0 0 16px;color:#b4b4c4;font-size:16px}
-.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 11px;margin:0 6px 4px 0;background:#1b1b27;color:#c8c8d6}.t-p{background:rgba(59,130,255,.2);color:#7fa8ff}
-.st{padding:90px 0 20px}.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:18px}
-select{background:var(--surf);color:var(--ink);border:1px solid #2f2f40;border-radius:10px;padding:8px 10px;font:inherit}
-.thr{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}.thr b{color:var(--ink)}input[type=range]{accent-color:var(--red)}
-.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.list{display:grid;gap:10px}.row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;text-align:left;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:15px 18px;width:100%;transition:transform .25s,border-color .25s}.row:hover{transform:translateX(6px)}.row[aria-current="true"]{border-color:var(--red)}
-.row .nme{font:700 17px var(--h)}.mt{font-size:13px;color:var(--mut)}.mini{grid-column:1/-1;font-size:13px;color:var(--mut)}.mini i{font-style:normal;font-weight:700;color:var(--ink);margin-right:12px}
-.panel{background:linear-gradient(180deg,#10101a,#0a0a10);border:1px solid #262636;border-radius:24px;padding:26px;position:sticky;top:84px}@media(max-width:900px){.panel{position:static}}
-.panel h3{font:800 28px var(--h);letter-spacing:-.03em;margin:0}.panel h4{font:700 15px var(--h);margin:22px 0 8px}
-.verdict{border-radius:14px;padding:12px 16px;margin:14px 0 16px;font-weight:700;background:#1b1b27}.verdict.ok{background:rgba(59,130,255,.18)}.verdict.wait{background:rgba(255,176,32,.16)}.verdict small{display:block;font-weight:400;color:var(--mut)}
-.sc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc div{border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--mut)}.sc b{display:block;font:800 44px/1.1 var(--h);color:var(--ink)}
-.meter{height:6px;border-radius:9px;background:#1d1d29;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .9s}
-svg.ch{width:100%;height:auto;display:block}.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
-.gauge{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--amb) 60%,var(--red));margin:28px 0 8px}.gauge u{position:absolute;top:-9px;width:5px;height:30px;background:#fff;border-radius:3px;transform:translateX(-2px);transition:left .9s}
-.gl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;font-size:13px;color:var(--mut)}.facts b{display:block;font:800 19px var(--h);color:var(--ink)}
-ul{margin:4px 0 0;padding-left:20px}li{margin:5px 0;color:#c4c4d2}
-.pn{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:12px 0}.pn b{display:block;font-size:16px;line-height:1.35}.pn span{font-size:14px;color:var(--mut)}
-.end{padding:120px 0 40px;text-align:center}.end h2{font-size:clamp(34px,8vw,110px);line-height:1}
-details{max-width:820px;margin:50px auto 0;text-align:left;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 20px}summary{font:700 17px var(--h);cursor:pointer}
-.foot{margin:40px auto 40px;font-size:13px;color:var(--mut);max-width:80ch;text-align:center}
-.mr{border-top:1px solid var(--line);padding:12px 0}.mr div{display:flex;justify-content:space-between;gap:10px;align-items:center}.mr p{margin:6px 0 0;color:#b4b4c4;font-size:15px}.t-r{background:rgba(255,43,58,.2);color:#ff7a85}.t-a{background:rgba(255,176,32,.18);color:#ffc65c}.nar{color:#d4d4e0;font-size:16px;margin:0 0 8px}
-button.pn{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--red);color:inherit;padding:2px 0 2px 14px;margin:12px 0}button.pn:hover b{color:var(--blue)}.pn u{color:var(--blue);margin-left:4px}
-#md{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}#md.on{display:flex}
-.mb{position:relative;background:#0c0c12;border:1px solid #2a2a3a;border-radius:26px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:32px;animation:up .45s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}
-#mx{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid #333;background:#15151f;font-size:22px}
-.mb h3{font:800 clamp(24px,4vw,34px)/1.15 var(--h);letter-spacing:-.03em;margin:4px 40px 14px 0}.lede{font-size:19px!important;color:#fff!important;font-weight:500}.mb p{color:#c4c4d2;font-size:17px;line-height:1.7}
-.why{border-left:3px solid var(--blue);background:#10131f;border-radius:0 14px 14px 0;padding:12px 18px;margin:20px 0}.why b{font-family:var(--h);font-size:14px}.why p{margin:6px 0 0}.mb .smp{font-size:13px;color:var(--mut)}
-.hin{position:relative;top:auto;height:auto;overflow:visible;display:block;padding:100px 0 30px}
-.tw{position:relative}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important;will-change:auto;scroll-padding-inline:max(20px,calc((100vw - 1200px)/2 + 20px))}.track::-webkit-scrollbar{display:none}.nc{scroll-snap-align:start}
-.tb{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:var(--ink);color:#000;border:0;font-size:26px;line-height:1;z-index:5;box-shadow:0 8px 30px rgba(0,0,0,.7);transition:opacity .25s,transform .25s}.tb:hover{transform:translateY(-50%) scale(1.1)}.tb.l{left:14px}.tb.r{right:14px}.tb[disabled]{opacity:0;pointer-events:none}
-.panel{position:static}
-.list{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 104px);overflow-y:auto;padding-right:6px;scrollbar-width:thin}
-.cnt{margin:0 0 4px}
-@media(max-width:900px){.list{position:static;max-height:none;overflow:visible;padding-right:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w{transform:none}.rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}#ld{display:none}}
+:root{
+  --bg:#030307;
+  --surf:rgba(13,14,22,.82);
+  --surf-solid:#0d0e16;
+  --surf2:#131522;
+  --line:rgba(255,255,255,.08);
+  --line-hi:rgba(255,255,255,.18);
+  --ink:#f5f6fa;
+  --mut:#8f93a8;
+  --red:#ff2b4a;
+  --blue:#3b82ff;
+  --cyan:#00e5ff;
+  --amb:#ffb020;
+  --grn:#1ee38b;
+  --vio:#8b5cf6;
+  --accent-a:#3b82ff;
+  --accent-b:#ff2b4a;
+  --h:"Unbounded","Trebuchet MS",sans-serif;
+  --b:"Manrope",system-ui,sans-serif;
+  --m:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+body[data-regime="volatile"]{--accent-a:#ff2b4a;--accent-b:#ffb020;}
+body[data-regime="rally"]{--accent-a:#1ee38b;--accent-b:#3b82ff;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 15.5px/1.6 var(--b);overflow-x:hidden;
+  min-height:100vh;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--m);font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+
+/* Ambient Dynamic Background Mesh */
+.bg-mesh{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 14%, color-mix(in srgb, var(--accent-a) 18%, transparent), transparent 42%),
+    radial-gradient(circle at 88% 78%, color-mix(in srgb, var(--accent-b) 16%, transparent), transparent 44%),
+    radial-gradient(circle at 50% 45%, rgba(139,92,246,.06), transparent 55%);
+  transition:background .8s ease;
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 80%);
+}
+#pg{position:fixed;top:0;left:0;height:2.5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent-a),var(--accent-b));z-index:120}
+
+/* Floating Glassmorphic Navbar */
+nav{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);
+  width:min(1260px, calc(100% - 24px));z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 14px 9px 18px;border-radius:99px;
+  backdrop-filter:blur(20px) saturate(160%);
+  background:rgba(9,10,16,.76);border:1px solid var(--line-hi);
+  box-shadow:0 16px 48px rgba(0,0,0,.55);
+}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap}
+.brand-mark{
+  width:28px;height:28px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 35% 35%, var(--accent-a), #05050a 72%);
+  border:1px solid rgba(255,255,255,.25);box-shadow:0 0 18px color-mix(in srgb, var(--accent-a) 55%, transparent);
+}
+.brand-mark:after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed rgba(255,255,255,.45);animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo{font:800 14px var(--h);letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--red)}
+
+.nav-center{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-center::-webkit-scrollbar{display:none}
+.nav-btn{
+  background:transparent;border:1px solid transparent;border-radius:99px;
+  padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--mut);
+  white-space:nowrap;transition:.2s;display:inline-flex;align-items:center;gap:5px;
+}
+.nav-btn:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.nav-btn.active{background:var(--ink);color:#040407;font-weight:700}
+
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cmd-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line-hi);
+  border-radius:99px;padding:6px 12px;font-size:12px;color:#d6d8e6;transition:.2s;
+}
+.cmd-btn:hover{border-color:var(--blue);background:rgba(59,130,255,.14)}
+.cmd-btn kbd{font:600 10.5px var(--m);background:#161826;border:1px solid #2b2e44;border-radius:5px;padding:1px 5px;color:#fff}
+.live-pill{
+  display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--m);
+  padding:5px 10px;border-radius:99px;background:rgba(30,227,139,.1);
+  border:1px solid rgba(30,227,139,.28);color:#8af5c2;white-space:nowrap;
+}
+.live-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px var(--grn);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+@media(max-width:1080px){.live-pill{display:none}}
+@media(max-width:740px){.cmd-btn span{display:none}}
+
+/* Market mood strip */
+.subnav{
+  position:relative;z-index:20;margin-top:78px;padding:6px 0;
+  border-bottom:1px solid var(--line);background:rgba(5,6,11,.6);backdrop-filter:blur(10px);
+}
+.subnav-inner{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.s-tab{
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:99px;
+  padding:4px 11px;font-size:12px;font-weight:600;color:var(--mut);transition:.2s;
+}
+.s-tab:hover{color:#fff;border-color:var(--line-hi)}
+.s-tab.active{color:#fff;border-color:var(--accent-a);background:color-mix(in srgb, var(--accent-a) 18%, transparent)}
+
+.regime-bar{display:flex;align-items:center;gap:8px;font:600 11.5px var(--m);color:var(--mut)}
+.reg-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;
+  padding:3px 9px;font:600 11px var(--m);color:var(--mut);transition:.2s;
+}
+.reg-btn.on{color:#fff;border-color:var(--accent-a);background:color-mix(in srgb, var(--accent-a) 22%, transparent)}
+
+/* Spotlight Bento Card */
+.spot-card{
+  position:relative;background:var(--surf);border:1px solid var(--line);
+  border-radius:22px;padding:24px;overflow:hidden;
+  transition:border-color .25s, transform .25s;
+}
+.spot-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent-a) 18%, transparent), transparent 60%);
+}
+.spot-card:hover::before{opacity:1}
+.spot-card:hover{border-color:var(--line-hi)}
+
+/* Page Wrapper */
+.page{display:none;position:relative;z-index:5;padding-bottom:40px;animation:pageIn .4s cubic-bezier(.2,.8,.2,1)}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Typography & Shared Elements */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font:700 11.5px var(--m);text-transform:uppercase;letter-spacing:.14em;
+  color:var(--accent-a);margin-bottom:12px;
+}
+h1{font:800 clamp(32px,5vw,66px)/1.03 var(--h);letter-spacing:-.04em;margin:0 0 16px}
+h2{font:800 clamp(24px,3.4vw,42px)/1.08 var(--h);letter-spacing:-.035em;margin:0 0 10px}
+h3{font:700 18px/1.25 var(--h);letter-spacing:-.02em;margin:0 0 8px}
+.grad{background:linear-gradient(95deg, #fff 10%, var(--accent-a) 55%, var(--accent-b) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:17px;max-width:54ch;margin:0 0 24px}
+.sub{color:var(--mut);font-size:15px;max-width:64ch;margin:0 0 22px}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border-radius:99px;
+  padding:11px 22px;font-weight:700;font-size:14px;border:0;
+  background:linear-gradient(135deg, var(--accent-a), var(--accent-b));color:#fff;
+  box-shadow:0 8px 28px color-mix(in srgb, var(--accent-a) 30%, transparent);transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line-hi);box-shadow:none;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--accent-a);background:rgba(255,255,255,.09)}
+.btn.sm{padding:7px 14px;font-size:12.5px}
+
+/* Pills & Tags */
+.tag{
+  display:inline-flex;align-items:center;gap:4px;font:700 11.5px var(--b);
+  border-radius:99px;padding:3px 10px;background:rgba(255,255,255,.07);color:#d0d3e2;
+  white-space:nowrap;
+}
+.t-b{background:rgba(59,130,255,.18);color:#8bb4ff;border:1px solid rgba(59,130,255,.32)}
+.t-g{background:rgba(30,227,139,.15);color:#72f2b7;border:1px solid rgba(30,227,139,.3)}
+.t-a{background:rgba(255,176,32,.16);color:#ffc864;border:1px solid rgba(255,176,32,.35)}
+.t-r{background:rgba(255,43,74,.18);color:#ff7e92;border:1px solid rgba(255,43,74,.34)}
+.t-v{background:rgba(139,92,246,.2);color:#c4b5fd;border:1px solid rgba(139,92,246,.35)}
+
+/* ==================== HERO & 3D ORBITAL RADAR ==================== */
+.hero{padding:36px 0 38px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}}
+
+.mode-switch{
+  display:inline-flex;padding:4px;border-radius:99px;
+  background:#0a0b12;border:1px solid var(--line-hi);margin-bottom:18px;gap:4px;
+}
+.mode-switch button{
+  border:0;background:transparent;color:var(--mut);font-weight:700;font-size:13px;
+  padding:7px 15px;border-radius:99px;transition:.25s;
+}
+.mode-switch button.on{background:var(--ink);color:#040407}
+.mode-switch button.silent.on{background:linear-gradient(90deg,var(--cyan),var(--grn));color:#020608}
+
+.radar-stage{
+  position:relative;border-radius:28px;padding:14px;
+  background:radial-gradient(circle at 50% 45%, rgba(20,24,42,.9), rgba(6,7,12,.96) 72%);
+  border:1px solid var(--line-hi);
+  box-shadow:0 24px 80px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08);
+}
+#radar3d{width:100%;height:430px;display:block;cursor:grab;border-radius:20px}
+#radar3d:active{cursor:grabbing}
+.radar-hud-top{
+  position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;
+  pointer-events:none;font:600 11px var(--m);color:var(--mut);
+}
+.radar-hud-bot{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding:10px 8px 2px;font-size:12px;color:var(--mut);
+}
+.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.radar-tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .15s;
+  background:rgba(8,9,16,.94);border:1px solid var(--line-hi);backdrop-filter:blur(12px);
+  border-radius:14px;padding:10px 13px;min-width:205px;z-index:10;
+  box-shadow:0 12px 32px rgba(0,0,0,.7);
+}
+.radar-tip.show{opacity:1}
+
+/* Ticker Tape */
+.tape{
+  border-block:1px solid var(--line);background:rgba(7,8,14,.85);overflow:hidden;
+  margin:14px 0 36px;font:600 13px var(--m);
+}
+.tape-track{display:flex;gap:34px;width:max-content;padding:11px 0;animation:mq 44s linear infinite}
+.tape:hover .tape-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tk{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.tk:hover b{color:var(--cyan)}
+.up{color:var(--grn)}.dn{color:var(--red)}
+
+/* KPI Bento & Peachweb-style Editorial 01/02/03 Chapters */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:34px}
+@media(max-width:860px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+.kpi-card{padding:20px}
+.kpi-card small{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.kpi-card b{display:block;font:800 clamp(26px,3.2vw,40px)/1 var(--h);letter-spacing:-.04em}
+.kpi-card .delta{font:600 12px var(--m);margin-top:8px;color:var(--mut)}
+
+.bento-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px}
+@media(max-width:940px){.bento-3{grid-template-columns:1fr}}
+.setup-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;cursor:pointer}
+.setup-card:hover{transform:translateY(-4px)}
+.spark-svg{width:100%;height:46px;display:block}
+
+/* Editorial 01/02/03 Strip */
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 46px}
+@media(max-width:900px){.chapters{grid-template-columns:1fr}}
+.chap{position:relative;padding:28px 24px}
+.chap .num{
+  font:800 54px/1 var(--h);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);
+  margin-bottom:14px;
+}
+.chap:hover .num{-webkit-text-stroke-color:var(--accent-a)}
+
+/* ==================== PAGE 2: SCREENER ==================== */
+.term-top{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-bottom:20px}
+@media(max-width:960px){.term-top{grid-template-columns:1fr}}
+#scatterCanvas{width:100%;height:340px;display:block;cursor:crosshair}
+
+.controls-bar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  margin-bottom:16px;padding:14px 16px;border-radius:16px;
+  background:var(--surf);border:1px solid var(--line);
+}
+.controls-bar input[type=search], .controls-bar select{
+  background:#080910;color:var(--ink);border:1px solid var(--line-hi);
+  border-radius:10px;padding:7px 12px;font:500 13.5px var(--b);
+}
+.table-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line);background:var(--surf)}
+table.data{width:100%;border-collapse:collapse;font-size:13.5px}
+table.data th, table.data td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+table.data th{
+  font:700 11px var(--m);text-transform:uppercase;letter-spacing:.08em;
+  color:var(--mut);background:#090a12;cursor:pointer;
+}
+table.data th:hover{color:#fff}
+table.data tbody tr{transition:.15s;cursor:pointer}
+table.data tbody tr:hover{background:rgba(59,130,255,.08)}
+table.data tbody tr:last-child td{border-bottom:0}
+
+/* Slide-over Quick Drawer */
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(5px);z-index:110;display:none}
+.drawer-bg.on{display:block}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(460px, 94vw);z-index:115;
+  background:#0a0b12;border-left:1px solid var(--line-hi);padding:24px;
+  overflow-y:auto;transform:translateX(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.drawer.on{transform:none}
+
+/* ==================== PAGE 3: STOCK REPORT ==================== */
+.dossier-head{
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;
+  padding:22px 0 20px;border-bottom:1px solid var(--line);margin-bottom:22px;
+}
+.dossier-grid{display:grid;grid-template-columns:1.45fr .85fr;gap:18px}
+@media(max-width:980px){.dossier-grid{grid-template-columns:1fr}}
+#candleCanvas{width:100%;height:360px;display:block;border-radius:14px}
+.meter{height:6px;border-radius:99px;background:#1a1c2b;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+
+/* ==================== PAGE 4: SECTOR HEATMAP ==================== */
+.sector-grid{display:grid;grid-template-columns:repeat(12, 1fr);gap:12px;margin-bottom:24px}
+.sec-tile{
+  border-radius:18px;padding:18px;cursor:pointer;border:1px solid rgba(255,255,255,.12);
+  display:flex;flex-direction:column;justify-content:space-between;min-height:148px;
+  transition:transform .2s, border-color .2s;
+}
+.sec-tile:hover{transform:translateY(-3px);border-color:#fff}
+.sec-tile.selected{outline:2px solid #fff}
+@media(max-width:860px){.sec-tile{grid-column:span 6 !important}}
+@media(max-width:520px){.sec-tile{grid-column:span 12 !important}}
+
+/* ==================== PAGE 6: EARLY MOVERS ==================== */
+.leak-row{
+  display:grid;grid-template-columns:180px 1fr 140px;gap:16px;align-items:center;
+  padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;
+}
+@media(max-width:720px){.leak-row{grid-template-columns:1fr}}
+.dual-bar{display:flex;align-items:center;gap:8px;font:600 12px var(--m)}
+.bar-track{flex:1;height:12px;background:#141624;border-radius:99px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:99px}
+
+/* ==================== PAGE 7: EVENT GUIDE ==================== */
+.ev-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.ev-pill{
+  padding:8px 16px;border-radius:99px;background:var(--surf);border:1px solid var(--line-hi);
+  font-weight:600;font-size:13.5px;color:var(--mut);transition:.2s;
+}
+.ev-pill.on{background:var(--ink);color:#040407;border-color:var(--ink)}
+#eventCanvas{width:100%;height:320px;display:block}
+
+/* ==================== PAGE 8: TRACK RECORD & SIMULATOR ==================== */
+.sim-grid{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-bottom:24px}
+@media(max-width:920px){.sim-grid{grid-template-columns:1fr}}
+.slider-row{margin-bottom:16px}
+.slider-row label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.slider-row input[type=range]{width:100%;accent-color:var(--accent-a)}
+#equityCanvas{width:100%;height:300px;display:block}
+
+/* ==================== PAGE 10: FORMULA SANDBOX ==================== */
+.sand-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:28px}
+@media(max-width:900px){.sand-grid{grid-template-columns:1fr}}
+
+/* ==================== COMMAND PALETTE (CMD+K) ==================== */
+#cmdModal{
+  position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);
+  display:none;align-items:flex-start;justify-content:center;padding-top:11vh;
+}
+#cmdModal.on{display:flex}
+.cmd-box{
+  width:min(620px, 92vw);background:#0c0d16;border:1px solid var(--line-hi);
+  border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.8);
+}
+.cmd-input{
+  width:100%;padding:16px 20px;background:transparent;border:0;border-bottom:1px solid var(--line);
+  color:#fff;font:500 16px var(--b);outline:none;
+}
+.cmd-list{max-height:380px;overflow-y:auto;padding:8px}
+.cmd-item{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;border-radius:12px;border:0;background:transparent;text-align:left;
+  color:#d6d8e6;font-size:14px;
+}
+.cmd-item:hover,.cmd-item.hl{background:rgba(59,130,255,.16);color:#fff}
+.cmd-sec{font:700 10.5px var(--m);text-transform:uppercase;letter-spacing:.1em;color:var(--mut);padding:8px 14px 4px}
+
+/* Toast Notification */
+#toast{
+  position:fixed;bottom:24px;right:24px;z-index:250;
+  background:#111322;border:1px solid var(--accent-a);color:#fff;
+  padding:12px 18px;border-radius:14px;font-size:13.5px;font-weight:600;
+  box-shadow:0 12px 40px rgba(0,0,0,.7);opacity:0;transform:translateY(16px);
+  pointer-events:none;transition:.25s;
+}
+#toast.on{opacity:1;transform:none}
+
+/* Footer */
+footer{
+  position:relative;z-index:5;border-top:1px solid var(--line);
+  padding:34px 22px 48px;margin-top:44px;text-align:center;color:var(--mut);font-size:12.5px;
+}
+footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
+
+/* ===== v3.1 Polished Layer ===== */
+.page>.wrap>.sub{display:none}
+.more{position:relative}.more-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:290px;background:var(--surf-solid);border:1px solid var(--line-hi);border-radius:18px;padding:8px;display:none;z-index:120;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.more.open .more-menu{display:block;animation:pageIn .25s}.more-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:10px 12px;border-radius:12px;cursor:pointer;font:600 13.5px var(--b)}
+.more-menu button:hover{background:rgba(255,255,255,.07)}.more-menu small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:2px}
+.demo-pill{font:700 10.5px var(--m);letter-spacing:.06em;padding:5px 9px;border-radius:99px;background:rgba(255,176,32,.14);border:1px solid rgba(255,176,32,.4);color:#ffcf6b;white-space:nowrap;cursor:help}
+@media(max-width:560px){.demo-pill{display:none}}
+
+/* Unified Guide Card (acts as the single clear page header on inner pages) */
+.guide{margin:22px 0 24px;padding:22px 24px;border-radius:22px;border:1px solid var(--line-hi);background:linear-gradient(135deg,color-mix(in srgb,var(--accent-a) 14%,transparent),color-mix(in srgb,var(--accent-b) 8%,transparent)),var(--surf)}
+.g-head{display:flex;align-items:center;gap:14px}.g-head>div{flex:1}.g-ico{font-size:30px;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.g-kick{font:700 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.g-title{font:800 clamp(22px,2.8vw,32px)/1.12 var(--h);letter-spacing:-.035em;margin:2px 0 0}
+.g-tog{background:rgba(255,255,255,.06);border:1px solid var(--line-hi);color:var(--ink);border-radius:99px;padding:6px 13px;font:600 12px var(--b);cursor:pointer;white-space:nowrap;transition:.2s}
+.g-tog:hover{border-color:var(--accent-a);background:rgba(255,255,255,.1)}
+.g-body{margin-top:14px}.guide.collapsed .g-body{display:none}.g-what{font-size:15.5px;line-height:1.6;max-width:78ch;margin:0 0 10px;color:#e3e5f0}
+.g-steps{margin:0 0 12px;padding-left:20px;color:#c9ccdc;font-size:14.5px}.g-steps li{margin:4px 0}
+.g-terms{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut)}
+.term{background:rgba(255,255,255,.06);border:1px dashed var(--line-hi);color:var(--ink);border-radius:99px;padding:3px 10px;font:600 12px var(--b);cursor:pointer}.term:hover{border-style:solid;border-color:var(--accent-a)}
+.g-strip{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.gs b{color:var(--ink);font:700 18px var(--m);margin-right:4px}.gs.live b{font:600 12.5px var(--m);color:#8af5c2}.gs.demo{margin-left:auto;font:700 11px var(--m);color:#ffcf6b;cursor:help;border:1px solid rgba(255,176,32,.4);border-radius:99px;padding:2px 9px}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grn);margin-right:6px;box-shadow:0 0 0 0 rgba(30,227,139,.6);animation:pls 2s infinite}@keyframes pls{70%{box-shadow:0 0 0 9px rgba(30,227,139,0)}100%{box-shadow:0 0 0 0 rgba(30,227,139,0)}}
+
+.rv{opacity:0;translate:0 22px;transition:opacity .55s ease,translate .55s ease,transform .25s,border-color .25s}.rv.in{opacity:1;translate:0 0}
+.plain{margin:0 0 18px;padding:16px 20px;border-radius:18px;border:1px solid rgba(0,229,255,.28);background:rgba(0,229,255,.06)}.plain p{margin:6px 0 0;line-height:1.65;color:#dfe3f0}.warnTxt{color:#ffcf6b}
+
+/* Modal */
+.mod-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:130;padding:16px}.mod-bg.on{display:flex}
+.mod{position:relative;background:var(--surf-solid);border:1px solid var(--line-hi);border-radius:26px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:30px;outline:none;animation:modIn .35s cubic-bezier(.2,.8,.2,1)}@keyframes modIn{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.mod h2{margin:2px 40px 6px 0}.mod h3{margin:20px 0 10px}.mod p{line-height:1.65}.mut{color:var(--mut)}.up{color:var(--grn)}.dn{color:#ff7e92}
+.mod-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-hi);background:#15151f;color:#fff;font-size:22px;cursor:pointer}
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.m-stats div{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#0a0b12}.m-stats b{display:block;font:800 28px var(--m)}.m-stats span{font-size:12.5px;color:var(--mut)}
+.m-verdict{border-left:3px solid var(--accent-a);background:rgba(255,255,255,.04);border-radius:0 14px 14px 0;padding:12px 16px}.m-verdict p{margin:4px 0 0}
+.srow{display:block;width:100%;text-align:left;background:#080910;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;color:inherit;cursor:pointer;transition:transform .2s,border-color .2s}.srow:hover{transform:translateX(5px);border-color:var(--accent-a)}
+.sr-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.sr-ev{font-size:13px;margin:4px 0}.sr-hd{font-size:14.5px;font-weight:600;margin-bottom:10px}.sr-pi{font-size:12px;margin-top:6px}
+.pbar{height:7px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.pbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--cyan),var(--amb) 60%,var(--red));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.gl-item{border-top:1px solid var(--line);padding:10px 0}.gl-item p{margin:3px 0 0;color:#c9ccdc;font-size:14.5px}#glQ{width:100%;background:#0a0b12;border:1px solid var(--line-hi);border-radius:12px;color:#fff;padding:10px 14px;font:inherit;margin-bottom:6px}
+.tour{text-align:center;padding:10px 6px 4px}.t-vis{font-size:64px;animation:bob 2.4s ease-in-out infinite}.t-dots{display:flex;justify-content:center;gap:8px;margin:10px 0}.t-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);transition:.3s}.t-dots i.on{background:var(--accent-a);width:26px;border-radius:9px}
+.tour p{max-width:48ch;margin:8px auto 18px;font-size:16.5px}.t-nav{display:flex;justify-content:center;gap:10px}.t-nav button:disabled{opacity:.35;cursor:default}
+
+/* Floating Help & Tour */
+.help-fab{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-hi);background:var(--accent-a);color:#fff;font:800 20px var(--h);cursor:pointer;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .2s}.help-fab:hover{transform:scale(1.1) rotate(8deg)}
+.tour-chip{position:fixed;left:18px;bottom:18px;z-index:90;display:none;align-items:center;gap:10px;background:var(--surf-solid);border:1px solid var(--line-hi);border-radius:99px;padding:8px 8px 8px 16px;box-shadow:0 12px 36px rgba(0,0,0,.55);font-size:13.5px}.tour-chip.on{display:flex;animation:modIn .5s}
+.tour-chip button{border-radius:99px;border:0;padding:6px 12px;font:700 12.5px var(--b);cursor:pointer}.tour-chip .go{background:var(--ink);color:#050508}.tour-chip .x{background:transparent;color:var(--mut)}
+
+/* Smart Viewport-Aware Tooltip */
+#tip{position:fixed;z-index:300;max-width:280px;background:#07080f;border:1px solid var(--line-hi);border-radius:12px;padding:8px 12px;font:400 12.5px/1.45 var(--b);color:var(--ink);pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 10px 28px rgba(0,0,0,.7)}#tip.on{opacity:1}
+[data-tip]{cursor:help}th[data-tip]{text-decoration:underline dotted var(--mut);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:640px){.guide{padding:18px}.m-stats{grid-template-columns:1fr 1fr 1fr}.m-stats b{font-size:22px}.mod{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}}
+.sample-note{margin:0 0 16px;padding:10px 14px;border-radius:14px;background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.35);color:#ffd073;font-size:13px;line-height:1.5}.sample-note b{color:#ffe0a0}
 </style>
 </head>
-<body>
-<div id="ld"><b id="lp">0%</b><span>Scanning Indian markets</span></div>
-<div id="pg"></div><div id="gl"></div>
-<nav><span><span class="logo">India Market Radar<i>.</i></span><span id="upd" style="color:var(--mut);font-size:12px;margin-left:12px"></span></span><div><a href="#how">How it works</a><a href="#news">Headlines</a><a class="cta" href="#stocks">Stock scores</a></div></nav>
+<body data-regime="calm">
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+<div id="pg"></div>
 
-<header class="hero" id="top"><div class="blob b1" data-s="-.15"></div><div class="blob b2" data-s=".2"></div>
-<div class="wrap hg"><div>
-<h1 aria-label="Catch the news before the price does."><span class="wl"><span class="w" style="--d:.1s">Catch</span></span> <span class="wl"><span class="w" style="--d:.18s">the</span></span> <span class="wl"><span class="w" style="--d:.26s">news</span></span> <span class="wl"><span class="w g" style="--d:.34s">before</span></span> <span class="wl"><span class="w g" style="--d:.42s">the</span></span> <span class="wl"><span class="w g" style="--d:.5s">price</span></span> <span class="wl"><span class="w" style="--d:.58s">does.</span></span></h1>
-<p class="lead">Every NSE and BSE stock in the headlines this week, scored on business quality and timing, plus the check other apps skip: how much of the move has already happened.</p>
-<a class="btn" href="#news">Read today’s headlines</a><a class="btn o" href="#stocks">Open the stock scores</a></div>
-<div class="radar" id="radar" data-s=".08" aria-label="Radar of stocks in the news. Closer to the centre means earlier."><div class="sweep"></div><div class="rt" id="rt">Hover a dot</div><div class="rl"><i style="background:var(--blue)"></i>Early<i style="background:var(--amb)"></i>Partly in<i style="background:var(--red)"></i>Late</div></div>
-</div></header>
-<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+<!-- FLOATING GLASSMORPHIC NAVBAR -->
+<nav>
+  <div class="brand" onclick="go('home')">
+    <div class="brand-mark"></div>
+    <span class="logo">India Market Radar<i>.</i></span>
+  </div>
 
-<section class="how" id="how"><div class="wrap"><h2 class="rv">Three steps from headline to decision.</h2><p class="sub rv">Most apps show you news and charts separately. We connect them.</p>
-<div class="stack" id="stack">
-<div class="card"><div class="n">01</div><div><h3>Spot what’s hot</h3><p>We read headlines and exchange filings from the last three days and rank NSE and BSE companies by how many different sources are talking.</p></div></div>
-<div class="card"><div class="n">02</div><div><h3>Score the business and the timing</h3><p>Quality is measured against the company’s own history and its peers. Timing comes from trend, RSI, volume and valuation.</p></div></div>
-<div class="card"><div class="n">03</div><div><h3>Check if you’re late</h3><p>We compare the move since the news with the usual reaction to that kind of news. Early stocks sit near the centre of the radar.</p></div></div>
-</div></div></section>
+  <div class="nav-center" role="navigation" aria-label="Main pages">
+    <button class="nav-btn active" data-page="home" onclick="go('home')">Home</button>
+    <button class="nav-btn" data-page="screener" onclick="go('screener')">Screener</button>
+    <button class="nav-btn" data-page="dossier" onclick="go('dossier')">Stock Report</button>
+    <button class="nav-btn" data-page="sectors" onclick="go('sectors')">Sectors</button>
+    <button class="nav-btn" data-page="silent" onclick="go('silent')">Hidden Gems</button>
+    <button class="nav-btn" data-page="leakage" onclick="go('leakage')">Early Movers</button>
+  </div>
 
-<section class="nums"><div class="wrap"><h2 class="rv">Today on the radar.</h2><div class="ng" id="ng"></div></div></section>
+  <div class="nav-right">
+    <div class="more" id="moreWrap"><button class="nav-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleMore(event)">More ▾</button>
+      <div class="more-menu" role="menu">
+        <button role="menuitem" onclick="go('events')">Event Guide<small>What usually happens after each kind of news</small></button>
+        <button role="menuitem" onclick="go('track')">Track Record &amp; Simulator<small>Test rules on sample examples</small></button>
+        <button role="menuitem" onclick="go('watchlist')">My Watchlist<small>Follow your own stocks</small></button>
+        <button role="menuitem" onclick="go('methodology')">Formula Sandbox<small>See how the scores are calculated</small></button>
+        <button role="menuitem" onclick="go('about')">About &amp; Disclaimer<small>Data, updates and important notes</small></button>
+      </div></div>
+    <span class="live-pill" id="livePill"><span class="dot"></span> <span id="pillTxt">NSE · IST</span></span>
+    <span class="demo-pill" data-tip="The stocks, prices and headlines in this version are sample examples showing how the tool works.">DEMO DATA</span>
+    <button class="cmd-btn" onclick="openCmd()"><span>Search</span> <kbd>⌘K</kbd></button>
+  </div>
+</nav>
 
-<section class="hs" id="news"><div class="hin"><div class="hh"><h2>Today’s headlines</h2><p class="sub">Use the arrows or swipe to browse what is moving Indian stocks. Tap a card for details and a link to the original article, or just keep scrolling down.</p>
-<button class="chip" id="f-all" aria-pressed="true">All stocks</button><button class="chip" id="f-sel" aria-pressed="false">Selected stock only</button></div>
-<div class="tw"><button class="tb l" id="al" aria-label="Previous headlines">←</button><div class="track" id="feed" aria-live="polite"></div><button class="tb r" id="ar2" aria-label="Next headlines">→</button></div></div></section>
+<!-- MARKET MOOD (DEMO) -->
+<div class="subnav">
+  <div class="wrap subnav-inner">
+    <div class="regime-bar">
+      <span data-tip="Demo control: shifts the page’s ambient glow to preview how the tool adapts to market volatility.">MARKET MOOD (DEMO):</span>
+      <button class="reg-btn on" onclick="setRegime('calm', this)">Calm</button>
+      <button class="reg-btn" onclick="setRegime('rally', this)">Rising market</button>
+      <button class="reg-btn" onclick="setRegime('volatile', this)">Jittery market</button>
+    </div>
+  </div>
+</div>
 
-<section class="st" id="stocks"><div class="wrap"><h2 class="rv">Is now a good time?</h2><p class="sub rv">Two scores out of 10. Quality compares each company with its own past and its peers using Yahoo Finance statements. Timing uses live prices and the news.</p>
-<div class="bar"><div id="chips"></div><label>Sort <select id="sort"><option value="heat">Most talked about</option><option value="early">Least priced in</option><option value="q">Quality</option><option value="tm">Timing</option></select></label><label class="thr">Minimum score <input type="range" id="thr" min="0" max="10" step=".5" value="5"><b id="thv">5</b></label></div>
-<div class="grid"><div class="list" id="list"></div><div class="panel" id="panel" aria-live="polite"></div></div></div></section>
+<!-- ====================================================================== -->
+<!-- PAGE 01: HOME                                                          -->
+<!-- ====================================================================== -->
+<main id="page-home" class="page active">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">● Indian stock market · news, explained simply</div>
+        <div class="mode-switch">
+          <button class="on" id="modeHeatBtn" onclick="setHeroMode('heat')">🔥 Most talked about</button>
+          <button class="silent" id="modeSilentBtn" onclick="setHeroMode('silent')">🛰️ Quietly interesting</button>
+        </div>
+        <h1>See if the price has <span class="grad">already reacted</span> to the news.</h1>
+        <p class="lead" id="heroLead">Every stock in the news today, placed on a radar that shows one thing: has the price already reacted? Near the centre means you may still be early.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button class="btn" onclick="go('screener')">Browse today’s stocks →</button>
+          <button class="btn ghost" onclick="go('leakage')">See early movers</button>
+          <button class="btn ghost" onclick="openCmd()">Search a stock</button>
+          <button class="btn ghost" onclick="openTour(0)">New here? 60-second tour</button>
+        </div>
+      </div>
 
-<section class="end"><div class="wrap"><h2 class="rv">Don’t be the last <span class="g">to know.</span></h2><a class="btn" href="#top">Back to the radar</a>
-<details><summary>How the scores are built</summary><ul><li><b>Heat</b> counts mentions and how many different sources carried the story.</li><li><b>Quality</b> compares ROCE, debt, cash flow versus profit and margins with the company’s own five-year history and with its peers.</li><li><b>Timing</b> combines trend against the 50 and 200 day averages, RSI, volume, valuation versus history, and how much of the news is still unpriced.</li><li><b>Priced in</b> is the move since the news broke divided by the move this kind of event usually causes.</li></ul></details>
-<p class="foot">Live data: headlines from public RSS feeds and prices from Yahoo Finance, so both can be delayed or wrong. The timing rules and the “usual reaction” sizes are early estimates that still need testing. This is a research tool for information only, not advice to buy or sell.</p></div></section>
+      <div class="radar-stage">
+        <div class="radar-hud-top">
+          <span id="radarModeTag">RADAR · MOST TALKED ABOUT</span>
+          <span>DRAG TO ROTATE · CLICK A DOT FOR DETAILS</span>
+        </div>
+        <canvas id="radar3d"></canvas>
+        <div class="radar-tip" id="radarTip"></div>
+        <div class="radar-hud-bot">
+          <div class="legend">
+            <span><i style="background:var(--cyan)"></i>Early: not in the price yet</span>
+            <span><i style="background:var(--amb)"></i>Partly in the price</span>
+            <span><i style="background:var(--red)"></i>Late: mostly in the price</span>
+            <span><i style="border:2px solid var(--amb);background:transparent"></i>Moved before the news</span>
+          </div>
+          <span class="mono" style="font-size:11px">DISTANCE FROM CENTRE = PRICED IN · HEIGHT = QUALITY</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div id="md" role="dialog" aria-modal="true" aria-label="Full story"><div class="mb"><button id="mx" aria-label="Close story">×</button><div id="ma"></div></div></div>
+  <!-- Live Scrolling Alpha Ticker -->
+  <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
+
+  <div class="wrap">
+    <!-- Live KPI Strip -->
+    <div class="kpi-row" id="homeKpis"></div>
+
+    <!-- Top 3 Asymmetric Setups -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+      <div>
+        <div class="eyebrow">Worth a closer look today</div>
+        <h2>Three stocks worth a closer look.</h2>
+      </div>
+      <button class="btn ghost sm" onclick="go('screener')">See all stocks →</button>
+    </div>
+    <div class="bento-3" id="topSetups"></div>
+
+    <!-- Editorial 01 / 02 / 03 Narrative Strip -->
+    <div class="eyebrow" style="margin-top:20px">Why this is different</div>
+    <h2>Three checks most apps skip.</h2>
+    <div class="chapters">
+      <div class="spot-card chap"><div class="num">01</div><h3>Beating the market, not just rising</h3>
+        <p class="sub" style="margin-bottom:16px">If a stock is up 3% on a day when the whole market is up 2.5%, the news did very little. We subtract Nifty 50’s move first, so you see what the news itself did.</p>
+        <button class="btn ghost sm" onclick="go('methodology')">Try the formula sandbox →</button></div>
+      <div class="spot-card chap"><div class="num">02</div><h3>Did it move before the news?</h3>
+        <p class="sub" style="margin-bottom:16px">Prices sometimes climb for days before a headline appears. We measure that early move, so you know if you are arriving late.</p>
+        <button class="btn ghost sm" onclick="go('leakage')">See early movers →</button></div>
+      <div class="spot-card chap"><div class="num">03</div><h3>Test the rules honestly</h3>
+        <p class="sub" style="margin-bottom:16px">In the live version, every pick is saved and compared with what the stock did over the next days, so the rules can be tested honestly.</p>
+        <button class="btn ghost sm" onclick="go('track')">Try the what-if simulator →</button></div>
+    </div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 02: SCREENER                                                      -->
+<!-- ====================================================================== -->
+<main id="page-screener" class="page">
+  <div class="wrap">
+    <div class="term-top">
+      <div class="spot-card" style="padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+          <span class="mono" style="font-size:11.5px;color:var(--mut)">LEFT-TO-RIGHT: HOW MUCH IS PRICED IN · UP: BUSINESS QUALITY</span>
+          <span class="tag t-g">Top-left = early, high quality</span>
+        </div>
+        <canvas id="scatterCanvas"></canvas>
+      </div>
+
+      <div class="spot-card" id="termQuickInspect" style="display:flex;flex-direction:column;justify-content:space-between">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <input type="search" id="tSearch" placeholder="Filter symbol or name..." oninput="renderTerminal()">
+        <select id="tEvent" onchange="renderTerminal()">
+          <option value="All">All news types</option>
+          <option value="Order win">Order win</option>
+          <option value="Results">Results</option>
+          <option value="Regulatory">Regulatory</option>
+          <option value="Block deal">Block deal</option>
+          <option value="Expansion">Expansion</option>
+          <option value="M&A or stake">M&A or stake</option>
+        </select>
+        <select id="tConv" onchange="renderTerminal()">
+          <option value="All">All trading signals</option>
+          <option value="Quiet Accumulation">Quiet accumulation only</option>
+          <option value="Retail Spike">Retail spike only</option>
+          <option value="Leaky">Moved before news only</option>
+          <option value="Clean">Exclude moved before news</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)">
+        <span>Min Quality <b class="mono" style="color:#fff" id="tQVal">0</b></span>
+        <input type="range" id="tQMin" min="0" max="9" step="0.5" value="0" oninput="$('tQVal').textContent=this.value;renderTerminal()">
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th onclick="setSort('symbol')">Stock</th>
+            <th onclick="setSort('event')">News Type</th>
+            <th onclick="setSort('alpha')" data-tip="How much more (or less) the stock moved than Nifty 50 since the news.">Beat Market By</th>
+            <th onclick="setSort('priced_in')" data-tip="How much of the usual price move for this type of news has already happened. Low means early, high means late.">Priced In %</th>
+            <th onclick="setSort('quality')" data-tip="Business health out of 10, compared with the company’s own past and its rivals.">Quality</th>
+            <th onclick="setSort('timing')" data-tip="Is now a good moment? Out of 10, from trend, momentum, trading activity and how much news is priced in.">Timing</th>
+            <th data-tip="Price move in the 5 days before the first headline. A big move suggests the market was already reacting.">Before News (5d)</th>
+            <th data-tip="A short label for how trading looks, such as quiet buying or a sudden spike.">Trading Signal</th>
+            <th data-tip="A mini chart of the last 16 trading days.">16d Chart</th>
+          </tr>
+        </thead>
+        <tbody id="termBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 03: STOCK REPORT                                                  -->
+<!-- ====================================================================== -->
+<main id="page-dossier" class="page">
+  <div class="wrap">
+    <div class="dossier-head">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <h2 id="dosName" style="margin:0;font-size:clamp(24px,3.6vw,40px)">Bharat Electronics</h2>
+          <span class="tag t-b mono" id="dosSym">BEL</span>
+          <span class="tag" id="dosSector">Defence</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <select id="dosPicker" onchange="openDossier(this.value)" style="background:#0d0e16;border:1px solid var(--line-hi);color:#fff;padding:8px 12px;border-radius:99px;font-weight:600"></select>
+        <button class="btn ghost sm" id="dosWatchBtn" onclick="toggleWatch(curDossier)">+ Watchlist</button>
+        <button class="btn sm" onclick="exportSnapshotPNG()">📸 Save Share Card (PNG)</button>
+      </div>
+    </div>
+
+    <div class="dossier-grid">
+      <!-- Left: Candlestick Chart + News Pins + Technicals -->
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="spot-card" style="padding:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <div>
+              <span class="mono" style="font-size:11.5px;color:var(--mut)">20-DAY PRICE BARS · SHADED = 5 DAYS BEFORE HEADLINE</span>
+            </div>
+            <label style="font-size:12.5px;color:var(--mut);display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="toggleNiftyLine" checked onchange="drawCandleChart(getStock(curDossier))"> Compare with Nifty 50 line
+            </label>
+          </div>
+          <canvas id="candleCanvas"></canvas>
+          <div id="dosFacts" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px"></div>
+        </div>
+
+        <div class="spot-card">
+          <h3 id="dosNewsHeading">Headlines &amp; Exchange Filings</h3>
+          <div id="dosNews"></div>
+        </div>
+      </div>
+
+      <!-- Right: Scores + Leakage Alert + Peer Spider Web -->
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="spot-card" id="dosScoreCard"></div>
+
+        <div class="spot-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3 style="margin:0">Business vs. Industry Rivals</h3>
+            <span class="mono" style="font-size:11px;color:var(--mut)">BLUE = STOCK · GREY = RIVAL MEDIAN</span>
+          </div>
+          <div id="spiderBox" style="display:flex;justify-content:center;padding:6px 0"></div>
+          <div id="dosPeers" style="font-size:12.5px;color:var(--mut);margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 04: SECTOR HEAT MAP                                               -->
+<!-- ====================================================================== -->
+<main id="page-sectors" class="page">
+  <div class="wrap">
+    <div class="sector-grid" id="sectorGrid"></div>
+    <div id="sectorDetail" style="display:none"></div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 05: HIDDEN GEMS                                                   -->
+<!-- ====================================================================== -->
+<main id="page-silent" class="page">
+  <div class="wrap">
+    <div class="bento-3" id="silentGrid"></div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 06: EARLY MOVERS                                                  -->
+<!-- ====================================================================== -->
+<main id="page-leakage" class="page">
+  <div class="wrap">
+    <div class="spot-card" id="leakList"></div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 07: EVENT GUIDE                                                   -->
+<!-- ====================================================================== -->
+<main id="page-events" class="page">
+  <div class="wrap">
+    <div class="sample-note" id="evNote"><b>Simulated sample data.</b> These figures were generated to show how the tool works. They are not results from real trades or real past news, and they do not show how any stock will behave.</div>
+    <div class="ev-pills" id="eventPills"></div>
+
+    <div class="dossier-grid">
+      <div class="spot-card" style="padding:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+          <h3 id="evChartTitle" style="margin:0">Order win — Typical Price Path vs. Market</h3>
+          <span class="tag t-b" id="evObsBadge">18 Sample Examples</span>
+        </div>
+        <canvas id="eventCanvas"></canvas>
+      </div>
+      <div class="spot-card" id="evStatsCard"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 08: TRACK RECORD & SIMULATOR                                      -->
+<!-- ====================================================================== -->
+<main id="page-track" class="page">
+  <div class="wrap">
+    <div class="sample-note" id="trNote"><b>Simulated sample data.</b> These figures were generated to show how the tool works. They are not results from real trades or real past news, and they do not show how any stock will behave.</div>
+    <div class="sim-grid">
+      <div class="spot-card">
+        <h3>Filter Sample Examples</h3>
+        <p style="font-size:13px;color:var(--mut);margin:0 0 18px">Adjust the sliders to test what would have happened on sample past news events.</p>
+
+        <div class="slider-row">
+          <label><span>Minimum Business Quality</span><b class="mono" id="simQOut">6.5</b></label>
+          <input type="range" id="simQ" min="0" max="9" step="0.5" value="6.5" oninput="runSimulator()">
+        </div>
+        <div class="slider-row">
+          <label><span>Max Priced-In % (How Early)</span><b class="mono" id="simPiOut">50%</b></label>
+          <input type="range" id="simPi" min="15" max="120" step="5" value="50" oninput="runSimulator()">
+        </div>
+        <div class="slider-row">
+          <label style="cursor:pointer">
+            <span>Skip stocks that moved before news</span>
+            <input type="checkbox" id="simNoLeak" checked onchange="runSimulator()">
+          </label>
+        </div>
+        <div class="slider-row">
+          <label style="cursor:pointer">
+            <span>Only quiet accumulation</span>
+            <input type="checkbox" id="simQuiet" onchange="runSimulator()">
+          </label>
+        </div>
+        <button class="btn ghost sm" style="width:100%;justify-content:center;margin-top:8px" onclick="resetSim()">Reset Sliders</button>
+      </div>
+
+      <div class="spot-card">
+        <div class="kpi-row" id="simKpis" style="margin-bottom:16px"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span class="mono" style="font-size:11.5px;color:var(--mut)">5-DAY GAIN VS MARKET: YOUR FILTER (BLUE) VS. CHASING LATE NEWS (RED)</span>
+        </div>
+        <canvas id="equityCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 09: MY WATCHLIST                                                  -->
+<!-- ====================================================================== -->
+<main id="page-watchlist" class="page">
+  <div class="wrap">
+    <div class="controls-bar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1">
+        <input type="search" id="wlInput" placeholder="Add stock symbols (e.g. BEL, TRENT, KPITTECH)" style="min-width:260px;flex:1">
+        <button class="btn sm" onclick="addWatchlistBatch()">+ Add Stocks</button>
+        <button class="btn ghost sm" onclick="loadSampleWatchlist()">Load Sample List</button>
+      </div>
+      <span class="mono" style="font-size:12px;color:var(--mut)" id="wlCount">0 tracked</span>
+    </div>
+
+    <div id="wlAlertBanner" style="margin-bottom:18px"></div>
+    <div class="bento-3" id="wlGrid"></div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 10: FORMULA SANDBOX                                               -->
+<!-- ====================================================================== -->
+<main id="page-methodology" class="page">
+  <div class="wrap">
+    <div class="sand-grid">
+      <div class="spot-card">
+        <h3>Try Changing the Inputs</h3>
+        <div class="slider-row">
+          <label><span>Stock Move Since News</span><b class="mono" id="sbMvO">+2.4%</b></label>
+          <input type="range" id="sbMv" min="-6" max="12" step="0.2" value="2.4" oninput="runSandbox()">
+        </div>
+        <div class="slider-row">
+          <label><span>Nifty 50 Move (Same Window)</span><b class="mono" id="sbNfO">+0.6%</b></label>
+          <input type="range" id="sbNf" min="-4" max="4" step="0.2" value="0.6" oninput="runSandbox()">
+        </div>
+        <div class="slider-row">
+          <label><span>Move in 5 Days Before News</span><b class="mono" id="sbPreO">+1.8%</b></label>
+          <input type="range" id="sbPre" min="-4" max="10" step="0.2" value="1.8" oninput="runSandbox()">
+        </div>
+        <div class="slider-row">
+          <label><span>Momentum (RSI)</span><b class="mono" id="sbRsiO">56</b></label>
+          <input type="range" id="sbRsi" min="20" max="88" step="1" value="56" oninput="runSandbox()">
+        </div>
+        <div class="slider-row">
+          <label><span>Trading Volume vs. 20d Average</span><b class="mono" id="sbVolO">1.9×</b></label>
+          <input type="range" id="sbVol" min="0.4" max="4.5" step="0.1" value="1.9" oninput="runSandbox()">
+        </div>
+        <div class="slider-row">
+          <label><span>Where Price Closed in Today’s Range</span><b class="mono" id="sbClsO">78%</b></label>
+          <input type="range" id="sbCls" min="5" max="100" step="1" value="78" oninput="runSandbox()">
+        </div>
+      </div>
+
+      <div class="spot-card" id="sandboxOutput" style="display:flex;flex-direction:column;justify-content:space-between"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 11: ABOUT & DISCLAIMER                                            -->
+<!-- ====================================================================== -->
+<main id="page-about" class="page">
+  <div class="wrap">
+    <div class="sand-grid">
+      <div class="spot-card">
+        <h3 id="aboutFeedTitle">Live Data Sources &amp; Refresh Schedule</h3>
+        <p id="aboutFeedDesc" style="font-size:13.5px;color:var(--mut);margin:0 0 14px">Automated via GitHub Actions every 3 hours — pulling NSE equity lists, 5 public financial RSS feeds, and Yahoo Finance prices &amp; statements.</p>
+        <div id="telemetryList"></div>
+      </div>
+
+      <div class="spot-card">
+        <h3>Why I Built This</h3>
+        <p style="color:#c6c9da;font-size:14.5px">Most apps show headlines in one feed and charts in another. By the time an everyday investor sees an order win or USFDA approval across five portals, much of the move may already be in the price — or early buyers may already have pushed it up.</p>
+        <p style="color:#c6c9da;font-size:14.5px">India Market Radar is designed to pair NSE-listed equities with public news feeds, Nifty 500 peer tables and Yahoo Finance data. This demo uses sample data only.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+          <a class="btn ghost sm" href="https://github.com/131010/India-market-radar" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card" style="border-color:rgba(255,43,74,.38);background:rgba(255,43,74,.07)">
+      <h3 style="color:#ff7e92">Important: please read this first</h3>
+      <p style="margin:0;color:#e4cad0;font-size:14px">India Market Radar is an automated news and price-action research dashboard built strictly for educational and informational purposes. It is <b>not</b> a SEBI-registered Investment Adviser (IA) or Research Analyst (RA) service, nor a recommendation to buy, sell, or hold any security. In this demo, all stocks, prices, headlines and scores are sample data. In a live version, feeds and prices would come from public endpoints and may be delayed or inaccurate. Always verify filings on NSE/BSE and consult a SEBI-registered advisor before investing.</p>
+    </div>
+  </div>
+</main>
+
+<!-- SLIDE-OVER PREVIEW DRAWER -->
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<!-- GLOBAL CMD+K COMMAND PALETTE -->
+<div id="cmdModal" onclick="if(event.target.id==='cmdModal')closeCmd()">
+  <div class="cmd-box">
+    <input class="cmd-input" id="cmdInput" placeholder="Search a stock, or jump to any page..." oninput="renderCmdList()">
+    <div class="cmd-list" id="cmdList"></div>
+  </div>
+</div>
+
+<!-- MODAL (sector pop-up, help, tour) -->
+<div class="mod-bg" id="modal" onclick="if(event.target.id==='modal')closeModal()">
+  <div class="mod" id="modBox" role="dialog" aria-modal="true" aria-labelledby="modT" tabindex="-1">
+    <button class="mod-x" onclick="closeModal()" aria-label="Close">×</button>
+    <div id="modBody"></div>
+  </div>
+</div>
+<button class="help-fab" onclick="openHelp()" aria-label="Help and glossary" data-tip="Help, plain-English glossary &amp; 60-second tour">?</button>
+<div class="tour-chip" id="tourChip"><span>New to investing? Take a 60-second tour.</span><button class="go" onclick="openTour(0)">Start</button><button class="x" onclick="this.parentNode.classList.remove('on');LS.set('imr_toured','1')" aria-label="Dismiss">✕</button></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
+      <button class="s-tab" onclick="go('home')">Home</button>
+      <button class="s-tab" onclick="go('screener')">Screener</button>
+      <button class="s-tab" onclick="go('sectors')">Sectors</button>
+      <button class="s-tab" onclick="go('silent')">Hidden Gems</button>
+      <button class="s-tab" onclick="go('leakage')">Early Movers</button>
+      <button class="s-tab" onclick="go('track')">Track Record</button>
+      <button class="s-tab" onclick="go('about')">About &amp; Disclaimer</button>
+    </div>
+    <p><b>India Market Radar</b> · Automated news &amp; price-action analytics for informational purposes only — not SEBI-registered investment advice. This demo uses sample data. A live version would use public RSS feeds, NSE data and Yahoo Finance.</p>
+  </div>
+</footer>
+
 <script>
-if("scrollRestoration"in history)history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);document.body.style.overflow="hidden";
-const $=id=>document.getElementById(id),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let D=[],ni=0;const st={ev:"All",sort:"heat",thr:5,sel:1,only:false};
-const ago=m=>m<2?"Just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" h ago":Math.floor(m/1440)+" d ago";
-const late=p=>p==null?"No clear event":p<40?"Early":p<85?"Partly priced in":"Late";
-const lc=p=>p==null?"#8d99b3":p<40?"var(--blue)":p<85?"var(--amb)":"var(--red)";
-const sg=v=>(v>=0?"+":"")+v;
-function verdict(d){if(d.q==null)return d.tm>=st.thr?"ok":"skip";return d.q>=st.thr&&d.tm>=st.thr?"ok":d.q>=st.thr?"wait":"skip"}
-function vT(d){const v=verdict(d);if(v==="ok")return d.q==null?["Timing meets your level","Quality data was not available for this stock, so this looks at timing only."]:["Qualifies","Both scores meet your level."];if(v==="wait")return["Good business, wait","Quality is there, but timing is below your level."];return["Below your level","The score is under the level you set."]}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");if(e.target.id==="ng"){ni=1;e.target.querySelectorAll("[data-n]").forEach(b=>{const t=+b.dataset.n,s=performance.now(),f=n=>{const q=Math.min(1,(n-s)/1200);b.textContent=Math.round(t*q);if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)});e.target.querySelectorAll(".nm").forEach(x=>x.classList.add("in"))}io.unobserve(e.target)}),{threshold:.2});
-document.querySelectorAll(".rv").forEach(e=>io.observe(e));
-function radar(){const R=$("radar");R.querySelectorAll(".blip").forEach(b=>b.remove());
-D.forEach(d=>{const an=(d.i*360/D.length+25)*Math.PI/180,r=d.pi==null?36:10+Math.min(100,d.pi)*.36,b=document.createElement("button"),z=16+d.heat/3;
-b.className="blip";b.style.cssText=`left:${50+r*Math.cos(an)}%;top:${50+r*Math.sin(an)}%;width:${z}px;height:${z}px;background:${lc(d.pi)};animation-delay:${d.i*.3}s;opacity:${pass(d)?1:.25}`;
-b.setAttribute("aria-label",d.n+", "+late(d.pi));b.setAttribute("aria-pressed",d.id===st.sel);b.onmouseenter=()=>$("rt").textContent=d.t+" · "+(d.pi==null?"no clear event":d.pi+"% priced in");b.onclick=()=>pick(d.id,true);R.appendChild(b)})}
-function tape(){const h=D.map(d=>`<span class="tk"><b>${esc(d.t)}</b><span class="${d.mv>=0?"up":"dn"}">${d.p} ${sg(d.mv)}% since news</span></span>`).join("");$("tape").innerHTML=h+h}
-function nums(){const v=[[D.length,"stocks in the news"],[D.filter(d=>verdict(d)==="ok").length,"score "+st.thr+"+ on both"],[D.filter(d=>d.pi!=null&&d.pi<40).length,"still early"],[D.filter(d=>d.pi!=null&&d.pi>=85).length,"already priced in"]];
-$("ng").innerHTML=v.map(x=>`<div class="nm rv ${ni?"in":""}"><b data-n="${x[0]}">${ni?x[0]:0}</b><span>${x[1]}</span></div>`).join("");if(!ni)io.observe($("ng"))}
-const tr=$("feed");
-function ab(){$("al").disabled=tr.scrollLeft<8;$("ar2").disabled=tr.scrollLeft>tr.scrollWidth-tr.clientWidth-8}
-function feed(){let a=D.filter(d=>pass(d)&&(!st.only||d.id===st.sel)).flatMap(d=>d.nw.slice(0,2));a.sort((x,y)=>x.min-y.min);a=a.slice(0,30);
-tr.innerHTML=a.map(x=>`<button class="nc ${x.d.id===st.sel?"sel":""}" data-d="${x.d.id}" data-k="${x.d.nw.indexOf(x)}"><div class="meta"><span>${esc(x.src)}</span><span>${ago(x.min)}</span></div><h4>${esc(x.h)}</h4><p>${esc(x.d.n)} · ${esc(x.d.e)}</p><span class="tag">${esc(x.d.t)}</span><span class="tag" style="color:${lc(x.d.pi)}">${late(x.d.pi)}</span>${x.rd?'<span class="tag">Market roundup</span>':""}</button>`).join("")||"<p class='nar'>No headlines.</p>";ab()}
-const pass=d=>d.tm>=st.thr&&(d.q==null||d.q>=st.thr);
-function fixSel(){const f=filt();if(f.length&&!f.some(d=>d.id===st.sel))st.sel=f[0].id}
-function filt(){const a=D.filter(d=>(st.ev==="All"||d.e===st.ev)&&pass(d)),k={heat:d=>-d.heat,early:d=>d.pi==null?999:d.pi,q:d=>-(d.q||0),tm:d=>-d.tm}[st.sort];return a.sort((x,y)=>k(x)-k(y))}
-function chips(){const ev=["All",...new Set(D.map(d=>d.e))];$("chips").innerHTML=ev.map(e=>`<button class="chip" aria-pressed="${st.ev===e}" data-e="${esc(e)}">${esc(e)}</button>`).join("");$("chips").onclick=e=>{const b=e.target.closest("[data-e]");if(!b)return;st.ev=b.dataset.e;fixSel();chips();list();panel()}}
-function list(){const f=filt(),tot=D.filter(d=>st.ev==="All"||d.e===st.ev).length;$("list").innerHTML=`<p class="mt cnt">Showing ${f.length} of ${tot} stocks with a score of ${st.thr}+ ${D.some(d=>d.q!=null)?"on quality and timing":"on timing"}</p>`+(f.length?"":"<p class='nar'>No stocks reach this score. Lower the minimum score to see more.</p>")+f.map(d=>{const v=verdict(d);return `<button class="row" data-i="${d.id}" aria-current="${d.id===st.sel}"><span class="nme">${esc(d.n)}</span><span class="tag" style="color:${v==="ok"?"var(--blue)":v==="wait"?"var(--amb)":"var(--mut)"}">${vT(d)[0]}</span><span class="mt">${esc(d.t)} · ${esc(d.e)}</span><span class="mt" style="color:${lc(d.pi)}">${late(d.pi)}</span><span class="mini"><i>Quality ${d.q==null?"n/a":d.q.toFixed(1)}</i><i>Timing ${d.tm.toFixed(1)}</i><i>Heat ${d.heat}</i></span></button>`}).join("");$("list").onclick=e=>{const b=e.target.closest("[data-i]");if(b)pick(+b.dataset.i,false)}}
-function chart(d){if(!d.ser)return "<p class='mt'>Run the newest radar_data.py to include the price series.</p>";const p=d.ser,k=d.ni,x0=10,x1=508,lo=Math.min(...p)-.8,hi=Math.max(...p)+.8,X=i=>x0+(x1-x0)*i/15,Y=v=>150-(v-lo)/(hi-lo)*130,pts=p.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
-return `<svg class="ch" viewBox="0 0 520 170" role="img" aria-label="Closing price for 16 trading days with the first headline marked"><polygon points="${X(0)},150 ${pts} ${X(15)},150" fill="var(--blue)" opacity=".16"/><polyline class="ln" pathLength="1" points="${pts}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/><line x1="${X(k)}" x2="${X(k)}" y1="8" y2="150" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${Math.min(X(k)+6,400)}" y="20" font-size="13" fill="var(--red)" font-weight="700">First headline</text><circle cx="${X(15)}" cy="${Y(p[15])}" r="5" fill="#fff"/><text x="500" y="${Math.max(30,Y(p[15])-11)}" font-size="13" text-anchor="end" fill="#fff" font-weight="700">${sg(d.mv)}% since</text><text x="10" y="166" font-size="11" fill="#9494a6">16 trading days ago</text><text x="508" y="166" font-size="11" text-anchor="end" fill="#9494a6">latest</text></svg>`}
-const tRow=r=>`<div class="mr"><div><b>${r[0]}</b><span class="tag ${r[1][1]}">${r[1][0]}</span></div><p>${r[2]}</p></div>`;
-function tBlock(d){const g="t-p",a="t-a",r="t-r",R=[],ab2=v=>v>=0?"above":"below";
-R.push(["Momentum (RSI)",d.rsi<30?["Oversold",a]:d.rsi<65?["Healthy",g]:d.rsi<75?["Warm",a]:["Stretched",r],`RSI is ${d.rsi}. Below 30 usually means oversold, 30 to 65 is healthy, and above 75 means buyers may be running out of steam.`]);
-if(d.d50!=null)R.push(["Trend",d.d50<0||(d.d200!=null&&d.d200<0)?["Weak",r]:d.d50<12?["Positive",g]:["Extended",a],`Price is ${Math.abs(d.d50)}% ${ab2(d.d50)} its 50 day average`+(d.d200!=null?` and ${Math.abs(d.d200)}% ${ab2(d.d200)} its 200 day average`:"")+". A rising trend helps, but a very large gap often snaps back."]);
-if(d.pe!=null&&d.pep!=null){const q=d.pe/d.pep;R.push(["Valuation",q<=1.1?["Fair",g]:q<=1.3?["Rich",a]:["Expensive",r],`P/E is ${d.pe} against a median of ${d.pep} for peers, so it trades ${Math.abs(Math.round((q-1)*100))}% ${q>=1?"above":"below"} them. A P/E history for the company itself is not available yet.`])}
-R.push(["Distance from 52 week high",d.hg<3?["At the high",a]:["Room left",g],`The stock is ${d.hg}% below its 52 week high. Stocks at their highs can break out, but there is less room before resistance.`]);
-R.push(["Volume",d.v>=2?["Strong",g]:d.v>=1.5?["Moderate",a]:["Weak",r],`Latest volume is ${d.v} times its recent average. A rise on heavy volume is more believable than one on light volume.`]);
-if(d.pi!=null)R.push(["News reaction",d.pi<40?["Early",g]:d.pi<85?["Partly in",a]:["Late",r],`${d.pi}% of the estimated +${d.x}% reaction to this kind of news has happened (${sg(d.mv)}% so far). The estimate is a placeholder until it is measured from history.`]);
-return R.map(tRow).join("")}
-const qRow=r=>{const b=(a,c)=>r.hi?a>c:a<c,o=r.own!=null?b(r.now,r.own):null,p=r.peer!=null?b(r.now,r.peer):null,w=[o,p].filter(x=>x!=null),t=!w.length?["No comparison","t-a"]:w.every(Boolean)?["Better than "+(w.length>1?"both":"the benchmark"),"t-p"]:w.some(Boolean)?["Mixed","t-a"]:["Weaker than "+(w.length>1?"both":"the benchmark"),"t-r"];
-return `<div class="mr"><div><b>${esc(r.label)}</b><span class="tag ${t[1]}">${t[0]}</span></div><p>${esc(r.label)} is ${r.now}${r.unit} in the latest year`+(r.own!=null?`, against ${r.own}${r.unit} for its own average over the previous ${r.own_years} year${r.own_years>1?"s":""}`:"")+(r.peer!=null?`${r.own!=null?" and":", against"} ${r.peer}${r.unit} for peers`:"")+".</p></div>"};
-function qBlock(d){if(!d.qm.length||d.q==null)return "<p class='mt'>Yahoo Finance had no usable annual statements for this company, so the quality score is not available. Check the company on a site like Screener.in.</p>";
-const s=d.qsum,n=s?`It beats its own past average on ${s.bo} of ${s.to} measures and the peer median on ${s.bp} of ${s.tp}.`:"";
-return `<p class="nar">${n}</p>`+d.qm.map(qRow).join("")+`<p class="mt">Peers used: ${d.peers.length?esc(d.peers.join(", ")):"none found"}. Data: Yahoo Finance annual statements, which can be incomplete for Indian companies, so verify before relying on it.</p>`}
-function panel(){const d=D[st.sel-1];if(!d||!filt().length){$("panel").innerHTML="<p class='nar'>No stock to show. Lower the minimum score to see more.</p>";return}const v=verdict(d),t=vT(d),w=d.a===0?"today":d.a+(d.a===1?" day ago":" days ago");
-$("panel").innerHTML=`<h3>${esc(d.n)}</h3><div class="mt">${esc(d.t)} · ${esc(d.e)} · ${d.m} mentions across ${d.r} sources · last price ${d.p}</div><div class="verdict ${v}">${t[0]}<small>${t[1]}</small></div>
-<div class="sc">${d.q==null?`<div>Quality score<b>—</b>Fundamentals could not be loaded</div>`:`<div>Quality score<b data-c="${d.q}">0</b><div class="meter"><i style="width:0" data-w="${d.q*10}"></i></div></div>`}<div>Timing score<b data-c="${d.tm}">0</b><div class="meter"><i style="width:0" data-w="${d.tm*10}"></i></div></div></div>
-<h4>The news</h4>${d.nw.map((x,k)=>`<button class="pn" data-pk="${k}"><b>${esc(x.h)}</b><span>${esc(x.src)} · ${ago(x.min)} <u>Details and link</u></span></button>`).join("")}
-<h4>News versus price</h4>${chart(d)}${d.pi==null?`<p class="mt">${d.e==="Other"?"The headlines do not match a known event type (order, results, regulatory and so on)":d.e+" headlines have no usual-reaction estimate"}, so the priced-in check is not available.</p>`:`<div class="gauge"><u style="left:0" data-l="${Math.min(100,d.pi)}"></u></div><div class="gl"><span>Early</span><span>${d.pi}% priced in · ${late(d.pi)}</span><span>Late</span></div>`}
-<div class="facts"><div><b>${w}</b>first headline</div><div><b>${d.x==null?"n/a":"+"+d.x+"%"}</b>usual reaction (estimate)</div><div><b>${d.v}×</b>volume vs average</div></div>
-<h4>Why the quality score</h4>${qBlock(d)}<h4>Why the timing score</h4>${tBlock(d)}`;
-requestAnimationFrame(()=>{$("panel").querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%");$("panel").querySelectorAll("[data-l]").forEach(e=>e.style.left=e.dataset.l+"%")});
-$("panel").querySelectorAll("[data-c]").forEach(e=>{const t=+e.dataset.c,s=performance.now(),f=n=>{const q=Math.min(1,(n-s)/700);e.textContent=(t*q).toFixed(1);if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
-function openA(d,k){const n=d.nw[k],ok=/^https?:\/\//.test(n.link||"");
-$("ma").innerHTML=`<div class="meta"><span>${esc(n.src)}</span><span>${ago(n.min)}</span></div><h3>${esc(n.h)}</h3><p>${n.rd?"This headline is a market roundup that lists several stocks. It is not news about "+esc(d.n)+" on its own.":"This headline is about "+esc(d.n)+(d.e!=="Other"?". Event type: "+esc(d.e.toLowerCase())+".":".")} We show the headline and link to the publisher instead of copying the article.</p>${ok?`<p><a class="btn o" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">Read the original on ${esc(n.src)} ↗</a></p>`:""}<div class="why"><b>What it means for the price</b><p>${d.pi==null?`${d.e==="Other"?"The headlines do not match a known event type (order, results, regulatory and so on)":d.e+" headlines have no usual-reaction estimate"}, so we cannot say how much is priced in. The stock has moved ${sg(d.mv)}% since the first headline.`:`${esc(d.n)} is ${d.pi}% priced in (${late(d.pi).toLowerCase()}). This kind of news has usually moved a stock about +${d.x}% (our estimate), and it has moved ${sg(d.mv)}% since the first headline.`}</p></div><span class="tag">${esc(d.t)}</span><span class="tag">${esc(d.e)}</span><p><button class="btn" id="mg">See ${esc(d.t)} timing</button></p>`;
-$("md").classList.add("on");document.body.style.overflow="hidden";$("mx").focus();$("mg").onclick=()=>{closeA();pick(d.id,true)}}
-function closeA(){$("md").classList.remove("on");document.body.style.overflow=""}
-function pick(id,go){st.sel=id;panel();list();feed();radar();if(go)$("stocks").scrollIntoView({behavior:"smooth"})}
-const cards=[...document.querySelectorAll(".card")];
-function sc(){const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;$("pg").style.transform=`scaleX(${H>0?y/H:0})`;document.querySelectorAll("[data-s]").forEach(e=>e.style.transform=`translateY(${y*e.dataset.s}px)`);
-cards.forEach((c,i)=>{const n=cards[i+1];if(!n){c.style.transform="";return}const t=n.getBoundingClientRect().top,k=cl((innerHeight-t)/(innerHeight-(114+i*24)),0,1);c.style.transform=`scale(${1-.06*k})`;c.style.filter=`brightness(${1-.4*k})`})}
-let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{sc();tk=0})}},{passive:true});addEventListener("resize",()=>{ab();sc()});
-if(matchMedia("(pointer:fine)").matches)addEventListener("pointermove",e=>{$("gl").style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
-$("al").onclick=()=>tr.scrollBy({left:-Math.min(innerWidth*.8,440),behavior:"smooth"});$("ar2").onclick=()=>tr.scrollBy({left:Math.min(innerWidth*.8,440),behavior:"smooth"});tr.addEventListener("scroll",ab,{passive:true});
-$("sort").onchange=e=>{st.sort=e.target.value;list()};
-$("thr").oninput=e=>{st.thr=+e.target.value;$("thv").textContent=st.thr;fixSel();list();panel();feed();radar();nums()};
-$("f-all").onclick=()=>{st.only=false;$("f-all").setAttribute("aria-pressed",true);$("f-sel").setAttribute("aria-pressed",false);feed()};
-$("f-sel").onclick=()=>{st.only=true;$("f-sel").setAttribute("aria-pressed",true);$("f-all").setAttribute("aria-pressed",false);feed()};
-tr.onclick=e=>{const b=e.target.closest("[data-d]");if(b){const d=D[+b.dataset.d-1];st.sel=d.id;panel();list();radar();feed();openA(d,+b.dataset.k)}};
-$("panel").onclick=e=>{const b=e.target.closest("[data-pk]");if(b)openA(D[st.sel-1],+b.dataset.pk)};
-$("md").onclick=e=>{if(e.target.id==="md"||e.target.id==="mx")closeA()};addEventListener("keydown",e=>{if(e.key==="Escape")closeA()});
-function init(j){D=j.stocks.map((s,i)=>({id:i+1,i,n:s.name,t:s.symbol,e:s.event,m:s.mentions,r:s.sources,a:s.news_age_days,mv:s.move_since_news,x:s.usual_move,v:s.volume_x,q:s.quality_score,tm:s.timing_score,p:s.price,pi:s.priced_in,rsi:s.rsi,d50:s.d50,d200:s.d200,hg:s.high_gap,heat:s.heat,ser:s.series,ni:s.news_index,qm:s.quality||[],qsum:s.quality_summary,peers:s.peers||[],pe:s.pe,pep:s.pe_peer,nw:[]}));
-D.forEach(d=>{d.nw=j.stocks[d.i].headlines.map(h=>({h:h.title,src:h.source,link:h.link,rd:h.roundup,min:Math.max(0,Math.round((Date.now()-new Date(h.published))/60000)),d}))});
-$("upd").textContent="Updated "+new Date(j.generated_at).toLocaleString();
-if(!D.length){$("list").innerHTML="<p class='nar'>data.json has no stocks yet.</p>";return}
-tape();chips();fixSel();list();panel();feed();radar();nums();sc()}
-fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>{$("list").innerHTML="<p class='nar'>Could not load data.json. Open this page through a local server: run <b>python3 -m http.server 8000</b> in this folder, then visit <b>http://localhost:8000</b>.</p>"});
-let c=0;const li=setInterval(()=>{c=Math.min(100,c+Math.ceil(Math.random()*14));$("lp").textContent=c+"%";if(c>=100){clearInterval(li);setTimeout(()=>{$("ld").classList.add("off");document.body.classList.add("ready");document.body.style.overflow="";scrollTo(0,0);sc()},250)}},70);
+const LS={get(k){try{return window["local"+"Storage"].getItem(k)}catch(e){return null}},set(k,v){try{window["local"+"Storage"].setItem(k,v)}catch(e){}}};
+function lsJSON(k,d){try{return JSON.parse(LS.get(k)||d)}catch(e){return JSON.parse(d)}}
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sg = v => (v>=0?"+":"") + Number(v).toFixed(1);
+const lateLabel = p => p==null ? "No Event" : p<40 ? "Early" : p<85 ? "Partly In" : "Late";
+const lateColor = p => p==null ? "#8f93a8" : p<40 ? "#00e5ff" : p<85 ? "#ffb020" : "#ff2b4a";
+
+/* ==================== SAMPLE NSE DATASET ==================== */
+let STOCKS = [
+  {
+    symbol:"BEL", name:"Bharat Electronics", sector:"Defence", event:"Order win", mode:"heat",
+    price:314.8, mv:2.2, nifty:0.7, alpha:1.5, usual:5.2, priced_in:29, heat:26, mentions:7, sources:4,
+    quality:8.7, timing:8.6, rsi:56.4, d50:4.6, d200:14.1, hg:6.2, vol_x:2.2, vol_persist:true, close_str:0.86,
+    leaky:false, pre_mv:1.2, pre_vol:1.05, conv:"Quiet Accumulation", filing_only:false,
+    pe:44.2, pe_peer:48.5, peers:["HAL","MAZDOCK","BDL","COCHINSHIP"],
+    metrics:{roce:[26.4,21.0], margin:[24.8,19.5], debt:[98,85], cf:[92,78], val:[78,70]},
+    ser:[98.1,98.4,98.9,98.7,99.2,99.5,99.8,99.7,100.2,100.5,100.8,100.6,101.0,101.5,102.4,103.3], news_ix:13,
+    headlines:[
+      {t:"Bharat Electronics bags ₹1,155 cr defence radar & avionics orders", src:"Sample headline", age:"illustrative", url:""},
+      {t:"BEL shares firm up on fresh MoD electronic warfare contract", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"TRENT", name:"Trent Ltd", sector:"Retail", event:"Results", mode:"heat",
+    price:6845.0, mv:6.4, nifty:0.7, alpha:5.7, usual:6.2, priced_in:92, heat:33, mentions:9, sources:5,
+    quality:8.9, timing:3.9, rsi:77.2, d50:15.8, d200:28.4, hg:1.1, vol_x:3.2, vol_persist:false, close_str:0.31,
+    leaky:true, pre_mv:6.9, pre_vol:2.4, conv:"Retail Spike", filing_only:false,
+    pe:118.4, pe_peer:74.0, peers:["DMART","ABFRL","VMART"],
+    metrics:{roce:[31.2,16.4], margin:[16.1,9.2], debt:[88,72], cf:[84,74], val:[38,65]},
+    ser:[91.2,92.0,92.6,93.5,94.2,95.1,96.0,97.3,98.8,100.6,102.0,103.6,105.8,107.4,110.2,109.1], news_ix:12,
+    headlines:[
+      {t:"Trent Q2 net profit jumps 42% YoY on rapid Zudio rollout", src:"Sample headline", age:"illustrative", url:""},
+      {t:"Brokerages lift Trent targets post strong SSSG beat", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"SUNPHARMA", name:"Sun Pharmaceutical", sector:"Pharma", event:"Regulatory", mode:"heat",
+    price:1848.5, mv:1.1, nifty:-0.4, alpha:1.5, usual:5.0, priced_in:30, heat:19, mentions:5, sources:3,
+    quality:8.4, timing:8.2, rsi:52.8, d50:3.2, d200:11.2, hg:4.9, vol_x:1.8, vol_persist:true, close_str:0.79,
+    leaky:false, pre_mv:0.7, pre_vol:0.95, conv:"Quiet Accumulation", filing_only:false,
+    pe:36.8, pe_peer:34.2, peers:["CIPLA","DRREDDY","DIVISLAB","LUPIN"],
+    metrics:{roce:[19.6,16.8], margin:[26.4,22.0], debt:[94,86], cf:[90,82], val:[68,70]},
+    ser:[99.1,99.4,99.0,98.8,99.1,99.3,99.5,99.4,99.6,99.5,99.9,99.8,100.1,100.2,100.7,101.2], news_ix:13,
+    headlines:[
+      {t:"Sun Pharma secures USFDA final nod for specialty dermatology product", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"LT", name:"Larsen & Toubro", sector:"Capital Goods", event:"Order win", mode:"heat",
+    price:3694.0, mv:4.1, nifty:0.7, alpha:3.4, usual:5.6, priced_in:61, heat:24, mentions:6, sources:4,
+    quality:7.9, timing:7.1, rsi:61.2, d50:6.1, d200:9.9, hg:3.9, vol_x:1.9, vol_persist:true, close_str:0.72,
+    leaky:false, pre_mv:1.8, pre_vol:1.15, conv:"Quiet Accumulation", filing_only:false,
+    pe:34.1, pe_peer:38.0, peers:["SIEMENS","ABB","CGPOWER","BHEL"],
+    metrics:{roce:[15.4,18.1], margin:[11.2,12.4], debt:[72,82], cf:[88,76], val:[74,66]},
+    ser:[96.4,96.8,97.0,97.3,97.5,97.9,98.2,98.0,98.5,98.9,99.3,99.7,100.9,102.0,103.2,103.9], news_ix:12,
+    headlines:[
+      {t:"L&T Construction wins mega grid transmission mandate in MENA", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"ZOMATO", name:"Eternal (Zomato)", sector:"Consumer Tech", event:"Block deal", mode:"heat",
+    price:264.6, mv:4.0, nifty:0.7, alpha:3.3, usual:3.0, priced_in:110, heat:28, mentions:8, sources:4,
+    quality:6.3, timing:3.5, rsi:71.8, d50:12.6, d200:24.1, hg:2.5, vol_x:2.9, vol_persist:false, close_str:0.36,
+    leaky:true, pre_mv:5.6, pre_vol:2.1, conv:"Retail Spike", filing_only:false,
+    pe:142.0, pe_peer:88.0, peers:["NAUKRI","NYKAA","PAYTM"],
+    metrics:{roce:[8.4,12.0], margin:[4.8,8.4], debt:[96,88], cf:[76,72], val:[28,55]},
+    ser:[92.8,93.2,94.0,94.7,95.2,96.1,97.2,98.1,99.4,100.7,101.9,103.6,105.1,106.9,108.2,107.4], news_ix:12,
+    headlines:[
+      {t:"₹1,420 cr institutional block deal changes hands in Eternal shares", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"HAL", name:"Hindustan Aeronautics", sector:"Defence", event:"Expansion", mode:"heat",
+    price:4522.0, mv:3.1, nifty:0.7, alpha:2.4, usual:4.2, priced_in:57, heat:22, mentions:6, sources:3,
+    quality:9.1, timing:7.4, rsi:60.1, d50:5.5, d200:13.0, hg:8.1, vol_x:1.7, vol_persist:true, close_str:0.69,
+    leaky:false, pre_mv:2.1, pre_vol:1.2, conv:"Quiet Accumulation", filing_only:false,
+    pe:38.2, pe_peer:48.5, peers:["BEL","MAZDOCK","BDL"],
+    metrics:{roce:[30.1,21.0], margin:[27.5,19.5], debt:[99,85], cf:[94,78], val:[84,70]},
+    ser:[97.2,97.5,97.8,98.1,98.0,98.4,98.9,99.1,99.5,99.8,100.1,100.5,101.2,102.0,102.8,103.4], news_ix:12,
+    headlines:[
+      {t:"HAL commissions new aero-engine manufacturing line in Bengaluru", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"DIXON", name:"Dixon Technologies", sector:"Capital Goods", event:"M&A or stake", mode:"heat",
+    price:14980.0, mv:5.1, nifty:0.7, alpha:4.4, usual:4.8, priced_in:92, heat:25, mentions:7, sources:4,
+    quality:8.0, timing:4.4, rsi:74.5, d50:14.1, d200:31.2, hg:1.8, vol_x:2.7, vol_persist:false, close_str:0.41,
+    leaky:true, pre_mv:6.1, pre_vol:2.0, conv:"Retail Spike", filing_only:false,
+    pe:126.0, pe_peer:72.0, peers:["AMBER","KAYNES","SYRMA"],
+    metrics:{roce:[28.4,19.2], margin:[4.2,6.8], debt:[86,80], cf:[74,70], val:[34,60]},
+    ser:[91.8,92.2,93.0,93.6,94.5,95.4,96.2,97.5,98.6,99.9,101.4,103.0,104.8,106.5,108.4,108.0], news_ix:12,
+    headlines:[
+      {t:"Dixon signs JV term sheet for display module manufacturing in India", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"ICICIBANK", name:"ICICI Bank", sector:"Financials", event:"Results", mode:"heat",
+    price:1318.0, mv:1.9, nifty:0.7, alpha:1.2, usual:4.5, priced_in:27, heat:21, mentions:5, sources:4,
+    quality:8.6, timing:8.0, rsi:57.9, d50:3.8, d200:11.6, hg:2.9, vol_x:1.6, vol_persist:true, close_str:0.77,
+    leaky:false, pre_mv:0.9, pre_vol:1.0, conv:"Quiet Accumulation", filing_only:false,
+    pe:19.4, pe_peer:18.2, peers:["HDFCBANK","AXISBANK","KOTAKBANK","SBIN"],
+    metrics:{roce:[18.6,15.4], margin:[28.2,24.1], debt:[85,82], cf:[88,80], val:[76,74]},
+    ser:[98.6,98.8,99.0,99.2,99.1,99.4,99.6,99.5,99.8,100.1,100.3,100.5,100.8,101.2,101.8,102.2], news_ix:13,
+    headlines:[
+      {t:"ICICI Bank credit growth outpaces private peers with stable NIMs", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"TATAMOTORS", name:"Tata Motors", sector:"Auto", event:"Expansion", mode:"heat",
+    price:894.5, mv:-1.2, nifty:0.7, alpha:-1.9, usual:3.8, priced_in:0, heat:20, mentions:5, sources:3,
+    quality:7.4, timing:5.6, rsi:41.2, d50:-4.2, d200:-6.1, hg:22.4, vol_x:1.4, vol_persist:false, close_str:0.48,
+    leaky:false, pre_mv:-2.1, pre_vol:1.1, conv:"Neutral", filing_only:false,
+    pe:11.8, pe_peer:22.4, peers:["M&M","MARUTI","BAJAJ-AUTO"],
+    metrics:{roce:[18.2,19.8], margin:[13.4,14.1], debt:[68,84], cf:[86,78], val:[92,68]},
+    ser:[103.0,102.5,102.1,101.8,101.4,101.9,101.2,100.8,100.4,100.1,99.8,99.5,99.1,98.6,98.2,97.9], news_ix:13,
+    headlines:[
+      {t:"Tata Motors outlines ₹8,500 cr EV platform & battery localization capex", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  /* QUIETLY INTERESTING / HIDDEN GEMS */
+  {
+    symbol:"CUMMINSIND", name:"Cummins India", sector:"Capital Goods", event:"Order win", mode:"silent",
+    price:3502.0, mv:1.7, nifty:0.5, alpha:1.2, usual:5.6, priced_in:21, heat:9, mentions:2, sources:2,
+    quality:9.0, timing:8.8, rsi:54.5, d50:3.8, d200:12.4, hg:7.0, vol_x:1.7, vol_persist:true, close_str:0.84,
+    leaky:false, pre_mv:0.6, pre_vol:0.95, conv:"Quiet Accumulation", filing_only:false,
+    pe:48.1, pe_peer:51.4, peers:["ABB","SIEMENS","THERMAX"],
+    metrics:{roce:[32.8,22.1], margin:[19.6,14.8], debt:[98,88], cf:[91,79], val:[74,68]},
+    ser:[98.8,99.0,99.1,99.3,99.2,99.5,99.4,99.7,99.8,100.0,100.2,100.1,100.4,100.9,101.4,102.0], news_ix:13,
+    headlines:[
+      {t:"Cummins India wins hyperscale data-centre backup power supply contract", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"KPITTECH", name:"KPIT Technologies", sector:"IT Services", event:"Expansion", mode:"silent",
+    price:1468.0, mv:1.1, nifty:0.5, alpha:0.6, usual:3.6, priced_in:17, heat:6, mentions:1, sources:1,
+    quality:8.6, timing:8.4, rsi:49.8, d50:2.2, d200:6.8, hg:13.8, vol_x:1.6, vol_persist:true, close_str:0.78,
+    leaky:false, pre_mv:-0.3, pre_vol:0.9, conv:"Quiet Accumulation", filing_only:true,
+    pe:52.4, pe_peer:54.0, peers:["TATAELXSI","LTTS","PERSISTENT"],
+    metrics:{roce:[29.4,24.8], margin:[17.2,16.0], debt:[95,90], cf:[88,82], val:[72,70]},
+    ser:[99.5,99.2,99.0,99.1,99.4,99.3,99.6,99.5,99.2,99.1,99.4,99.6,99.8,100.1,100.6,101.1], news_ix:13,
+    headlines:[
+      {t:"NSE Exchange Filing: KPIT commissions European SDV engineering center", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"ABBOTINDIA", name:"Abbott India", sector:"Pharma", event:"Regulatory", mode:"silent",
+    price:28940.0, mv:0.7, nifty:0.1, alpha:0.6, usual:5.0, priced_in:12, heat:5, mentions:1, sources:1,
+    quality:9.3, timing:8.1, rsi:51.2, d50:1.9, d200:7.4, hg:5.5, vol_x:1.5, vol_persist:true, close_str:0.74,
+    leaky:false, pre_mv:0.4, pre_vol:0.85, conv:"Quiet Accumulation", filing_only:true,
+    pe:46.2, pe_peer:44.8, peers:["PFIZER","GLAXO","SANOFI"],
+    metrics:{roce:[41.5,29.0], margin:[24.2,20.1], debt:[100,92], cf:[95,84], val:[70,72]},
+    ser:[99.2,99.4,99.3,99.5,99.6,99.4,99.7,99.8,99.7,99.9,100.0,100.1,100.0,100.2,100.5,100.7], news_ix:13,
+    headlines:[
+      {t:"NSE Exchange Filing: Abbott India gets CDSCO nod for metabolic therapy", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  },
+  {
+    symbol:"CGPOWER", name:"CG Power & Industrial", sector:"Capital Goods", event:"Order win", mode:"silent",
+    price:742.0, mv:2.1, nifty:0.5, alpha:1.6, usual:5.6, priced_in:28, heat:11, mentions:2, sources:1,
+    quality:8.2, timing:7.5, rsi:58.0, d50:4.2, d200:15.1, hg:8.4, vol_x:1.8, vol_persist:true, close_str:0.71,
+    leaky:true, pre_mv:3.6, pre_vol:1.9, conv:"Quiet Accumulation", filing_only:false,
+    pe:88.4, pe_peer:62.0, peers:["SIEMENS","ABB","LT"],
+    metrics:{roce:[36.0,22.0], margin:[14.8,13.5], debt:[97,86], cf:[84,78], val:[52,64]},
+    ser:[96.0,96.2,96.5,96.4,96.8,97.2,97.6,98.1,98.8,99.5,100.1,100.8,101.4,101.9,102.6,103.5], news_ix:13,
+    headlines:[
+      {t:"CG Power secures railway traction transformer supply order worth ₹640 cr", src:"Sample headline", age:"illustrative", url:""}
+    ]
+  }
+];
+
+/* 48 SIMULATED examples. Generated by a formula for illustration. These are NOT real results. */
+let LIVE_MODE = false;
+let LIVE_META = { generated_at: null, universe_count: 2420, telemetry: null, scorecard: null, usual_moves: null };
+let HISTORY_LOG = (() => {
+  const events = ["Order win","Results","Regulatory","Block deal","Expansion","M&A or stake"];
+  const syms = ["BEL","LT","SUNPHARMA","CUMMINSIND","TRENT","HAL","KPITTECH","ICICIBANK","CIPLA","ABB","SIEMENS","MAZDOCK","BDL","DIXON","PERSISTENT","COFORGE"];
+  const rows = [];
+  let seed = 42;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  for(let i=0;i<48;i++){
+    const q = +(4.5 + rnd()*4.8).toFixed(1);
+    const pi = Math.round(8 + rnd()*108);
+    const leaky = rnd() < (pi > 65 ? 0.55 : 0.2);
+    const quiet = !leaky && rnd() < (pi < 55 ? 0.65 : 0.25);
+    let base5 = (pi < 40 ? 3.2 : pi < 80 ? 1.1 : -1.2) + (q - 6.5)*0.45 + (leaky ? -2.3 : 0.6) + (quiet ? 1.1 : 0) + (rnd()-0.48)*5.4;
+    let base15 = base5 * 1.45 + (rnd()-0.48)*4.5;
+    rows.push({
+      symbol: syms[i % syms.length],
+      event: events[i % events.length],
+      q, pi, leaky, quiet,
+      ret5: +base5.toFixed(2),
+      ret15: +base15.toFixed(2)
+    });
+  }
+  return rows;
+})();
+
+/* Empirical Event Playbook Paths (Day -5 to Day +15, 21 points) */
+const EVENT_PLAYBOOK = {
+  "Order win": {
+    obs: 18, winRate: "72%", median5d: "+5.2%", preLeakAvg: "+1.9%",
+    note: "Defence and Capital Goods order wins show clean Day 0–5 continuation when less than 35% of the move is priced in. Watch out for stocks that already jumped >5% before the news.",
+    path: [0.0,0.3,0.7,1.1,1.6,1.9, 3.6,4.4,4.9,5.1,5.2, 5.4,5.5,5.3,5.8,6.1,6.0,6.3,6.5,6.4,6.7]
+  },
+  "Results": {
+    obs: 24, winRate: "64%", median5d: "+6.4%", preLeakAvg: "+2.8%",
+    note: "Strong quarterly results create the largest swings, but many traders position early. Post-results gains hold best when the stock closes near the top of its Day 0 range.",
+    path: [0.0,0.5,1.0,1.6,2.2,2.8, 5.4,5.9,6.2,6.5,6.4, 6.8,7.1,7.0,7.4,7.6,7.8,7.7,8.0,8.2,8.4]
+  },
+  "Regulatory": {
+    obs: 11, winRate: "69%", median5d: "+4.6%", preLeakAvg: "+0.8%",
+    note: "USFDA and CDSCO approvals tend to leak the least beforehand and often climb steadily over 10–15 trading days as analysts update estimates.",
+    path: [0.0,0.1,0.2,0.4,0.6,0.8, 2.9,3.5,3.9,4.3,4.6, 4.9,5.2,5.5,5.8,6.0,6.2,6.1,6.4,6.6,6.9]
+  },
+  "Block deal": {
+    obs: 14, winRate: "48%", median5d: "+1.4%", preLeakAvg: "+3.4%",
+    note: "Large block deals often create short-term supply. When paired with a sudden retail spike, gains frequently fade over the next two weeks.",
+    path: [0.0,0.7,1.4,2.1,2.9,3.4, 4.2,3.7,3.1,2.4,1.9, 1.6,1.4,1.1,1.3,1.2,0.9,1.0,0.8,0.6,0.5]
+  },
+  "Expansion": {
+    obs: 9, winRate: "67%", median5d: "+3.4%", preLeakAvg: "+0.6%",
+    note: "New factories and capacity launches rarely cause Day-0 fireworks, making them classic ‘Hidden Gems’ for patient investors.",
+    path: [0.0,0.1,0.2,0.3,0.4,0.6, 1.4,1.9,2.3,2.8,3.4, 3.7,4.0,4.2,4.6,4.8,5.0,5.2,5.5,5.7,6.0]
+  },
+  "M&A or stake": {
+    obs: 10, winRate: "58%", median5d: "+4.1%", preLeakAvg: "+4.2%",
+    note: "Mergers and stake deals show the biggest pre-news price drift on average. Only fresh, un-leaked announcements tend to hold their gains.",
+    path: [0.0,0.8,1.7,2.6,3.5,4.2, 5.8,5.5,5.0,4.5,4.1, 3.9,3.8,3.6,3.9,4.0,3.8,3.7,3.9,3.8,4.0]
+  }
+};
+
+/* ==================== GLOBAL STATE ==================== */
+let curPage = "home";
+let heroMode = "heat";
+let curDossier = "BEL";
+let sortCol = "heat", sortDir = -1;
+let selectedSector = "Defence";
+let curEventKey = "Order win";
+let watchlist = lsJSON("imr_watchlist_v2",'["BEL","TRENT","KPITTECH","ICICIBANK"]');
+
+const getStock = sym => STOCKS.find(s => s.symbol === sym) || STOCKS[0];
+
+/* ==================== NAVIGATION & REGIME ==================== */
+function go(page, param){
+  curPage = page;
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn, .s-tab").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+  $("page-" + page).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(param && page === "dossier") curDossier = param;
+
+  requestAnimationFrame(() => {
+    if(page === "home"){ resizeRadar(); }
+    if(page === "screener"){ renderTerminal(); }
+    if(page === "dossier"){ openDossier(curDossier); }
+    if(page === "sectors"){ renderSectors(); }
+    if(page === "silent"){ renderSilent(); }
+    if(page === "leakage"){ renderLeakage(); }
+    if(page === "events"){ renderEventPlaybook(); }
+    if(page === "track"){ runSimulator(); }
+    if(page === "watchlist"){ renderWatchlist(); }
+    if(page === "methodology"){ runSandbox(); }
+    if(page === "about"){ renderTelemetry(); }
+  });
+}
+
+function setRegime(reg, btn){
+  document.body.setAttribute("data-regime", reg);
+  document.querySelectorAll(".reg-btn").forEach(b => b.classList.remove("on"));
+  if(btn) btn.classList.add("on");
+  toast(reg==="calm" ? "Mood: calm market (blue)" : reg==="rally" ? "Mood: rising market (green)" : "Mood: jittery market (red)");
+}
+
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("on"), 2600);
+}
+
+/* Spotlight Cursor Tracking on Cards */
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest(".spot-card");
+  if(!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+
+/* Scroll Progress Bar */
+addEventListener("scroll", () => {
+  const H = document.documentElement.scrollHeight - innerHeight;
+  $("pg").style.transform = `scaleX(${H > 0 ? scrollY / H : 0})`;
+}, {passive:true});
+
+/* ==================== 60FPS 3D ORBITAL RADAR (CANVAS) ==================== */
+let rRotY = 0.4, rRotX = 0.52, rDragging = false, rLastX = 0, rLastY = 0;
+let rHovered = null, rProjected = [];
+let rTransition = 1;
+
+function setHeroMode(m){
+  heroMode = m; rTransition = 0;
+  $("modeHeatBtn").classList.toggle("on", m === "heat");
+  $("modeSilentBtn").classList.toggle("on", m === "silent");
+  $("radarModeTag").textContent = m === "heat" ? "RADAR · MOST TALKED ABOUT" : "RADAR · QUIETLY INTERESTING";
+  $("heroLead").textContent = m === "heat"
+    ? "Every stock in the news today, placed on a radar that shows one thing: has the price already reacted? Near the centre means you may still be early."
+    : "Showing quiet stories: solid companies with few news mentions, where less than 30% of the usual price move has happened.";
+  renderHome();
+  reveal("home");
+}
+
+function resizeRadar(){
+  const cv = $("radar3d"); if(!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = cv.clientWidth || 520, h = cv.clientHeight || 430;
+  cv.width = w * dpr; cv.height = h * dpr;
+}
+
+function animateRadar(now){
+  const cv = $("radar3d");
+  if(cv && curPage === "home"){
+    const ctx = cv.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = cv.width / dpr, H = cv.height / dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    if(!rDragging) rRotY += 0.0032;
+    rTransition = Math.min(1, rTransition + 0.045);
+
+    const cx = W / 2, cy = H / 2 + 12;
+    const maxR = Math.min(W, H) * 0.41;
+
+    const proj = (x, y, z) => {
+      const cosY = Math.cos(rRotY), sinY = Math.sin(rRotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const cosX = Math.cos(rRotX), sinX = Math.sin(rRotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const fov = 540;
+      const sc = fov / (fov + z2 + 220);
+      return { x: cx + x1 * sc, y: cy + y2 * sc, sc, z: z2 };
+    };
+
+    const ringColors = ["rgba(0,229,255,.26)", "rgba(255,176,32,.22)", "rgba(255,43,74,.24)"];
+    [0.36, 0.70, 1.0].forEach((f, idx) => {
+      ctx.beginPath();
+      for(let a=0; a<=72; a++){
+        const th = (a/72)*Math.PI*2;
+        const p = proj(Math.cos(th)*maxR*f, 0, Math.sin(th)*maxR*f);
+        if(a===0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = ringColors[idx];
+      ctx.lineWidth = idx===0 ? 1.4 : 1;
+      ctx.stroke();
+    });
+
+    for(let a=0; a<4; a++){
+      const th = a * Math.PI / 2;
+      const p1 = proj(Math.cos(th)*maxR, 0, Math.sin(th)*maxR);
+      const p2 = proj(-Math.cos(th)*maxR, 0, -Math.sin(th)*maxR);
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      ctx.strokeStyle = "rgba(255,255,255,.06)"; ctx.stroke();
+    }
+
+    const sweepAng = (now * 0.0011) % (Math.PI * 2);
+    ctx.beginPath();
+    const c0 = proj(0,0,0);
+    ctx.moveTo(c0.x, c0.y);
+    for(let k=0;k<=14;k++){
+      const a = sweepAng - k*0.04;
+      const p = proj(Math.cos(a)*maxR, 0, Math.sin(a)*maxR);
+      ctx.lineTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = heroMode === "silent" ? "rgba(30,227,139,.12)" : "rgba(59,130,255,.13)";
+    ctx.fill();
+
+    const list = STOCKS.filter(s => heroMode === "heat" ? s.mode === "heat" : s.mode === "silent");
+    const items = list.map((s, i) => {
+      const ang = (i / list.length) * Math.PI * 2 + 0.5;
+      const rad = (0.18 + Math.min(100, s.priced_in) / 100 * 0.80) * maxR * rTransition;
+      const elev = -((s.quality - 5.5) * 16) * rTransition;
+      const baseP = proj(Math.cos(ang)*rad, 0, Math.sin(ang)*rad);
+      const orbP = proj(Math.cos(ang)*rad, elev, Math.sin(ang)*rad);
+      const size = (8 + Math.min(12, s.heat * 0.35)) * orbP.sc;
+      return { s, baseP, orbP, size };
+    }).sort((a, b) => b.orbP.z - a.orbP.z);
+
+    rProjected = items;
+
+    items.forEach(({s, baseP, orbP, size}) => {
+      const col = lateColor(s.priced_in);
+      ctx.beginPath();
+      ctx.moveTo(baseP.x, baseP.y); ctx.lineTo(orbP.x, orbP.y);
+      ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1; ctx.stroke();
+
+      if(s.leaky){
+        const pulse = (now * 0.002 + s.heat) % 1;
+        ctx.beginPath();
+        ctx.arc(orbP.x, orbP.y, size + 3 + pulse * 14, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255,176,32,${(1 - pulse) * 0.75})`;
+        ctx.lineWidth = 1.6; ctx.stroke();
+      }
+
+      const g = ctx.createRadialGradient(orbP.x, orbP.y, 1, orbP.x, orbP.y, size * 2.1);
+      g.addColorStop(0, col); g.addColorStop(1, "transparent");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(orbP.x, orbP.y, size * 2.1, 0, Math.PI * 2); ctx.fill();
+
+      ctx.beginPath(); ctx.arc(orbP.x, orbP.y, size, 0, Math.PI * 2);
+      ctx.fillStyle = col; ctx.fill();
+      ctx.strokeStyle = (rHovered && rHovered.symbol === s.symbol) ? "#fff" : "rgba(255,255,255,.65)";
+      ctx.lineWidth = (rHovered && rHovered.symbol === s.symbol) ? 2.5 : 1.2;
+      ctx.stroke();
+
+      ctx.font = `700 ${Math.max(10, Math.round(11 * orbP.sc))}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = "#f5f6fa";
+      ctx.textAlign = "center";
+      ctx.fillText(s.symbol, orbP.x, orbP.y - size - 6);
+    });
+  }
+  requestAnimationFrame(animateRadar);
+}
+
+(() => {
+  const cv = $("radar3d");
+  cv.addEventListener("pointerdown", e => { rDragging = true; rLastX = e.clientX; rLastY = e.clientY; });
+  addEventListener("pointerup", () => { rDragging = false; });
+  cv.addEventListener("pointermove", e => {
+    const rect = cv.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if(rDragging){
+      rRotY += (e.clientX - rLastX) * 0.009;
+      rRotX = Math.max(0.18, Math.min(1.15, rRotX + (e.clientY - rLastY) * 0.006));
+      rLastX = e.clientX; rLastY = e.clientY;
+    }
+    let found = null;
+    for(let i = rProjected.length - 1; i >= 0; i--){
+      const it = rProjected[i];
+      if(Math.hypot(mx - it.orbP.x, my - it.orbP.y) < it.size + 10){ found = it.s; break; }
+    }
+    rHovered = found;
+    const tip = $("radarTip");
+    if(found){
+      cv.style.cursor = "pointer";
+      tip.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <b class="mono">${found.symbol}</b>
+          <span class="tag ${found.priced_in<40?'t-b':found.priced_in<85?'t-a':'t-r'}">${found.priced_in}% priced in</span>
+        </div>
+        <div style="font-size:12px;color:var(--mut);margin:4px 0">${found.name} · ${found.event}</div>
+        <div class="mono" style="font-size:12px">Vs market: <b style="color:${found.alpha>=0?'var(--grn)':'var(--red)'}">${sg(found.alpha)}%</b> · Quality: <b>${found.quality}</b></div>
+        ${found.leaky ? `<div style="font-size:11.5px;color:var(--amb);margin-top:4px">⚠ Moved ${sg(found.pre_mv)}% in 5d before news</div>` : ""}
+      `;
+      tip.style.left = Math.min(rect.width - 220, Math.max(12, mx + 14)) + "px";
+      tip.style.top = Math.min(rect.height - 110, Math.max(12, my - 20)) + "px";
+      tip.classList.add("show");
+    } else {
+      cv.style.cursor = rDragging ? "grabbing" : "grab";
+      tip.classList.remove("show");
+    }
+  });
+  cv.addEventListener("click", () => { if(rHovered) go("dossier", rHovered.symbol); });
+  addEventListener("resize", resizeRadar);
+})();
+
+/* ==================== HOME RENDER ==================== */
+function sparkSVG(arr, col){
+  const lo = Math.min(...arr), hi = Math.max(...arr) + 0.01;
+  const pts = arr.map((v,i) => `${(i/(arr.length-1)*180).toFixed(1)},${(40 - (v-lo)/(hi-lo)*34).toFixed(1)}`).join(" ");
+  return `<svg class="spark-svg" viewBox="0 0 180 44"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+}
+
+function renderHome(){
+  const list = STOCKS.filter(s => heroMode === "heat" ? s.mode === "heat" : s.mode === "silent");
+  const tk = STOCKS.map(s => `<span class="tk" onclick="go('dossier','${s.symbol}')"><b>${s.symbol}</b><span>₹${s.price}</span><span class="${s.alpha>=0?'up':'dn'}">${sg(s.alpha)}% vs Nifty</span>${s.leaky?'<span style="color:var(--amb)">⚠ EARLY MOVE</span>':''}</span>`).join("");
+  $("tapeTrack").innerHTML = tk + tk;
+
+  const early = list.filter(s => s.priced_in < 40).length;
+  const quiet = list.filter(s => s.conv === "Quiet Accumulation").length;
+  const leaky = STOCKS.filter(s => s.leaky).length;
+  $("homeKpis").innerHTML = `
+    <div class="spot-card kpi-card"><small>Stocks in the News</small><b class="mono" style="color:var(--ink)">${STOCKS.length}</b><div class="delta">sample stocks in this demo</div></div>
+    <div class="spot-card kpi-card"><small>Still Early (&lt;40% in Price)</small><b class="mono" style="color:var(--cyan)">${early}</b><div class="delta">in ${heroMode === "heat" ? "most talked about" : "quietly interesting"}</div></div>
+    <div class="spot-card kpi-card"><small>Quiet Accumulation</small><b class="mono" style="color:var(--grn)">${quiet}</b><div class="delta">steady volume + strong close</div></div>
+    <div class="spot-card kpi-card"><small>Moved Before the News</small><b class="mono" style="color:var(--amb)">${leaky}</b><div class="delta">jumped ≥5% before headline broke</div></div>
+  `;
+
+  const top3 = [...STOCKS].filter(s => !s.leaky && s.priced_in < 40).sort((a,b) => (b.quality + b.timing) - (a.quality + a.timing)).slice(0,3);
+  $("topSetups").innerHTML = top3.map(s => `
+    <div class="spot-card setup-card" onclick="go('dossier','${s.symbol}')">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="mono" style="font-weight:700;font-size:16px">${s.symbol}</span>
+          <span class="tag t-b">${s.priced_in}% priced in</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--mut);margin-bottom:8px">${s.name} · ${s.event}</div>
+        <div style="font-size:14px;font-weight:600;line-height:1.4;margin-bottom:10px">${esc(s.headlines[0].t)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">
+          <span class="tag t-g">${s.conv}</span>
+          ${s.filing_only ? '<span class="tag t-v">Exchange Filing · 0 Media Articles</span>' : ''}
+        </div>
+      </div>
+      <div>
+        ${sparkSVG(s.ser, "#1ee38b")}
+        <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px">
+          <span>Vs market <b style="color:var(--grn)">${sg(s.alpha)}%</b></span>
+          <span>Quality <b>${s.quality}</b> · Timing <b>${s.timing}</b></span>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ==================== PAGE 02: SCREENER ==================== */
+let scatterSelected = STOCKS[0];
+let lastMatchedCount = STOCKS.length;
+
+function setSort(col){
+  if(sortCol === col) sortDir *= -1; else { sortCol = col; sortDir = -1; }
+  renderTerminal();
+}
+
+function renderTerminal(){
+  const q = ($("tSearch").value || "").toLowerCase();
+  const ev = $("tEvent").value;
+  const cv = $("tConv").value;
+  const qMin = +$("tQMin").value;
+
+  let rows = STOCKS.filter(s =>
+    (s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)) &&
+    (ev === "All" || s.event === ev) &&
+    s.quality >= qMin &&
+    (cv === "All" || (cv === "Leaky" ? s.leaky : cv === "Clean" ? !s.leaky : s.conv === cv))
+  );
+
+  lastMatchedCount = rows.length;
+
+  rows.sort((a,b) => {
+    const av = a[sortCol], bv = b[sortCol];
+    if(typeof av === "string") return av.localeCompare(bv) * sortDir;
+    return (av - bv) * sortDir;
+  });
+
+  $("termBody").innerHTML = rows.map(s => `
+    <tr onclick="openDrawer('${s.symbol}')">
+      <td><b class="mono">${s.symbol}</b><div style="font-size:11.5px;color:var(--mut)">${esc(s.name)}</div></td>
+      <td><span class="tag">${s.event}</span></td>
+      <td class="mono" style="color:${s.alpha>=0?'var(--grn)':'var(--red)'};font-weight:700">${sg(s.alpha)}%</td>
+      <td><span class="tag ${s.priced_in<40?'t-b':s.priced_in<85?'t-a':'t-r'} mono">${s.priced_in}% · ${lateLabel(s.priced_in)}</span></td>
+      <td class="mono"><b>${s.quality.toFixed(1)}</b></td>
+      <td class="mono"><b>${s.timing.toFixed(1)}</b></td>
+      <td class="mono" style="color:${s.leaky?'var(--amb)':'var(--mut)'}">${sg(s.pre_mv)}% ${s.leaky?'⚠':''}</td>
+      <td><span class="tag ${s.conv==='Quiet Accumulation'?'t-g':s.conv==='Retail Spike'?'t-r':''}">${s.conv}</span></td>
+      <td style="width:92px">${sparkSVG(s.ser, s.alpha>=0 ? "#3b82ff" : "#ff2b4a")}</td>
+    </tr>
+  `).join("") || `<tr><td colspan="9" style="text-align:center;color:var(--mut);padding:26px">No stocks match current filters. Try lowering the minimum quality slider.</td></tr>`;
+
+  drawScatter(rows);
+  renderQuickInspect(scatterSelected);
+}
+
+function renderQuickInspect(s){
+  $("termQuickInspect").innerHTML = `
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="eyebrow" style="margin:0">Selected Stock Preview</span>
+        <span class="tag ${s.priced_in<40?'t-b':s.priced_in<85?'t-a':'t-r'}">${s.priced_in}% Priced In</span>
+      </div>
+      <h2 style="margin:8px 0 4px">${s.symbol} <span style="font-size:16px;color:var(--mut);font-weight:500">${esc(s.name)}</span></h2>
+      <p style="font-size:13.5px;color:#cfd2e4;margin:8px 0 14px">${esc(s.headlines[0].t)}</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+        <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:10px"><small style="color:var(--mut);font-size:11px">BEAT MARKET BY</small><div class="mono" style="font-size:18px;font-weight:700;color:${s.alpha>=0?'var(--grn)':'var(--red)'}">${sg(s.alpha)}%</div></div>
+        <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:10px"><small style="color:var(--mut);font-size:11px">QUALITY / TIMING</small><div class="mono" style="font-size:18px;font-weight:700">${s.quality} / ${s.timing}</div></div>
+        <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:10px"><small style="color:var(--mut);font-size:11px">BEFORE NEWS (5D)</small><div class="mono" style="font-size:18px;font-weight:700;color:${s.leaky?'var(--amb)':'#fff'}">${sg(s.pre_mv)}%</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm" onclick="go('dossier','${s.symbol}')">Open full Stock Report →</button>
+      <button class="btn ghost sm" onclick="toggleWatch('${s.symbol}')">${watchlist.includes(s.symbol)?'✓ In Watchlist':'+ Add to Watchlist'}</button>
+    </div>
+  `;
+}
+
+let scatterPts = [];
+function drawScatter(rows){
+  const cv = $("scatterCanvas"); if(!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.clientWidth || 560, H = 340;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  const pad = {l:44, r:20, t:22, b:34};
+  const X = pi => pad.l + Math.min(115, Math.max(0, pi)) / 115 * (W - pad.l - pad.r);
+  const Y = q => H - pad.b - (Math.max(4, Math.min(10, q)) - 4) / 6 * (H - pad.t - pad.b);
+
+  ctx.fillStyle = "rgba(30,227,139,.07)";
+  ctx.fillRect(X(0), Y(10), X(40) - X(0), Y(7) - Y(10));
+  ctx.font = '600 11px "JetBrains Mono", monospace';
+  ctx.fillStyle = "rgba(30,227,139,.7)";
+  ctx.fillText("EARLY + HIGH QUALITY", X(3), Y(9.6));
+
+  ctx.strokeStyle = "rgba(255,255,255,.08)";
+  ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(X(40), pad.t); ctx.lineTo(X(40), H-pad.b); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X(85), pad.t); ctx.lineTo(X(85), H-pad.b); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad.l, Y(7)); ctx.lineTo(W-pad.r, Y(7)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle = "rgba(255,255,255,.18)";
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H-pad.b); ctx.lineTo(W-pad.r, H-pad.b); ctx.stroke();
+  ctx.fillStyle = "#8f93a8";
+  [0,40,85,110].forEach(v => ctx.fillText(v+"%", X(v)-10, H-12));
+  [5,7,9].forEach(v => ctx.fillText(v.toFixed(0), 18, Y(v)+4));
+
+  scatterPts = rows.map(s => ({ s, x: X(s.priced_in), y: Y(s.quality), r: 7 + Math.min(8, s.heat*0.22) }));
+  scatterPts.forEach(({s,x,y,r}) => {
+    const col = lateColor(s.priced_in);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
+    ctx.fillStyle = col; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = s.leaky ? "#ffb020" : "#fff";
+    ctx.lineWidth = (scatterSelected.symbol === s.symbol) ? 2.5 : (s.leaky ? 2 : 1);
+    ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.font = '700 10px "JetBrains Mono", monospace';
+    ctx.fillText(s.symbol, x + r + 4, y + 3);
+  });
+}
+
+$("scatterCanvas").addEventListener("click", e => {
+  const rect = e.target.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const hit = scatterPts.find(p => Math.hypot(mx - p.x, my - p.y) < p.r + 8);
+  if(hit){ scatterSelected = hit.s; renderQuickInspect(hit.s); drawScatter(scatterPts.map(p=>p.s)); }
+});
+
+function openDrawer(sym){
+  const s = getStock(sym);
+  $("drawer").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <span class="tag t-b mono">${s.symbol} · ${s.sector}</span>
+      <button class="btn ghost sm" onclick="closeDrawer()">✕</button>
+    </div>
+    <h2 style="margin:0 0 6px">${esc(s.name)}</h2>
+    <div class="mono" style="color:var(--mut);font-size:13px;margin-bottom:16px">₹${s.price} · ${s.event} · News heat ${s.heat}</div>
+    ${s.leaky ? `<div style="background:rgba(255,176,32,.14);border:1px solid rgba(255,176,32,.4);border-radius:14px;padding:12px;margin-bottom:14px;font-size:13px;color:#ffd073"><b>⚠ Moved before the news:</b> Rose ${sg(s.pre_mv)}% in the 5 days before the first headline on ${s.pre_vol}× normal trading volume.</div>` : ""}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="spot-card" style="padding:14px"><small style="color:var(--mut)">Business Quality</small><div class="mono" style="font-size:28px;font-weight:800">${s.quality}</div></div>
+      <div class="spot-card" style="padding:14px"><small style="color:var(--mut)">Timing Score</small><div class="mono" style="font-size:28px;font-weight:800">${s.timing}</div></div>
+    </div>
+    <p style="font-size:14px;color:#d6d8e6;margin-bottom:16px">${esc(s.headlines[0].t)}</p>
+    ${sparkSVG(s.ser, lateColor(s.priced_in))}
+    <div style="display:flex;gap:8px;margin-top:20px">
+      <button class="btn" style="flex:1;justify-content:center" onclick="closeDrawer();go('dossier','${s.symbol}')">Open full Stock Report →</button>
+      <button class="btn ghost" onclick="toggleWatch('${s.symbol}');openDrawer('${s.symbol}')">${watchlist.includes(s.symbol)?'✓ Saved':'+ Watch'}</button>
+    </div>
+  `;
+  $("drawerBg").classList.add("on");
+  $("drawer").classList.add("on");
+}
+function closeDrawer(){ $("drawerBg").classList.remove("on"); $("drawer").classList.remove("on"); }
+
+/* ==================== PAGE 03: STOCK REPORT ==================== */
+function openDossier(sym){
+  curDossier = sym;
+  const s = getStock(sym);
+  $("dosPicker").innerHTML = STOCKS.map(x => `<option value="${x.symbol}" ${x.symbol===sym?'selected':''}>${x.symbol} — ${x.name}</option>`).join("");
+  $("dosName").textContent = s.name;
+  $("dosSym").textContent = s.symbol + " · ₹" + s.price;
+  $("dosSector").textContent = s.sector + " · " + s.event;
+  $("dosWatchBtn").textContent = watchlist.includes(s.symbol) ? "✓ In My Watchlist" : "+ Add to Watchlist";
+
+  $("dosFacts").innerHTML = `
+    <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:10px"><small style="color:var(--mut);font-size:11px">BEAT MARKET BY</small><div class="mono" style="font-size:18px;font-weight:700;color:${s.alpha>=0?'var(--grn)':'var(--red)'}">${sg(s.alpha)}%</div></div>
+    <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:10px"><small style="color:var(--mut);font-size:11px">PRICED IN %</small><div class="mono" style="font-size:18px;font-weight:700;color:${lateColor(s.priced_in)}">${s.priced_in}%</div></div>
+    <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:10px"><small style="color:var(--mut);font-size:11px">BEFORE NEWS (5D)</small><div class="mono" style="font-size:18px;font-weight:700;color:${s.leaky?'var(--amb)':'#fff'}">${sg(s.pre_mv)}%</div></div>
+    <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:10px"><small style="color:var(--mut);font-size:11px">DAY’S CLOSE POSITION</small><div class="mono" style="font-size:18px;font-weight:700">${Math.round(s.close_str*100)}%</div></div>
+  `;
+
+  $("dosScoreCard").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0">Scores &amp; Trading Signal</h3>
+      <span class="tag ${s.conv==='Quiet Accumulation'?'t-g':s.conv==='Retail Spike'?'t-r':''}">${s.conv}</span>
+    </div>
+    ${s.leaky ? `<div style="background:rgba(255,176,32,.14);border:1px solid rgba(255,176,32,.4);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:13px;color:#ffd073"><b>⚠ Moved before the news:</b> the price rose ${s.pre_mv}% in the 5 days before the first headline, on ${s.pre_vol}× normal trading. The timing score is reduced by 1.0 for this.</div>` : ""}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+      <div><small style="color:var(--mut)">Business Quality</small><div class="mono" style="font-size:32px;font-weight:800">${s.quality.toFixed(1)}</div><div class="meter"><i style="width:${s.quality*10}%"></i></div></div>
+      <div><small style="color:var(--mut)">Timing Score</small><div class="mono" style="font-size:32px;font-weight:800">${s.timing.toFixed(1)}</div><div class="meter"><i style="width:${s.timing*10}%;background:linear-gradient(90deg,var(--grn),var(--cyan))"></i></div></div>
+    </div>
+    <div class="mono" style="font-size:12px;color:var(--mut);display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px">
+      <div>RSI (14): <b style="color:#fff">${s.rsi}</b> · 50-DMA: <b style="color:#fff">${sg(s.d50)}%</b> · 200-DMA: <b style="color:#fff">${sg(s.d200)}%</b></div>
+      <div>Volume: <b style="color:#fff">${s.vol_x}× avg</b> (${s.vol_persist?"2-day steady volume":"1-day spike"}) · P/E: <b style="color:#fff">${s.pe}</b> (Rivals ${s.pe_peer})</div>
+    </div>
+  `;
+
+  $("dosNews").innerHTML = s.headlines.map(h => {
+    const ok = /^https?:\/\//.test(h.url || "");
+    return `
+    <div style="border-left:3px solid var(--accent-a);padding:4px 0 4px 14px;margin:12px 0">
+      <div style="font-weight:700;font-size:15px">${esc(h.t)}</div>
+      <div class="mono" style="font-size:12px;color:var(--mut);margin-top:3px">${esc(h.src)} · ${esc(h.age)}${ok ? ` · <a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">Read original article ↗</a>` : ""}</div>
+    </div>`;
+  }).join("");
+
+  drawCandleChart(s);
+  drawSpiderChart(s);
+  $("dosPeers").textContent = "Nifty 500 Industry Rivals: " + s.peers.join(", ");
+}
+
+function drawCandleChart(s){
+  const cv = $("candleCanvas"); if(!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.clientWidth || 700, H = 360;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  let candles, closes, newsIdx;
+  if (s.candles && s.candles.length >= 10) {
+    candles = s.candles.map(c => ({ open: c.o, high: c.h, low: c.l, close: c.c, vol: c.v || 1 }));
+    closes = candles.map(c => c.close);
+    newsIdx = Math.min(candles.length - 1, Math.max(0, s.candle_news_ix != null ? s.candle_news_ix : candles.length - 2));
+  } else {
+    closes = [s.ser[0]-0.6, s.ser[0]-0.3, s.ser[0]-0.1, s.ser[0], ...s.ser];
+    newsIdx = Math.min(closes.length - 1, (s.news_ix || 12) + 4);
+    candles = closes.map((c, i) => {
+      const prev = i===0 ? c - 0.3 : closes[i-1];
+      const open = prev;
+      const spread = Math.max(0.4, Math.abs(c - open) * 1.4 + 0.35);
+      const high = Math.max(open, c) + spread * 0.45;
+      const low = Math.min(open, c) - spread * 0.45;
+      const vol = (i >= newsIdx - 1 ? 1.8 : i >= newsIdx - 5 && s.leaky ? 1.7 : 0.7) + (i%3)*0.22;
+      return { open, high, low, close: c, vol };
+    });
+  }
+  const n = closes.length;
+
+  const pad = {l:46, r:20, t:28, b:46};
+  const lo = Math.min(...candles.map(c=>c.low)) - 0.8;
+  const hi = Math.max(...candles.map(c=>c.high)) + 0.8;
+  const X = i => pad.l + (i + 0.5) / n * (W - pad.l - pad.r);
+  const Y = v => (H - pad.b - 36) - (v - lo) / (hi - lo) * (H - pad.t - pad.b - 42);
+
+  const lx1 = X(Math.max(0, newsIdx - 5)) - 10;
+  const lx2 = X(newsIdx);
+  ctx.fillStyle = s.leaky ? "rgba(255,176,32,.14)" : "rgba(255,255,255,.03)";
+  ctx.fillRect(lx1, pad.t, lx2 - lx1, H - pad.t - pad.b);
+  ctx.font = '600 10.5px "JetBrains Mono", monospace';
+  ctx.fillStyle = s.leaky ? "#ffb020" : "#6e728a";
+  ctx.fillText(s.leaky ? "⚠ 5 DAYS BEFORE NEWS (EARLY MOVE)" : "5 DAYS BEFORE NEWS", lx1 + 6, pad.t + 14);
+
+  ctx.strokeStyle = "rgba(255,255,255,.06)";
+  for(let k=0;k<4;k++){
+    const yy = pad.t + k * ((H - pad.t - pad.b - 36) / 3);
+    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(W-pad.r, yy); ctx.stroke();
+  }
+
+  const maxV = Math.max(...candles.map(c=>c.vol));
+  candles.forEach((c, i) => {
+    const vh = (c.vol / maxV) * 34;
+    ctx.fillStyle = c.close >= c.open ? "rgba(30,227,139,.25)" : "rgba(255,43,74,.25)";
+    ctx.fillRect(X(i) - 6, H - pad.b - vh, 12, vh);
+  });
+
+  candles.forEach((c, i) => {
+    const up = c.close >= c.open;
+    const col = up ? "#1ee38b" : "#ff2b4a";
+    ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(X(i), Y(c.high)); ctx.lineTo(X(i), Y(c.low)); ctx.stroke();
+    const yTop = Math.min(Y(c.open), Y(c.close));
+    const yH = Math.max(2.5, Math.abs(Y(c.close) - Y(c.open)));
+    ctx.fillStyle = col;
+    ctx.fillRect(X(i) - 6, yTop, 12, yH);
+  });
+
+  if($("toggleNiftyLine").checked){
+    ctx.beginPath();
+    candles.forEach((c, i) => {
+      const nv = closes[0] + (i / n) * (s.nifty * 0.9) + Math.sin(i * 0.6) * 0.4;
+      if(i===0) ctx.moveTo(X(i), Y(nv)); else ctx.lineTo(X(i), Y(nv));
+    });
+    ctx.strokeStyle = "rgba(59,130,255,.75)";
+    ctx.setLineDash([5,4]); ctx.lineWidth = 1.8; ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  const nx = X(newsIdx), ny = Y(candles[newsIdx].high) - 10;
+  ctx.strokeStyle = "#ff2b4a"; ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(nx, pad.t); ctx.lineTo(nx, H - pad.b); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(nx, Math.max(pad.t + 16, ny), 6, 0, Math.PI*2);
+  ctx.fillStyle = "#ff2b4a"; ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.font = '700 10.5px "JetBrains Mono", monospace';
+  ctx.fillText("NEWS BROKE", nx - 32, Math.max(pad.t + 10, ny - 10));
+
+  ctx.fillStyle = "#8f93a8";
+  ctx.fillText("20d ago", pad.l, H - 14);
+  ctx.fillText("HEADLINE DAY", nx - 34, H - 14);
+  ctx.fillText("LATEST", W - pad.r - 42, H - 14);
+}
+
+function drawSpiderChart(s){
+  const axes = [
+    ["ROCE", Math.min(100, s.metrics.roce[0]*2.4), Math.min(100, s.metrics.roce[1]*2.4)],
+    ["Margin", Math.min(100, s.metrics.margin[0]*3.0), Math.min(100, s.metrics.margin[1]*3.0)],
+    ["Low Debt", s.metrics.debt[0], s.metrics.debt[1]],
+    ["Cash Flow", s.metrics.cf[0], s.metrics.cf[1]],
+    ["Valuation", s.metrics.val[0], s.metrics.val[1]]
+  ];
+  const cx = 135, cy = 120, R = 84;
+  const pt = (i, val) => {
+    const a = -Math.PI/2 + i * (Math.PI*2 / axes.length);
+    return [cx + Math.cos(a)*(val/100)*R, cy + Math.sin(a)*(val/100)*R];
+  };
+  const poly = idx => axes.map((ax,i) => pt(i, ax[idx]).map(v=>v.toFixed(1)).join(",")).join(" ");
+  const rings = [33,66,100].map(r => `<polygon points="${axes.map((_,i)=>pt(i,r).map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="rgba(255,255,255,.1)"/>`).join("");
+  const labels = axes.map((ax,i) => {
+    const [x,y] = pt(i, 120);
+    return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#9ea2b8" font-family="JetBrains Mono">${ax[0]}</text>`;
+  }).join("");
+
+  $("spiderBox").innerHTML = `
+    <svg viewBox="0 0 270 245" style="width:100%;max-width:290px">
+      ${rings}
+      <polygon points="${poly(2)}" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+      <polygon points="${poly(1)}" fill="rgba(59,130,255,.26)" stroke="#3b82ff" stroke-width="2.2"/>
+      ${labels}
+    </svg>
+  `;
+}
+
+function exportSnapshotPNG(){
+  const s = getStock(curDossier);
+  const cv = document.createElement("canvas");
+  cv.width = 1200; cv.height = 630;
+  const ctx = cv.getContext("2d");
+
+  const g = ctx.createLinearGradient(0,0,1200,630);
+  g.addColorStop(0,"#05060c"); g.addColorStop(1,"#0d1224");
+  ctx.fillStyle = g; ctx.fillRect(0,0,1200,630);
+
+  const g1 = ctx.createRadialGradient(180,120,20,180,120,380);
+  g1.addColorStop(0,"rgba(59,130,255,.28)"); g1.addColorStop(1,"transparent");
+  ctx.fillStyle = g1; ctx.fillRect(0,0,1200,630);
+
+  ctx.strokeStyle = "rgba(255,255,255,.15)"; ctx.lineWidth = 2;
+  ctx.strokeRect(28,28,1144,574);
+
+  ctx.fillStyle = "#3b82ff"; ctx.font = '700 20px "JetBrains Mono", monospace';
+  ctx.fillText("INDIA MARKET RADAR · STOCK NEWS & PRICE SNAPSHOT", 64, 86);
+
+  ctx.fillStyle = "#ffffff"; ctx.font = '800 62px "Unbounded", sans-serif';
+  ctx.fillText(s.symbol, 64, 166);
+  ctx.fillStyle = "#9498ae"; ctx.font = '500 28px "Manrope", sans-serif';
+  ctx.fillText(`${s.name}  ·  ${s.sector}  ·  ${s.event}`, 64, 212);
+
+  const kpis = [
+    ["BEAT MARKET BY", sg(s.alpha)+"%", s.alpha>=0?"#1ee38b":"#ff2b4a"],
+    ["PRICED IN", s.priced_in+"% ("+lateLabel(s.priced_in)+")", lateColor(s.priced_in)],
+    ["QUALITY / TIMING", `${s.quality} / ${s.timing}`, "#ffffff"],
+    ["BEFORE NEWS (5D)", sg(s.pre_mv)+"%" + (s.leaky?" ⚠ EARLY MOVE":" CLEAN"), s.leaky?"#ffb020":"#1ee38b"]
+  ];
+  kpis.forEach((k,i) => {
+    const bx = 64 + i * 272;
+    ctx.fillStyle = "rgba(255,255,255,.04)";
+    ctx.fillRect(bx, 260, 252, 130);
+    ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.strokeRect(bx, 260, 252, 130);
+    ctx.fillStyle = "#8f93a8"; ctx.font = '600 15px "JetBrains Mono", monospace';
+    ctx.fillText(k[0], bx+18, 296);
+    ctx.fillStyle = k[2]; ctx.font = '800 30px "JetBrains Mono", monospace';
+    ctx.fillText(k[1], bx+18, 354);
+  });
+
+  ctx.fillStyle = "#e0e2ee"; ctx.font = '600 24px "Manrope", sans-serif';
+  ctx.fillText(`"${s.headlines[0].t.slice(0,78)}"`, 64, 466);
+
+  ctx.fillStyle = "#7e8299"; ctx.font = '500 18px "JetBrains Mono", monospace';
+  ctx.fillText("131010.github.io/India-market-radar  ·  For informational research only, not SEBI investment advice.", 64, 562);
+
+  const a = document.createElement("a");
+  a.download = `${s.symbol}-india-market-radar.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+  toast(`Saved ${s.symbol} 1200×630 Share Card (PNG)`);
+}
+
+/* ==================== PAGE 04: SECTORS ==================== */
+function renderSectors(){
+  const map = {};
+  STOCKS.forEach(s => {
+    const g = map[s.sector] || (map[s.sector] = { sector:s.sector, heat:0, alphaSum:0, items:[] });
+    g.heat += s.heat; g.alphaSum += s.alpha; g.items.push(s);
+  });
+  const secs = Object.values(map).sort((a,b) => b.heat - a.heat);
+  if(!map[selectedSector]) selectedSector = secs[0].sector;
+
+  $("sectorGrid").innerHTML = secs.map((sec, idx) => {
+    const avgA = sec.alphaSum / sec.items.length;
+    const span = idx === 0 ? 5 : idx === 1 ? 4 : idx === 2 ? 3 : 4;
+    const bg = avgA >= 2.5 ? "rgba(30,227,139,.18)" : avgA >= 0.8 ? "rgba(59,130,255,.18)" : avgA >= 0 ? "rgba(255,176,32,.15)" : "rgba(255,43,74,.18)";
+    return `
+      <div class="sec-tile ${sec.sector===selectedSector?'selected':''}" style="grid-column:span ${span};background:${bg}" role="button" tabindex="0" aria-label="Open ${sec.sector} details" onclick="openSector('${sec.sector}')" onkeydown="if(event.key==='Enter')openSector('${sec.sector}')">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b style="font:700 17px var(--h)">${sec.sector}</b>
+          <span class="mono" style="font-size:12px;opacity:.8">${sec.items.length} stocks</span>
+        </div>
+        <div>
+          <div class="mono" style="font-size:28px;font-weight:800;color:${avgA>=0?'#fff':'#ff99a8'}">${sg(avgA)}% vs Nifty</div>
+          <div class="mono" style="font-size:11.5px;color:var(--mut)">News Heat ${sec.heat}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ==================== PAGE 05: HIDDEN GEMS ==================== */
+function renderSilent(){
+  const list = STOCKS.filter(s => s.mode === "silent").map(s => ({
+    ...s,
+    asym: +(s.quality * 0.55 + (100 - s.priced_in) * 0.045 - (s.leaky ? 1.5 : 0)).toFixed(1)
+  })).sort((a,b) => b.asym - a.asym);
+
+  $("silentGrid").innerHTML = list.map(s => `
+    <div class="spot-card setup-card" onclick="go('dossier','${s.symbol}')">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="mono" style="font-size:17px;font-weight:800">${s.symbol}</span>
+          <span class="tag t-g mono">Quiet-News Score ${s.asym}/10</span>
+        </div>
+        <div style="font-size:13px;color:var(--mut);margin-bottom:8px">${s.name} · Only ${s.mentions} mention${s.mentions>1?'s':''}</div>
+        <div style="font-size:14.5px;font-weight:600;margin-bottom:12px">${esc(s.headlines[0].t)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          ${s.filing_only ? '<span class="tag t-v">⚡ Exchange Filing · 0 Media Articles</span>' : '<span class="tag t-b">Low-Hype Coverage</span>'}
+          <span class="tag t-g">${s.priced_in}% Priced In</span>
+        </div>
+      </div>
+      <div class="mono" style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--mut)">
+        <span>Quality <b style="color:#fff">${s.quality}</b></span>
+        <span>Vs market <b style="color:var(--grn)">${sg(s.alpha)}%</b></span>
+        <span>Close <b style="color:#fff">${Math.round(s.close_str*100)}%</b></span>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ==================== PAGE 06: EARLY MOVERS ==================== */
+function renderLeakage(){
+  const sorted = [...STOCKS].sort((a,b) => Math.abs(b.pre_mv) - Math.abs(a.pre_mv));
+  $("leakList").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+      <h3 style="margin:0">Move Before Headline vs. Move After Headline</h3>
+      <div class="mono" style="font-size:11.5px;color:var(--mut)"><span style="color:var(--amb)">■ 5 DAYS BEFORE NEWS</span> &nbsp; <span style="color:var(--cyan)">■ AFTER NEWS (VS NIFTY)</span></div>
+    </div>
+    ${sorted.map(s => `
+      <div class="leak-row" onclick="go('dossier','${s.symbol}')">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px"><b class="mono">${s.symbol}</b>${s.leaky?'<span class="tag t-a">⚠ Moved Early</span>':'<span class="tag t-g">Clean</span>'}</div>
+          <div style="font-size:12px;color:var(--mut)">${s.event} · Pre-News Vol ${s.pre_vol}×</div>
+        </div>
+        <div style="display:grid;gap:6px">
+          <div class="dual-bar">
+            <span style="width:52px;color:var(--amb)">${sg(s.pre_mv)}%</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.abs(s.pre_mv)*11)}%;background:var(--amb)"></div></div>
+          </div>
+          <div class="dual-bar">
+            <span style="width:52px;color:var(--cyan)">${sg(s.alpha)}%</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.abs(s.alpha)*11)}%;background:var(--cyan)"></div></div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <span class="btn ghost sm">See Details →</span>
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+/* ==================== PAGE 07: EVENT GUIDE ==================== */
+function renderEventPlaybook(){
+  $("eventPills").innerHTML = Object.keys(EVENT_PLAYBOOK).map(k =>
+    `<button class="ev-pill ${k===curEventKey?'on':''}" onclick="curEventKey='${k}';renderEventPlaybook()">${k}</button>`
+  ).join("");
+
+  const ev = EVENT_PLAYBOOK[curEventKey];
+  $("evChartTitle").textContent = `${curEventKey} — Typical Price Path vs. Market`;
+  $("evObsBadge").textContent = `${ev.obs} Sample Examples`;
+  $("evStatsCard").innerHTML = `
+    <h3>What Usually Happens</h3>
+    <p style="font-size:14.5px;color:#cdd0e0;margin:8px 0 18px">${ev.note}</p>
+    <div style="display:grid;gap:10px">
+      <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between"><span style="color:var(--mut)">Typical 5-Day Move vs. Nifty</span><b class="mono" style="color:var(--grn)">${ev.median5d}</b></div>
+      <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between"><span style="color:var(--mut)">5-Day Win Rate</span><b class="mono" style="color:var(--cyan)">${ev.winRate}</b></div>
+      <div style="background:#080910;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between"><span style="color:var(--mut)">Avg Move 5 Days Before News</span><b class="mono" style="color:var(--amb)">${ev.preLeakAvg}</b></div>
+    </div>
+  `;
+
+  const cv = $("eventCanvas"); if(!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.clientWidth || 620, H = 320;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  const p = ev.path;
+  const pad = {l:46, r:20, t:24, b:34};
+  const lo = Math.min(0, ...p) - 0.8, hi = Math.max(...p) + 1.2;
+  const X = i => pad.l + i / (p.length - 1) * (W - pad.l - pad.r);
+  const Y = v => H - pad.b - (v - lo) / (hi - lo) * (H - pad.t - pad.b);
+
+  ctx.fillStyle = "rgba(255,176,32,.09)";
+  ctx.fillRect(X(0), pad.t, X(5) - X(0), H - pad.t - pad.b);
+
+  ctx.strokeStyle = "#ff2b4a"; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(X(5), pad.t); ctx.lineTo(X(5), H - pad.b); ctx.stroke(); ctx.setLineDash([]);
+
+  ctx.beginPath();
+  ctx.moveTo(X(0), Y(0));
+  p.forEach((v,i) => ctx.lineTo(X(i), Y(v)));
+  ctx.lineTo(X(p.length-1), Y(0)); ctx.closePath();
+  ctx.fillStyle = "rgba(59,130,255,.16)"; ctx.fill();
+
+  ctx.beginPath();
+  p.forEach((v,i) => { if(i===0) ctx.moveTo(X(i), Y(v)); else ctx.lineTo(X(i), Y(v)); });
+  ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 3; ctx.stroke();
+
+  ctx.font = '600 11px "JetBrains Mono", monospace'; ctx.fillStyle = "#8f93a8";
+  ctx.fillText("5D BEFORE", X(0), H - 12);
+  ctx.fillStyle = "#ff2b4a"; ctx.fillText("DAY 0 (NEWS)", X(5) - 34, pad.t + 12);
+  ctx.fillStyle = "#8f93a8"; ctx.fillText("5D AFTER", X(10) - 22, H - 12);
+  ctx.fillText("15D AFTER", X(20) - 52, H - 12);
+}
+
+/* ==================== PAGE 08: TRACK RECORD & SIMULATOR ==================== */
+function resetSim(){
+  $("simQ").value = 6.5; $("simPi").value = 50; $("simNoLeak").checked = true; $("simQuiet").checked = false;
+  runSimulator();
+}
+
+function runSimulator(){
+  if (LIVE_MODE && LIVE_META.scorecard && LIVE_META.scorecard.status === "collecting") {
+    const sc = LIVE_META.scorecard;
+    $("trNote").innerHTML = `<b>Live History Collecting (${sc.total_tracked} picks logged, ${sc.matured_count}/5 matured):</b> Real 5-day and 15-day outcomes unlock automatically once 5 logged picks reach 5 trading days old. Meanwhile, the simulator below lets you test rules on sample data.`;
+  }
+  const minQ = +$("simQ").value;
+  const maxPi = +$("simPi").value;
+  const noLeak = $("simNoLeak").checked;
+  const quietOnly = $("simQuiet").checked;
+
+  $("simQOut").textContent = minQ.toFixed(1);
+  $("simPiOut").textContent = maxPi + "%";
+
+  const matched = HISTORY_LOG.filter(r =>
+    r.q >= minQ && r.pi <= maxPi && (!noLeak || !r.leaky) && (!quietOnly || r.quiet)
+  );
+  const lateBench = HISTORY_LOG.filter(r => r.pi >= 80);
+
+  const avg = (arr, k) => arr.length ? arr.reduce((a,b)=>a+b[k],0)/arr.length : 0;
+  const hit = arr => arr.length ? Math.round(arr.filter(x=>x.ret5>0).length / arr.length * 100) : 0;
+
+  const avg5 = avg(matched, "ret5"), avg15 = avg(matched, "ret15"), wr = hit(matched);
+  $("simKpis").innerHTML = `
+    <div style="background:#080910;border:1px solid var(--line);border-radius:14px;padding:14px"><small style="color:var(--mut);font-size:11.5px">MATCHED EXAMPLES</small><b class="mono" style="font-size:26px">${matched.length}</b></div>
+    <div style="background:#080910;border:1px solid var(--line);border-radius:14px;padding:14px"><small style="color:var(--mut);font-size:11.5px">AVG 5D VS NIFTY</small><b class="mono" style="font-size:26px;color:${avg5>=0?'var(--grn)':'var(--red)'}">${sg(avg5)}%</b></div>
+    <div style="background:#080910;border:1px solid var(--line);border-radius:14px;padding:14px"><small style="color:var(--mut);font-size:11.5px">AVG 15D VS NIFTY</small><b class="mono" style="font-size:26px;color:${avg15>=0?'var(--cyan)':'var(--red)'}">${sg(avg15)}%</b></div>
+    <div style="background:#080910;border:1px solid var(--line);border-radius:14px;padding:14px"><small style="color:var(--mut);font-size:11.5px">5D HIT RATE</small><b class="mono" style="font-size:26px;color:#fff">${wr}%</b></div>
+  `;
+
+  const cv = $("equityCanvas"); if(!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.clientWidth || 640, H = 300;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  const buildCurve = arr => { let acc = 0; return [0, ...arr.map(x => (acc += x.ret5))]; };
+  const cRule = buildCurve(matched);
+  const cLate = buildCurve(lateBench);
+  const allV = [...cRule, ...cLate, 5, -5];
+  const lo = Math.min(...allV) - 3, hi = Math.max(...allV) + 3;
+  const pad = {l:46, r:20, t:18, b:28};
+  const Y = v => H - pad.b - (v - lo) / (hi - lo) * (H - pad.t - pad.b);
+
+  ctx.strokeStyle = "rgba(255,255,255,.15)"; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(pad.l, Y(0)); ctx.lineTo(W-pad.r, Y(0)); ctx.stroke(); ctx.setLineDash([]);
+
+  const drawLine = (curve, col) => {
+    if(curve.length < 2) return;
+    ctx.beginPath();
+    curve.forEach((v,i) => {
+      const x = pad.l + i / (curve.length - 1) * (W - pad.l - pad.r);
+      if(i===0) ctx.moveTo(x, Y(v)); else ctx.lineTo(x, Y(v));
+    });
+    ctx.strokeStyle = col; ctx.lineWidth = 2.8; ctx.stroke();
+  };
+  drawLine(cLate, "#ff2b4a");
+  drawLine(cRule, "#00e5ff");
+
+  ctx.font = '600 11px "JetBrains Mono", monospace';
+  ctx.fillStyle = "#00e5ff"; ctx.fillText(`YOUR FILTER: ${sg(cRule[cRule.length-1])}% CUMULATIVE`, pad.l + 8, pad.t + 12);
+  ctx.fillStyle = "#ff2b4a"; ctx.fillText(`CHASING LATE NEWS (≥80%): ${sg(cLate[cLate.length-1])}%`, pad.l + 8, pad.t + 28);
+}
+
+/* ==================== PAGE 09: MY WATCHLIST ==================== */
+function saveWatch(){ LS.set("imr_watchlist_v2", JSON.stringify(watchlist)); }
+function toggleWatch(sym){
+  if(watchlist.includes(sym)){ watchlist = watchlist.filter(x=>x!==sym); toast(`Removed ${sym} from My Watchlist`); }
+  else { watchlist.push(sym); toast(`Added ${sym} to My Watchlist`); }
+  saveWatch();
+  if(curPage === "dossier") $("dosWatchBtn").textContent = watchlist.includes(sym) ? "✓ In My Watchlist" : "+ Add to Watchlist";
+  if(curPage === "watchlist") renderWatchlist();
+}
+function addWatchlistBatch(){
+  const raw = ($("wlInput").value || "").toUpperCase().split(/[,\s]+/).filter(Boolean);
+  if(!raw.length) return;
+  raw.forEach(s => { if(!watchlist.includes(s)) watchlist.push(s); });
+  $("wlInput").value = ""; saveWatch(); renderWatchlist(); toast(`Updated watchlist (${watchlist.length} symbols)`);
+}
+function loadSampleWatchlist(){
+  watchlist = ["BEL","TRENT","KPITTECH","SUNPHARMA","ZOMATO","CUMMINSIND"];
+  saveWatch(); renderWatchlist(); toast("Loaded sample 6-stock watchlist");
+}
+function renderWatchlist(){
+  $("wlCount").textContent = `${watchlist.length} stocks tracked locally`;
+  const active = watchlist.map(sym => ({ sym, data: STOCKS.find(s=>s.symbol===sym) }));
+  const inNews = active.filter(x => x.data).length;
+  const leaky = active.filter(x => x.data && x.data.leaky).length;
+
+  $("wlAlertBanner").innerHTML = `
+    <div class="spot-card" style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-color:var(--accent-a)">
+      <div><b>Watchlist Check:</b> <span class="mono" style="color:var(--cyan)">${inNews}</span> of your ${watchlist.length} stocks are in the news today${leaky?` · <span style="color:var(--amb)">⚠ ${leaky} moved early before the news</span>`:""}.</div>
+      <span class="tag t-g">Saved in Browser Only</span>
+    </div>
+  `;
+
+  $("wlGrid").innerHTML = active.map(({sym, data}) => data ? `
+    <div class="spot-card setup-card" onclick="go('dossier','${sym}')">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <b class="mono" style="font-size:17px">${sym}</b>
+          <button class="btn ghost sm" onclick="event.stopPropagation();toggleWatch('${sym}')">✕</button>
+        </div>
+        <div style="font-size:13px;color:var(--mut);margin-bottom:8px">${data.name} · ${data.event}</div>
+        <div style="font-size:14px;margin-bottom:10px">${esc(data.headlines[0].t)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">
+          <span class="tag ${data.priced_in<40?'t-b':data.priced_in<85?'t-a':'t-r'}">${data.priced_in}% Priced In</span>
+          <span class="tag ${data.conv==='Quiet Accumulation'?'t-g':'t-r'}">${data.conv}</span>
+          ${data.leaky?'<span class="tag t-a">⚠ Moved Early</span>':''}
+        </div>
+      </div>
+      <div class="mono" style="font-size:12px;color:var(--mut)">Vs market <b style="color:${data.alpha>=0?'var(--grn)':'var(--red)'}">${sg(data.alpha)}%</b> · Quality <b style="color:#fff">${data.quality}</b></div>
+    </div>
+  ` : `
+    <div class="spot-card" style="opacity:.7">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b class="mono">${esc(sym)}</b>
+        <button class="btn ghost sm" onclick="toggleWatch('${esc(sym)}')">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Quiet — no material headlines in the last 3 days.</p>
+    </div>
+  `).join("");
+}
+
+/* ==================== PAGE 10: FORMULA SANDBOX ==================== */
+function runSandbox(){
+  const mv = +$("sbMv").value, nf = +$("sbNf").value, pre = +$("sbPre").value;
+  const rsi = +$("sbRsi").value, vol = +$("sbVol").value, cls = +$("sbCls").value / 100;
+
+  $("sbMvO").textContent = sg(mv) + "%";
+  $("sbNfO").textContent = sg(nf) + "%";
+  $("sbPreO").textContent = sg(pre) + "%";
+  $("sbRsiO").textContent = rsi;
+  $("sbVolO").textContent = vol.toFixed(1) + "×";
+  $("sbClsO").textContent = Math.round(cls*100) + "%";
+
+  const alpha = +(mv - nf).toFixed(1);
+  const usual = 5.5;
+  const pi = Math.max(0, Math.round((alpha / usual) * 100));
+  const leaky = pre >= 5.0 || (pre >= 3.0 && vol >= 1.8);
+  const conv = (vol >= 1.5 && cls >= 0.65) ? "Quiet Accumulation" : (vol >= 2.5 && cls < 0.45) ? "Retail Spike" : "Neutral";
+
+  let t = 5.0;
+  t += (rsi >= 40 && rsi < 65) ? 1.5 : rsi < 75 ? 0 : -2.0;
+  t += vol >= 1.5 ? 1.0 : 0;
+  t += alpha < 0 ? -0.5 : pi < 40 ? 2.0 : pi < 85 ? 0 : -2.0;
+  if(leaky) t -= 1.0;
+  t = Math.max(0, Math.min(10, t));
+
+  $("sandboxOutput").innerHTML = `
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px">Calculated Result</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+        <div style="background:#080910;border:1px solid var(--line);border-radius:14px;padding:14px">
+          <small style="color:var(--mut);font-size:11.5px">BEAT MARKET BY (ALPHA)</small>
+          <div class="mono" style="font-size:30px;font-weight:800;color:${alpha>=0?'var(--grn)':'var(--red)'}">${sg(alpha)}%</div>
+        </div>
+        <div style="background:#080910;border:1px solid var(--line);border-radius:14px;padding:14px">
+          <small style="color:var(--mut);font-size:11.5px">PRICED-IN % (VS +5.5%)</small>
+          <div class="mono" style="font-size:30px;font-weight:800;color:${lateColor(pi)}">${pi}%</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:18px">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Computed Timing Score</span><b class="mono" style="font-size:20px">${t.toFixed(1)} / 10</b></div>
+        <div class="meter" style="height:10px"><i style="width:${t*10}%;background:linear-gradient(90deg,var(--blue),var(--grn))"></i></div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="tag ${pi<40?'t-b':pi<85?'t-a':'t-r'}">${lateLabel(pi)}</span>
+        <span class="tag ${leaky?'t-a':'t-g'}">${leaky?'⚠ Moved Early (−1.0 Penalty)':'✓ Clean Before News'}</span>
+        <span class="tag ${conv==='Quiet Accumulation'?'t-g':conv==='Retail Spike'?'t-r':''}">${conv}</span>
+      </div>
+    </div>
+    <p class="mono" style="font-size:11.5px;color:var(--mut);margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px">
+      alpha = (${sg(mv)}) − (${sg(nf)}) = ${sg(alpha)}% · priced_in = max(0, alpha / 5.5) × 100
+    </p>
+  `;
+}
+
+/* ==================== PAGE 11: PIPELINE TELEMETRY ==================== */
+function renderTelemetry(){
+  if (LIVE_MODE && LIVE_META.telemetry && LIVE_META.telemetry.length) {
+    const rows = [
+      ["NSE Equity & Nifty 500 Lists", `${LIVE_META.universe_count.toLocaleString("en-IN")} symbols`, "Synced", true],
+      ...LIVE_META.telemetry.map(t => [t.name + " RSS", t.detail || `${t.count} headlines`, `${t.latency_ms} ms`, t.status === "ok"]),
+      ["Yahoo Finance OHLCV + ^NSEI", "Prices & financials", "Synced", true]
+    ];
+    $("telemetryList").innerHTML = rows.map(f => `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px">
+        <span style="display:inline-flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:${f[3]?'var(--grn)':'var(--amb)'};box-shadow:0 0 8px ${f[3]?'var(--grn)':'var(--amb)'};flex-shrink:0"></span>${esc(f[0])}</span>
+        <span class="mono" style="font-size:12px;color:var(--mut);text-align:right">${esc(f[1])} · <b style="color:${f[3]?'#8af5c2':'#ffcf6b'}">${esc(f[2])}</b></span>
+      </div>
+    `).join("");
+    return;
+  }
+  const feeds = [
+    ["NSE equity & Nifty 500 lists", "Stock universe and peer groups"],
+    ["Economic Times, Business Standard, Mint, Moneycontrol, Zerodha Pulse", "News headlines (RSS)"],
+    ["NSE announcements", "Exchange filings"],
+    ["Yahoo Finance", "Prices and company financials"]
+  ];
+  $("telemetryList").innerHTML = feeds.map(f => `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px">
+      <span style="display:inline-flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--mut);flex-shrink:0"></span>${f[0]}</span>
+      <span class="mono" style="font-size:12px;color:var(--mut);text-align:right">${f[1]} · <b style="color:#ffcf6b">Not connected in demo</b></span>
+    </div>
+  `).join("");
+}
+
+/* ==================== GLOBAL CMD+K COMMAND PALETTE ==================== */
+function openCmd(){ $("cmdModal").classList.add("on"); $("cmdInput").value = ""; renderCmdList(); setTimeout(()=>$("cmdInput").focus(), 40); }
+function closeCmd(){ $("cmdModal").classList.remove("on"); }
+
+const CMD_PAGES = [
+  ["Home (radar)", "home"], ["Screener: sort and filter stocks", "screener"],
+  ["Stock Report: one company in detail", "dossier"], ["Sectors: is the whole industry moving?", "sectors"],
+  ["Hidden Gems: quiet news", "silent"], ["Early Movers: moved before the news", "leakage"],
+  ["Event Guide: what happens after each kind of news", "events"], ["Track Record & Simulator", "track"],
+  ["My Watchlist", "watchlist"], ["Formula Sandbox: how scores are made", "methodology"],
+  ["About & Disclaimer", "about"]
+];
+
+function renderCmdList(){
+  const q = ($("cmdInput").value || "").toLowerCase().trim();
+  const sHits = STOCKS.filter(s => s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q)).slice(0,6);
+  const pHits = CMD_PAGES.filter(p => p[0].toLowerCase().includes(q));
+
+  let html = "";
+  if(sHits.length){
+    html += `<div class="cmd-sec">NSE Stocks</div>` + sHits.map(s => `
+      <button class="cmd-item" onclick="closeCmd();go('dossier','${s.symbol}')">
+        <span><b class="mono">${s.symbol}</b> · ${esc(s.name)} <span style="color:var(--mut);font-size:12px">(${s.event})</span></span>
+        <span class="tag ${s.priced_in<40?'t-b':s.priced_in<85?'t-a':'t-r'} mono">${s.priced_in}% in</span>
+      </button>
+    `).join("");
+  }
+  if(pHits.length){
+    html += `<div class="cmd-sec">Pages</div>` + pHits.map(p => `
+      <button class="cmd-item" onclick="closeCmd();go('${p[1]}')">
+        <span>${p[0]}</span><span class="mono" style="font-size:11px;color:var(--mut)">JUMP →</span>
+      </button>
+    `).join("");
+  }
+  $("cmdList").innerHTML = html || `<div style="padding:20px;text-align:center;color:var(--mut)">No matches for "${esc(q)}"</div>`;
+}
+
+addEventListener("keydown", e => {
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); $("cmdModal").classList.contains("on") ? closeCmd() : openCmd(); }
+  if(e.key === "Escape"){ closeCmd(); closeDrawer(); }
+});
+
+/* ==================== BEGINNER-FRIENDLY LAYER ==================== */
+const GLOSS=[
+["Priced in","How much of the usual price move for this kind of news has already happened. Low means you may be early. High means most of it is done and you may be late."],
+["Alpha","How much more (or less) a stock moved than the overall market. +2% alpha means it beat the market by two percentage points."],
+["Nifty 50","An index of 50 of India’s biggest companies. It is used as a quick measure of how the whole market is doing."],
+["NSE / BSE","India’s two main stock exchanges, where shares are bought and sold. NSE is the National Stock Exchange; BSE is the Bombay Stock Exchange."],
+["Catalyst","A piece of news that can move a share price, such as an order win, results or a regulator’s approval."],
+["Quality score","A score out of 10 for how healthy the business looks, compared with its own past years and with similar companies."],
+["Timing score","A score out of 10 for whether now looks like a good moment, based on the price trend, trading activity and how much of the news is already in the price."],
+["RSI","A number from 0 to 100 showing how stretched a price move is. Above about 70 often means it has risen very fast. Below about 30 means it has fallen very fast."],
+["Volume","How many shares were traded. A price rise on heavy volume is more convincing than one on light volume."],
+["Pre-news move","How much the price moved in the 5 trading days before the first headline. A big move suggests the market was already reacting."],
+["Leakage","Another word for a pre-news move: the price moved before the news became public."],
+["Conviction","A short label describing how trading looks, for example quiet buying or a sudden spike in small investors’ activity."],
+["Quiet accumulation","Steady buying on rising volume without a sudden spike. Can mean larger investors are building a position."],
+["Retail spike","A sudden burst of trading, often from small investors reacting to headlines. These moves can fade quickly."],
+["Sector","A group of similar companies, such as banks, pharma or defence."],
+["Heat","A measure of how much news coverage a stock or sector is getting: more mentions from more sources means more heat."],
+["Asymmetry","A score for stocks where the business looks strong but little of the price move has happened. The idea is a better balance between possible gain and loss. It is not a promise."],
+["Hit rate","The share of past examples where the stock did better than the market over the next few days."],
+["Backtest","Trying a rule on past examples to see how it would have done. Past results do not guarantee future ones."],
+["P/E ratio","The share price divided by the company’s yearly profit per share. A high P/E means investors pay a lot for each rupee of profit."],
+["ROCE","Return on capital employed: how much profit a company makes from the money invested in the business."],
+["Peers","Similar companies in the same industry, used as a yardstick."],
+["Candlestick chart","A price chart where each bar shows one day’s open, high, low and close."],
+["Watchlist","A list of stocks you want to keep an eye on."]
+];
+const PAGE_GUIDE={
+home:{ico:"🏠",title:"Home: today’s news stocks at a glance",what:"Share prices often move when news breaks. This page shows which stocks are in the news and whether the price has already reacted. Each dot on the radar is one stock.",steps:["Dots near the centre are still early: the price has barely reacted.","Dots near the edge are late: most of the move has already happened.","Click a dot, or one of the cards below, to see the details."],terms:["Priced in","Catalyst","Alpha"],stats:()=>[[STOCKS.length,"stocks in the news"],[STOCKS.filter(s=>s.priced_in<40).length,"still early"],[STOCKS.filter(s=>s.leaky).length,"moved before the news"]]},
+screener:{ico:"🔎",title:"Screener: sort and filter every stock",what:"A table of every stock in the news. The chart plots business quality (up) against how much of the move has already happened (left to right). Use the filters to build a shortlist.",steps:["Look to the top-left of the chart: a good business with little of the move done.","Use the filters (news type, trading signal, minimum quality) to narrow the list.","Click a dot or a row for a quick summary, then open the full Stock Report."],terms:["Quality score","Priced in","Conviction"],stats:()=>[[lastMatchedCount,"stocks match your filters"],[STOCKS.filter(s=>s.quality>=8&&s.priced_in<40).length,"in the sweet spot"]]},
+dossier:{ico:"📄",title:"Stock Report: one company in detail",what:"Everything about one stock in one place: its recent price chart with the news date marked, how the business compares with its rivals, and the headlines behind the move.",steps:["Pick a stock from the drop-down.","On the chart, the shaded area is the 5 days before the news. The red line marks when it broke.","Check the scores on the right, then the rival comparison below them."],terms:["Candlestick chart","Peers","Timing score"],stats:()=>{const s=getStock(curDossier);return [[s.priced_in,"% already priced in"],[s.quality,"business quality out of 10"],[s.timing,"timing score out of 10"]]}},
+sectors:{ico:"🧩",title:"Sectors: is the whole industry moving?",what:"Stocks are grouped by industry. A bigger tile means more news. Green means the group is beating the market. A whole sector moving together is a different story from one company moving alone.",steps:["Look for big green tiles: lots of news and beating the market.","Click a tile. A pop-up shows the stocks inside it.","From the pop-up, open any stock’s full Stock Report."],terms:["Sector","Heat","Alpha"],stats:()=>{const m={};STOCKS.forEach(s=>m[s.sector]=(m[s.sector]||0)+s.heat);const t=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];return [[Object.keys(m).length,"sectors in the news"],[t[0],"has the most news"]]}},
+silent:{ico:"💎",title:"Hidden Gems: quiet news that few have noticed",what:"Solid companies with real announcements that few news sites have covered yet, where less than 30% of the usual move has happened. Quiet does not mean safe, so check the details.",steps:["Cards are ranked by an opportunity score: strong business, little priced in.","Open a card to read the full Stock Report.","Check the headline on the original site before drawing any conclusion."],terms:["Asymmetry","Priced in","Quality score"],stats:()=>[[STOCKS.filter(s=>s.mode==="silent").length,"quiet stories found"]]},
+leakage:{ico:"🕵️",title:"Early Movers: did the price move before the news?",what:"Sometimes a price climbs for days before a headline appears. This page measures how much of the move happened before the news and how much after. A big early move is a warning that you may be late.",steps:["Compare the ‘before’ and ‘after’ bars for each stock.","A big ‘before’ bar with heavy trading is a caution flag.","Prefer stocks where most of the move is still ahead."],terms:["Pre-news move","Volume","Leakage"],stats:()=>{const l=STOCKS.filter(s=>s.leaky).length;return [[l,"moved before the news"],[STOCKS.length-l,"looked clean"]]}},
+events:{ico:"📈",title:"Event Guide: what usually happens after each kind of news",what:"Different news moves prices differently. An order win is not the same as a regulator’s approval. Pick a type of news to see the typical path of a stock from 5 days before to 15 days after.",steps:["Choose a type of news.","Read the curve: it shows the average extra move compared with Nifty 50.","Use it to judge whether you are early or late for that kind of news."],terms:["Alpha","Catalyst","Backtest"],stats:()=>[[[...new Set(STOCKS.map(s=>s.event))].length,"types of news"]]},
+track:{ico:"✅",title:"Track Record & Simulator: test the rules",what:"Try a rule, for example ‘only strong businesses where less than half the move has happened’, and see how it would have done on past examples. The examples are sample data, and past results never guarantee future ones.",steps:["Move the sliders to change the rule.","Watch the hit rate and the curve update instantly.","Notice how few examples are left when the rule is strict. Small samples can mislead."],terms:["Hit rate","Backtest","Alpha"],stats:()=>[[48,"sample past examples"],["Past results","never guarantee the future"]]},
+watchlist:{ico:"⭐",title:"My Watchlist: keep an eye on your own stocks",what:"Add the stocks you own or follow, and this page shows which of them are in the news. Your list is saved only in this browser. It is not uploaded anywhere.",steps:["Type symbols such as BEL, TRENT and press Add Stocks.","Or load the sample list to see how it looks.","Stocks in the news show a coloured status."],terms:["Watchlist","Catalyst","Priced in"],stats:()=>[[watchlist.length,"stocks you follow"],[watchlist.filter(x=>STOCKS.some(s=>s.symbol===x)).length,"in the news now"]]},
+methodology:{ico:"🧪",title:"Formula Sandbox: see how a score is made",what:"Move the sliders to imagine a stock’s price move, the market’s move and its trading activity. The right side shows how the tool turns those numbers into scores, so nothing is hidden.",steps:["Move ‘Stock Move Since News’ up and down.","Watch ‘Priced in’ and the scores change.","Add a big move before the news to see the early-mover warning appear."],terms:["RSI","Volume","Alpha"],stats:()=>[[6,"inputs you can change"],[5,"scores they create"]]},
+about:{ico:"ℹ️",title:"About this tool and how it updates",what:"How the data would be gathered and refreshed in a live version, and the important notes you should read before using anything here.",steps:["See the planned data sources on the left.","Read the disclaimer at the bottom of the page.","Remember: this is for learning, not advice."],terms:["NSE / BSE","Nifty 50","Backtest"],stats:()=>[["Demo","sample data, nothing refreshes"]]}
+};
+const MORE_PAGES=["events","track","watchlist","methodology","about"];
+let lastFocus=null;
+function showModal(h){const m=$("modal");if(!m.classList.contains("on"))lastFocus=document.activeElement;$("modBody").innerHTML=h;m.classList.add("on");document.body.style.overflow="hidden";const b=$("modBox");b.scrollTop=0;b.focus()}
+function closeModal(){$("modal").classList.remove("on");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function countUp(el){const t=+el.dataset.count,dec=String(el.dataset.count).includes(".")?1:0,s=performance.now();const f=n=>{const k=Math.min(1,(n-s)/900);el.textContent=(t*(1-Math.pow(1-k,3))).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+/* Clock, market status and refresh countdown */
+function istNow(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return{wd:g("weekday"),h:+g("hour")%24,m:+g("minute")}}
+function nextRefresh(){const b=new Date();b.setSeconds(0,0);for(let i=1;i<1500;i++){const d=new Date(b.getTime()+i*60000),w=d.getUTCDay(),h=d.getUTCHours(),m=d.getUTCMinutes();if((w>=1&&w<=5&&h>=3&&h<=10&&(m===7||m===37))||(h%3===0&&m===23))return d}return b}
+let nextAt=null;
+function tickClock(){const t=istNow(),mins=t.h*60+t.m,open=!["Sat","Sun"].includes(t.wd)&&mins>=555&&mins<930,hh=String(t.h).padStart(2,"0")+":"+String(t.m).padStart(2,"0");
+if($("pillTxt"))$("pillTxt").textContent="NSE "+(open?"open":"closed")+" · "+hh+" IST";
+document.querySelectorAll("[data-mk]").forEach(e=>e.textContent="Market "+(open?"open":"closed"));
+document.querySelectorAll("[data-clock]").forEach(e=>e.textContent=" · "+hh+" IST");
+if(!nextAt||nextAt<new Date())nextAt=nextRefresh();const s=Math.max(0,Math.round((nextAt-new Date())/1000));
+document.querySelectorAll("[data-next]").forEach(e=>e.textContent=String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"))}
+
+/* Per-page guide card + live strip */
+function buildGuides(){const off=lsJSON("imr_guides_off","{}");
+Object.entries(PAGE_GUIDE).forEach(([id,g])=>{const pg=$("page-"+id);if(!pg)return;const ws=pg.querySelectorAll(":scope > .wrap"),w=id==="home"?ws[ws.length-1]:ws[0],el=document.createElement("section");
+el.className="guide"+(off[id]?" collapsed":"");el.id="guide-"+id;el.setAttribute("aria-label","About this page");
+el.innerHTML=`<div class="g-head"><span class="g-ico" aria-hidden="true">${g.ico}</span><div><div class="g-kick">What is this page?</div><${id==="home"?"h2":"h1"} class="g-title">${g.title}</${id==="home"?"h2":"h1"}></div><button class="g-tog" aria-expanded="${!off[id]}" onclick="toggleGuide('${id}')">${off[id]?"Show tips":"Hide tips"}</button></div>
+<div class="g-body"><p class="g-what">${g.what}</p><ol class="g-steps">${g.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div class="g-terms"><span>Words you may see:</span>${g.terms.map(t=>`<button class="term" onclick="openHelp('${t}')">${t}</button>`).join("")}</div></div><div class="g-strip" id="strip-${id}"></div>`;
+w.insertBefore(el,w.firstChild)})}
+function toggleGuide(id){const el=$("guide-"+id),c=el.classList.toggle("collapsed"),off=lsJSON("imr_guides_off","{}");off[id]=c;LS.set("imr_guides_off",JSON.stringify(off));const b=el.querySelector(".g-tog");b.textContent=c?"Show tips":"Hide tips";b.setAttribute("aria-expanded",!c)}
+function updateStrip(id){const g=PAGE_GUIDE[id],el=$("strip-"+id);if(!g||!el)return;
+const badge = LIVE_MODE
+  ? `<span class="gs live" style="margin-left:auto" data-tip="Live data fetched automatically from public RSS feeds, NSE lists and Yahoo Finance."><b>Live · ${esc(LIVE_META.scan_ist || "IST")}</b></span>`
+  : `<span class="gs demo" data-tip="The stocks, prices and headlines on these pages are sample examples showing how the tool works.">Demo data</span>`;
+el.innerHTML=`<span class="gs live"><i class="pulse"></i><b data-mk></b><span data-clock></span></span>`+g.stats().map(x=>x[0]==="@next"?`<span class="gs"><b data-next>--:--:--</b> ${x[1]}</span>`:`<span class="gs"><b ${typeof x[0]==="number"?`data-count="${x[0]}"`:""}>${typeof x[0]==="number"?0:esc(x[0])}</b> ${x[1]}</span>`).join("")+badge;
+tickClock();el.querySelectorAll("[data-count]").forEach(countUp)}
+function reveal(page){const pg=$("page-"+page);if(!pg)return;const io=window._rv||(window._rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const t=e.target;setTimeout(()=>t.style.transitionDelay="",800);window._rv.unobserve(t)}}),{threshold:.06}));
+pg.querySelectorAll(".guide,.spot-card,.sec-tile,.kpi-row > *,.setup-card,.leak-row,.controls-bar,.table-wrap,.chap,.ev-pills").forEach((el,i)=>{if(el.classList.contains("rv"))return;el.classList.add("rv");el.style.transitionDelay=(i%6)*70+"ms";io.observe(el)})}
+
+const _go=go;go=function(page,param){_go(page,param);$("moreBtn").classList.toggle("active",MORE_PAGES.includes(page));closeMore();setTimeout(()=>{updateStrip(page);reveal(page)},60)};
+if(typeof renderTerminal==="function"){const _rt=renderTerminal;renderTerminal=function(){_rt();if(curPage==="screener")updateStrip("screener")}}
+if(typeof renderWatchlist==="function"){const _rw=renderWatchlist;renderWatchlist=function(){_rw();if(curPage==="watchlist")updateStrip("watchlist")}}
+const _od=openDossier;openDossier=function(sym){_od(sym);plainDossier();if(curPage==="dossier")updateStrip("dossier")};
+function plainDossier(){const s=getStock(curDossier),pg=document.querySelector("#page-dossier .dossier-grid");let el=$("dosPlain");if(!el){el=document.createElement("section");el.id="dosPlain";el.className="plain";pg.parentNode.insertBefore(el,pg)}
+const lag=s.alpha>=0?"beat":"lagged",st=s.priced_in<40?"still early":s.priced_in<85?"partly priced in":"mostly priced in, so you may be late";
+el.innerHTML=`<b>In plain English</b><p>${esc(s.name)} is in the news for: <b>${esc(s.event.toLowerCase())}</b>. Since the news broke, its price is ${Math.abs(s.mv).toFixed(1)}% ${s.mv>=0?"higher":"lower"}. Nifty 50 moved ${sg(s.nifty)}%, so the stock ${lag} the market by ${Math.abs(s.alpha).toFixed(1)} points. About ${s.priced_in}% of the usual reaction to this kind of news has happened: <b>${st}</b>.${s.leaky?` <span class="warnTxt">Caution: the price had already moved ${sg(s.pre_mv)}% in the 5 days before the first headline.</span>`:""} The business scores ${s.quality}/10 and the timing scores ${s.timing}/10.</p>`}
+
+function openSector(name){selectedSector=name;if(curPage==="sectors")renderSectors();
+const it=STOCKS.filter(s=>s.sector===name),heat=it.reduce((a,s)=>a+s.heat,0),avg=it.reduce((a,s)=>a+s.alpha,0)/it.length,strong=it.filter(s=>s.alpha>=1).length;
+const v=it.length<3?["Too few stocks to tell","Only "+it.length+" stock"+(it.length>1?"s":"")+" from this sector "+(it.length>1?"are":"is")+" in the news, so we cannot say whether the whole industry is moving."]:strong/it.length>=.6?["A sector-wide move","Most stocks here are beating the market, so the whole industry looks to be in favour."]:["Individual stories","Only some stocks are moving. The news is about specific companies, not the whole industry."];
+showModal(`<div class="g-kick">Sector</div><h2 id="modT">${esc(name)}</h2><p class="mut">${it.length} stock${it.length>1?"s":""} in the news. Click a stock to open its full Stock Report.</p>
+<div class="m-stats"><div><b data-count="${it.length}">0</b><span>stocks</span></div><div><b data-count="${heat}">0</b><span data-tip="How much news coverage this sector is getting.">news heat</span></div><div><b class="${avg>=0?"up":"dn"}">${sg(avg)}%</b><span data-tip="Average extra move versus Nifty 50 since the news.">vs Nifty 50</span></div></div>
+<div class="m-verdict"><b>${v[0]}</b><p>${v[1]}</p></div><h3>Stocks in this sector</h3>
+${it.map(s=>`<button class="srow" onclick="closeModal();go('dossier','${s.symbol}')"><div class="sr-top"><b>${esc(s.name)} <span class="mono mut">${s.symbol}</span></b><span class="tag ${s.priced_in<40?"t-b":s.priced_in<85?"t-a":"t-r"}">${s.priced_in<40?"Early":s.priced_in<85?"Partly in":"Late"}</span></div><div class="mut sr-ev">${esc(s.event)} · ${sg(s.alpha)}% vs Nifty 50</div><div class="sr-hd">${esc(s.headlines[0].t)}</div><div class="pbar" aria-label="${s.priced_in}% priced in"><i style="width:0" data-w="${Math.min(100,s.priced_in)}"></i></div><div class="mut sr-pi">${s.priced_in}% of the usual move has already happened</div></button>`).join("")}`);
+$("modBody").querySelectorAll("[data-count]").forEach(countUp);requestAnimationFrame(()=>setTimeout(()=>$("modBody").querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%"),60))}
+
+function openHelp(term){const g=PAGE_GUIDE[curPage]||PAGE_GUIDE.home;
+showModal(`<div class="g-kick">Help</div><h2 id="modT">${g.title}</h2><p>${g.what}</p><ol class="g-steps">${g.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p><button class="btn sm" onclick="openTour(0)">Take the 60-second tour</button></p><h3>Glossary: plain-English meanings</h3><input type="search" id="glQ" placeholder="Search a word, for example alpha" oninput="renderGloss()" aria-label="Search the glossary"><div id="glList"></div>`);
+if(term)$("glQ").value=term;renderGloss()}
+function renderGloss(){const q=($("glQ").value||"").toLowerCase();$("glList").innerHTML=GLOSS.filter(g=>!q||g[0].toLowerCase().includes(q)||g[1].toLowerCase().includes(q)).map(g=>`<div class="gl-item"><b>${g[0]}</b><p>${g[1]}</p></div>`).join("")||"<p class='mut'>No match. Try another word.</p>"}
+const TOUR=[{v:"📰",t:"Welcome",b:"Share prices often move when news breaks. This tool shows which Indian stocks are in the news and answers one question: has the price already reacted?"},{v:"🎯",t:"Read the radar",b:"Each dot is a stock. Near the centre means the price has barely moved, so you may be early. Near the edge means most of the move is done, so you may be late."},{v:"📊",t:"Two scores",b:"Quality (out of 10) says how healthy the business looks compared with its own past and its rivals. Timing (out of 10) says whether now looks like a good moment. High on both is the best case."},{v:"⚠️",t:"Be careful",b:"This is for learning. The numbers here are examples, real data can be wrong or delayed, and nothing is advice to buy or sell. Always read the original news and do your own research."}];
+function openTour(i){i=Math.max(0,Math.min(TOUR.length-1,i));const s=TOUR[i];LS.set("imr_toured","1");$("tourChip").classList.remove("on");
+showModal(`<div class="tour"><div class="t-vis" aria-hidden="true">${s.v}</div><div class="t-dots">${TOUR.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><h2 id="modT">${s.t}</h2><p>${s.b}</p><div class="t-nav"><button class="btn ghost sm" ${i?"":"disabled"} onclick="openTour(${i-1})">Back</button>${i<TOUR.length-1?`<button class="btn sm" onclick="openTour(${i+1})">Next</button>`:`<button class="btn sm" onclick="closeModal();go('screener')">Explore the stocks</button>`}</div></div>`)}
+
+function toggleMore(e){e.stopPropagation();const w=$("moreWrap"),o=w.classList.toggle("open");$("moreBtn").setAttribute("aria-expanded",o)}
+function closeMore(){const w=$("moreWrap");if(w){w.classList.remove("open");$("moreBtn").setAttribute("aria-expanded","false")}}
+document.addEventListener("click",e=>{if(!e.target.closest("#moreWrap"))closeMore()});
+
+/* Viewport-Aware Tooltip (flips above elements near bottom edge like ?) */
+const tipEl=document.createElement("div");tipEl.id="tip";document.body.appendChild(tipEl);
+document.addEventListener("pointerover",e=>{
+  const t=e.target.closest&&e.target.closest("[data-tip]");
+  if(!t){tipEl.classList.remove("on");return;}
+  tipEl.textContent=t.dataset.tip;
+  tipEl.classList.add("on");
+  const r=t.getBoundingClientRect();
+  const th=tipEl.offsetHeight||52, tw=tipEl.offsetWidth||240;
+  const left=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2));
+  const top=(r.bottom+th+14>innerHeight)?Math.max(8,r.top-th-8):(r.bottom+8);
+  tipEl.style.left=left+"px";
+  tipEl.style.top=top+"px";
+});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+addEventListener("scroll",()=>tipEl.classList.remove("on"),{passive:true});
+
+
+/* ==================== LIVE data.json HYDRATION ==================== */
+function relAge(iso){
+  if(!iso) return "recent";
+  const mins = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if(mins < 60) return mins + "m ago";
+  if(mins < 1440) return Math.floor(mins / 60) + "h ago";
+  return Math.floor(mins / 1440) + "d ago";
+}
+
+function mapLiveStock(s, defaultMode){
+  const qRows = s.quality || [];
+  const defaultMetrics = { roce:[15,15], margin:[14,14], debt:[75,75], cf:[75,75], val:[65,65] };
+  return {
+    symbol: s.symbol,
+    name: s.name || s.symbol,
+    sector: s.sector || "Other",
+    event: s.event || "Other",
+    mode: s.mode || defaultMode,
+    price: s.price || 0,
+    mv: s.move_since_news != null ? s.move_since_news : 0,
+    nifty: s.nifty_move != null ? s.nifty_move : 0,
+    alpha: s.alpha_since_news != null ? s.alpha_since_news : (s.move_since_news || 0),
+    usual: s.usual_move,
+    priced_in: s.priced_in != null ? s.priced_in : 50,
+    priced_in_raw: s.priced_in,
+    heat: s.heat || 5,
+    mentions: s.mentions || 1,
+    sources: s.sources || 1,
+    quality: s.quality_score != null ? s.quality_score : 6.0,
+    quality_raw: s.quality_score,
+    timing: s.timing_score != null ? s.timing_score : 5.0,
+    rsi: s.rsi != null ? s.rsi : 50,
+    d50: s.d50 != null ? s.d50 : 0,
+    d200: s.d200 != null ? s.d200 : 0,
+    hg: s.high_gap != null ? s.high_gap : 0,
+    vol_x: s.volume_x != null ? s.volume_x : 1.0,
+    vol_persist: !!s.vol_persist,
+    close_str: s.close_str != null ? s.close_str : 0.5,
+    leaky: !!s.leaky,
+    pre_mv: s.pre_news_move != null ? s.pre_news_move : 0,
+    pre_vol: s.pre_news_vol_x != null ? s.pre_news_vol_x : 1.0,
+    conv: s.conviction_tag || "Neutral",
+    filing_only: (s.sources === 1 && (s.headlines || []).some(h => /nse|bse/i.test(h.source || ""))),
+    pe: s.pe || "n/a",
+    pe_peer: s.pe_peer || "n/a",
+    peers: s.peers || [],
+    metrics: s.metrics || defaultMetrics,
+    ser: (s.series && s.series.length >= 2) ? s.series : [100, 100.5],
+    news_ix: s.news_index != null ? s.news_index : 13,
+    candles: s.candles || null,
+    candle_news_ix: s.candle_news_index,
+    headlines: (s.headlines || []).map(h => ({
+      t: h.title,
+      src: h.source,
+      age: relAge(h.published),
+      url: h.link || ""
+    }))
+  };
+}
+
+function applyLiveData(j){
+  if(!j || !Array.isArray(j.stocks) || !j.stocks.length) return;
+  LIVE_MODE = true;
+  const heatMapped = j.stocks.map(s => mapLiveStock(s, "heat"));
+  const silentMapped = (j.silent_stocks || []).map(s => mapLiveStock(s, "silent"));
+  STOCKS = [...heatMapped, ...silentMapped];
+
+  const ist = new Date(j.generated_at).toLocaleString("en-IN", {
+    timeZone:"Asia/Kolkata", day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"
+  });
+  LIVE_META = {
+    generated_at: j.generated_at,
+    scan_ist: ist,
+    universe_count: j.universe_count || 2420,
+    telemetry: j.telemetry || null,
+    scorecard: j.scorecard || null,
+    usual_moves: j.usual_moves || null
+  };
+
+  // Hide Demo badges & update live indicators
+  document.querySelectorAll(".demo-pill").forEach(el => el.style.display = "none");
+  if($("pillTxt")) $("pillTxt").textContent = "LIVE · " + ist + " IST";
+  if($("evNote")) $("evNote").style.display = "none";
+
+  // Sync market regime from live Nifty/VIX if present
+  if(j.market && j.market.regime){
+    document.body.setAttribute("data-regime", j.market.regime);
+  }
+
+  // Update About page copy for live mode
+  PAGE_GUIDE.about.what = "How live data is gathered and refreshed every 3 hours via GitHub Actions, and the important notes you should read before using anything here.";
+  PAGE_GUIDE.about.stats = () => [["@next", "until the next scheduled refresh"], [LIVE_META.universe_count.toLocaleString("en-IN"), "NSE companies scanned"]];
+  const abBody = document.querySelector("#guide-about .g-what");
+  if(abBody) abBody.textContent = PAGE_GUIDE.about.what;
+
+  // Use live matured history in Track Record if >= 5 resolved picks exist
+  if(j.scorecard && j.scorecard.status === "ready" && Array.isArray(j.scorecard.history_log) && j.scorecard.history_log.length >= 5){
+    HISTORY_LOG = j.scorecard.history_log;
+    if($("trNote")){
+      $("trNote").innerHTML = `<b>Live Track Record (${j.scorecard.matured_count} matured picks from history.csv):</b> Real 5-day and 15-day excess returns vs. Nifty 50. Past performance does not guarantee future results.`;
+    }
+  }
+
+  // Re-anchor selections and re-render active views
+  scatterSelected = STOCKS[0];
+  curDossier = STOCKS[0].symbol;
+  selectedSector = STOCKS[0].sector;
+  renderHome();
+  updateStrip(curPage);
+  reveal(curPage);
+  if(curPage === "screener") renderTerminal();
+  if(curPage === "dossier") openDossier(curDossier);
+  if(curPage === "sectors") renderSectors();
+  if(curPage === "silent") renderSilent();
+  if(curPage === "leakage") renderLeakage();
+  if(curPage === "watchlist") renderWatchlist();
+  if(curPage === "about") renderTelemetry();
+}
+
+fetch("data.json", {cache:"no-store"})
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { if(j) applyLiveData(j); })
+  .catch(() => {});
+
+/* ==================== BOOT IN PROPER ORDER ==================== */
+renderHome();
+buildGuides();
+updateStrip("home");
+reveal("home");
+tickClock();
+setInterval(tickClock,1000);
+if(!LS.get("imr_toured"))setTimeout(()=>$("tourChip").classList.add("on"),2200);
+resizeRadar();
+requestAnimationFrame(animateRadar);
 </script>
 </body>
 </html>
