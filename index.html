@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>India Market Radar</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--surf:#0c0c12;--line:#1d1d29;--ink:#f5f5f7;--mut:#9494a6;--red:#ff2b3a;--blue:#3b82ff;--amb:#ffb020;--h:"Unbounded","Trebuchet MS",sans-serif;--b:"Manrope",system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--b);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+#ld{position:fixed;inset:0;background:#000;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#ld.off{transform:translateY(-100%)}#ld b{font:800 clamp(60px,14vw,150px) var(--h);background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}#ld span{color:var(--mut)}
+#pg{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--blue));z-index:60}
+#gl{position:fixed;width:520px;height:520px;left:-260px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,255,.16),rgba(255,43,58,.07) 45%,transparent 70%);pointer-events:none;z-index:1;will-change:transform}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;backdrop-filter:blur(14px);background:rgba(0,0,0,.55);border-bottom:1px solid var(--line)}
+.logo{font:800 15px var(--h);letter-spacing:-.02em}.logo i{font-style:normal;color:var(--red)}
+nav div a{margin-left:20px;text-decoration:none;color:var(--mut);font-weight:500;font-size:14px}nav div a:hover{color:var(--ink)}
+@media(max-width:640px){nav div a:not(.cta){display:none}}
+.cta{background:var(--ink);color:#000!important;border-radius:99px;padding:8px 16px;font-weight:700}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.b1{width:420px;height:420px;background:var(--red);left:-120px;top:10%;opacity:.38}.b2{width:480px;height:480px;background:var(--blue);right:-140px;bottom:-10%;opacity:.4}
+.hg{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}@media(max-width:900px){.hg{grid-template-columns:1fr}}
+h1{font:800 clamp(34px,6.2vw,84px)/1.02 var(--h);letter-spacing:-.04em;margin:0 0 22px}
+.wl{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d)}.ready .w{transform:none}
+.g{background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:19px;max-width:48ch;margin:0 0 26px}
+.btn{display:inline-block;border-radius:99px;padding:14px 26px;font-weight:700;text-decoration:none;margin:0 10px 10px 0;transition:transform .25s,box-shadow .25s;background:var(--red);color:#fff}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(255,43,58,.45)}
+.btn.o{background:transparent;border:1px solid #3a3a4a}.btn.o:hover{box-shadow:0 10px 40px rgba(59,130,255,.4)}
+.radar{position:relative;aspect-ratio:1;width:100%;max-width:460px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#0f1220,#000 70%);box-shadow:0 0 0 1px #2a2a3a,0 0 90px rgba(59,130,255,.25);will-change:transform}
+.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 22%,rgba(255,255,255,.1) 22.4% 22.9%)}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,rgba(255,43,58,.55) 100%);animation:sw 5s linear infinite}@keyframes sw{to{transform:rotate(360deg)}}
+.blip{position:absolute;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);padding:0;transition:transform .2s;animation:pl 2.4s ease-in-out infinite}.blip:hover,.blip[aria-pressed="true"]{transform:translate(-50%,-50%) scale(1.5);z-index:3}
+@keyframes pl{50%{box-shadow:0 0 0 12px rgba(255,255,255,.1)}}
+.rt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#000;font-weight:700;font-size:13px;padding:5px 10px;border-radius:8px;z-index:4;pointer-events:none;white-space:nowrap}
+.rl{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:12.5px;color:var(--mut)}
+.rl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 10px}
+.tape{position:relative;z-index:2;background:#07070b;border-block:1px solid var(--line);overflow:hidden;font-weight:500;font-size:14px}.tape div{display:flex;gap:36px;width:max-content;padding:11px 0;animation:mq 50s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.tk b{margin-right:7px}.up{color:#5fd68a}.dn{color:var(--red)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+h2{font:800 clamp(28px,4.6vw,58px)/1.05 var(--h);letter-spacing:-.04em;margin:0 0 14px}.sub{color:var(--mut);max-width:60ch;margin:0 0 22px;font-size:17px}
+.how{padding:110px 0 40px}.stack{margin-top:30px}
+.card{position:sticky;height:62vh;min-height:360px;border-radius:28px;padding:clamp(24px,4vw,52px);margin-bottom:34px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid #262636;transform-origin:50% 0;will-change:transform}
+.card:nth-child(1){top:90px;background:radial-gradient(circle at 90% 0,rgba(255,43,58,.4),transparent 55%),#0b0b10}
+.card:nth-child(2){top:114px;background:radial-gradient(circle at 90% 0,rgba(59,130,255,.42),transparent 55%),#0a0b12}
+.card:nth-child(3){top:138px;background:radial-gradient(circle at 90% 0,rgba(255,43,58,.35),transparent 45%),radial-gradient(circle at 10% 100%,rgba(59,130,255,.35),transparent 50%),#0a0a10}
+.card .n{font:800 clamp(70px,13vw,170px)/.9 var(--h);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.35)}
+.card h3{font:800 clamp(24px,3.4vw,42px)/1.1 var(--h);letter-spacing:-.03em;margin:0 0 10px;max-width:20ch}.card p{color:#b9b9c8;max-width:52ch;margin:0;font-size:18px}
+.nums{padding:90px 0}.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.nm{border-top:1px solid #2a2a3a;padding-top:16px}.nm b{display:block;font:800 clamp(54px,8vw,100px)/1 var(--h);letter-spacing:-.05em}.nm:nth-child(odd) b{color:var(--blue)}.nm:nth-child(even) b{color:var(--red)}.nm span{color:var(--mut)}
+.hs{position:relative}.hin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.hh{padding:0 max(20px,calc((100vw - 1200px)/2 + 20px))}
+.chip{border:1px solid #2f2f40;background:transparent;border-radius:99px;padding:6px 16px;font-size:14px;margin:0 6px 8px 0}.chip[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
+.track{display:flex;gap:18px;padding:6px max(20px,calc((100vw - 1200px)/2 + 20px)) 20px;width:max-content;will-change:transform}
+.nc{flex:0 0 min(84vw,410px);background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:left;transition:border-color .25s,transform .25s;display:block}.nc:hover{border-color:var(--blue);transform:translateY(-6px)}.nc.sel{border-color:var(--red)}
+.nc.new{animation:fl 2.4s}@keyframes fl{0%{background:rgba(255,43,58,.35)}100%{background:var(--surf)}}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.nc h4{font:700 21px/1.25 var(--b);margin:0 0 10px;letter-spacing:-.01em}.nc p{margin:0 0 16px;color:#b4b4c4;font-size:16px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 11px;margin:0 6px 4px 0;background:#1b1b27;color:#c8c8d6}.t-p{background:rgba(59,130,255,.2);color:#7fa8ff}
+.st{padding:90px 0 20px}.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:18px}
+select{background:var(--surf);color:var(--ink);border:1px solid #2f2f40;border-radius:10px;padding:8px 10px;font:inherit}
+.thr{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}.thr b{color:var(--ink)}input[type=range]{accent-color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.list{display:grid;gap:10px}.row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;text-align:left;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:15px 18px;width:100%;transition:transform .25s,border-color .25s}.row:hover{transform:translateX(6px)}.row[aria-current="true"]{border-color:var(--red)}
+.row .nme{font:700 17px var(--h)}.mt{font-size:13px;color:var(--mut)}.mini{grid-column:1/-1;font-size:13px;color:var(--mut)}.mini i{font-style:normal;font-weight:700;color:var(--ink);margin-right:12px}
+.panel{background:linear-gradient(180deg,#10101a,#0a0a10);border:1px solid #262636;border-radius:24px;padding:26px;position:sticky;top:84px}@media(max-width:900px){.panel{position:static}}
+.panel h3{font:800 28px var(--h);letter-spacing:-.03em;margin:0}.panel h4{font:700 15px var(--h);margin:22px 0 8px}
+.verdict{border-radius:14px;padding:12px 16px;margin:14px 0 16px;font-weight:700;background:#1b1b27}.verdict.ok{background:rgba(59,130,255,.18)}.verdict.wait{background:rgba(255,176,32,.16)}.verdict small{display:block;font-weight:400;color:var(--mut)}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc div{border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--mut)}.sc b{display:block;font:800 44px/1.1 var(--h);color:var(--ink)}
+.meter{height:6px;border-radius:9px;background:#1d1d29;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .9s}
+svg.ch{width:100%;height:auto;display:block}.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.gauge{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--amb) 60%,var(--red));margin:28px 0 8px}.gauge u{position:absolute;top:-9px;width:5px;height:30px;background:#fff;border-radius:3px;transform:translateX(-2px);transition:left .9s}
+.gl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;font-size:13px;color:var(--mut)}.facts b{display:block;font:800 19px var(--h);color:var(--ink)}
+ul{margin:4px 0 0;padding-left:20px}li{margin:5px 0;color:#c4c4d2}
+.pn{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:12px 0}.pn b{display:block;font-size:16px;line-height:1.35}.pn span{font-size:14px;color:var(--mut)}
+.end{padding:120px 0 40px;text-align:center}.end h2{font-size:clamp(34px,8vw,110px);line-height:1}
+details{max-width:820px;margin:50px auto 0;text-align:left;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 20px}summary{font:700 17px var(--h);cursor:pointer}
+.foot{margin:40px auto 40px;font-size:13px;color:var(--mut);max-width:80ch;text-align:center}
+.mr{border-top:1px solid var(--line);padding:12px 0}.mr div{display:flex;justify-content:space-between;gap:10px;align-items:center}.mr p{margin:6px 0 0;color:#b4b4c4;font-size:15px}.t-r{background:rgba(255,43,58,.2);color:#ff7a85}.t-a{background:rgba(255,176,32,.18);color:#ffc65c}.nar{color:#d4d4e0;font-size:16px;margin:0 0 8px}
+button.pn{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--red);color:inherit;padding:2px 0 2px 14px;margin:12px 0}button.pn:hover b{color:var(--blue)}.pn u{color:var(--blue);margin-left:4px}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}#md.on{display:flex}
+.mb{position:relative;background:#0c0c12;border:1px solid #2a2a3a;border-radius:26px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:32px;animation:up .45s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}
+#mx{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid #333;background:#15151f;font-size:22px}
+.mb h3{font:800 clamp(24px,4vw,34px)/1.15 var(--h);letter-spacing:-.03em;margin:4px 40px 14px 0}.lede{font-size:19px!important;color:#fff!important;font-weight:500}.mb p{color:#c4c4d2;font-size:17px;line-height:1.7}
+.why{border-left:3px solid var(--blue);background:#10131f;border-radius:0 14px 14px 0;padding:12px 18px;margin:20px 0}.why b{font-family:var(--h);font-size:14px}.why p{margin:6px 0 0}.mb .smp{font-size:13px;color:var(--mut)}
+.hin{position:relative;top:auto;height:auto;overflow:visible;display:block;padding:100px 0 30px}
+.tw{position:relative}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important;will-change:auto;scroll-padding-inline:max(20px,calc((100vw - 1200px)/2 + 20px))}.track::-webkit-scrollbar{display:none}.nc{scroll-snap-align:start}
+.tb{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:var(--ink);color:#000;border:0;font-size:26px;line-height:1;z-index:5;box-shadow:0 8px 30px rgba(0,0,0,.7);transition:opacity .25s,transform .25s}.tb:hover{transform:translateY(-50%) scale(1.1)}.tb.l{left:14px}.tb.r{right:14px}.tb[disabled]{opacity:0;pointer-events:none}
+.panel{position:static}
+.list{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 104px);overflow-y:auto;padding-right:6px;scrollbar-width:thin}
+.cnt{margin:0 0 4px}
+@media(max-width:900px){.list{position:static;max-height:none;overflow:visible;padding-right:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w{transform:none}.rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}#ld{display:none}}
+</style>
+</head>
+<body>
+<div id="ld"><b id="lp">0%</b><span>Scanning Indian markets</span></div>
+<div id="pg"></div><div id="gl"></div>
+<nav><span><span class="logo">India Market Radar<i>.</i></span><span id="upd" style="color:var(--mut);font-size:12px;margin-left:12px"></span></span><div><a href="#how">How it works</a><a href="#news">Headlines</a><a class="cta" href="#stocks">Stock scores</a></div></nav>
+
+<header class="hero" id="top"><div class="blob b1" data-s="-.15"></div><div class="blob b2" data-s=".2"></div>
+<div class="wrap hg"><div>
+<h1 aria-label="Catch the news before the price does."><span class="wl"><span class="w" style="--d:.1s">Catch</span></span> <span class="wl"><span class="w" style="--d:.18s">the</span></span> <span class="wl"><span class="w" style="--d:.26s">news</span></span> <span class="wl"><span class="w g" style="--d:.34s">before</span></span> <span class="wl"><span class="w g" style="--d:.42s">the</span></span> <span class="wl"><span class="w g" style="--d:.5s">price</span></span> <span class="wl"><span class="w" style="--d:.58s">does.</span></span></h1>
+<p class="lead">Every NSE and BSE stock in the headlines this week, scored on business quality and timing, plus the check other apps skip: how much of the move has already happened.</p>
+<a class="btn" href="#news">Read today’s headlines</a><a class="btn o" href="#stocks">Open the stock scores</a></div>
+<div class="radar" id="radar" data-s=".08" aria-label="Radar of stocks in the news. Closer to the centre means earlier."><div class="sweep"></div><div class="rt" id="rt">Hover a dot</div><div class="rl"><i style="background:var(--blue)"></i>Early<i style="background:var(--amb)"></i>Partly in<i style="background:var(--red)"></i>Late</div></div>
+</div></header>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="how" id="how"><div class="wrap"><h2 class="rv">Three steps from headline to decision.</h2><p class="sub rv">Most apps show you news and charts separately. We connect them.</p>
+<div class="stack" id="stack">
+<div class="card"><div class="n">01</div><div><h3>Spot what’s hot</h3><p>We read headlines and exchange filings from the last three days and rank NSE and BSE companies by how many different sources are talking.</p></div></div>
+<div class="card"><div class="n">02</div><div><h3>Score the business and the timing</h3><p>Quality is measured against the company’s own history and its peers. Timing comes from trend, RSI, volume and valuation.</p></div></div>
+<div class="card"><div class="n">03</div><div><h3>Check if you’re late</h3><p>We compare the move since the news with the usual reaction to that kind of news. Early stocks sit near the centre of the radar.</p></div></div>
+</div></div></section>
+
+<section class="nums"><div class="wrap"><h2 class="rv">Today on the radar.</h2><div class="ng" id="ng"></div></div></section>
+
+<section class="hs" id="news"><div class="hin"><div class="hh"><h2>Today’s headlines</h2><p class="sub">Use the arrows or swipe to browse what is moving Indian stocks. Tap a card for details and a link to the original article, or just keep scrolling down.</p>
+<button class="chip" id="f-all" aria-pressed="true">All stocks</button><button class="chip" id="f-sel" aria-pressed="false">Selected stock only</button></div>
+<div class="tw"><button class="tb l" id="al" aria-label="Previous headlines">←</button><div class="track" id="feed" aria-live="polite"></div><button class="tb r" id="ar2" aria-label="Next headlines">→</button></div></div></section>
+
+<section class="st" id="stocks"><div class="wrap"><h2 class="rv">Is now a good time?</h2><p class="sub rv">Two scores out of 10. Quality compares each company with its own past and its peers using Yahoo Finance statements. Timing uses live prices and the news.</p>
+<div class="bar"><div id="chips"></div><label>Sort <select id="sort"><option value="heat">Most talked about</option><option value="early">Least priced in</option><option value="q">Quality</option><option value="tm">Timing</option></select></label><label class="thr">Minimum score <input type="range" id="thr" min="0" max="10" step=".5" value="5"><b id="thv">5</b></label></div>
+<div class="grid"><div class="list" id="list"></div><div class="panel" id="panel" aria-live="polite"></div></div></div></section>
+
+<section class="end"><div class="wrap"><h2 class="rv">Don’t be the last <span class="g">to know.</span></h2><a class="btn" href="#top">Back to the radar</a>
+<details><summary>How the scores are built</summary><ul><li><b>Heat</b> counts mentions and how many different sources carried the story.</li><li><b>Quality</b> compares ROCE, debt, cash flow versus profit and margins with the company’s own five-year history and with its peers.</li><li><b>Timing</b> combines trend against the 50 and 200 day averages, RSI, volume, valuation versus history, and how much of the news is still unpriced.</li><li><b>Priced in</b> is the move since the news broke divided by the move this kind of event usually causes.</li></ul></details>
+<p class="foot">Live data: headlines from public RSS feeds and prices from Yahoo Finance, so both can be delayed or wrong. The timing rules and the “usual reaction” sizes are early estimates that still need testing. This is a research tool for information only, not advice to buy or sell.</p></div></section>
+
+<div id="md" role="dialog" aria-modal="true" aria-label="Full story"><div class="mb"><button id="mx" aria-label="Close story">×</button><div id="ma"></div></div></div>
+<script>
+if("scrollRestoration"in history)history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);document.body.style.overflow="hidden";
+const $=id=>document.getElementById(id),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D=[],ni=0;const st={ev:"All",sort:"heat",thr:5,sel:1,only:false};
+const ago=m=>m<2?"Just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" h ago":Math.floor(m/1440)+" d ago";
+const late=p=>p==null?"No clear event":p<40?"Early":p<85?"Partly priced in":"Late";
+const lc=p=>p==null?"#8d99b3":p<40?"var(--blue)":p<85?"var(--amb)":"var(--red)";
+const sg=v=>(v>=0?"+":"")+v;
+function verdict(d){if(d.q==null)return d.tm>=st.thr?"ok":"skip";return d.q>=st.thr&&d.tm>=st.thr?"ok":d.q>=st.thr?"wait":"skip"}
+function vT(d){const v=verdict(d);if(v==="ok")return d.q==null?["Timing meets your level","Quality data was not available for this stock, so this looks at timing only."]:["Qualifies","Both scores meet your level."];if(v==="wait")return["Good business, wait","Quality is there, but timing is below your level."];return["Below your level","The score is under the level you set."]}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");if(e.target.id==="ng"){ni=1;e.target.querySelectorAll("[data-n]").forEach(b=>{const t=+b.dataset.n,s=performance.now(),f=n=>{const q=Math.min(1,(n-s)/1200);b.textContent=Math.round(t*q);if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)});e.target.querySelectorAll(".nm").forEach(x=>x.classList.add("in"))}io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+function radar(){const R=$("radar");R.querySelectorAll(".blip").forEach(b=>b.remove());
+D.forEach(d=>{const an=(d.i*360/D.length+25)*Math.PI/180,r=d.pi==null?36:10+Math.min(100,d.pi)*.36,b=document.createElement("button"),z=16+d.heat/3;
+b.className="blip";b.style.cssText=`left:${50+r*Math.cos(an)}%;top:${50+r*Math.sin(an)}%;width:${z}px;height:${z}px;background:${lc(d.pi)};animation-delay:${d.i*.3}s;opacity:${pass(d)?1:.25}`;
+b.setAttribute("aria-label",d.n+", "+late(d.pi));b.setAttribute("aria-pressed",d.id===st.sel);b.onmouseenter=()=>$("rt").textContent=d.t+" · "+(d.pi==null?"no clear event":d.pi+"% priced in");b.onclick=()=>pick(d.id,true);R.appendChild(b)})}
+function tape(){const h=D.map(d=>`<span class="tk"><b>${esc(d.t)}</b><span class="${d.mv>=0?"up":"dn"}">${d.p} ${sg(d.mv)}% since news</span></span>`).join("");$("tape").innerHTML=h+h}
+function nums(){const v=[[D.length,"stocks in the news"],[D.filter(d=>verdict(d)==="ok").length,"score "+st.thr+"+ on both"],[D.filter(d=>d.pi!=null&&d.pi<40).length,"still early"],[D.filter(d=>d.pi!=null&&d.pi>=85).length,"already priced in"]];
+$("ng").innerHTML=v.map(x=>`<div class="nm rv ${ni?"in":""}"><b data-n="${x[0]}">${ni?x[0]:0}</b><span>${x[1]}</span></div>`).join("");if(!ni)io.observe($("ng"))}
+const tr=$("feed");
+function ab(){$("al").disabled=tr.scrollLeft<8;$("ar2").disabled=tr.scrollLeft>tr.scrollWidth-tr.clientWidth-8}
+function feed(){let a=D.filter(d=>pass(d)&&(!st.only||d.id===st.sel)).flatMap(d=>d.nw.slice(0,2));a.sort((x,y)=>x.min-y.min);a=a.slice(0,30);
+tr.innerHTML=a.map(x=>`<button class="nc ${x.d.id===st.sel?"sel":""}" data-d="${x.d.id}" data-k="${x.d.nw.indexOf(x)}"><div class="meta"><span>${esc(x.src)}</span><span>${ago(x.min)}</span></div><h4>${esc(x.h)}</h4><p>${esc(x.d.n)} · ${esc(x.d.e)}</p><span class="tag">${esc(x.d.t)}</span><span class="tag" style="color:${lc(x.d.pi)}">${late(x.d.pi)}</span>${x.rd?'<span class="tag">Market roundup</span>':""}</button>`).join("")||"<p class='nar'>No headlines.</p>";ab()}
+const pass=d=>d.tm>=st.thr&&(d.q==null||d.q>=st.thr);
+function fixSel(){const f=filt();if(f.length&&!f.some(d=>d.id===st.sel))st.sel=f[0].id}
+function filt(){const a=D.filter(d=>(st.ev==="All"||d.e===st.ev)&&pass(d)),k={heat:d=>-d.heat,early:d=>d.pi==null?999:d.pi,q:d=>-(d.q||0),tm:d=>-d.tm}[st.sort];return a.sort((x,y)=>k(x)-k(y))}
+function chips(){const ev=["All",...new Set(D.map(d=>d.e))];$("chips").innerHTML=ev.map(e=>`<button class="chip" aria-pressed="${st.ev===e}" data-e="${esc(e)}">${esc(e)}</button>`).join("");$("chips").onclick=e=>{const b=e.target.closest("[data-e]");if(!b)return;st.ev=b.dataset.e;fixSel();chips();list();panel()}}
+function list(){const f=filt(),tot=D.filter(d=>st.ev==="All"||d.e===st.ev).length;$("list").innerHTML=`<p class="mt cnt">Showing ${f.length} of ${tot} stocks with a score of ${st.thr}+ ${D.some(d=>d.q!=null)?"on quality and timing":"on timing"}</p>`+(f.length?"":"<p class='nar'>No stocks reach this score. Lower the minimum score to see more.</p>")+f.map(d=>{const v=verdict(d);return `<button class="row" data-i="${d.id}" aria-current="${d.id===st.sel}"><span class="nme">${esc(d.n)}</span><span class="tag" style="color:${v==="ok"?"var(--blue)":v==="wait"?"var(--amb)":"var(--mut)"}">${vT(d)[0]}</span><span class="mt">${esc(d.t)} · ${esc(d.e)}</span><span class="mt" style="color:${lc(d.pi)}">${late(d.pi)}</span><span class="mini"><i>Quality ${d.q==null?"n/a":d.q.toFixed(1)}</i><i>Timing ${d.tm.toFixed(1)}</i><i>Heat ${d.heat}</i></span></button>`}).join("");$("list").onclick=e=>{const b=e.target.closest("[data-i]");if(b)pick(+b.dataset.i,false)}}
+function chart(d){if(!d.ser)return "<p class='mt'>Run the newest radar_data.py to include the price series.</p>";const p=d.ser,k=d.ni,x0=10,x1=508,lo=Math.min(...p)-.8,hi=Math.max(...p)+.8,X=i=>x0+(x1-x0)*i/15,Y=v=>150-(v-lo)/(hi-lo)*130,pts=p.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+return `<svg class="ch" viewBox="0 0 520 170" role="img" aria-label="Closing price for 16 trading days with the first headline marked"><polygon points="${X(0)},150 ${pts} ${X(15)},150" fill="var(--blue)" opacity=".16"/><polyline class="ln" pathLength="1" points="${pts}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/><line x1="${X(k)}" x2="${X(k)}" y1="8" y2="150" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${Math.min(X(k)+6,400)}" y="20" font-size="13" fill="var(--red)" font-weight="700">First headline</text><circle cx="${X(15)}" cy="${Y(p[15])}" r="5" fill="#fff"/><text x="500" y="${Math.max(30,Y(p[15])-11)}" font-size="13" text-anchor="end" fill="#fff" font-weight="700">${sg(d.mv)}% since</text><text x="10" y="166" font-size="11" fill="#9494a6">16 trading days ago</text><text x="508" y="166" font-size="11" text-anchor="end" fill="#9494a6">latest</text></svg>`}
+const tRow=r=>`<div class="mr"><div><b>${r[0]}</b><span class="tag ${r[1][1]}">${r[1][0]}</span></div><p>${r[2]}</p></div>`;
+function tBlock(d){const g="t-p",a="t-a",r="t-r",R=[],ab2=v=>v>=0?"above":"below";
+R.push(["Momentum (RSI)",d.rsi<30?["Oversold",a]:d.rsi<65?["Healthy",g]:d.rsi<75?["Warm",a]:["Stretched",r],`RSI is ${d.rsi}. Below 30 usually means oversold, 30 to 65 is healthy, and above 75 means buyers may be running out of steam.`]);
+if(d.d50!=null)R.push(["Trend",d.d50<0||(d.d200!=null&&d.d200<0)?["Weak",r]:d.d50<12?["Positive",g]:["Extended",a],`Price is ${Math.abs(d.d50)}% ${ab2(d.d50)} its 50 day average`+(d.d200!=null?` and ${Math.abs(d.d200)}% ${ab2(d.d200)} its 200 day average`:"")+". A rising trend helps, but a very large gap often snaps back."]);
+if(d.pe!=null&&d.pep!=null){const q=d.pe/d.pep;R.push(["Valuation",q<=1.1?["Fair",g]:q<=1.3?["Rich",a]:["Expensive",r],`P/E is ${d.pe} against a median of ${d.pep} for peers, so it trades ${Math.abs(Math.round((q-1)*100))}% ${q>=1?"above":"below"} them. A P/E history for the company itself is not available yet.`])}
+R.push(["Distance from 52 week high",d.hg<3?["At the high",a]:["Room left",g],`The stock is ${d.hg}% below its 52 week high. Stocks at their highs can break out, but there is less room before resistance.`]);
+R.push(["Volume",d.v>=2?["Strong",g]:d.v>=1.5?["Moderate",a]:["Weak",r],`Latest volume is ${d.v} times its recent average. A rise on heavy volume is more believable than one on light volume.`]);
+if(d.pi!=null)R.push(["News reaction",d.pi<40?["Early",g]:d.pi<85?["Partly in",a]:["Late",r],`${d.pi}% of the estimated +${d.x}% reaction to this kind of news has happened (${sg(d.mv)}% so far). The estimate is a placeholder until it is measured from history.`]);
+return R.map(tRow).join("")}
+const qRow=r=>{const b=(a,c)=>r.hi?a>c:a<c,o=r.own!=null?b(r.now,r.own):null,p=r.peer!=null?b(r.now,r.peer):null,w=[o,p].filter(x=>x!=null),t=!w.length?["No comparison","t-a"]:w.every(Boolean)?["Better than "+(w.length>1?"both":"the benchmark"),"t-p"]:w.some(Boolean)?["Mixed","t-a"]:["Weaker than "+(w.length>1?"both":"the benchmark"),"t-r"];
+return `<div class="mr"><div><b>${esc(r.label)}</b><span class="tag ${t[1]}">${t[0]}</span></div><p>${esc(r.label)} is ${r.now}${r.unit} in the latest year`+(r.own!=null?`, against ${r.own}${r.unit} for its own average over the previous ${r.own_years} year${r.own_years>1?"s":""}`:"")+(r.peer!=null?`${r.own!=null?" and":", against"} ${r.peer}${r.unit} for peers`:"")+".</p></div>"};
+function qBlock(d){if(!d.qm.length||d.q==null)return "<p class='mt'>Yahoo Finance had no usable annual statements for this company, so the quality score is not available. Check the company on a site like Screener.in.</p>";
+const s=d.qsum,n=s?`It beats its own past average on ${s.bo} of ${s.to} measures and the peer median on ${s.bp} of ${s.tp}.`:"";
+return `<p class="nar">${n}</p>`+d.qm.map(qRow).join("")+`<p class="mt">Peers used: ${d.peers.length?esc(d.peers.join(", ")):"none found"}. Data: Yahoo Finance annual statements, which can be incomplete for Indian companies, so verify before relying on it.</p>`}
+function panel(){const d=D[st.sel-1];if(!d||!filt().length){$("panel").innerHTML="<p class='nar'>No stock to show. Lower the minimum score to see more.</p>";return}const v=verdict(d),t=vT(d),w=d.a===0?"today":d.a+(d.a===1?" day ago":" days ago");
+$("panel").innerHTML=`<h3>${esc(d.n)}</h3><div class="mt">${esc(d.t)} · ${esc(d.e)} · ${d.m} mentions across ${d.r} sources · last price ${d.p}</div><div class="verdict ${v}">${t[0]}<small>${t[1]}</small></div>
+<div class="sc">${d.q==null?`<div>Quality score<b>—</b>Fundamentals could not be loaded</div>`:`<div>Quality score<b data-c="${d.q}">0</b><div class="meter"><i style="width:0" data-w="${d.q*10}"></i></div></div>`}<div>Timing score<b data-c="${d.tm}">0</b><div class="meter"><i style="width:0" data-w="${d.tm*10}"></i></div></div></div>
+<h4>The news</h4>${d.nw.map((x,k)=>`<button class="pn" data-pk="${k}"><b>${esc(x.h)}</b><span>${esc(x.src)} · ${ago(x.min)} <u>Details and link</u></span></button>`).join("")}
+<h4>News versus price</h4>${chart(d)}${d.pi==null?`<p class="mt">${d.e==="Other"?"The headlines do not match a known event type (order, results, regulatory and so on)":d.e+" headlines have no usual-reaction estimate"}, so the priced-in check is not available.</p>`:`<div class="gauge"><u style="left:0" data-l="${Math.min(100,d.pi)}"></u></div><div class="gl"><span>Early</span><span>${d.pi}% priced in · ${late(d.pi)}</span><span>Late</span></div>`}
+<div class="facts"><div><b>${w}</b>first headline</div><div><b>${d.x==null?"n/a":"+"+d.x+"%"}</b>usual reaction (estimate)</div><div><b>${d.v}×</b>volume vs average</div></div>
+<h4>Why the quality score</h4>${qBlock(d)}<h4>Why the timing score</h4>${tBlock(d)}`;
+requestAnimationFrame(()=>{$("panel").querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%");$("panel").querySelectorAll("[data-l]").forEach(e=>e.style.left=e.dataset.l+"%")});
+$("panel").querySelectorAll("[data-c]").forEach(e=>{const t=+e.dataset.c,s=performance.now(),f=n=>{const q=Math.min(1,(n-s)/700);e.textContent=(t*q).toFixed(1);if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function openA(d,k){const n=d.nw[k],ok=/^https?:\/\//.test(n.link||"");
+$("ma").innerHTML=`<div class="meta"><span>${esc(n.src)}</span><span>${ago(n.min)}</span></div><h3>${esc(n.h)}</h3><p>${n.rd?"This headline is a market roundup that lists several stocks. It is not news about "+esc(d.n)+" on its own.":"This headline is about "+esc(d.n)+(d.e!=="Other"?". Event type: "+esc(d.e.toLowerCase())+".":".")} We show the headline and link to the publisher instead of copying the article.</p>${ok?`<p><a class="btn o" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">Read the original on ${esc(n.src)} ↗</a></p>`:""}<div class="why"><b>What it means for the price</b><p>${d.pi==null?`${d.e==="Other"?"The headlines do not match a known event type (order, results, regulatory and so on)":d.e+" headlines have no usual-reaction estimate"}, so we cannot say how much is priced in. The stock has moved ${sg(d.mv)}% since the first headline.`:`${esc(d.n)} is ${d.pi}% priced in (${late(d.pi).toLowerCase()}). This kind of news has usually moved a stock about +${d.x}% (our estimate), and it has moved ${sg(d.mv)}% since the first headline.`}</p></div><span class="tag">${esc(d.t)}</span><span class="tag">${esc(d.e)}</span><p><button class="btn" id="mg">See ${esc(d.t)} timing</button></p>`;
+$("md").classList.add("on");document.body.style.overflow="hidden";$("mx").focus();$("mg").onclick=()=>{closeA();pick(d.id,true)}}
+function closeA(){$("md").classList.remove("on");document.body.style.overflow=""}
+function pick(id,go){st.sel=id;panel();list();feed();radar();if(go)$("stocks").scrollIntoView({behavior:"smooth"})}
+const cards=[...document.querySelectorAll(".card")];
+function sc(){const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;$("pg").style.transform=`scaleX(${H>0?y/H:0})`;document.querySelectorAll("[data-s]").forEach(e=>e.style.transform=`translateY(${y*e.dataset.s}px)`);
+cards.forEach((c,i)=>{const n=cards[i+1];if(!n){c.style.transform="";return}const t=n.getBoundingClientRect().top,k=cl((innerHeight-t)/(innerHeight-(114+i*24)),0,1);c.style.transform=`scale(${1-.06*k})`;c.style.filter=`brightness(${1-.4*k})`})}
+let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{sc();tk=0})}},{passive:true});addEventListener("resize",()=>{ab();sc()});
+if(matchMedia("(pointer:fine)").matches)addEventListener("pointermove",e=>{$("gl").style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+$("al").onclick=()=>tr.scrollBy({left:-Math.min(innerWidth*.8,440),behavior:"smooth"});$("ar2").onclick=()=>tr.scrollBy({left:Math.min(innerWidth*.8,440),behavior:"smooth"});tr.addEventListener("scroll",ab,{passive:true});
+$("sort").onchange=e=>{st.sort=e.target.value;list()};
+$("thr").oninput=e=>{st.thr=+e.target.value;$("thv").textContent=st.thr;fixSel();list();panel();feed();radar();nums()};
+$("f-all").onclick=()=>{st.only=false;$("f-all").setAttribute("aria-pressed",true);$("f-sel").setAttribute("aria-pressed",false);feed()};
+$("f-sel").onclick=()=>{st.only=true;$("f-sel").setAttribute("aria-pressed",true);$("f-all").setAttribute("aria-pressed",false);feed()};
+tr.onclick=e=>{const b=e.target.closest("[data-d]");if(b){const d=D[+b.dataset.d-1];st.sel=d.id;panel();list();radar();feed();openA(d,+b.dataset.k)}};
+$("panel").onclick=e=>{const b=e.target.closest("[data-pk]");if(b)openA(D[st.sel-1],+b.dataset.pk)};
+$("md").onclick=e=>{if(e.target.id==="md"||e.target.id==="mx")closeA()};addEventListener("keydown",e=>{if(e.key==="Escape")closeA()});
+function init(j){D=j.stocks.map((s,i)=>({id:i+1,i,n:s.name,t:s.symbol,e:s.event,m:s.mentions,r:s.sources,a:s.news_age_days,mv:s.move_since_news,x:s.usual_move,v:s.volume_x,q:s.quality_score,tm:s.timing_score,p:s.price,pi:s.priced_in,rsi:s.rsi,d50:s.d50,d200:s.d200,hg:s.high_gap,heat:s.heat,ser:s.series,ni:s.news_index,qm:s.quality||[],qsum:s.quality_summary,peers:s.peers||[],pe:s.pe,pep:s.pe_peer,nw:[]}));
+D.forEach(d=>{d.nw=j.stocks[d.i].headlines.map(h=>({h:h.title,src:h.source,link:h.link,rd:h.roundup,min:Math.max(0,Math.round((Date.now()-new Date(h.published))/60000)),d}))});
+$("upd").textContent="Updated "+new Date(j.generated_at).toLocaleString();
+if(!D.length){$("list").innerHTML="<p class='nar'>data.json has no stocks yet.</p>";return}
+tape();chips();fixSel();list();panel();feed();radar();nums();sc()}
+fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>{$("list").innerHTML="<p class='nar'>Could not load data.json. Open this page through a local server: run <b>python3 -m http.server 8000</b> in this folder, then visit <b>http://localhost:8000</b>.</p>"});
+let c=0;const li=setInterval(()=>{c=Math.min(100,c+Math.ceil(Math.random()*14));$("lp").textContent=c+"%";if(c>=100){clearInterval(li);setTimeout(()=>{$("ld").classList.add("off");document.body.classList.add("ready");document.body.style.overflow="";scrollTo(0,0);sc()},250)}},70);
+</script>
+</body>
+</html>
