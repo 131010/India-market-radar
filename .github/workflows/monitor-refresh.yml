@@ -1,17 +1,17 @@
 name: Monitor Market Radar refreshes
 
 on:
-  # Also inspect each completed refresh immediately, including failures.
+  # Inspect every completed refresh, including failures.
   workflow_run:
     workflows: ["Update Market Radar"]
     types: [completed]
-  # Dead-man check for scheduled refreshes that never start.
+  # Independent dead-man check; this monitor can restart a missed refresh.
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
-  actions: read
+  actions: write
   issues: write
 
 concurrency:
@@ -22,13 +22,13 @@ jobs:
   check-refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Check latest scheduled refresh and raise/resolve alert
+      - name: Detect stale refreshes, dispatch recovery, and maintain alert
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           python - <<'PY'
-          import json, os, urllib.request, urllib.error
+          import json, os, urllib.request
           from datetime import datetime, timezone
 
           repo = os.environ["GH_REPO"]
@@ -43,32 +43,68 @@ jobs:
           def request(path, method="GET", payload=None):
               data = json.dumps(payload).encode() if payload is not None else None
               req = urllib.request.Request(api + path, data=data, headers=headers, method=method)
-              with urllib.request.urlopen(req, timeout=20) as response:
+              with urllib.request.urlopen(req, timeout=25) as response:
                   body = response.read()
                   return json.loads(body) if body else {}
 
+          def parsed_time(value):
+              return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+          now = datetime.now(timezone.utc)
           title = "Market Radar refresh delayed or failed"
           runs = request("/actions/workflows/update.yml/runs?per_page=50").get("workflow_runs", [])
-          scheduled = [r for r in runs if r.get("event") == "schedule"]
+          latest = max(runs, key=lambda r: r.get("created_at", "")) if runs else None
           problem = None
+          should_dispatch = False
+          active = bool(latest and latest.get("status") in ("queued", "in_progress"))
 
-          if not scheduled:
-              problem = "No scheduled refresh run is visible in GitHub Actions yet."
+          if latest is None:
+              problem = "No refresh run is visible in GitHub Actions."
+              should_dispatch = True
           else:
-              latest = max(scheduled, key=lambda r: r.get("created_at", ""))
-              created = datetime.fromisoformat(latest["created_at"].replace("Z", "+00:00"))
-              age_minutes = (datetime.now(timezone.utc) - created).total_seconds() / 60
+              age = (now - parsed_time(latest["created_at"])).total_seconds() / 60
               status = latest.get("status")
               conclusion = latest.get("conclusion")
               url = latest.get("html_url", "")
+
               if status == "completed" and conclusion != "success":
-                  problem = f"The latest scheduled refresh completed with conclusion: {conclusion}.\n\nRun: {url}"
-              elif age_minutes > 115:
                   problem = (
-                      f"No scheduled refresh has started in the last 115 minutes. "
-                      f"The latest scheduled run is {age_minutes:.0f} minutes old.\n\n"
-                      f"Latest run status: {status}; conclusion: {conclusion}.\nRun: {url}"
+                      f"The latest refresh ({latest.get('event')}) failed with conclusion: "
+                      f"{conclusion}.\n\nRun: {url}"
                   )
+                  should_dispatch = True
+              elif status == "completed" and conclusion == "success" and age > 105:
+                  problem = (
+                      f"No successful refresh has completed in the last 105 minutes. "
+                      f"The latest run is {age:.0f} minutes old.\n\nRun: {url}"
+                  )
+                  should_dispatch = True
+              elif status in ("queued", "in_progress") and age > 45:
+                  problem = (
+                      f"The latest refresh has remained {status} for {age:.0f} minutes.\n\n"
+                      f"Run: {url}"
+                  )
+
+          dispatch_note = "No recovery dispatch was necessary."
+          if should_dispatch and not active:
+              recent_dispatches = [
+                  r for r in runs
+                  if r.get("event") == "workflow_dispatch"
+                  and (now - parsed_time(r["created_at"])).total_seconds() < 25 * 60
+              ]
+              if recent_dispatches:
+                  dispatch_note = (
+                      "A recovery/manual dispatch was already created within the last 25 minutes; "
+                      "waiting for it rather than creating duplicate runs."
+                  )
+              else:
+                  try:
+                      request("/actions/workflows/update.yml/dispatches", "POST", {"ref": "main"})
+                      dispatch_note = "Automatically dispatched a recovery refresh on main."
+                      print(dispatch_note)
+                  except Exception as exc:
+                      dispatch_note = f"Automatic recovery dispatch failed: {type(exc).__name__}: {exc}"
+                      print(dispatch_note)
 
           issues = request("/issues?state=open&per_page=100")
           alert = next((i for i in issues if i.get("title") == title and "pull_request" not in i), None)
@@ -77,8 +113,9 @@ jobs:
               body = (
                   "The automated Market Radar refresh monitor detected a problem.\n\n"
                   + problem
-                  + "\n\nThis issue is maintained automatically and will be closed when a later check finds the schedule healthy. "
-                    "GitHub Actions schedules are best-effort, so this monitor is also best-effort."
+                  + "\n\n**Recovery action:** " + dispatch_note
+                  + "\n\nThis issue is updated automatically and closed when a later check finds "
+                    "a recent successful refresh. The monitor checks every 10 minutes."
               )
               if alert:
                   request(f"/issues/{alert['number']}", "PATCH", {"body": body})
@@ -87,15 +124,15 @@ jobs:
                   created_issue = request("/issues", "POST", {
                       "title": title,
                       "body": body,
-                      })
+                  })
                   print(f"Opened monitoring issue #{created_issue['number']}")
           elif alert:
               request(f"/issues/{alert['number']}", "PATCH", {
                   "state": "closed",
                   "state_reason": "completed",
-                  "body": alert.get("body", "") + "\n\nResolved automatically: the latest scheduled refresh is healthy.",
+                  "body": alert.get("body", "") + "\n\nResolved automatically: a recent successful refresh is now visible.",
               })
               print(f"Closed resolved monitoring issue #{alert['number']}")
           else:
-              print("Latest scheduled refresh is healthy; no alert needed.")
+              print("A recent successful refresh is visible; no alert needed.")
           PY
