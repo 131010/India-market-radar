@@ -3,8 +3,8 @@ name: Update Market Radar
 on:
   schedule:
     # Every 90 minutes, expressed as two UTC cron schedules.
-    - cron: '0 0,3,6,9,12,15,18,21 * * *'
-    - cron: '30 1,4,7,10,13,16,19,22 * * *'
+    - cron: '17 0,3,6,9,12,15,18,21 * * *'
+    - cron: '47 1,4,7,10,13,16,19,22 * * *'
   workflow_dispatch:      # Lets you run it manually anytime
 
 # Prevent overlapping scheduled/manual runs from racing to push data.
