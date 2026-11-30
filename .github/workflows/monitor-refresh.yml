@@ -87,8 +87,7 @@ jobs:
                   created_issue = request("/issues", "POST", {
                       "title": title,
                       "body": body,
-                      "labels": ["automation"],
-                  })
+                      })
                   print(f"Opened monitoring issue #{created_issue['number']}")
           elif alert:
               request(f"/issues/{alert['number']}", "PATCH", {
