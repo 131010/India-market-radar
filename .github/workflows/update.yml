@@ -10,6 +10,7 @@ on:
     - cron: '47 1,4,7,10,13,16,19,22 * * *'
   workflow_dispatch:      # Lets you run it manually anytime
 
+# A workflow-file push also provides a safe way to kick off an immediate refresh.
 # Prevent overlapping scheduled/manual runs from racing to push data.
 concurrency:
   group: market-radar-update
