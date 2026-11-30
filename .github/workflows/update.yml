@@ -26,11 +26,10 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      HEALTHCHECKS_PING_URL: ${{ secrets.HEALTHCHECKS_PING_URL }}
     steps:
       - name: Notify external monitor that refresh started
-        if: ${{ secrets.HEALTHCHECKS_PING_URL != '' }}
-        env:
-          HEALTHCHECKS_PING_URL: ${{ secrets.HEALTHCHECKS_PING_URL }}
+        if: ${{ env.HEALTHCHECKS_PING_URL != '' }}
         run: |
           curl --fail --silent --show-error "${HEALTHCHECKS_PING_URL}/start"
 
@@ -63,9 +62,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Confirm successful refresh to external monitor
-        if: ${{ success() && secrets.HEALTHCHECKS_PING_URL != '' }}
-        env:
-          HEALTHCHECKS_PING_URL: ${{ secrets.HEALTHCHECKS_PING_URL }}
+        if: ${{ success() && env.HEALTHCHECKS_PING_URL != '' }}
         run: |
           curl --fail --silent --show-error "${HEALTHCHECKS_PING_URL}"
 
