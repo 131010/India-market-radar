@@ -910,6 +910,7 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
 <div class="tour-chip" id="tourChip"><span>New to investing? Take a 60-second tour.</span><button class="go" onclick="openTour(0)">Start</button><button class="x" onclick="this.parentNode.classList.remove('on');LS.set('imr_toured','1')" aria-label="Dismiss">✕</button></div>
 
 <!-- TOAST -->
+<div id="staleBanner" hidden role="status" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:10px 16px;background:#7a4b00;color:#fff;font-size:13px;text-align:center"></div>
 <div id="toast"></div>
 
 <footer>
@@ -2270,14 +2271,18 @@ function countUp(el){const t=+el.dataset.count,dec=String(el.dataset.count).incl
 
 /* Clock, market status and refresh countdown */
 function istNow(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return{wd:g("weekday"),h:+g("hour")%24,m:+g("minute")}}
-function nextRefresh(){const b=new Date();b.setSeconds(0,0);for(let i=1;i<1500;i++){const d=new Date(b.getTime()+i*60000),h=d.getUTCHours(),m=d.getUTCMinutes();if((m===17&&h%3===0)||(m===47&&h%3===1))return d}return b}
+function nextRefresh(from=new Date()){const b=new Date(from);b.setSeconds(0,0);for(let i=1;i<=180;i++){const d=new Date(b.getTime()+i*60000),h=d.getUTCHours(),m=d.getUTCMinutes();if((m===23&&h%3===0)||(m===53&&h%3===1))return d}return b}
 let nextAt=null;
+const REFRESH_EVERY_MIN=90, STALE_AFTER_MIN=150; // refresh cadence; banner appears after 150 min without new data
 function tickClock(){const t=istNow(),mins=t.h*60+t.m,open=!["Sat","Sun"].includes(t.wd)&&mins>=555&&mins<930,hh=String(t.h).padStart(2,"0")+":"+String(t.m).padStart(2,"0");
 if($("pillTxt"))$("pillTxt").textContent="NSE "+(open?"open":"closed")+" · "+hh+" IST";
 document.querySelectorAll("[data-mk]").forEach(e=>e.textContent="Market "+(open?"open":"closed"));
 document.querySelectorAll("[data-clock]").forEach(e=>e.textContent=" · "+hh+" IST");
-if(!nextAt||nextAt<new Date())nextAt=nextRefresh();const s=Math.max(0,Math.round((nextAt-new Date())/1000));
-document.querySelectorAll("[data-next]").forEach(e=>e.textContent=String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"))}
+const fmtHMS=s=>String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+let nextTxt;
+if(LIVE_META&&LIVE_META.generated_at){const due=nextRefresh(new Date(LIVE_META.generated_at));const left=Math.round((due.getTime()-Date.now())/1000);nextTxt=left>0?fmtHMS(left):"overdue "+Math.max(1,Math.floor(-left/60))+"m"}
+else{if(!nextAt||nextAt<new Date())nextAt=nextRefresh();nextTxt=fmtHMS(Math.max(0,Math.round((nextAt-new Date())/1000)))}
+document.querySelectorAll("[data-next]").forEach(e=>e.textContent=nextTxt)}
 
 /* Per-page guide card + live strip */
 function buildGuides(){const off=lsJSON("imr_guides_off","{}");
@@ -2462,10 +2467,31 @@ function applyLiveData(j){
   if(curPage === "about") renderTelemetry();
 }
 
-fetch("data.json", {cache:"no-store"})
-  .then(r => r.ok ? r.json() : null)
-  .then(j => { if(j) applyLiveData(j); })
-  .catch(() => {});
+/* Auto-refresh: poll data.json every 5 min, on tab focus and on reconnect. Re-render only when generated_at changes. */
+let _lastGen = null;
+function updateStale(){
+  const b = $("staleBanner"); if(!b || !LIVE_META || !LIVE_META.generated_at) return;
+  const age = (Date.now() - new Date(LIVE_META.generated_at).getTime()) / 60000;
+  if(age > STALE_AFTER_MIN){
+    const h = Math.floor(age / 60), m = Math.round(age % 60);
+    b.textContent = "⚠ Data is " + (h ? h + "h " : "") + m + "m old. The scheduled refresh looks delayed, so figures may be out of date.";
+    b.hidden = false;
+  } else b.hidden = true;
+}
+async function pollData(){
+  try{
+    const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) return;
+    const j = await r.json();
+    if(j && j.generated_at && j.generated_at !== _lastGen){ _lastGen = j.generated_at; applyLiveData(j); }
+  }catch(e){}
+  updateStale();
+}
+pollData();
+setInterval(pollData, 5 * 60000);
+setInterval(updateStale, 60000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) pollData(); });
+window.addEventListener("online", pollData);
 
 /* ==================== BOOT IN PROPER ORDER ==================== */
 renderHome();
