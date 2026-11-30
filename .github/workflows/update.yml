@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '.github/workflows/update.yml'
+      - 'index.html'
+      - 'docs/EXTERNAL_SCHEDULER.md'
   schedule:
     # Re-registered 30 Nov 2026: every 90 minutes on less-congested UTC minutes.
     - cron: '23 0,3,6,9,12,15,18,21 * * *'
