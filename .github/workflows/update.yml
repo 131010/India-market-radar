@@ -5,9 +5,9 @@ on:
     paths:
       - '.github/workflows/update.yml'
   schedule:
-    # Every 90 minutes, expressed as two UTC cron schedules.
-    - cron: '17 0,3,6,9,12,15,18,21 * * *'
-    - cron: '47 1,4,7,10,13,16,19,22 * * *'
+    # Re-registered 30 Nov 2026: every 90 minutes on less-congested UTC minutes.
+    - cron: '23 0,3,6,9,12,15,18,21 * * *'
+    - cron: '53 1,4,7,10,13,16,19,22 * * *'
   workflow_dispatch:      # Lets you run it manually anytime
 
 # A workflow-file push also provides a safe way to kick off an immediate refresh.
@@ -75,4 +75,3 @@ jobs:
           else
             echo "Healthchecks.io not configured; skipping success ping."
           fi
-
