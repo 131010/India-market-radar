@@ -1,0 +1,102 @@
+name: Monitor Market Radar refreshes
+
+on:
+  # Also inspect each completed refresh immediately, including failures.
+  workflow_run:
+    workflows: ["Update Market Radar"]
+    types: [completed]
+  # Dead-man check for scheduled refreshes that never start.
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+concurrency:
+  group: market-radar-refresh-monitor
+  cancel-in-progress: true
+
+jobs:
+  check-refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check latest scheduled refresh and raise/resolve alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          from datetime import datetime, timezone
+
+          repo = os.environ["GH_REPO"]
+          token = os.environ["GH_TOKEN"]
+          api = f"https://api.github.com/repos/{repo}"
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+
+          def request(path, method="GET", payload=None):
+              data = json.dumps(payload).encode() if payload is not None else None
+              req = urllib.request.Request(api + path, data=data, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  body = response.read()
+                  return json.loads(body) if body else {}
+
+          title = "Market Radar refresh delayed or failed"
+          runs = request("/actions/workflows/update.yml/runs?per_page=50").get("workflow_runs", [])
+          scheduled = [r for r in runs if r.get("event") == "schedule"]
+          problem = None
+
+          if not scheduled:
+              problem = "No scheduled refresh run is visible in GitHub Actions yet."
+          else:
+              latest = max(scheduled, key=lambda r: r.get("created_at", ""))
+              created = datetime.fromisoformat(latest["created_at"].replace("Z", "+00:00"))
+              age_minutes = (datetime.now(timezone.utc) - created).total_seconds() / 60
+              status = latest.get("status")
+              conclusion = latest.get("conclusion")
+              url = latest.get("html_url", "")
+              if status == "completed" and conclusion != "success":
+                  problem = f"The latest scheduled refresh completed with conclusion: {conclusion}.\n\nRun: {url}"
+              elif age_minutes > 115:
+                  problem = (
+                      f"No scheduled refresh has started in the last 115 minutes. "
+                      f"The latest scheduled run is {age_minutes:.0f} minutes old.\n\n"
+                      f"Latest run status: {status}; conclusion: {conclusion}.\nRun: {url}"
+                  )
+
+          issues = request("/issues?state=open&per_page=100")
+          alert = next((i for i in issues if i.get("title") == title and "pull_request" not in i), None)
+
+          if problem:
+              body = (
+                  "The automated Market Radar refresh monitor detected a problem.\n\n"
+                  + problem
+                  + "\n\nThis issue is maintained automatically and will be closed when a later check finds the schedule healthy. "
+                    "GitHub Actions schedules are best-effort, so this monitor is also best-effort."
+              )
+              if alert:
+                  request(f"/issues/{alert['number']}", "PATCH", {"body": body})
+                  print(f"Updated monitoring issue #{alert['number']}")
+              else:
+                  created_issue = request("/issues", "POST", {
+                      "title": title,
+                      "body": body,
+                      "labels": ["automation"],
+                  })
+                  print(f"Opened monitoring issue #{created_issue['number']}")
+          elif alert:
+              request(f"/issues/{alert['number']}", "PATCH", {
+                  "state": "closed",
+                  "state_reason": "completed",
+                  "body": alert.get("body", "") + "\n\nResolved automatically: the latest scheduled refresh is healthy.",
+              })
+              print(f"Closed resolved monitoring issue #{alert['number']}")
+          else:
+              print("Latest scheduled refresh is healthy; no alert needed.")
+          PY
