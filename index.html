@@ -2273,7 +2273,7 @@ function countUp(el){const t=+el.dataset.count,dec=String(el.dataset.count).incl
 function istNow(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return{wd:g("weekday"),h:+g("hour")%24,m:+g("minute")}}
 function nextRefresh(from=new Date()){const b=new Date(from);b.setSeconds(0,0);for(let i=1;i<=180;i++){const d=new Date(b.getTime()+i*60000),h=d.getUTCHours(),m=d.getUTCMinutes();if((m===23&&h%3===0)||(m===53&&h%3===1))return d}return b}
 let nextAt=null;
-const REFRESH_EVERY_MIN=90, STALE_AFTER_MIN=150; // refresh cadence; banner appears after 150 min without new data
+const STALE_AFTER_MIN=150; // show a warning after 150 minutes without new data
 function tickClock(){const t=istNow(),mins=t.h*60+t.m,open=!["Sat","Sun"].includes(t.wd)&&mins>=555&&mins<930,hh=String(t.h).padStart(2,"0")+":"+String(t.m).padStart(2,"0");
 if($("pillTxt"))$("pillTxt").textContent="NSE "+(open?"open":"closed")+" · "+hh+" IST";
 document.querySelectorAll("[data-mk]").forEach(e=>e.textContent="Market "+(open?"open":"closed"));
