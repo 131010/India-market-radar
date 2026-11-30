@@ -29,9 +29,12 @@ jobs:
       HEALTHCHECKS_PING_URL: ${{ secrets.HEALTHCHECKS_PING_URL }}
     steps:
       - name: Notify external monitor that refresh started
-        if: ${{ env.HEALTHCHECKS_PING_URL != '' }}
         run: |
-          curl --fail --silent --show-error "${HEALTHCHECKS_PING_URL}/start"
+          if [ -n "$HEALTHCHECKS_PING_URL" ]; then
+            curl --fail --silent --show-error "${HEALTHCHECKS_PING_URL}/start"
+          else
+            echo "Healthchecks.io not configured; skipping start ping."
+          fi
 
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,7 +65,10 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Confirm successful refresh to external monitor
-        if: ${{ success() && env.HEALTHCHECKS_PING_URL != '' }}
         run: |
-          curl --fail --silent --show-error "${HEALTHCHECKS_PING_URL}"
+          if [ -n "$HEALTHCHECKS_PING_URL" ]; then
+            curl --fail --silent --show-error "$HEALTHCHECKS_PING_URL"
+          else
+            echo "Healthchecks.io not configured; skipping success ping."
+          fi
 
