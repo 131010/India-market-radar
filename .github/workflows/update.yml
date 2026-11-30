@@ -1,6 +1,9 @@
 name: Update Market Radar
 
 on:
+  push:
+    paths:
+      - '.github/workflows/update.yml'
   schedule:
     # Every 90 minutes, expressed as two UTC cron schedules.
     - cron: '17 0,3,6,9,12,15,18,21 * * *'
