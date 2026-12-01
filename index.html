@@ -2483,7 +2483,7 @@ async function pollData(){
     const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
     if(!r.ok) return;
     // Tolerate NaN/Infinity (invalid JSON) so one bad price cannot knock the whole site back to demo data.
-    const txt = (await r.text()).replace(/([:\[, ]\s*)-?(?:NaN|Infinity)(?=\s*[,\]}])/g, "$1null");
+    const txt = (await r.text()).replace(/([:\[,]\s*)-?(?:NaN|Infinity)(?=\s*[,\]}])/g, "$1null");
     const j = JSON.parse(txt);
     if(j && j.generated_at && j.generated_at !== _lastGen){ _lastGen = j.generated_at; applyLiveData(j); }
   }catch(e){ console.warn("data.json refresh failed:", e); }
