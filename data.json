@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:53:58.969041+00:00",
+  "generated_at": "2026-12-01T12:23:49.186565+00:00",
   "universe_count": 2431,
   "market": {
     "regime": "rally",
@@ -25,35 +25,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 18,
-      "latency_ms": 86,
+      "latency_ms": 132,
       "detail": "18 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 83,
+      "latency_ms": 426,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 102,
-      "latency_ms": 322,
-      "detail": "102 headlines"
+      "count": 105,
+      "latency_ms": 375,
+      "detail": "105 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
-      "count": 34,
-      "latency_ms": 103,
-      "detail": "34 headlines"
+      "count": 35,
+      "latency_ms": 148,
+      "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 77,
+      "latency_ms": 87,
       "detail": "35 headlines"
     }
   ],
@@ -1569,299 +1569,6 @@
       ]
     },
     {
-      "symbol": "TATAINVEST",
-      "name": "Tata Investment Corporation Limited",
-      "sector": "Financial Services",
-      "event": "Price move",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 2,
-      "heat": 9,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 649.65,
-      "rsi": 68.2,
-      "d50": 7.4,
-      "d200": 0.4,
-      "high_gap": 12.7,
-      "volume_x": 34.1,
-      "vol_persist": true,
-      "close_str": 0.46,
-      "move_since_news": 9.3,
-      "nifty_move": -1.0,
-      "alpha_since_news": 10.3,
-      "pre_news_move": 2.0,
-      "pre_news_vol_x": 0.29,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.5,
-      "quality_score": 6.7,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 1.48,
-          "own": 1.19,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 1.33,
-          "own": 1.09,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 83.36,
-          "own": 82.11,
-          "own_years": 3,
-          "peer": 30.59,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 3,
-        "bp": 1,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          1.5,
-          12.7
-        ],
-        "margin": [
-          83.4,
-          30.6
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          15,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 81.7,
-      "pe_peer": 20.1,
-      "series": [
-        100.0,
-        100.88,
-        103.29,
-        102.88,
-        102.47,
-        100.74,
-        106.53,
-        103.98,
-        102.84,
-        101.83,
-        102.58,
-        101.75,
-        101.58,
-        101.32,
-        103.87,
-        113.54
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-02",
-          "o": 563.0,
-          "h": 576.4,
-          "l": 562.1,
-          "c": 571.35,
-          "v": 240056
-        },
-        {
-          "d": "2026-11-03",
-          "o": 565.0,
-          "h": 567.85,
-          "l": 545.15,
-          "c": 552.9,
-          "v": 548395
-        },
-        {
-          "d": "2026-11-04",
-          "o": 552.0,
-          "h": 566.8,
-          "l": 548.65,
-          "c": 564.5,
-          "v": 199856
-        },
-        {
-          "d": "2026-11-05",
-          "o": 574.9,
-          "h": 578.0,
-          "l": 570.95,
-          "c": 571.85,
-          "v": 259408
-        },
-        {
-          "d": "2026-11-06",
-          "o": 570.15,
-          "h": 574.0,
-          "l": 562.0,
-          "c": 572.2,
-          "v": 182712
-        },
-        {
-          "d": "2026-11-09",
-          "o": 579.95,
-          "h": 581.25,
-          "l": 571.0,
-          "c": 577.25,
-          "v": 117356
-        },
-        {
-          "d": "2026-11-11",
-          "o": 579.25,
-          "h": 598.95,
-          "l": 578.8,
-          "c": 591.0,
-          "v": 374938
-        },
-        {
-          "d": "2026-11-12",
-          "o": 591.0,
-          "h": 597.75,
-          "l": 587.1,
-          "c": 588.7,
-          "v": 152874
-        },
-        {
-          "d": "2026-11-13",
-          "o": 588.7,
-          "h": 590.85,
-          "l": 580.65,
-          "c": 586.35,
-          "v": 111011
-        },
-        {
-          "d": "2026-11-16",
-          "o": 587.4,
-          "h": 587.5,
-          "l": 573.25,
-          "c": 576.45,
-          "v": 204672
-        },
-        {
-          "d": "2026-11-17",
-          "o": 595.95,
-          "h": 618.35,
-          "l": 587.5,
-          "c": 609.55,
-          "v": 2790253
-        },
-        {
-          "d": "2026-11-18",
-          "o": 600.35,
-          "h": 600.9,
-          "l": 592.0,
-          "c": 595.0,
-          "v": 348988
-        },
-        {
-          "d": "2026-11-19",
-          "o": 595.4,
-          "h": 599.7,
-          "l": 585.05,
-          "c": 588.45,
-          "v": 343879
-        },
-        {
-          "d": "2026-11-20",
-          "o": 583.9,
-          "h": 603.45,
-          "l": 575.7,
-          "c": 582.65,
-          "v": 368005
-        },
-        {
-          "d": "2026-11-23",
-          "o": 584.05,
-          "h": 594.15,
-          "l": 580.25,
-          "c": 586.95,
-          "v": 290127
-        },
-        {
-          "d": "2026-11-25",
-          "o": 585.05,
-          "h": 586.65,
-          "l": 580.05,
-          "c": 582.2,
-          "v": 149522
-        },
-        {
-          "d": "2026-11-26",
-          "o": 581.0,
-          "h": 587.45,
-          "l": 579.6,
-          "c": 581.25,
-          "v": 122431
-        },
-        {
-          "d": "2026-11-27",
-          "o": 579.6,
-          "h": 586.15,
-          "l": 578.0,
-          "c": 579.75,
-          "v": 131215
-        },
-        {
-          "d": "2026-11-30",
-          "o": 585.0,
-          "h": 609.9,
-          "l": 585.0,
-          "c": 594.35,
-          "v": 797677
-        },
-        {
-          "d": "2026-12-01",
-          "o": 634.05,
-          "h": 671.65,
-          "l": 630.6,
-          "c": 649.65,
-          "v": 13492039
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Tata group stocks rally: Tata Chemicals, Tata Investment surge up to 10%",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/tata-group-stocks-rally-on-tata-sons-listing-plan-tata-chemicals-tata-investment-surge-up-to-10-126120100180_1.html",
-          "published": "2026-12-01T04:37:00+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Tata Sons IPO plans, listing approval impact: Big jump! Tata Investment, Tata Chemicals surge up to 13% - Gainers list",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/tata-sons-ipo-plans-listing-approval-impact-big-jump-tata-investment-tata-chemicals-surge-up-to-13-gainers-list-11796098154410.html",
-          "published": "2026-12-01T04:22:04+00:00",
-          "roundup": true
-        }
-      ]
-    },
-    {
       "symbol": "TATACHEM",
       "name": "Tata Chemicals Limited",
       "sector": "Chemicals",
@@ -2143,6 +1850,299 @@
           "l": 693.2,
           "c": 696.85,
           "v": 13152945
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Tata group stocks rally: Tata Chemicals, Tata Investment surge up to 10%",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/tata-group-stocks-rally-on-tata-sons-listing-plan-tata-chemicals-tata-investment-surge-up-to-10-126120100180_1.html",
+          "published": "2026-12-01T04:37:00+00:00",
+          "roundup": false
+        },
+        {
+          "title": "Tata Sons IPO plans, listing approval impact: Big jump! Tata Investment, Tata Chemicals surge up to 13% - Gainers list",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/tata-sons-ipo-plans-listing-approval-impact-big-jump-tata-investment-tata-chemicals-surge-up-to-13-gainers-list-11796098154410.html",
+          "published": "2026-12-01T04:22:04+00:00",
+          "roundup": true
+        }
+      ]
+    },
+    {
+      "symbol": "TATAINVEST",
+      "name": "Tata Investment Corporation Limited",
+      "sector": "Financial Services",
+      "event": "Price move",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 2,
+      "heat": 9,
+      "news_age_days": 0,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 649.65,
+      "rsi": 68.2,
+      "d50": 7.4,
+      "d200": 0.4,
+      "high_gap": 12.7,
+      "volume_x": 34.1,
+      "vol_persist": true,
+      "close_str": 0.46,
+      "move_since_news": 9.3,
+      "nifty_move": -1.0,
+      "alpha_since_news": 10.3,
+      "pre_news_move": 2.0,
+      "pre_news_vol_x": 0.29,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.5,
+      "quality_score": 6.7,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 1.48,
+          "own": 1.19,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 1.33,
+          "own": 1.09,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 83.36,
+          "own": 82.11,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 3,
+        "bp": 1,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          1.5,
+          12.7
+        ],
+        "margin": [
+          83.4,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          15,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 81.7,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        100.88,
+        103.29,
+        102.88,
+        102.47,
+        100.74,
+        106.53,
+        103.98,
+        102.84,
+        101.83,
+        102.58,
+        101.75,
+        101.58,
+        101.32,
+        103.87,
+        113.54
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-02",
+          "o": 563.0,
+          "h": 576.4,
+          "l": 562.1,
+          "c": 571.35,
+          "v": 240056
+        },
+        {
+          "d": "2026-11-03",
+          "o": 565.0,
+          "h": 567.85,
+          "l": 545.15,
+          "c": 552.9,
+          "v": 548395
+        },
+        {
+          "d": "2026-11-04",
+          "o": 552.0,
+          "h": 566.8,
+          "l": 548.65,
+          "c": 564.5,
+          "v": 199856
+        },
+        {
+          "d": "2026-11-05",
+          "o": 574.9,
+          "h": 578.0,
+          "l": 570.95,
+          "c": 571.85,
+          "v": 259408
+        },
+        {
+          "d": "2026-11-06",
+          "o": 570.15,
+          "h": 574.0,
+          "l": 562.0,
+          "c": 572.2,
+          "v": 182712
+        },
+        {
+          "d": "2026-11-09",
+          "o": 579.95,
+          "h": 581.25,
+          "l": 571.0,
+          "c": 577.25,
+          "v": 117356
+        },
+        {
+          "d": "2026-11-11",
+          "o": 579.25,
+          "h": 598.95,
+          "l": 578.8,
+          "c": 591.0,
+          "v": 374938
+        },
+        {
+          "d": "2026-11-12",
+          "o": 591.0,
+          "h": 597.75,
+          "l": 587.1,
+          "c": 588.7,
+          "v": 152874
+        },
+        {
+          "d": "2026-11-13",
+          "o": 588.7,
+          "h": 590.85,
+          "l": 580.65,
+          "c": 586.35,
+          "v": 111011
+        },
+        {
+          "d": "2026-11-16",
+          "o": 587.4,
+          "h": 587.5,
+          "l": 573.25,
+          "c": 576.45,
+          "v": 204672
+        },
+        {
+          "d": "2026-11-17",
+          "o": 595.95,
+          "h": 618.35,
+          "l": 587.5,
+          "c": 609.55,
+          "v": 2790253
+        },
+        {
+          "d": "2026-11-18",
+          "o": 600.35,
+          "h": 600.9,
+          "l": 592.0,
+          "c": 595.0,
+          "v": 348988
+        },
+        {
+          "d": "2026-11-19",
+          "o": 595.4,
+          "h": 599.7,
+          "l": 585.05,
+          "c": 588.45,
+          "v": 343879
+        },
+        {
+          "d": "2026-11-20",
+          "o": 583.9,
+          "h": 603.45,
+          "l": 575.7,
+          "c": 582.65,
+          "v": 368005
+        },
+        {
+          "d": "2026-11-23",
+          "o": 584.05,
+          "h": 594.15,
+          "l": 580.25,
+          "c": 586.95,
+          "v": 290127
+        },
+        {
+          "d": "2026-11-25",
+          "o": 585.05,
+          "h": 586.65,
+          "l": 580.05,
+          "c": 582.2,
+          "v": 149522
+        },
+        {
+          "d": "2026-11-26",
+          "o": 581.0,
+          "h": 587.45,
+          "l": 579.6,
+          "c": 581.25,
+          "v": 122431
+        },
+        {
+          "d": "2026-11-27",
+          "o": 579.6,
+          "h": 586.15,
+          "l": 578.0,
+          "c": 579.75,
+          "v": 131215
+        },
+        {
+          "d": "2026-11-30",
+          "o": 585.0,
+          "h": 609.9,
+          "l": 585.0,
+          "c": 594.35,
+          "v": 797677
+        },
+        {
+          "d": "2026-12-01",
+          "o": 634.05,
+          "h": 671.65,
+          "l": 630.6,
+          "c": 649.65,
+          "v": 13492039
         }
       ],
       "candle_news_index": 19,
