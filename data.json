@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:48:58.371521+00:00",
+  "generated_at": "2026-12-01T02:52:42.976618+00:00",
   "universe_count": 2431,
   "market": {
     "regime": "calm",
@@ -25,35 +25,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 8,
-      "latency_ms": 97,
+      "latency_ms": 231,
       "detail": "8 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 358,
+      "latency_ms": 664,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 85,
-      "latency_ms": 386,
+      "latency_ms": 429,
       "detail": "85 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 34,
-      "latency_ms": 147,
+      "latency_ms": 276,
       "detail": "34 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 110,
+      "latency_ms": 219,
       "detail": "35 headlines"
     }
   ],
@@ -667,6 +667,299 @@
           "source": "Business Standard",
           "link": "https://www.business-standard.com/markets/news/zydus-lifesciences-gains-2-on-inking-deal-to-acquire-swiss-based-sintetica-126113000583_1.html",
           "published": "2026-11-30T09:18:33+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "HDFCBANK",
+      "name": "HDFC Bank Limited",
+      "sector": "Financial Services",
+      "event": "Price move",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 2,
+      "heat": 10,
+      "news_age_days": 0,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 874.3,
+      "rsi": 73.6,
+      "d50": 17.0,
+      "d200": 12.5,
+      "high_gap": 12.9,
+      "volume_x": 1.0,
+      "vol_persist": false,
+      "close_str": 1.0,
+      "move_since_news": 2.0,
+      "nifty_move": 2.1,
+      "alpha_since_news": -0.1,
+      "pre_news_move": 4.3,
+      "pre_news_vol_x": 1.67,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 4.5,
+      "quality_score": 0.0,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 8.63,
+          "own": 11.58,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 1.34,
+          "own": 1.58,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 28.24,
+          "own": 33.61,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 0,
+        "to": 3,
+        "bp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          8.6,
+          12.7
+        ],
+        "margin": [
+          28.2,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          81,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 19.1,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        103.72,
+        105.02,
+        106.13,
+        106.88,
+        105.79,
+        107.43,
+        107.23,
+        106.34,
+        108.13,
+        111.32,
+        107.61,
+        111.34,
+        113.42,
+        112.8,
+        115.04
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-10-30",
+          "o": 683.3,
+          "h": 695.5,
+          "l": 680.85,
+          "c": 692.8,
+          "v": 21296902
+        },
+        {
+          "d": "2026-11-02",
+          "o": 694.3,
+          "h": 700.75,
+          "l": 688.6,
+          "c": 700.0,
+          "v": 21480587
+        },
+        {
+          "d": "2026-11-03",
+          "o": 708.0,
+          "h": 725.8,
+          "l": 706.05,
+          "c": 725.5,
+          "v": 42746644
+        },
+        {
+          "d": "2026-11-04",
+          "o": 722.8,
+          "h": 741.3,
+          "l": 719.25,
+          "c": 736.7,
+          "v": 50677695
+        },
+        {
+          "d": "2026-11-05",
+          "o": 760.0,
+          "h": 762.7,
+          "l": 749.1,
+          "c": 760.0,
+          "v": 65401905
+        },
+        {
+          "d": "2026-11-06",
+          "o": 764.4,
+          "h": 788.25,
+          "l": 754.05,
+          "c": 788.25,
+          "v": 73482878
+        },
+        {
+          "d": "2026-11-09",
+          "o": 797.0,
+          "h": 801.9,
+          "l": 785.95,
+          "c": 798.15,
+          "v": 64826814
+        },
+        {
+          "d": "2026-11-11",
+          "o": 810.1,
+          "h": 817.85,
+          "l": 800.55,
+          "c": 806.6,
+          "v": 56398940
+        },
+        {
+          "d": "2026-11-12",
+          "o": 803.0,
+          "h": 815.0,
+          "l": 798.65,
+          "c": 812.3,
+          "v": 38292509
+        },
+        {
+          "d": "2026-11-13",
+          "o": 808.0,
+          "h": 808.8,
+          "l": 798.0,
+          "c": 804.0,
+          "v": 23442886
+        },
+        {
+          "d": "2026-11-16",
+          "o": 804.0,
+          "h": 817.8,
+          "l": 802.4,
+          "c": 816.5,
+          "v": 27152881
+        },
+        {
+          "d": "2026-11-17",
+          "o": 811.0,
+          "h": 821.0,
+          "l": 810.85,
+          "c": 814.95,
+          "v": 34909357
+        },
+        {
+          "d": "2026-11-18",
+          "o": 813.9,
+          "h": 816.5,
+          "l": 804.2,
+          "c": 808.15,
+          "v": 21579720
+        },
+        {
+          "d": "2026-11-19",
+          "o": 807.2,
+          "h": 822.0,
+          "l": 804.2,
+          "c": 821.8,
+          "v": 24089874
+        },
+        {
+          "d": "2026-11-20",
+          "o": 815.5,
+          "h": 850.35,
+          "l": 815.5,
+          "c": 846.0,
+          "v": 70110384
+        },
+        {
+          "d": "2026-11-23",
+          "o": 855.0,
+          "h": 859.7,
+          "l": 814.05,
+          "c": 817.8,
+          "v": 55628667
+        },
+        {
+          "d": "2026-11-25",
+          "o": 833.1,
+          "h": 850.5,
+          "l": 831.55,
+          "c": 846.2,
+          "v": 48187313
+        },
+        {
+          "d": "2026-11-26",
+          "o": 849.1,
+          "h": 871.6,
+          "l": 844.3,
+          "c": 862.0,
+          "v": 70517167
+        },
+        {
+          "d": "2026-11-27",
+          "o": 857.9,
+          "h": 866.25,
+          "l": 855.3,
+          "c": 857.25,
+          "v": 32950848
+        },
+        {
+          "d": "2026-11-30",
+          "o": 866.0,
+          "h": 874.3,
+          "l": 862.65,
+          "c": 874.3,
+          "v": 42364201
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Top stocks to watch today: HDFC Bank, Tata Group Cos, Tech Mahindra, Power Grid, NCC, Dr Reddy’s in focus on 1 December",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-hdfc-bank-tata-group-cos-tech-mahindra-power-grid-ncc-dr-reddy-s-in-focus-on-1-december-11796090198753.html",
+          "published": "2026-12-01T02:49:16+00:00",
+          "roundup": true
+        },
+        {
+          "title": "HDFC Bank shares: Buy or sell? Up 26% in one month; Bank Nifty major jumps 1.5% ahead of RBI MPC meeting",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/hdfc-bank-shares-buy-or-sell-up-26-in-one-month-bank-nifty-major-jumps-1-5-ahead-of-rbi-mpc-meeting-11796024252894.html",
+          "published": "2026-11-30T08:27:36+00:00",
           "roundup": false
         }
       ]
@@ -1562,6 +1855,13 @@
       "candle_news_index": 19,
       "headlines": [
         {
+          "title": "Top stocks to watch today: HDFC Bank, Tata Group Cos, Tech Mahindra, Power Grid, NCC, Dr Reddy’s in focus on 1 December",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-hdfc-bank-tata-group-cos-tech-mahindra-power-grid-ncc-dr-reddy-s-in-focus-on-1-december-11796090198753.html",
+          "published": "2026-12-01T02:49:16+00:00",
+          "roundup": true
+        },
+        {
           "title": "Did Tech Mahindra shares crash 50% today? Here's what's behind the fall | Buy, sell or hold? Experts' views",
           "source": "Mint",
           "link": "https://www.livemint.com/market/stock-market-news/did-tech-mahindra-shares-crash-50-today-heres-whats-behind-the-fall-buy-sell-or-hold-experts-views-11796020873486.html",
@@ -1573,292 +1873,6 @@
           "source": "Business Standard",
           "link": "https://www.business-standard.com/markets/news/tech-mahindra-trades-ex-bonus-interarch-building-solutions-turns-ex-split-126113000315_1.html",
           "published": "2026-11-30T06:01:00+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "HDFCBANK",
-      "name": "HDFC Bank Limited",
-      "sector": "Financial Services",
-      "event": "Price move",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 2,
-      "heat": 9,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 874.3,
-      "rsi": 73.6,
-      "d50": 17.0,
-      "d200": 12.5,
-      "high_gap": 12.9,
-      "volume_x": 1.0,
-      "vol_persist": false,
-      "close_str": 1.0,
-      "move_since_news": 2.0,
-      "nifty_move": 2.1,
-      "alpha_since_news": -0.1,
-      "pre_news_move": 4.3,
-      "pre_news_vol_x": 1.67,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 4.5,
-      "quality_score": 0.0,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 8.63,
-          "own": 11.58,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 1.34,
-          "own": 1.58,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 28.24,
-          "own": 33.61,
-          "own_years": 3,
-          "peer": 30.59,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 0,
-        "to": 3,
-        "bp": 0,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          8.6,
-          12.7
-        ],
-        "margin": [
-          28.2,
-          30.6
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          81,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 19.1,
-      "pe_peer": 20.1,
-      "series": [
-        100.0,
-        103.72,
-        105.02,
-        106.13,
-        106.88,
-        105.79,
-        107.43,
-        107.23,
-        106.34,
-        108.13,
-        111.32,
-        107.61,
-        111.34,
-        113.42,
-        112.8,
-        115.04
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-10-30",
-          "o": 683.3,
-          "h": 695.5,
-          "l": 680.85,
-          "c": 692.8,
-          "v": 21296902
-        },
-        {
-          "d": "2026-11-02",
-          "o": 694.3,
-          "h": 700.75,
-          "l": 688.6,
-          "c": 700.0,
-          "v": 21480587
-        },
-        {
-          "d": "2026-11-03",
-          "o": 708.0,
-          "h": 725.8,
-          "l": 706.05,
-          "c": 725.5,
-          "v": 42746644
-        },
-        {
-          "d": "2026-11-04",
-          "o": 722.8,
-          "h": 741.3,
-          "l": 719.25,
-          "c": 736.7,
-          "v": 50677695
-        },
-        {
-          "d": "2026-11-05",
-          "o": 760.0,
-          "h": 762.7,
-          "l": 749.1,
-          "c": 760.0,
-          "v": 65401905
-        },
-        {
-          "d": "2026-11-06",
-          "o": 764.4,
-          "h": 788.25,
-          "l": 754.05,
-          "c": 788.25,
-          "v": 73482878
-        },
-        {
-          "d": "2026-11-09",
-          "o": 797.0,
-          "h": 801.9,
-          "l": 785.95,
-          "c": 798.15,
-          "v": 64826814
-        },
-        {
-          "d": "2026-11-11",
-          "o": 810.1,
-          "h": 817.85,
-          "l": 800.55,
-          "c": 806.6,
-          "v": 56398940
-        },
-        {
-          "d": "2026-11-12",
-          "o": 803.0,
-          "h": 815.0,
-          "l": 798.65,
-          "c": 812.3,
-          "v": 38292509
-        },
-        {
-          "d": "2026-11-13",
-          "o": 808.0,
-          "h": 808.8,
-          "l": 798.0,
-          "c": 804.0,
-          "v": 23442886
-        },
-        {
-          "d": "2026-11-16",
-          "o": 804.0,
-          "h": 817.8,
-          "l": 802.4,
-          "c": 816.5,
-          "v": 27152881
-        },
-        {
-          "d": "2026-11-17",
-          "o": 811.0,
-          "h": 821.0,
-          "l": 810.85,
-          "c": 814.95,
-          "v": 34909357
-        },
-        {
-          "d": "2026-11-18",
-          "o": 813.9,
-          "h": 816.5,
-          "l": 804.2,
-          "c": 808.15,
-          "v": 21579720
-        },
-        {
-          "d": "2026-11-19",
-          "o": 807.2,
-          "h": 822.0,
-          "l": 804.2,
-          "c": 821.8,
-          "v": 24089874
-        },
-        {
-          "d": "2026-11-20",
-          "o": 815.5,
-          "h": 850.35,
-          "l": 815.5,
-          "c": 846.0,
-          "v": 70110384
-        },
-        {
-          "d": "2026-11-23",
-          "o": 855.0,
-          "h": 859.7,
-          "l": 814.05,
-          "c": 817.8,
-          "v": 55628667
-        },
-        {
-          "d": "2026-11-25",
-          "o": 833.1,
-          "h": 850.5,
-          "l": 831.55,
-          "c": 846.2,
-          "v": 48187313
-        },
-        {
-          "d": "2026-11-26",
-          "o": 849.1,
-          "h": 871.6,
-          "l": 844.3,
-          "c": 862.0,
-          "v": 70517167
-        },
-        {
-          "d": "2026-11-27",
-          "o": 857.9,
-          "h": 866.25,
-          "l": 855.3,
-          "c": 857.25,
-          "v": 32950848
-        },
-        {
-          "d": "2026-11-30",
-          "o": 866.0,
-          "h": 874.3,
-          "l": 862.65,
-          "c": 874.3,
-          "v": 42364201
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "HDFC Bank shares: Buy or sell? Up 26% in one month; Bank Nifty major jumps 1.5% ahead of RBI MPC meeting",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/hdfc-bank-shares-buy-or-sell-up-26-in-one-month-bank-nifty-major-jumps-1-5-ahead-of-rbi-mpc-meeting-11796024252894.html",
-          "published": "2026-11-30T08:27:36+00:00",
           "roundup": false
         }
       ]
@@ -3341,296 +3355,6 @@
       ]
     },
     {
-      "symbol": "FOCUS",
-      "name": "Focus Lighting and Fixtures Limited",
-      "sector": "Consumer Cyclical",
-      "event": "Analyst view",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": 2.5,
-      "priced_in": 0,
-      "price": NaN,
-      "rsi": 42.1,
-      "d50": null,
-      "d200": null,
-      "high_gap": 0.0,
-      "volume_x": 0.8,
-      "vol_persist": false,
-      "close_str": 1.0,
-      "move_since_news": NaN,
-      "nifty_move": 0.0,
-      "alpha_since_news": NaN,
-      "pre_news_move": NaN,
-      "pre_news_vol_x": 0.62,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 7.5,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 5.37,
-          "own": 25.41,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.14,
-          "own": 0.12,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 5.1,
-          "own": 0.56,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 3.6,
-          "own": -16.19,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 2,
-        "to": 4,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          5.4,
-          15.0
-        ],
-        "margin": [
-          3.6,
-          14.0
-        ],
-        "debt": [
-          95,
-          75
-        ],
-        "cf": [
-          100,
-          70
-        ],
-        "val": [
-          72,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 46.5,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        97.46,
-        95.27,
-        94.04,
-        91.39,
-        94.42,
-        92.65,
-        92.92,
-        91.98,
-        91.8,
-        91.12,
-        88.63,
-        87.44,
-        86.55,
-        88.35,
-        NaN
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-10-30",
-          "o": 52.8,
-          "h": 52.8,
-          "l": 50.1,
-          "c": 50.96,
-          "v": 12033
-        },
-        {
-          "d": "2026-11-02",
-          "o": 49.3,
-          "h": 51.87,
-          "l": 49.3,
-          "c": 51.59,
-          "v": 3756
-        },
-        {
-          "d": "2026-11-03",
-          "o": 50.51,
-          "h": 52.45,
-          "l": 50.51,
-          "c": 51.36,
-          "v": 8216
-        },
-        {
-          "d": "2026-11-04",
-          "o": 51.37,
-          "h": 57.9,
-          "l": 51.37,
-          "c": 56.6,
-          "v": 52199
-        },
-        {
-          "d": "2026-11-05",
-          "o": 57.94,
-          "h": 59.9,
-          "l": 55.1,
-          "c": 58.2,
-          "v": 37629
-        },
-        {
-          "d": "2026-11-06",
-          "o": 58.0,
-          "h": 58.0,
-          "l": 56.0,
-          "c": 56.72,
-          "v": 13441
-        },
-        {
-          "d": "2026-11-09",
-          "o": 56.0,
-          "h": 56.99,
-          "l": 53.99,
-          "c": 55.45,
-          "v": 11512
-        },
-        {
-          "d": "2026-11-11",
-          "o": 55.45,
-          "h": 56.75,
-          "l": 54.08,
-          "c": 54.73,
-          "v": 16753
-        },
-        {
-          "d": "2026-11-12",
-          "o": 54.73,
-          "h": 55.65,
-          "l": 53.0,
-          "c": 53.19,
-          "v": 33287
-        },
-        {
-          "d": "2026-11-13",
-          "o": 54.07,
-          "h": 56.0,
-          "l": 53.3,
-          "c": 54.95,
-          "v": 33918
-        },
-        {
-          "d": "2026-11-16",
-          "o": 54.68,
-          "h": 56.84,
-          "l": 53.1,
-          "c": 53.92,
-          "v": 12968
-        },
-        {
-          "d": "2026-11-17",
-          "o": 53.17,
-          "h": 54.57,
-          "l": 53.17,
-          "c": 54.08,
-          "v": 11591
-        },
-        {
-          "d": "2026-11-18",
-          "o": 54.85,
-          "h": 54.85,
-          "l": 53.05,
-          "c": 53.53,
-          "v": 14608
-        },
-        {
-          "d": "2026-11-19",
-          "o": 53.08,
-          "h": 54.13,
-          "l": 53.02,
-          "c": 53.43,
-          "v": 6191
-        },
-        {
-          "d": "2026-11-20",
-          "o": 53.02,
-          "h": 53.91,
-          "l": 51.92,
-          "c": 53.03,
-          "v": 10395
-        },
-        {
-          "d": "2026-11-23",
-          "o": 52.13,
-          "h": 53.13,
-          "l": 51.2,
-          "c": 51.58,
-          "v": 8884
-        },
-        {
-          "d": "2026-11-25",
-          "o": 51.58,
-          "h": 52.0,
-          "l": 49.9,
-          "c": 50.89,
-          "v": 36402
-        },
-        {
-          "d": "2026-11-26",
-          "o": 50.38,
-          "h": 52.7,
-          "l": 50.0,
-          "c": 50.37,
-          "v": 32938
-        },
-        {
-          "d": "2026-11-27",
-          "o": 50.38,
-          "h": 51.97,
-          "l": 50.38,
-          "c": 51.42,
-          "v": 8683
-        },
-        {
-          "d": "2026-11-30",
-          "o": 53.0,
-          "h": 53.0,
-          "l": 51.0,
-          "c": NaN,
-          "v": 14658
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Citi Hikes Axis Bank Share Price Target, Bernstein, Jefferies Remain Bullish; NIM Recovery In Focus",
-          "source": "Zerodha Pulse",
-          "link": "https://www.ndtvprofit.com/markets/citi-hikes-axis-bank-share-price-target-bernstein-jefferies-remain-bullish-nim-recovery-in-focus-12399361#publisher=newsstand",
-          "published": "2026-12-01T02:16:15+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "AXISBANK",
       "name": "Axis Bank Limited",
       "sector": "Financial Services",
@@ -3920,6 +3644,296 @@
           "link": "https://www.ndtvprofit.com/markets/stock-picks-today-axis-bank-adani-energy-solutions-navin-fluorine-hyundai-motor-india-polycab-india-zydus-lifesciences-nhpc-rashi-peripherals-and-more-12399242#publisher=newsstand",
           "published": "2026-12-01T01:28:29+00:00",
           "roundup": true
+        }
+      ]
+    },
+    {
+      "symbol": "FOCUS",
+      "name": "Focus Lighting and Fixtures Limited",
+      "sector": "Consumer Cyclical",
+      "event": "Analyst view",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 2.5,
+      "priced_in": 0,
+      "price": NaN,
+      "rsi": 42.1,
+      "d50": null,
+      "d200": null,
+      "high_gap": 0.0,
+      "volume_x": 0.8,
+      "vol_persist": false,
+      "close_str": 1.0,
+      "move_since_news": NaN,
+      "nifty_move": 0.0,
+      "alpha_since_news": NaN,
+      "pre_news_move": NaN,
+      "pre_news_vol_x": 0.62,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 7.5,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 5.37,
+          "own": 25.41,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.14,
+          "own": 0.12,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 5.1,
+          "own": 0.56,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 3.6,
+          "own": -16.19,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 2,
+        "to": 4,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          5.4,
+          15.0
+        ],
+        "margin": [
+          3.6,
+          14.0
+        ],
+        "debt": [
+          95,
+          75
+        ],
+        "cf": [
+          100,
+          70
+        ],
+        "val": [
+          72,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 46.5,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        97.46,
+        95.27,
+        94.04,
+        91.39,
+        94.42,
+        92.65,
+        92.92,
+        91.98,
+        91.8,
+        91.12,
+        88.63,
+        87.44,
+        86.55,
+        88.35,
+        NaN
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-10-30",
+          "o": 52.8,
+          "h": 52.8,
+          "l": 50.1,
+          "c": 50.96,
+          "v": 12033
+        },
+        {
+          "d": "2026-11-02",
+          "o": 49.3,
+          "h": 51.87,
+          "l": 49.3,
+          "c": 51.59,
+          "v": 3756
+        },
+        {
+          "d": "2026-11-03",
+          "o": 50.51,
+          "h": 52.45,
+          "l": 50.51,
+          "c": 51.36,
+          "v": 8216
+        },
+        {
+          "d": "2026-11-04",
+          "o": 51.37,
+          "h": 57.9,
+          "l": 51.37,
+          "c": 56.6,
+          "v": 52199
+        },
+        {
+          "d": "2026-11-05",
+          "o": 57.94,
+          "h": 59.9,
+          "l": 55.1,
+          "c": 58.2,
+          "v": 37629
+        },
+        {
+          "d": "2026-11-06",
+          "o": 58.0,
+          "h": 58.0,
+          "l": 56.0,
+          "c": 56.72,
+          "v": 13441
+        },
+        {
+          "d": "2026-11-09",
+          "o": 56.0,
+          "h": 56.99,
+          "l": 53.99,
+          "c": 55.45,
+          "v": 11512
+        },
+        {
+          "d": "2026-11-11",
+          "o": 55.45,
+          "h": 56.75,
+          "l": 54.08,
+          "c": 54.73,
+          "v": 16753
+        },
+        {
+          "d": "2026-11-12",
+          "o": 54.73,
+          "h": 55.65,
+          "l": 53.0,
+          "c": 53.19,
+          "v": 33287
+        },
+        {
+          "d": "2026-11-13",
+          "o": 54.07,
+          "h": 56.0,
+          "l": 53.3,
+          "c": 54.95,
+          "v": 33918
+        },
+        {
+          "d": "2026-11-16",
+          "o": 54.68,
+          "h": 56.84,
+          "l": 53.1,
+          "c": 53.92,
+          "v": 12968
+        },
+        {
+          "d": "2026-11-17",
+          "o": 53.17,
+          "h": 54.57,
+          "l": 53.17,
+          "c": 54.08,
+          "v": 11591
+        },
+        {
+          "d": "2026-11-18",
+          "o": 54.85,
+          "h": 54.85,
+          "l": 53.05,
+          "c": 53.53,
+          "v": 14608
+        },
+        {
+          "d": "2026-11-19",
+          "o": 53.08,
+          "h": 54.13,
+          "l": 53.02,
+          "c": 53.43,
+          "v": 6191
+        },
+        {
+          "d": "2026-11-20",
+          "o": 53.02,
+          "h": 53.91,
+          "l": 51.92,
+          "c": 53.03,
+          "v": 10395
+        },
+        {
+          "d": "2026-11-23",
+          "o": 52.13,
+          "h": 53.13,
+          "l": 51.2,
+          "c": 51.58,
+          "v": 8884
+        },
+        {
+          "d": "2026-11-25",
+          "o": 51.58,
+          "h": 52.0,
+          "l": 49.9,
+          "c": 50.89,
+          "v": 36402
+        },
+        {
+          "d": "2026-11-26",
+          "o": 50.38,
+          "h": 52.7,
+          "l": 50.0,
+          "c": 50.37,
+          "v": 32938
+        },
+        {
+          "d": "2026-11-27",
+          "o": 50.38,
+          "h": 51.97,
+          "l": 50.38,
+          "c": 51.42,
+          "v": 8683
+        },
+        {
+          "d": "2026-11-30",
+          "o": 53.0,
+          "h": 53.0,
+          "l": 51.0,
+          "c": NaN,
+          "v": 14658
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Citi Hikes Axis Bank Share Price Target, Bernstein, Jefferies Remain Bullish; NIM Recovery In Focus",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/citi-hikes-axis-bank-share-price-target-bernstein-jefferies-remain-bullish-nim-recovery-in-focus-12399361#publisher=newsstand",
+          "published": "2026-12-01T02:16:15+00:00",
+          "roundup": false
         }
       ]
     },
