@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:55:25.297447+00:00",
+  "generated_at": "2026-12-01T03:23:51.935788+00:00",
   "universe_count": 2431,
   "market": {
     "regime": "calm",
@@ -25,35 +25,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 8,
-      "latency_ms": 428,
+      "latency_ms": 67,
       "detail": "8 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "ok",
+      "status": "warn",
       "count": 0,
-      "latency_ms": 103,
+      "latency_ms": 402,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 85,
-      "latency_ms": 339,
+      "latency_ms": 399,
       "detail": "85 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 34,
-      "latency_ms": 127,
+      "latency_ms": 191,
       "detail": "34 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 110,
+      "latency_ms": 344,
       "detail": "35 headlines"
     }
   ],
@@ -1569,315 +1569,6 @@
       ]
     },
     {
-      "symbol": "TECHM",
-      "name": "Tech Mahindra Limited",
-      "sector": "Information Technology",
-      "event": "Capital action",
-      "mode": "heat",
-      "mentions": 2,
-      "sources": 2,
-      "heat": 10,
-      "news_age_days": 0,
-      "usual_move": 3.0,
-      "priced_in": 90,
-      "price": 950.5,
-      "rsi": 67.5,
-      "d50": 12.7,
-      "d200": 23.7,
-      "high_gap": 0.0,
-      "volume_x": 1.2,
-      "vol_persist": false,
-      "close_str": 1.0,
-      "move_since_news": 4.8,
-      "nifty_move": 2.1,
-      "alpha_since_news": 2.7,
-      "pre_news_move": 5.3,
-      "pre_news_vol_x": 0.89,
-      "leaky": true,
-      "conviction_tag": "Neutral",
-      "timing_score": 1.5,
-      "quality_score": 6.2,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 19.82,
-          "own": 17.05,
-          "own_years": 3,
-          "peer": 16.92,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.07,
-          "own": 0.09,
-          "own_years": 3,
-          "peer": 0.06,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 1.28,
-          "own": 1.74,
-          "own_years": 3,
-          "peer": 1.02,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 13.0,
-          "own": 9.35,
-          "own_years": 3,
-          "peer": 14.67,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 4,
-        "bp": 2,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          19.8,
-          16.9
-        ],
-        "margin": [
-          13.0,
-          14.7
-        ],
-        "debt": [
-          98,
-          98
-        ],
-        "cf": [
-          100,
-          82
-        ],
-        "val": [
-          96,
-          68
-        ]
-      },
-      "peers": [
-        "AFFLE",
-        "BBOX",
-        "BSOFT",
-        "COFORGE"
-      ],
-      "pe": 29.2,
-      "pe_peer": 43.6,
-      "series": [
-        100.0,
-        100.46,
-        99.03,
-        98.12,
-        97.33,
-        96.78,
-        97.46,
-        96.67,
-        96.01,
-        94.53,
-        95.8,
-        97.52,
-        98.82,
-        101.76,
-        99.52,
-        104.3
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-10-30",
-          "o": 887.0,
-          "h": 906.7,
-          "l": 886.8,
-          "c": 895.4,
-          "v": 6213950
-        },
-        {
-          "d": "2026-11-02",
-          "o": 897.5,
-          "h": 901.9,
-          "l": 885.6,
-          "c": 893.45,
-          "v": 4505336
-        },
-        {
-          "d": "2026-11-03",
-          "o": 900.0,
-          "h": 904.1,
-          "l": 885.3,
-          "c": 894.55,
-          "v": 3293666
-        },
-        {
-          "d": "2026-11-04",
-          "o": 896.0,
-          "h": 901.9,
-          "l": 880.65,
-          "c": 891.5,
-          "v": 3995182
-        },
-        {
-          "d": "2026-11-05",
-          "o": 907.0,
-          "h": 925.5,
-          "l": 903.65,
-          "c": 911.35,
-          "v": 6539686
-        },
-        {
-          "d": "2026-11-06",
-          "o": 918.85,
-          "h": 930.0,
-          "l": 908.0,
-          "c": 915.5,
-          "v": 3993192
-        },
-        {
-          "d": "2026-11-09",
-          "o": 910.0,
-          "h": 914.5,
-          "l": 896.85,
-          "c": 902.5,
-          "v": 5634648
-        },
-        {
-          "d": "2026-11-11",
-          "o": 908.9,
-          "h": 909.8,
-          "l": 886.7,
-          "c": 894.25,
-          "v": 4658520
-        },
-        {
-          "d": "2026-11-12",
-          "o": 888.9,
-          "h": 895.0,
-          "l": 880.5,
-          "c": 887.0,
-          "v": 4319982
-        },
-        {
-          "d": "2026-11-13",
-          "o": 886.0,
-          "h": 895.75,
-          "l": 881.55,
-          "c": 882.0,
-          "v": 2664298
-        },
-        {
-          "d": "2026-11-16",
-          "o": 877.75,
-          "h": 896.4,
-          "l": 877.75,
-          "c": 888.2,
-          "v": 3070840
-        },
-        {
-          "d": "2026-11-17",
-          "o": 885.0,
-          "h": 885.65,
-          "l": 873.2,
-          "c": 881.0,
-          "v": 3508166
-        },
-        {
-          "d": "2026-11-18",
-          "o": 873.55,
-          "h": 882.6,
-          "l": 866.95,
-          "c": 875.0,
-          "v": 2097078
-        },
-        {
-          "d": "2026-11-19",
-          "o": 863.1,
-          "h": 867.95,
-          "l": 849.25,
-          "c": 861.5,
-          "v": 3635286
-        },
-        {
-          "d": "2026-11-20",
-          "o": 859.9,
-          "h": 888.15,
-          "l": 853.45,
-          "c": 873.1,
-          "v": 6468620
-        },
-        {
-          "d": "2026-11-23",
-          "o": 878.5,
-          "h": 904.35,
-          "l": 878.5,
-          "c": 888.75,
-          "v": 6361324
-        },
-        {
-          "d": "2026-11-25",
-          "o": 900.15,
-          "h": 908.7,
-          "l": 892.05,
-          "c": 900.6,
-          "v": 3042740
-        },
-        {
-          "d": "2026-11-26",
-          "o": 905.1,
-          "h": 928.95,
-          "l": 902.5,
-          "c": 927.35,
-          "v": 4286808
-        },
-        {
-          "d": "2026-11-27",
-          "o": 931.65,
-          "h": 934.7,
-          "l": 906.95,
-          "c": 906.95,
-          "v": 3977144
-        },
-        {
-          "d": "2026-11-30",
-          "o": 911.0,
-          "h": 950.5,
-          "l": 897.9,
-          "c": 950.5,
-          "v": 5053512
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Top stocks to watch today: HDFC Bank, Tata Group Cos, Tech Mahindra, Power Grid, NCC, Dr Reddy’s in focus on 1 December",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-hdfc-bank-tata-group-cos-tech-mahindra-power-grid-ncc-dr-reddy-s-in-focus-on-1-december-11796090198753.html",
-          "published": "2026-12-01T02:49:16+00:00",
-          "roundup": true
-        },
-        {
-          "title": "Did Tech Mahindra shares crash 50% today? Here's what's behind the fall | Buy, sell or hold? Experts' views",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/did-tech-mahindra-shares-crash-50-today-heres-whats-behind-the-fall-buy-sell-or-hold-experts-views-11796020873486.html",
-          "published": "2026-11-30T07:21:52+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Tech Mahindra trades ex-bonus; Interarch Building Solutions turns ex-split",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/tech-mahindra-trades-ex-bonus-interarch-building-solutions-turns-ex-split-126113000315_1.html",
-          "published": "2026-11-30T06:01:00+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "CUPID",
       "name": "Cupid Limited",
       "sector": "Fast Moving Consumer Goods",
@@ -2175,6 +1866,308 @@
           "source": "Mint",
           "link": "https://www.livemint.com/market/stock-market-news/cupid-share-price-soars-nearly-300-in-2026-whats-driving-the-rally-and-can-it-continue-check-triggers-key-levels-11796024666261.html",
           "published": "2026-11-30T08:28:02+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "TECHM",
+      "name": "Tech Mahindra Limited",
+      "sector": "Information Technology",
+      "event": "Capital action",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 2,
+      "heat": 9,
+      "news_age_days": 0,
+      "usual_move": 3.0,
+      "priced_in": 90,
+      "price": 950.5,
+      "rsi": 67.5,
+      "d50": 12.7,
+      "d200": 23.7,
+      "high_gap": 0.0,
+      "volume_x": 1.2,
+      "vol_persist": false,
+      "close_str": 1.0,
+      "move_since_news": 4.8,
+      "nifty_move": 2.1,
+      "alpha_since_news": 2.7,
+      "pre_news_move": 5.3,
+      "pre_news_vol_x": 0.89,
+      "leaky": true,
+      "conviction_tag": "Neutral",
+      "timing_score": 1.5,
+      "quality_score": 6.2,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 19.82,
+          "own": 17.05,
+          "own_years": 3,
+          "peer": 16.92,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.07,
+          "own": 0.09,
+          "own_years": 3,
+          "peer": 0.06,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.28,
+          "own": 1.74,
+          "own_years": 3,
+          "peer": 1.02,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 13.0,
+          "own": 9.35,
+          "own_years": 3,
+          "peer": 14.67,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 4,
+        "bp": 2,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          19.8,
+          16.9
+        ],
+        "margin": [
+          13.0,
+          14.7
+        ],
+        "debt": [
+          98,
+          98
+        ],
+        "cf": [
+          100,
+          82
+        ],
+        "val": [
+          96,
+          68
+        ]
+      },
+      "peers": [
+        "AFFLE",
+        "BBOX",
+        "BSOFT",
+        "COFORGE"
+      ],
+      "pe": 29.2,
+      "pe_peer": 43.6,
+      "series": [
+        100.0,
+        100.46,
+        99.03,
+        98.12,
+        97.33,
+        96.78,
+        97.46,
+        96.67,
+        96.01,
+        94.53,
+        95.8,
+        97.52,
+        98.82,
+        101.76,
+        99.52,
+        104.3
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-10-30",
+          "o": 887.0,
+          "h": 906.7,
+          "l": 886.8,
+          "c": 895.4,
+          "v": 6213950
+        },
+        {
+          "d": "2026-11-02",
+          "o": 897.5,
+          "h": 901.9,
+          "l": 885.6,
+          "c": 893.45,
+          "v": 4505336
+        },
+        {
+          "d": "2026-11-03",
+          "o": 900.0,
+          "h": 904.1,
+          "l": 885.3,
+          "c": 894.55,
+          "v": 3293666
+        },
+        {
+          "d": "2026-11-04",
+          "o": 896.0,
+          "h": 901.9,
+          "l": 880.65,
+          "c": 891.5,
+          "v": 3995182
+        },
+        {
+          "d": "2026-11-05",
+          "o": 907.0,
+          "h": 925.5,
+          "l": 903.65,
+          "c": 911.35,
+          "v": 6539686
+        },
+        {
+          "d": "2026-11-06",
+          "o": 918.85,
+          "h": 930.0,
+          "l": 908.0,
+          "c": 915.5,
+          "v": 3993192
+        },
+        {
+          "d": "2026-11-09",
+          "o": 910.0,
+          "h": 914.5,
+          "l": 896.85,
+          "c": 902.5,
+          "v": 5634648
+        },
+        {
+          "d": "2026-11-11",
+          "o": 908.9,
+          "h": 909.8,
+          "l": 886.7,
+          "c": 894.25,
+          "v": 4658520
+        },
+        {
+          "d": "2026-11-12",
+          "o": 888.9,
+          "h": 895.0,
+          "l": 880.5,
+          "c": 887.0,
+          "v": 4319982
+        },
+        {
+          "d": "2026-11-13",
+          "o": 886.0,
+          "h": 895.75,
+          "l": 881.55,
+          "c": 882.0,
+          "v": 2664298
+        },
+        {
+          "d": "2026-11-16",
+          "o": 877.75,
+          "h": 896.4,
+          "l": 877.75,
+          "c": 888.2,
+          "v": 3070840
+        },
+        {
+          "d": "2026-11-17",
+          "o": 885.0,
+          "h": 885.65,
+          "l": 873.2,
+          "c": 881.0,
+          "v": 3508166
+        },
+        {
+          "d": "2026-11-18",
+          "o": 873.55,
+          "h": 882.6,
+          "l": 866.95,
+          "c": 875.0,
+          "v": 2097078
+        },
+        {
+          "d": "2026-11-19",
+          "o": 863.1,
+          "h": 867.95,
+          "l": 849.25,
+          "c": 861.5,
+          "v": 3635286
+        },
+        {
+          "d": "2026-11-20",
+          "o": 859.9,
+          "h": 888.15,
+          "l": 853.45,
+          "c": 873.1,
+          "v": 6468620
+        },
+        {
+          "d": "2026-11-23",
+          "o": 878.5,
+          "h": 904.35,
+          "l": 878.5,
+          "c": 888.75,
+          "v": 6361324
+        },
+        {
+          "d": "2026-11-25",
+          "o": 900.15,
+          "h": 908.7,
+          "l": 892.05,
+          "c": 900.6,
+          "v": 3042740
+        },
+        {
+          "d": "2026-11-26",
+          "o": 905.1,
+          "h": 928.95,
+          "l": 902.5,
+          "c": 927.35,
+          "v": 4286808
+        },
+        {
+          "d": "2026-11-27",
+          "o": 931.65,
+          "h": 934.7,
+          "l": 906.95,
+          "c": 906.95,
+          "v": 3977144
+        },
+        {
+          "d": "2026-11-30",
+          "o": 911.0,
+          "h": 950.5,
+          "l": 897.9,
+          "c": 950.5,
+          "v": 5053512
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Top stocks to watch today: HDFC Bank, Tata Group Cos, Tech Mahindra, Power Grid, NCC, Dr Reddy’s in focus on 1 December",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-hdfc-bank-tata-group-cos-tech-mahindra-power-grid-ncc-dr-reddy-s-in-focus-on-1-december-11796090198753.html",
+          "published": "2026-12-01T02:49:16+00:00",
+          "roundup": true
+        },
+        {
+          "title": "Tech Mahindra trades ex-bonus; Interarch Building Solutions turns ex-split",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/tech-mahindra-trades-ex-bonus-interarch-building-solutions-turns-ex-split-126113000315_1.html",
+          "published": "2026-11-30T06:01:00+00:00",
           "roundup": false
         }
       ]
