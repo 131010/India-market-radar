@@ -154,6 +154,17 @@ HISTORY_FIELDS = [
 
 
 # ---- Helpers ---------------------------------------------------------------
+def _json_safe(obj):
+    """Recursively replace NaN/Infinity with None so the output is valid JSON."""
+    if isinstance(obj, float):
+        return None if (math.isnan(obj) or math.isinf(obj)) else obj
+    if isinstance(obj, dict):
+        return {k: _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    return obj
+
+
 def _clean_num(val, digits=2):
     if val is None:
         return None
@@ -325,6 +336,11 @@ def get_history(symbol, period="1y"):
         import yfinance as yf
         ticker = symbol if symbol.startswith("^") else f"{symbol}.NS"
         h = yf.Ticker(ticker).history(period=period, interval="1d", auto_adjust=False)
+        if h is not None:
+            # Yahoo sometimes returns a latest-day placeholder row with NaN OHLC.
+            # Drop it, otherwise NaN leaks into data.json (invalid JSON) and the
+            # site silently falls back to demo data.
+            h = h.dropna(subset=["Open", "High", "Low", "Close"])
         res = h if h is not None and len(h) > 25 else None
     except Exception as exc:
         print(f"  no price history for {symbol} - {exc}")
@@ -1041,7 +1057,7 @@ def main():
         "silent_stocks": silent_stocks,
     }
     with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=2, ensure_ascii=False)
+        json.dump(_json_safe(out), f, indent=2, ensure_ascii=False, allow_nan=False)
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(cache, f)
 
