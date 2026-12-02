@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:23:51.387496+00:00",
+  "generated_at": "2026-12-02T01:53:49.457612+00:00",
   "universe_count": 2429,
   "market": {
     "regime": "calm",
@@ -25,350 +25,46 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 10,
-      "latency_ms": 143,
+      "latency_ms": 281,
       "detail": "10 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "warn",
+      "status": "ok",
       "count": 0,
-      "latency_ms": 110,
+      "latency_ms": 416,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 99,
-      "latency_ms": 387,
-      "detail": "99 headlines"
+      "count": 101,
+      "latency_ms": 369,
+      "detail": "101 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 187,
+      "latency_ms": 199,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 144,
+      "latency_ms": 123,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "collecting",
-    "total_tracked": 161,
+    "total_tracked": 162,
     "matured_count": 0,
     "calibrated_events": {},
     "history_log": []
   },
   "stocks": [
-    {
-      "symbol": "INDIGOPNTS",
-      "name": "Indigo Paints Limited",
-      "sector": "Basic Materials",
-      "event": "Capital action",
-      "mode": "heat",
-      "mentions": 3,
-      "sources": 3,
-      "heat": 16,
-      "news_age_days": 0,
-      "usual_move": 3.0,
-      "priced_in": 0,
-      "price": 983.8,
-      "rsi": 49.7,
-      "d50": -3.3,
-      "d200": -0.7,
-      "high_gap": 24.3,
-      "volume_x": 0.2,
-      "vol_persist": false,
-      "close_str": 0.3,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -0.8,
-      "pre_news_vol_x": 0.34,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.0,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 15.94,
-          "own": 19.11,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.02,
-          "own": 0.02,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 1.53,
-          "own": 1.12,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 13.96,
-          "own": 13.76,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 2,
-        "to": 4,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          15.9,
-          15.0
-        ],
-        "margin": [
-          14.0,
-          14.0
-        ],
-        "debt": [
-          99,
-          75
-        ],
-        "cf": [
-          100,
-          70
-        ],
-        "val": [
-          81,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 31.7,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        101.54,
-        101.63,
-        107.5,
-        108.98,
-        106.96,
-        105.19,
-        109.68,
-        110.02,
-        111.34,
-        110.14,
-        110.09,
-        109.38,
-        108.72,
-        108.82,
-        109.26
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-10-30",
-          "o": 1001.6,
-          "h": 1016.0,
-          "l": 990.0,
-          "c": 997.3,
-          "v": 21885
-        },
-        {
-          "d": "2026-11-02",
-          "o": 940.0,
-          "h": 946.95,
-          "l": 865.3,
-          "c": 870.0,
-          "v": 1133374
-        },
-        {
-          "d": "2026-11-03",
-          "o": 870.0,
-          "h": 885.95,
-          "l": 853.5,
-          "c": 865.55,
-          "v": 325215
-        },
-        {
-          "d": "2026-11-04",
-          "o": 865.55,
-          "h": 878.65,
-          "l": 852.0,
-          "c": 859.85,
-          "v": 127680
-        },
-        {
-          "d": "2026-11-05",
-          "o": 882.95,
-          "h": 916.3,
-          "l": 875.05,
-          "c": 900.45,
-          "v": 380510
-        },
-        {
-          "d": "2026-11-06",
-          "o": 884.7,
-          "h": 918.0,
-          "l": 884.25,
-          "c": 914.35,
-          "v": 167701
-        },
-        {
-          "d": "2026-11-09",
-          "o": 914.45,
-          "h": 922.4,
-          "l": 896.0,
-          "c": 915.1,
-          "v": 55590
-        },
-        {
-          "d": "2026-11-11",
-          "o": 926.95,
-          "h": 990.0,
-          "l": 920.05,
-          "c": 968.0,
-          "v": 115624
-        },
-        {
-          "d": "2026-11-12",
-          "o": 970.0,
-          "h": 990.0,
-          "l": 969.55,
-          "c": 981.3,
-          "v": 48548
-        },
-        {
-          "d": "2026-11-13",
-          "o": 970.15,
-          "h": 977.6,
-          "l": 959.6,
-          "c": 963.1,
-          "v": 29487
-        },
-        {
-          "d": "2026-11-16",
-          "o": 958.3,
-          "h": 973.1,
-          "l": 944.55,
-          "c": 947.2,
-          "v": 33785
-        },
-        {
-          "d": "2026-11-17",
-          "o": 957.0,
-          "h": 1005.9,
-          "l": 955.0,
-          "c": 987.65,
-          "v": 147942
-        },
-        {
-          "d": "2026-11-18",
-          "o": 993.4,
-          "h": 993.4,
-          "l": 974.5,
-          "c": 990.65,
-          "v": 54751
-        },
-        {
-          "d": "2026-11-19",
-          "o": 994.0,
-          "h": 1009.0,
-          "l": 981.15,
-          "c": 1002.6,
-          "v": 44700
-        },
-        {
-          "d": "2026-11-20",
-          "o": 1000.1,
-          "h": 1000.1,
-          "l": 989.35,
-          "c": 991.75,
-          "v": 20405
-        },
-        {
-          "d": "2026-11-23",
-          "o": 991.2,
-          "h": 999.95,
-          "l": 974.0,
-          "c": 991.3,
-          "v": 37401
-        },
-        {
-          "d": "2026-11-25",
-          "o": 991.3,
-          "h": 999.2,
-          "l": 980.6,
-          "c": 984.9,
-          "v": 32998
-        },
-        {
-          "d": "2026-11-26",
-          "o": 985.1,
-          "h": 990.35,
-          "l": 971.2,
-          "c": 978.95,
-          "v": 21341
-        },
-        {
-          "d": "2026-11-27",
-          "o": 980.0,
-          "h": 990.0,
-          "l": 972.0,
-          "c": 979.9,
-          "v": 26606
-        },
-        {
-          "d": "2026-11-30",
-          "o": 975.55,
-          "h": 1002.95,
-          "l": 975.55,
-          "c": 983.8,
-          "v": 22790
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Indigo CEO Willie Walsh faces probe over alleged workplace affair: Report",
-          "source": "Zerodha Pulse",
-          "link": "https://www.thehindu.com/business/Industry/indigo-ceo-willie-walsh-faces-probe-over-alleged-workplace-affair-report/article71763998.ece",
-          "published": "2026-12-01T07:35:17+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Indigo Paints shares jump 8% ahead of Dec 4 board meet: Buyback proposal, growth outlook and technical levels to watch",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/indigo-paints-shares-jump-8-ahead-of-dec-4-board-meet-buyback-proposal-growth-outlook-and-technical-levels-to-watch-11796103883999.html",
-          "published": "2026-12-01T06:31:13+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Indigo Paints shares rally 8% as board to mull first-ever buyback on Dec 4",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/indigo-paints-shares-rally-8-as-board-to-mull-first-ever-buyback-on-dec-4-126120100170_1.html",
-          "published": "2026-12-01T04:21:00+00:00",
-          "roundup": false
-        }
-      ]
-    },
     {
       "symbol": "TATASTEEL",
       "name": "Tata Steel Limited",
@@ -655,6 +351,13 @@
       ],
       "candle_news_index": 19,
       "headlines": [
+        {
+          "title": "Stock Picks Today: Tata Steel, Coal India, HAL, Abbott India And More On Brokerages' Radar",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/stock-picks-today-tata-steel-coal-india-hal-page-industries-abbott-india-mahindra-and-mahindar-tata-motors-maruti-suzuki-and-more-on-brokerages-radar-12404633#publisher=newsstand",
+          "published": "2026-12-02T01:26:52+00:00",
+          "roundup": true
+        },
         {
           "title": "Stocks To Watch Today: Tata Steel, Tech Mahindra, Paytm, APL Apollo, Canara Bank & More",
           "source": "Zerodha Pulse",
@@ -1297,6 +1000,303 @@
       ]
     },
     {
+      "symbol": "INDIGOPNTS",
+      "name": "Indigo Paints Limited",
+      "sector": "Basic Materials",
+      "event": "Regulatory",
+      "mode": "heat",
+      "mentions": 2,
+      "sources": 2,
+      "heat": 10,
+      "news_age_days": 0,
+      "usual_move": 5.0,
+      "priced_in": 0,
+      "price": 983.8,
+      "rsi": 49.7,
+      "d50": -3.3,
+      "d200": -0.7,
+      "high_gap": 24.3,
+      "volume_x": 0.2,
+      "vol_persist": false,
+      "close_str": 0.3,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -0.8,
+      "pre_news_vol_x": 0.34,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.0,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 15.94,
+          "own": 19.11,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.02,
+          "own": 0.02,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.53,
+          "own": 1.12,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 13.96,
+          "own": 13.76,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 2,
+        "to": 4,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          15.9,
+          15.0
+        ],
+        "margin": [
+          14.0,
+          14.0
+        ],
+        "debt": [
+          99,
+          75
+        ],
+        "cf": [
+          100,
+          70
+        ],
+        "val": [
+          81,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 31.7,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        101.54,
+        101.63,
+        107.5,
+        108.98,
+        106.96,
+        105.19,
+        109.68,
+        110.02,
+        111.34,
+        110.14,
+        110.09,
+        109.38,
+        108.72,
+        108.82,
+        109.26
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-10-30",
+          "o": 1001.6,
+          "h": 1016.0,
+          "l": 990.0,
+          "c": 997.3,
+          "v": 21885
+        },
+        {
+          "d": "2026-11-02",
+          "o": 940.0,
+          "h": 946.95,
+          "l": 865.3,
+          "c": 870.0,
+          "v": 1133374
+        },
+        {
+          "d": "2026-11-03",
+          "o": 870.0,
+          "h": 885.95,
+          "l": 853.5,
+          "c": 865.55,
+          "v": 325215
+        },
+        {
+          "d": "2026-11-04",
+          "o": 865.55,
+          "h": 878.65,
+          "l": 852.0,
+          "c": 859.85,
+          "v": 127680
+        },
+        {
+          "d": "2026-11-05",
+          "o": 882.95,
+          "h": 916.3,
+          "l": 875.05,
+          "c": 900.45,
+          "v": 380510
+        },
+        {
+          "d": "2026-11-06",
+          "o": 884.7,
+          "h": 918.0,
+          "l": 884.25,
+          "c": 914.35,
+          "v": 167701
+        },
+        {
+          "d": "2026-11-09",
+          "o": 914.45,
+          "h": 922.4,
+          "l": 896.0,
+          "c": 915.1,
+          "v": 55590
+        },
+        {
+          "d": "2026-11-11",
+          "o": 926.95,
+          "h": 990.0,
+          "l": 920.05,
+          "c": 968.0,
+          "v": 115624
+        },
+        {
+          "d": "2026-11-12",
+          "o": 970.0,
+          "h": 990.0,
+          "l": 969.55,
+          "c": 981.3,
+          "v": 48548
+        },
+        {
+          "d": "2026-11-13",
+          "o": 970.15,
+          "h": 977.6,
+          "l": 959.6,
+          "c": 963.1,
+          "v": 29487
+        },
+        {
+          "d": "2026-11-16",
+          "o": 958.3,
+          "h": 973.1,
+          "l": 944.55,
+          "c": 947.2,
+          "v": 33785
+        },
+        {
+          "d": "2026-11-17",
+          "o": 957.0,
+          "h": 1005.9,
+          "l": 955.0,
+          "c": 987.65,
+          "v": 147942
+        },
+        {
+          "d": "2026-11-18",
+          "o": 993.4,
+          "h": 993.4,
+          "l": 974.5,
+          "c": 990.65,
+          "v": 54751
+        },
+        {
+          "d": "2026-11-19",
+          "o": 994.0,
+          "h": 1009.0,
+          "l": 981.15,
+          "c": 1002.6,
+          "v": 44700
+        },
+        {
+          "d": "2026-11-20",
+          "o": 1000.1,
+          "h": 1000.1,
+          "l": 989.35,
+          "c": 991.75,
+          "v": 20405
+        },
+        {
+          "d": "2026-11-23",
+          "o": 991.2,
+          "h": 999.95,
+          "l": 974.0,
+          "c": 991.3,
+          "v": 37401
+        },
+        {
+          "d": "2026-11-25",
+          "o": 991.3,
+          "h": 999.2,
+          "l": 980.6,
+          "c": 984.9,
+          "v": 32998
+        },
+        {
+          "d": "2026-11-26",
+          "o": 985.1,
+          "h": 990.35,
+          "l": 971.2,
+          "c": 978.95,
+          "v": 21341
+        },
+        {
+          "d": "2026-11-27",
+          "o": 980.0,
+          "h": 990.0,
+          "l": 972.0,
+          "c": 979.9,
+          "v": 26606
+        },
+        {
+          "d": "2026-11-30",
+          "o": 975.55,
+          "h": 1002.95,
+          "l": 975.55,
+          "c": 983.8,
+          "v": 22790
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Indigo CEO Willie Walsh faces probe over alleged workplace affair: Report",
+          "source": "Zerodha Pulse",
+          "link": "https://www.thehindu.com/business/Industry/indigo-ceo-willie-walsh-faces-probe-over-alleged-workplace-affair-report/article71763998.ece",
+          "published": "2026-12-01T07:35:17+00:00",
+          "roundup": false
+        },
+        {
+          "title": "Indigo Paints shares rally 8% as board to mull first-ever buyback on Dec 4",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/indigo-paints-shares-rally-8-as-board-to-mull-first-ever-buyback-on-dec-4-126120100170_1.html",
+          "published": "2026-12-01T04:21:00+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
       "symbol": "APLAPOLLO",
       "name": "APL Apollo Tubes Limited",
       "sector": "Capital Goods",
@@ -1901,292 +1901,6 @@
       ]
     },
     {
-      "symbol": "TATAINVEST",
-      "name": "Tata Investment Corporation Limited",
-      "sector": "Financial Services",
-      "event": "Price move",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 2,
-      "heat": 9,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 594.35,
-      "rsi": 52.7,
-      "d50": -1.8,
-      "d200": -8.1,
-      "high_gap": 20.2,
-      "volume_x": 2.2,
-      "vol_persist": false,
-      "close_str": 0.38,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": 2.0,
-      "pre_news_vol_x": 0.29,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 5.0,
-      "quality_score": 6.7,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 1.48,
-          "own": 1.19,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 1.33,
-          "own": 1.09,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 83.36,
-          "own": 82.11,
-          "own_years": 3,
-          "peer": 30.59,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 3,
-        "bp": 1,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          1.5,
-          12.7
-        ],
-        "margin": [
-          83.4,
-          30.6
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          15,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 81.7,
-      "pe_peer": 20.1,
-      "series": [
-        100.0,
-        100.06,
-        100.94,
-        103.35,
-        102.95,
-        102.54,
-        100.8,
-        106.59,
-        104.05,
-        102.9,
-        101.89,
-        102.64,
-        101.81,
-        101.64,
-        101.38,
-        103.93
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-10-30",
-          "o": 573.0,
-          "h": 573.0,
-          "l": 557.6,
-          "c": 562.8,
-          "v": 178761
-        },
-        {
-          "d": "2026-11-02",
-          "o": 563.0,
-          "h": 576.4,
-          "l": 562.1,
-          "c": 571.35,
-          "v": 240056
-        },
-        {
-          "d": "2026-11-03",
-          "o": 565.0,
-          "h": 567.85,
-          "l": 545.15,
-          "c": 552.9,
-          "v": 548395
-        },
-        {
-          "d": "2026-11-04",
-          "o": 552.0,
-          "h": 566.8,
-          "l": 548.65,
-          "c": 564.5,
-          "v": 199856
-        },
-        {
-          "d": "2026-11-05",
-          "o": 574.9,
-          "h": 578.0,
-          "l": 570.95,
-          "c": 571.85,
-          "v": 259408
-        },
-        {
-          "d": "2026-11-06",
-          "o": 570.15,
-          "h": 574.0,
-          "l": 562.0,
-          "c": 572.2,
-          "v": 182712
-        },
-        {
-          "d": "2026-11-09",
-          "o": 579.95,
-          "h": 581.25,
-          "l": 571.0,
-          "c": 577.25,
-          "v": 117356
-        },
-        {
-          "d": "2026-11-11",
-          "o": 579.25,
-          "h": 598.95,
-          "l": 578.8,
-          "c": 591.0,
-          "v": 374938
-        },
-        {
-          "d": "2026-11-12",
-          "o": 591.0,
-          "h": 597.75,
-          "l": 587.1,
-          "c": 588.7,
-          "v": 152874
-        },
-        {
-          "d": "2026-11-13",
-          "o": 588.7,
-          "h": 590.85,
-          "l": 580.65,
-          "c": 586.35,
-          "v": 111011
-        },
-        {
-          "d": "2026-11-16",
-          "o": 587.4,
-          "h": 587.5,
-          "l": 573.25,
-          "c": 576.45,
-          "v": 204672
-        },
-        {
-          "d": "2026-11-17",
-          "o": 595.95,
-          "h": 618.35,
-          "l": 587.5,
-          "c": 609.55,
-          "v": 2790253
-        },
-        {
-          "d": "2026-11-18",
-          "o": 600.35,
-          "h": 600.9,
-          "l": 592.0,
-          "c": 595.0,
-          "v": 348988
-        },
-        {
-          "d": "2026-11-19",
-          "o": 595.4,
-          "h": 599.7,
-          "l": 585.05,
-          "c": 588.45,
-          "v": 343879
-        },
-        {
-          "d": "2026-11-20",
-          "o": 583.9,
-          "h": 603.45,
-          "l": 575.7,
-          "c": 582.65,
-          "v": 368005
-        },
-        {
-          "d": "2026-11-23",
-          "o": 584.05,
-          "h": 594.15,
-          "l": 580.25,
-          "c": 586.95,
-          "v": 290127
-        },
-        {
-          "d": "2026-11-25",
-          "o": 585.05,
-          "h": 586.65,
-          "l": 580.05,
-          "c": 582.2,
-          "v": 149522
-        },
-        {
-          "d": "2026-11-26",
-          "o": 581.0,
-          "h": 587.45,
-          "l": 579.6,
-          "c": 581.25,
-          "v": 122431
-        },
-        {
-          "d": "2026-11-27",
-          "o": 579.6,
-          "h": 586.15,
-          "l": 578.0,
-          "c": 579.75,
-          "v": 131215
-        },
-        {
-          "d": "2026-11-30",
-          "o": 585.0,
-          "h": 609.9,
-          "l": 585.0,
-          "c": 594.35,
-          "v": 797677
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Tata group stocks rally: Tata Chemicals, Tata Investment surge up to 10%",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/tata-group-stocks-rally-on-tata-sons-listing-plan-tata-chemicals-tata-investment-surge-up-to-10-126120100180_1.html",
-          "published": "2026-12-01T04:37:00+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "TATACHEM",
       "name": "Tata Chemicals Limited",
       "sector": "Chemicals",
@@ -2482,6 +2196,887 @@
       ]
     },
     {
+      "symbol": "TATAINVEST",
+      "name": "Tata Investment Corporation Limited",
+      "sector": "Financial Services",
+      "event": "Price move",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 2,
+      "heat": 9,
+      "news_age_days": 0,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 594.35,
+      "rsi": 52.7,
+      "d50": -1.8,
+      "d200": -8.1,
+      "high_gap": 20.2,
+      "volume_x": 2.2,
+      "vol_persist": false,
+      "close_str": 0.38,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": 2.0,
+      "pre_news_vol_x": 0.29,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 5.0,
+      "quality_score": 6.7,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 1.48,
+          "own": 1.19,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 1.33,
+          "own": 1.09,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 83.36,
+          "own": 82.11,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 3,
+        "bp": 1,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          1.5,
+          12.7
+        ],
+        "margin": [
+          83.4,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          15,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 81.7,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        100.06,
+        100.94,
+        103.35,
+        102.95,
+        102.54,
+        100.8,
+        106.59,
+        104.05,
+        102.9,
+        101.89,
+        102.64,
+        101.81,
+        101.64,
+        101.38,
+        103.93
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-10-30",
+          "o": 573.0,
+          "h": 573.0,
+          "l": 557.6,
+          "c": 562.8,
+          "v": 178761
+        },
+        {
+          "d": "2026-11-02",
+          "o": 563.0,
+          "h": 576.4,
+          "l": 562.1,
+          "c": 571.35,
+          "v": 240056
+        },
+        {
+          "d": "2026-11-03",
+          "o": 565.0,
+          "h": 567.85,
+          "l": 545.15,
+          "c": 552.9,
+          "v": 548395
+        },
+        {
+          "d": "2026-11-04",
+          "o": 552.0,
+          "h": 566.8,
+          "l": 548.65,
+          "c": 564.5,
+          "v": 199856
+        },
+        {
+          "d": "2026-11-05",
+          "o": 574.9,
+          "h": 578.0,
+          "l": 570.95,
+          "c": 571.85,
+          "v": 259408
+        },
+        {
+          "d": "2026-11-06",
+          "o": 570.15,
+          "h": 574.0,
+          "l": 562.0,
+          "c": 572.2,
+          "v": 182712
+        },
+        {
+          "d": "2026-11-09",
+          "o": 579.95,
+          "h": 581.25,
+          "l": 571.0,
+          "c": 577.25,
+          "v": 117356
+        },
+        {
+          "d": "2026-11-11",
+          "o": 579.25,
+          "h": 598.95,
+          "l": 578.8,
+          "c": 591.0,
+          "v": 374938
+        },
+        {
+          "d": "2026-11-12",
+          "o": 591.0,
+          "h": 597.75,
+          "l": 587.1,
+          "c": 588.7,
+          "v": 152874
+        },
+        {
+          "d": "2026-11-13",
+          "o": 588.7,
+          "h": 590.85,
+          "l": 580.65,
+          "c": 586.35,
+          "v": 111011
+        },
+        {
+          "d": "2026-11-16",
+          "o": 587.4,
+          "h": 587.5,
+          "l": 573.25,
+          "c": 576.45,
+          "v": 204672
+        },
+        {
+          "d": "2026-11-17",
+          "o": 595.95,
+          "h": 618.35,
+          "l": 587.5,
+          "c": 609.55,
+          "v": 2790253
+        },
+        {
+          "d": "2026-11-18",
+          "o": 600.35,
+          "h": 600.9,
+          "l": 592.0,
+          "c": 595.0,
+          "v": 348988
+        },
+        {
+          "d": "2026-11-19",
+          "o": 595.4,
+          "h": 599.7,
+          "l": 585.05,
+          "c": 588.45,
+          "v": 343879
+        },
+        {
+          "d": "2026-11-20",
+          "o": 583.9,
+          "h": 603.45,
+          "l": 575.7,
+          "c": 582.65,
+          "v": 368005
+        },
+        {
+          "d": "2026-11-23",
+          "o": 584.05,
+          "h": 594.15,
+          "l": 580.25,
+          "c": 586.95,
+          "v": 290127
+        },
+        {
+          "d": "2026-11-25",
+          "o": 585.05,
+          "h": 586.65,
+          "l": 580.05,
+          "c": 582.2,
+          "v": 149522
+        },
+        {
+          "d": "2026-11-26",
+          "o": 581.0,
+          "h": 587.45,
+          "l": 579.6,
+          "c": 581.25,
+          "v": 122431
+        },
+        {
+          "d": "2026-11-27",
+          "o": 579.6,
+          "h": 586.15,
+          "l": 578.0,
+          "c": 579.75,
+          "v": 131215
+        },
+        {
+          "d": "2026-11-30",
+          "o": 585.0,
+          "h": 609.9,
+          "l": 585.0,
+          "c": 594.35,
+          "v": 797677
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Tata group stocks rally: Tata Chemicals, Tata Investment surge up to 10%",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/tata-group-stocks-rally-on-tata-sons-listing-plan-tata-chemicals-tata-investment-surge-up-to-10-126120100180_1.html",
+          "published": "2026-12-01T04:37:00+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "HAL",
+      "name": "Hindustan Aeronautics Limited",
+      "sector": "Capital Goods",
+      "event": "Price move",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 2,
+      "heat": 9,
+      "news_age_days": 0,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 5274.2,
+      "rsi": 69.0,
+      "d50": 9.1,
+      "d200": 17.3,
+      "high_gap": 0.0,
+      "volume_x": 3.4,
+      "vol_persist": true,
+      "close_str": 0.85,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": 9.7,
+      "pre_news_vol_x": 1.97,
+      "leaky": true,
+      "conviction_tag": "Quiet Accumulation",
+      "timing_score": 6.5,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 13.8,
+          "own": 20.03,
+          "own_years": 3,
+          "peer": 27.56,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.0,
+          "own": 0.0,
+          "own_years": 3,
+          "peer": 0.01,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.2,
+          "own": 1.41,
+          "own_years": 3,
+          "peer": 0.86,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 27.37,
+          "own": 26.51,
+          "own_years": 3,
+          "peer": 14.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 1,
+        "to": 4,
+        "bp": 3,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          13.8,
+          27.6
+        ],
+        "margin": [
+          27.4,
+          14.6
+        ],
+        "debt": [
+          100,
+          100
+        ],
+        "cf": [
+          96,
+          69
+        ],
+        "val": [
+          77,
+          68
+        ]
+      },
+      "peers": [
+        "ABB",
+        "ACE",
+        "AIAENG",
+        "APARINDS"
+      ],
+      "pe": 36.8,
+      "pe_peer": 36.3,
+      "series": [
+        100.0,
+        98.75,
+        99.13,
+        98.14,
+        96.04,
+        95.38,
+        94.96,
+        93.73,
+        92.7,
+        94.39,
+        95.36,
+        94.78,
+        97.88,
+        97.35,
+        100.61,
+        104.58
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-10-30",
+          "o": 4868.8,
+          "h": 4868.8,
+          "l": 4795.0,
+          "c": 4853.7,
+          "v": 699027
+        },
+        {
+          "d": "2026-11-02",
+          "o": 4850.0,
+          "h": 4896.6,
+          "l": 4812.4,
+          "c": 4855.0,
+          "v": 584497
+        },
+        {
+          "d": "2026-11-03",
+          "o": 4868.0,
+          "h": 4974.6,
+          "l": 4835.2,
+          "c": 4958.6,
+          "v": 774647
+        },
+        {
+          "d": "2026-11-04",
+          "o": 4936.0,
+          "h": 5091.6,
+          "l": 4918.1,
+          "c": 5079.1,
+          "v": 1242735
+        },
+        {
+          "d": "2026-11-05",
+          "o": 5100.0,
+          "h": 5119.0,
+          "l": 5030.0,
+          "c": 5043.0,
+          "v": 913480
+        },
+        {
+          "d": "2026-11-06",
+          "o": 4970.5,
+          "h": 4998.3,
+          "l": 4828.0,
+          "c": 4980.0,
+          "v": 1168786
+        },
+        {
+          "d": "2026-11-09",
+          "o": 4985.0,
+          "h": 5018.0,
+          "l": 4841.2,
+          "c": 4999.0,
+          "v": 831506
+        },
+        {
+          "d": "2026-11-11",
+          "o": 4999.0,
+          "h": 5055.0,
+          "l": 4921.1,
+          "c": 4949.0,
+          "v": 843514
+        },
+        {
+          "d": "2026-11-12",
+          "o": 4962.0,
+          "h": 5017.9,
+          "l": 4736.6,
+          "c": 4843.4,
+          "v": 2596682
+        },
+        {
+          "d": "2026-11-13",
+          "o": 4843.0,
+          "h": 4884.4,
+          "l": 4765.0,
+          "c": 4809.8,
+          "v": 900759
+        },
+        {
+          "d": "2026-11-16",
+          "o": 4814.0,
+          "h": 4830.5,
+          "l": 4756.6,
+          "c": 4789.0,
+          "v": 446223
+        },
+        {
+          "d": "2026-11-17",
+          "o": 4798.0,
+          "h": 4803.0,
+          "l": 4727.0,
+          "c": 4727.0,
+          "v": 449126
+        },
+        {
+          "d": "2026-11-18",
+          "o": 4732.9,
+          "h": 4768.6,
+          "l": 4644.1,
+          "c": 4675.0,
+          "v": 517433
+        },
+        {
+          "d": "2026-11-19",
+          "o": 4690.0,
+          "h": 4760.0,
+          "l": 4680.0,
+          "c": 4760.0,
+          "v": 576125
+        },
+        {
+          "d": "2026-11-20",
+          "o": 4762.1,
+          "h": 4819.0,
+          "l": 4742.4,
+          "c": 4809.0,
+          "v": 492812
+        },
+        {
+          "d": "2026-11-23",
+          "o": 4820.0,
+          "h": 4834.3,
+          "l": 4755.0,
+          "c": 4780.0,
+          "v": 440368
+        },
+        {
+          "d": "2026-11-25",
+          "o": 4845.0,
+          "h": 4944.0,
+          "l": 4791.7,
+          "c": 4936.0,
+          "v": 980966
+        },
+        {
+          "d": "2026-11-26",
+          "o": 4920.0,
+          "h": 4965.0,
+          "l": 4898.0,
+          "c": 4909.6,
+          "v": 680832
+        },
+        {
+          "d": "2026-11-27",
+          "o": 4909.6,
+          "h": 5148.0,
+          "l": 4905.0,
+          "c": 5074.0,
+          "v": 2412050
+        },
+        {
+          "d": "2026-11-30",
+          "o": 5090.0,
+          "h": 5306.0,
+          "l": 5089.1,
+          "c": 5274.2,
+          "v": 3083784
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Stock Picks Today: Tata Steel, Coal India, HAL, Abbott India And More On Brokerages' Radar",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/stock-picks-today-tata-steel-coal-india-hal-page-industries-abbott-india-mahindra-and-mahindar-tata-motors-maruti-suzuki-and-more-on-brokerages-radar-12404633#publisher=newsstand",
+          "published": "2026-12-02T01:26:52+00:00",
+          "roundup": true
+        },
+        {
+          "title": "Hindustan Aeronautics share price surges 10% in 2 days; hits over 2-yr high",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/hindustan-aeronautics-share-price-surges-10-in-2-days-hits-over-2-year-high-126120100318_1.html",
+          "published": "2026-12-01T06:21:59+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "AXISBANK",
+      "name": "Axis Bank Limited",
+      "sector": "Financial Services",
+      "event": "Other",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 2,
+      "heat": 9,
+      "news_age_days": 0,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 1391.0,
+      "rsi": 60.7,
+      "d50": 9.1,
+      "d200": 8.1,
+      "high_gap": 3.8,
+      "volume_x": 1.4,
+      "vol_persist": false,
+      "close_str": 0.18,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -3.8,
+      "pre_news_vol_x": 1.43,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.5,
+      "quality_score": 1.7,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 12.27,
+          "own": 13.37,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 1.36,
+          "own": 1.41,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 29.96,
+          "own": 28.31,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 1,
+        "to": 3,
+        "bp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          12.3,
+          12.7
+        ],
+        "margin": [
+          30.0,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          93,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 14.5,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        103.35,
+        102.4,
+        104.41,
+        104.91,
+        103.98,
+        104.88,
+        106.95,
+        106.25,
+        107.88,
+        112.97,
+        108.48,
+        110.79,
+        110.0,
+        107.82,
+        108.67
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-10-30",
+          "o": 1221.0,
+          "h": 1227.7,
+          "l": 1209.2,
+          "c": 1217.0,
+          "v": 3617098
+        },
+        {
+          "d": "2026-11-02",
+          "o": 1216.1,
+          "h": 1221.0,
+          "l": 1201.2,
+          "c": 1209.0,
+          "v": 2755793
+        },
+        {
+          "d": "2026-11-03",
+          "o": 1225.8,
+          "h": 1240.9,
+          "l": 1212.4,
+          "c": 1232.7,
+          "v": 7857271
+        },
+        {
+          "d": "2026-11-04",
+          "o": 1231.7,
+          "h": 1239.9,
+          "l": 1220.3,
+          "c": 1232.0,
+          "v": 4153692
+        },
+        {
+          "d": "2026-11-05",
+          "o": 1255.0,
+          "h": 1287.2,
+          "l": 1242.0,
+          "c": 1280.0,
+          "v": 7451963
+        },
+        {
+          "d": "2026-11-06",
+          "o": 1288.5,
+          "h": 1324.5,
+          "l": 1272.1,
+          "c": 1322.9,
+          "v": 9103753
+        },
+        {
+          "d": "2026-11-09",
+          "o": 1315.0,
+          "h": 1324.4,
+          "l": 1295.2,
+          "c": 1310.7,
+          "v": 4806900
+        },
+        {
+          "d": "2026-11-11",
+          "o": 1329.9,
+          "h": 1360.4,
+          "l": 1322.2,
+          "c": 1336.4,
+          "v": 12262001
+        },
+        {
+          "d": "2026-11-12",
+          "o": 1338.5,
+          "h": 1354.1,
+          "l": 1334.0,
+          "c": 1342.9,
+          "v": 7842954
+        },
+        {
+          "d": "2026-11-13",
+          "o": 1338.0,
+          "h": 1340.0,
+          "l": 1325.8,
+          "c": 1331.0,
+          "v": 4277775
+        },
+        {
+          "d": "2026-11-16",
+          "o": 1344.0,
+          "h": 1351.7,
+          "l": 1333.1,
+          "c": 1342.4,
+          "v": 5347137
+        },
+        {
+          "d": "2026-11-17",
+          "o": 1348.5,
+          "h": 1374.8,
+          "l": 1345.4,
+          "c": 1369.0,
+          "v": 6982090
+        },
+        {
+          "d": "2026-11-18",
+          "o": 1368.9,
+          "h": 1372.9,
+          "l": 1356.5,
+          "c": 1360.0,
+          "v": 6599539
+        },
+        {
+          "d": "2026-11-19",
+          "o": 1366.0,
+          "h": 1380.8,
+          "l": 1357.0,
+          "c": 1380.8,
+          "v": 8348366
+        },
+        {
+          "d": "2026-11-20",
+          "o": 1373.0,
+          "h": 1450.0,
+          "l": 1368.8,
+          "c": 1446.0,
+          "v": 21477017
+        },
+        {
+          "d": "2026-11-23",
+          "o": 1458.9,
+          "h": 1458.9,
+          "l": 1388.6,
+          "c": 1388.6,
+          "v": 10853616
+        },
+        {
+          "d": "2026-11-25",
+          "o": 1408.0,
+          "h": 1446.3,
+          "l": 1406.4,
+          "c": 1418.1,
+          "v": 9661584
+        },
+        {
+          "d": "2026-11-26",
+          "o": 1445.0,
+          "h": 1445.0,
+          "l": 1401.3,
+          "c": 1408.0,
+          "v": 8710226
+        },
+        {
+          "d": "2026-11-27",
+          "o": 1401.0,
+          "h": 1407.7,
+          "l": 1380.0,
+          "c": 1380.1,
+          "v": 5674143
+        },
+        {
+          "d": "2026-11-30",
+          "o": 1390.0,
+          "h": 1415.4,
+          "l": 1385.8,
+          "c": 1391.0,
+          "v": 11056992
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Data Patterns, Axis Bank, JSW Steel shares: Top 3 stocks to buy; check ratings, target price, stop loss by Jay Thakkar",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/data-patterns-axis-bank-jsw-steel-shares-top-3-stocks-to-buy-check-ratings-target-price-stop-loss-by-jay-thakkar-11796173726609.html",
+          "published": "2026-12-02T01:30:02+00:00",
+          "roundup": true
+        },
+        {
+          "title": "Axis Bank shares rise 2% despite weak market mood; what's driving gains?",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/axis-bank-share-price-rise-2-percent-despite-weak-market-mood-what-s-driving-gains-126120100273_1.html",
+          "published": "2026-12-01T06:09:11+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
       "symbol": "COALINDIA",
       "name": "Coal India Limited",
       "sector": "Oil Gas & Consumable Fuels",
@@ -2767,6 +3362,13 @@
       ],
       "candle_news_index": 19,
       "headlines": [
+        {
+          "title": "Stock Picks Today: Tata Steel, Coal India, HAL, Abbott India And More On Brokerages' Radar",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/stock-picks-today-tata-steel-coal-india-hal-page-industries-abbott-india-mahindra-and-mahindar-tata-motors-maruti-suzuki-and-more-on-brokerages-radar-12404633#publisher=newsstand",
+          "published": "2026-12-02T01:26:52+00:00",
+          "roundup": true
+        },
         {
           "title": "Coal India’s power-sector supplies surge 12% in November amid elevated festive demand",
           "source": "Zerodha Pulse",
@@ -3652,301 +4254,6 @@
       ]
     },
     {
-      "symbol": "DEVYANI",
-      "name": "Devyani International Limited",
-      "sector": "Consumer Services",
-      "event": "M&A or stake",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": 4.0,
-      "priced_in": 0,
-      "price": 129.05,
-      "rsi": 56.4,
-      "d50": 1.9,
-      "d200": 6.2,
-      "high_gap": 13.9,
-      "volume_x": 0.9,
-      "vol_persist": false,
-      "close_str": 0.89,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": 6.0,
-      "pre_news_vol_x": 1.35,
-      "leaky": true,
-      "conviction_tag": "Neutral",
-      "timing_score": 9.0,
-      "quality_score": 2.5,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 4.31,
-          "own": 9.03,
-          "own_years": 3,
-          "peer": 16.32,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 2.45,
-          "own": 2.42,
-          "own_years": 3,
-          "peer": 0.08,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 98.4,
-          "own": 7.47,
-          "own_years": 2,
-          "peer": 1.24,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 3.4,
-          "own": 8.32,
-          "own_years": 3,
-          "peer": 26.88,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 1,
-        "to": 4,
-        "bp": 1,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          4.3,
-          16.3
-        ],
-        "margin": [
-          3.4,
-          26.9
-        ],
-        "debt": [
-          14,
-          97
-        ],
-        "cf": [
-          100,
-          99
-        ],
-        "val": [
-          60,
-          60
-        ]
-      },
-      "peers": [
-        "BLS",
-        "CARTRADE",
-        "DMART",
-        "EIHOTEL"
-      ],
-      "pe": null,
-      "pe_peer": 43.1,
-      "series": [
-        100.0,
-        99.57,
-        98.0,
-        102.18,
-        100.67,
-        100.51,
-        97.91,
-        98.41,
-        94.98,
-        95.77,
-        94.21,
-        92.66,
-        97.18,
-        96.65,
-        97.46,
-        99.88
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-10-30",
-          "o": 121.1,
-          "h": 121.27,
-          "l": 119.65,
-          "c": 120.4,
-          "v": 608772
-        },
-        {
-          "d": "2026-11-02",
-          "o": 121.96,
-          "h": 127.39,
-          "l": 115.2,
-          "c": 116.68,
-          "v": 6290463
-        },
-        {
-          "d": "2026-11-03",
-          "o": 117.0,
-          "h": 120.47,
-          "l": 116.47,
-          "c": 117.75,
-          "v": 1146797
-        },
-        {
-          "d": "2026-11-04",
-          "o": 118.0,
-          "h": 120.59,
-          "l": 116.92,
-          "c": 118.68,
-          "v": 431209
-        },
-        {
-          "d": "2026-11-05",
-          "o": 120.0,
-          "h": 131.7,
-          "l": 119.76,
-          "c": 129.21,
-          "v": 9941725
-        },
-        {
-          "d": "2026-11-06",
-          "o": 127.92,
-          "h": 131.5,
-          "l": 127.0,
-          "c": 128.65,
-          "v": 2007534
-        },
-        {
-          "d": "2026-11-09",
-          "o": 126.71,
-          "h": 128.5,
-          "l": 125.75,
-          "c": 126.63,
-          "v": 383173
-        },
-        {
-          "d": "2026-11-11",
-          "o": 126.63,
-          "h": 133.44,
-          "l": 126.5,
-          "c": 132.03,
-          "v": 2819260
-        },
-        {
-          "d": "2026-11-12",
-          "o": 132.03,
-          "h": 132.26,
-          "l": 129.55,
-          "c": 130.08,
-          "v": 486822
-        },
-        {
-          "d": "2026-11-13",
-          "o": 130.54,
-          "h": 130.83,
-          "l": 129.0,
-          "c": 129.87,
-          "v": 373434
-        },
-        {
-          "d": "2026-11-16",
-          "o": 129.6,
-          "h": 129.94,
-          "l": 126.01,
-          "c": 126.51,
-          "v": 388252
-        },
-        {
-          "d": "2026-11-17",
-          "o": 126.3,
-          "h": 128.7,
-          "l": 125.51,
-          "c": 127.16,
-          "v": 436088
-        },
-        {
-          "d": "2026-11-18",
-          "o": 126.95,
-          "h": 127.09,
-          "l": 122.1,
-          "c": 122.73,
-          "v": 762415
-        },
-        {
-          "d": "2026-11-19",
-          "o": 122.0,
-          "h": 124.41,
-          "l": 121.65,
-          "c": 123.75,
-          "v": 677250
-        },
-        {
-          "d": "2026-11-20",
-          "o": 123.0,
-          "h": 123.33,
-          "l": 121.06,
-          "c": 121.73,
-          "v": 1269300
-        },
-        {
-          "d": "2026-11-23",
-          "o": 121.79,
-          "h": 123.05,
-          "l": 119.4,
-          "c": 119.72,
-          "v": 326175
-        },
-        {
-          "d": "2026-11-25",
-          "o": 119.7,
-          "h": 126.95,
-          "l": 118.62,
-          "c": 125.57,
-          "v": 6927053
-        },
-        {
-          "d": "2026-11-26",
-          "o": 124.67,
-          "h": 126.2,
-          "l": 121.5,
-          "c": 124.88,
-          "v": 1993105
-        },
-        {
-          "d": "2026-11-27",
-          "o": 125.16,
-          "h": 126.51,
-          "l": 123.2,
-          "c": 125.93,
-          "v": 915041
-        },
-        {
-          "d": "2026-11-30",
-          "o": 125.85,
-          "h": 129.47,
-          "l": 125.76,
-          "c": 129.05,
-          "v": 1689796
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Devyani International, Sapphire Foods file merger application with NCLT",
-          "source": "Zerodha Pulse",
-          "link": "https://www.business-standard.com/companies/news/devyani-international-sapphire-foods-file-merger-application-with-nclt-126120101394_1.html",
-          "published": "2026-12-01T16:59:03+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "SAPPHIRE",
       "name": "Sapphire Foods India Limited",
       "sector": "Consumer Cyclical",
@@ -4232,292 +4539,6 @@
           "source": "Zerodha Pulse",
           "link": "https://www.business-standard.com/companies/news/devyani-international-sapphire-foods-file-merger-application-with-nclt-126120101394_1.html",
           "published": "2026-12-01T16:59:03+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "IDBI",
-      "name": "IDBI Bank Limited",
-      "sector": "Financial Services",
-      "event": "Other",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 77.18,
-      "rsi": 39.0,
-      "d50": -5.0,
-      "d200": -7.6,
-      "high_gap": 33.5,
-      "volume_x": 0.5,
-      "vol_persist": false,
-      "close_str": 0.12,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -3.5,
-      "pre_news_vol_x": 0.17,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 2.5,
-      "quality_score": 8.3,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 13.43,
-          "own": 10.57,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 1.97,
-          "own": 1.52,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 48.87,
-          "own": 33.58,
-          "own_years": 3,
-          "peer": 30.59,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 3,
-        "bp": 2,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          13.4,
-          12.7
-        ],
-        "margin": [
-          48.9,
-          30.6
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          98,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 9.9,
-      "pe_peer": 20.1,
-      "series": [
-        100.0,
-        99.72,
-        99.96,
-        99.69,
-        101.17,
-        100.35,
-        99.95,
-        99.45,
-        98.87,
-        99.84,
-        100.33,
-        98.39,
-        97.88,
-        97.63,
-        97.01,
-        96.81
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-10-30",
-          "o": 79.3,
-          "h": 81.1,
-          "l": 79.1,
-          "c": 80.32,
-          "v": 8265958
-        },
-        {
-          "d": "2026-11-02",
-          "o": 80.32,
-          "h": 80.35,
-          "l": 78.5,
-          "c": 78.94,
-          "v": 6996789
-        },
-        {
-          "d": "2026-11-03",
-          "o": 79.21,
-          "h": 79.66,
-          "l": 77.3,
-          "c": 77.64,
-          "v": 4577901
-        },
-        {
-          "d": "2026-11-04",
-          "o": 78.4,
-          "h": 79.5,
-          "l": 77.54,
-          "c": 79.29,
-          "v": 3244945
-        },
-        {
-          "d": "2026-11-05",
-          "o": 80.1,
-          "h": 81.26,
-          "l": 79.41,
-          "c": 79.72,
-          "v": 6746362
-        },
-        {
-          "d": "2026-11-06",
-          "o": 79.81,
-          "h": 79.81,
-          "l": 78.29,
-          "c": 79.5,
-          "v": 2835164
-        },
-        {
-          "d": "2026-11-09",
-          "o": 80.3,
-          "h": 81.2,
-          "l": 79.15,
-          "c": 79.69,
-          "v": 2611239
-        },
-        {
-          "d": "2026-11-11",
-          "o": 80.5,
-          "h": 81.57,
-          "l": 78.8,
-          "c": 79.47,
-          "v": 8661629
-        },
-        {
-          "d": "2026-11-12",
-          "o": 79.6,
-          "h": 81.31,
-          "l": 79.4,
-          "c": 80.65,
-          "v": 4213264
-        },
-        {
-          "d": "2026-11-13",
-          "o": 80.48,
-          "h": 80.48,
-          "l": 79.3,
-          "c": 80.0,
-          "v": 2382852
-        },
-        {
-          "d": "2026-11-16",
-          "o": 80.1,
-          "h": 80.3,
-          "l": 79.2,
-          "c": 79.68,
-          "v": 2862919
-        },
-        {
-          "d": "2026-11-17",
-          "o": 79.7,
-          "h": 80.6,
-          "l": 78.66,
-          "c": 79.28,
-          "v": 9905963
-        },
-        {
-          "d": "2026-11-18",
-          "o": 79.88,
-          "h": 80.02,
-          "l": 78.4,
-          "c": 78.82,
-          "v": 2605069
-        },
-        {
-          "d": "2026-11-19",
-          "o": 78.82,
-          "h": 79.92,
-          "l": 78.3,
-          "c": 79.59,
-          "v": 3130772
-        },
-        {
-          "d": "2026-11-20",
-          "o": 79.29,
-          "h": 80.04,
-          "l": 78.82,
-          "c": 79.98,
-          "v": 6074753
-        },
-        {
-          "d": "2026-11-23",
-          "o": 80.14,
-          "h": 80.29,
-          "l": 78.35,
-          "c": 78.44,
-          "v": 3046648
-        },
-        {
-          "d": "2026-11-25",
-          "o": 79.0,
-          "h": 79.34,
-          "l": 77.8,
-          "c": 78.03,
-          "v": 2844207
-        },
-        {
-          "d": "2026-11-26",
-          "o": 78.03,
-          "h": 78.6,
-          "l": 77.5,
-          "c": 77.83,
-          "v": 2249502
-        },
-        {
-          "d": "2026-11-27",
-          "o": 77.9,
-          "h": 78.59,
-          "l": 77.23,
-          "c": 77.34,
-          "v": 2267155
-        },
-        {
-          "d": "2026-11-30",
-          "o": 77.61,
-          "h": 77.99,
-          "l": 77.07,
-          "c": 77.18,
-          "v": 2290115
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Fairfax deal: IDBI Bank staff to go on nationwide strike on December 3",
-          "source": "Zerodha Pulse",
-          "link": "https://www.business-standard.com/companies/news/idbi-bank-employees-officers-to-strike-on-december-3-over-privatisation-126120101372_1.html",
-          "published": "2026-12-01T17:17:02+00:00",
           "roundup": false
         }
       ]
