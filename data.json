@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:53:48.982003+00:00",
+  "generated_at": "2026-12-03T21:23:46.006394+00:00",
   "universe_count": 2429,
   "market": {
     "regime": "calm",
@@ -25,35 +25,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 9,
-      "latency_ms": 217,
+      "latency_ms": 124,
       "detail": "9 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "warn",
       "count": 0,
-      "latency_ms": 169,
+      "latency_ms": 153,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 92,
-      "latency_ms": 391,
+      "latency_ms": 490,
       "detail": "92 headlines"
     },
     {
       "name": "Business Standard",
       "status": "warn",
       "count": 0,
-      "latency_ms": 132,
+      "latency_ms": 161,
       "detail": "0 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 166,
+      "latency_ms": 114,
       "detail": "35 headlines"
     }
   ],
@@ -4120,301 +4120,6 @@
           "source": "Mint",
           "link": "https://www.livemint.com/market/stock-market-news/crompton-greaves-consumer-shares-slump-9-as-cfo-quits-stock-down-26-in-6-months-can-it-rebound-key-levels-to-watch-11796270462446.html",
           "published": "2026-12-03T04:48:16+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "ETERNAL",
-      "name": "ETERNAL LIMITED",
-      "sector": "Consumer Services",
-      "event": "Other",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 373.6,
-      "rsi": 60.6,
-      "d50": 9.2,
-      "d200": 29.1,
-      "high_gap": 2.1,
-      "volume_x": 0.6,
-      "vol_persist": false,
-      "close_str": 0.89,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": 0.5,
-      "pre_news_vol_x": 0.8,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.5,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 2.86,
-          "own": -0.16,
-          "own_years": 3,
-          "peer": 13.7,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.15,
-          "own": 0.05,
-          "own_years": 3,
-          "peer": 0.14,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 1.73,
-          "own": 1.21,
-          "own_years": 2,
-          "peer": 1.24,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": -0.12,
-          "own": -8.55,
-          "own_years": 3,
-          "peer": 15.62,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 4,
-        "bp": 1,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          2.9,
-          13.7
-        ],
-        "margin": [
-          -0.1,
-          15.6
-        ],
-        "debt": [
-          95,
-          95
-        ],
-        "cf": [
-          100,
-          99
-        ],
-        "val": [
-          15,
-          68
-        ]
-      },
-      "peers": [
-        "BLS",
-        "CARTRADE",
-        "DEVYANI",
-        "DMART"
-      ],
-      "pe": 723.0,
-      "pe_peer": 55.6,
-      "series": [
-        100.0,
-        99.35,
-        100.25,
-        100.06,
-        102.1,
-        103.19,
-        100.7,
-        100.94,
-        100.15,
-        99.63,
-        102.27,
-        101.17,
-        99.88,
-        105.05,
-        102.79,
-        102.79
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-03",
-          "o": 345.4,
-          "h": 350.2,
-          "l": 344.0,
-          "c": 349.45,
-          "v": 20637223
-        },
-        {
-          "d": "2026-11-04",
-          "o": 347.6,
-          "h": 348.95,
-          "l": 340.0,
-          "c": 344.5,
-          "v": 22552296
-        },
-        {
-          "d": "2026-11-05",
-          "o": 350.0,
-          "h": 359.7,
-          "l": 345.5,
-          "c": 358.3,
-          "v": 37072542
-        },
-        {
-          "d": "2026-11-06",
-          "o": 356.9,
-          "h": 363.15,
-          "l": 353.9,
-          "c": 363.15,
-          "v": 25612265
-        },
-        {
-          "d": "2026-11-09",
-          "o": 365.5,
-          "h": 365.7,
-          "l": 359.1,
-          "c": 363.45,
-          "v": 12242872
-        },
-        {
-          "d": "2026-11-11",
-          "o": 365.15,
-          "h": 372.1,
-          "l": 358.85,
-          "c": 361.1,
-          "v": 28257951
-        },
-        {
-          "d": "2026-11-12",
-          "o": 360.0,
-          "h": 367.75,
-          "l": 359.35,
-          "c": 364.35,
-          "v": 15688995
-        },
-        {
-          "d": "2026-11-13",
-          "o": 364.35,
-          "h": 367.3,
-          "l": 361.85,
-          "c": 363.65,
-          "v": 14093772
-        },
-        {
-          "d": "2026-11-16",
-          "o": 364.5,
-          "h": 372.5,
-          "l": 364.0,
-          "c": 371.1,
-          "v": 23653290
-        },
-        {
-          "d": "2026-11-17",
-          "o": 371.5,
-          "h": 378.0,
-          "l": 369.15,
-          "c": 375.05,
-          "v": 30484971
-        },
-        {
-          "d": "2026-11-18",
-          "o": 374.35,
-          "h": 377.7,
-          "l": 365.0,
-          "c": 366.0,
-          "v": 14567268
-        },
-        {
-          "d": "2026-11-19",
-          "o": 360.45,
-          "h": 367.75,
-          "l": 356.5,
-          "c": 366.85,
-          "v": 31315542
-        },
-        {
-          "d": "2026-11-20",
-          "o": 363.4,
-          "h": 365.6,
-          "l": 360.5,
-          "c": 364.0,
-          "v": 16447604
-        },
-        {
-          "d": "2026-11-23",
-          "o": 367.0,
-          "h": 368.9,
-          "l": 360.35,
-          "c": 362.1,
-          "v": 14775393
-        },
-        {
-          "d": "2026-11-25",
-          "o": 368.55,
-          "h": 376.5,
-          "l": 364.15,
-          "c": 371.7,
-          "v": 29694684
-        },
-        {
-          "d": "2026-11-26",
-          "o": 372.0,
-          "h": 375.6,
-          "l": 362.5,
-          "c": 367.7,
-          "v": 24718884
-        },
-        {
-          "d": "2026-11-27",
-          "o": 368.0,
-          "h": 371.3,
-          "l": 360.8,
-          "c": 363.0,
-          "v": 18960033
-        },
-        {
-          "d": "2026-11-30",
-          "o": 364.7,
-          "h": 381.8,
-          "l": 363.25,
-          "c": 381.8,
-          "v": 32427270
-        },
-        {
-          "d": "2026-12-01",
-          "o": 382.0,
-          "h": 382.0,
-          "l": 372.3,
-          "c": 373.6,
-          "v": 21239276
-        },
-        {
-          "d": "2026-12-02",
-          "o": 372.7,
-          "h": 374.35,
-          "l": 367.65,
-          "c": 373.6,
-          "v": 14283230
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Eternal shares close to record high after receipt of ‘buy’ rating from Jefferies India despite 51% returns in 6 months",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/eternal-shares-close-to-record-high-after-receipt-of-buy-rating-from-jefferies-india-despite-51-returns-in-6-months-11796269422397.html",
-          "published": "2026-12-03T04:11:15+00:00",
           "roundup": false
         }
       ]
