@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:53:51.753341+00:00",
+  "generated_at": "2026-12-04T00:23:48.750573+00:00",
   "universe_count": 2429,
   "market": {
     "regime": "calm",
@@ -25,41 +25,41 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 9,
-      "latency_ms": 136,
+      "latency_ms": 118,
       "detail": "9 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "warn",
       "count": 0,
-      "latency_ms": 81,
+      "latency_ms": 144,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 93,
-      "latency_ms": 441,
+      "latency_ms": 337,
       "detail": "93 headlines"
     },
     {
       "name": "Business Standard",
       "status": "warn",
       "count": 0,
-      "latency_ms": 116,
+      "latency_ms": 172,
       "detail": "0 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 66,
+      "latency_ms": 62,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "collecting",
-    "total_tracked": 219,
+    "total_tracked": 220,
     "matured_count": 0,
     "calibrated_events": {},
     "history_log": []
@@ -3825,301 +3825,6 @@
           "source": "Mint",
           "link": "https://www.livemint.com/market/stock-market-news/vodafone-idea-shares-jump-4-despite-sensex-nifty-crash-whats-behind-the-rally-check-target-price-stoploss-11796273114821.html",
           "published": "2026-12-03T05:12:19+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "CROMPTON",
-      "name": "Crompton Greaves Consumer Electricals Limited",
-      "sector": "Consumer Durables",
-      "event": "Price move",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 211.8,
-      "rsi": 49.5,
-      "d50": 0.6,
-      "d200": -14.0,
-      "high_gap": 29.9,
-      "volume_x": 0.4,
-      "vol_persist": false,
-      "close_str": 0.52,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -3.5,
-      "pre_news_vol_x": 0.76,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.5,
-      "quality_score": 2.5,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": -1.52,
-          "own": 17.94,
-          "own_years": 3,
-          "peer": 15.93,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.07,
-          "own": 0.25,
-          "own_years": 3,
-          "peer": 0.4,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 1.35,
-          "own": 1.55,
-          "own_years": 2,
-          "peer": 1.5,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 8.34,
-          "own": 9.27,
-          "own_years": 3,
-          "peer": 11.0,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 1,
-        "to": 4,
-        "bp": 1,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          -1.5,
-          15.9
-        ],
-        "margin": [
-          8.3,
-          11.0
-        ],
-        "debt": [
-          98,
-          86
-        ],
-        "cf": [
-          100,
-          100
-        ],
-        "val": [
-          60,
-          60
-        ]
-      },
-      "peers": [
-        "AMBER",
-        "ASIANPAINT",
-        "BATAINDIA",
-        "BERGEPAINT"
-      ],
-      "pe": null,
-      "pe_peer": 51.8,
-      "series": [
-        100.0,
-        99.09,
-        98.67,
-        96.56,
-        97.3,
-        95.45,
-        94.7,
-        100.5,
-        102.06,
-        100.05,
-        100.27,
-        98.49,
-        96.39,
-        95.5,
-        97.86,
-        96.76
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-03",
-          "o": 196.0,
-          "h": 201.38,
-          "l": 194.65,
-          "c": 198.0,
-          "v": 2078002
-        },
-        {
-          "d": "2026-11-04",
-          "o": 197.0,
-          "h": 207.5,
-          "l": 195.72,
-          "c": 203.82,
-          "v": 4312331
-        },
-        {
-          "d": "2026-11-05",
-          "o": 208.6,
-          "h": 209.6,
-          "l": 204.5,
-          "c": 206.53,
-          "v": 2408358
-        },
-        {
-          "d": "2026-11-06",
-          "o": 206.3,
-          "h": 217.6,
-          "l": 202.28,
-          "c": 215.66,
-          "v": 15500369
-        },
-        {
-          "d": "2026-11-09",
-          "o": 218.0,
-          "h": 223.45,
-          "l": 214.51,
-          "c": 218.9,
-          "v": 5357679
-        },
-        {
-          "d": "2026-11-11",
-          "o": 220.25,
-          "h": 223.11,
-          "l": 216.24,
-          "c": 216.9,
-          "v": 5157918
-        },
-        {
-          "d": "2026-11-12",
-          "o": 217.0,
-          "h": 220.22,
-          "l": 215.56,
-          "c": 215.99,
-          "v": 1956986
-        },
-        {
-          "d": "2026-11-13",
-          "o": 215.76,
-          "h": 218.15,
-          "l": 211.0,
-          "c": 211.38,
-          "v": 2595437
-        },
-        {
-          "d": "2026-11-16",
-          "o": 211.5,
-          "h": 214.7,
-          "l": 209.64,
-          "c": 213.0,
-          "v": 3111544
-        },
-        {
-          "d": "2026-11-17",
-          "o": 213.0,
-          "h": 214.71,
-          "l": 208.82,
-          "c": 208.95,
-          "v": 2772396
-        },
-        {
-          "d": "2026-11-18",
-          "o": 208.94,
-          "h": 208.94,
-          "l": 205.51,
-          "c": 207.3,
-          "v": 2058922
-        },
-        {
-          "d": "2026-11-19",
-          "o": 208.44,
-          "h": 220.0,
-          "l": 207.21,
-          "c": 220.0,
-          "v": 7663602
-        },
-        {
-          "d": "2026-11-20",
-          "o": 218.9,
-          "h": 224.17,
-          "l": 217.03,
-          "c": 223.4,
-          "v": 6408414
-        },
-        {
-          "d": "2026-11-23",
-          "o": 223.55,
-          "h": 226.31,
-          "l": 218.72,
-          "c": 219.0,
-          "v": 2371281
-        },
-        {
-          "d": "2026-11-25",
-          "o": 219.01,
-          "h": 223.8,
-          "l": 219.0,
-          "c": 219.5,
-          "v": 2728873
-        },
-        {
-          "d": "2026-11-26",
-          "o": 219.6,
-          "h": 219.7,
-          "l": 213.85,
-          "c": 215.6,
-          "v": 1966954
-        },
-        {
-          "d": "2026-11-27",
-          "o": 214.0,
-          "h": 214.4,
-          "l": 210.25,
-          "c": 211.0,
-          "v": 3227108
-        },
-        {
-          "d": "2026-11-30",
-          "o": 212.92,
-          "h": 213.24,
-          "l": 209.06,
-          "c": 209.06,
-          "v": 5290646
-        },
-        {
-          "d": "2026-12-01",
-          "o": 209.32,
-          "h": 216.75,
-          "l": 209.06,
-          "c": 214.21,
-          "v": 3187532
-        },
-        {
-          "d": "2026-12-02",
-          "o": 213.4,
-          "h": 213.4,
-          "l": 210.1,
-          "c": 211.8,
-          "v": 1662273
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Crompton Greaves Consumer shares slump 9% as CFO quits; stock down 26% in 6 months. Can it rebound? Key levels to watch",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/crompton-greaves-consumer-shares-slump-9-as-cfo-quits-stock-down-26-in-6-months-can-it-rebound-key-levels-to-watch-11796270462446.html",
-          "published": "2026-12-03T04:48:16+00:00",
           "roundup": false
         }
       ]
