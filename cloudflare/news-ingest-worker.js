@@ -16,12 +16,12 @@
  *   SUPABASE_SERVICE_ROLE_KEY (secret; never expose to the browser)
  *   RSS_FEEDS (optional Text JSON array)
  */
-const USER_AGENT = "IndiaMarketRadarNewsBot/1.0 (+https://131010.github.io/India-market-radar/)";
+const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 const DEFAULT_FEEDS = [
-  { name: "NSE — All-company announcements", url: "https://archives.nseindia.com/content/RSS/Online_announcements.xml" },
+  { name: "NSE — All-company announcements", url: "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml", fallbackUrls: ["https://archives.nseindia.com/content/RSS/Online_announcements.xml"] },
   { name: "BSE — All-company announcements", url: "https://www.bseindia.com/data/xml/announcements.xml" },
-  { name: "PIB — Government press releases", url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1" },
+  { name: "PIB — Government press releases", url: "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3", fallbackUrls: ["https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=48", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1"] },
   { name: "RBI — Press releases", url: "https://rbi.org.in/pressreleases_rss.xml" },
   { name: "RBI — Notifications", url: "https://rbi.org.in/notifications_rss.xml" },
   { name: "RBI — Speeches", url: "https://rbi.org.in/speeches_rss.xml" },
@@ -130,15 +130,29 @@ async function ingest(env) {
   const results = await Promise.all(feeds.map(async (feed) => {
     const started = Date.now();
     try {
-      const response = await fetch(feed.url, {
-        headers: {
-          "User-Agent": USER_AGENT,
-          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"
-        },
-        signal: AbortSignal.timeout(12000)
-      });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const parsed = parseFeed(await response.text(), feed.name);
+      const candidateUrls = [feed.url, ...(Array.isArray(feed.fallbackUrls) ? feed.fallbackUrls : [])];
+      let parsed = null;
+      let lastError = null;
+      for (const candidateUrl of candidateUrls) {
+        try {
+          const isPib = /pib\\.gov\\.in/i.test(candidateUrl);
+          const response = await fetch(candidateUrl, {
+            headers: {
+              "User-Agent": USER_AGENT,
+              "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+              "Accept-Language": "en-IN,en;q=0.9",
+              "Referer": isPib ? "https://pib.gov.in/" : "https://www.nseindia.com/"
+            },
+            signal: AbortSignal.timeout(12000)
+          });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          parsed = parseFeed(await response.text(), feed.name);
+          break;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      if (parsed === null) throw lastError || new Error("All feed endpoints failed");
       telemetry.push({
         source: feed.name, status: "ok", items: parsed.length,
         duration_ms: Date.now() - started
