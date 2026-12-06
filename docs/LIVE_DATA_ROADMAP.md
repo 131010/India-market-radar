@@ -34,10 +34,11 @@ The table is public-read only. The Worker uses a server-side service-role key to
 4. Deploy: `npx wrangler deploy --config cloudflare/wrangler.toml`.
 5. Add the Worker secret: `npx wrangler secret put SUPABASE_URL` (value: existing Supabase project URL).
 6. Add the Worker secret: `npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY` (value from Supabase project API keys; never send it in chat).
-7. Add a strong manual-trigger secret with `npx wrangler secret put WORKER_ADMIN_TOKEN`.
-8. Confirm the Worker Cron Trigger is listed as `*/5 * * * *` and inspect Worker logs.
-9. Test `https://YOUR-WORKER.workers.dev/health` in a browser.
-10. Test ingestion with `curl -X POST -H "Authorization: Bearer YOUR_WORKER_ADMIN_TOKEN" https://YOUR-WORKER.workers.dev/run` (keep the admin token private).
+7. Configure approved feed sources as a JSON array using `npx wrangler secret put RSS_FEEDS` (for example, `[{"name":"Approved source","url":"https://example.com/feed.xml"}]`). The repository intentionally defaults to an empty feed list until public-display permissions are checked.
+8. Add a strong manual-trigger secret with `npx wrangler secret put WORKER_ADMIN_TOKEN`.
+9. Confirm the Worker Cron Trigger is listed as `*/5 * * * *` and inspect Worker logs.
+10. Test `https://YOUR-WORKER.workers.dev/health` in a browser.
+11. Test ingestion with `curl -X POST -H "Authorization: Bearer YOUR_WORKER_ADMIN_TOKEN" https://YOUR-WORKER.workers.dev/run` (keep the admin token private).
 
 The Worker exposes `/news` as a read-only, limited JSON endpoint. It exposes `/run` only when the `WORKER_ADMIN_TOKEN` is configured and supplied.
 
@@ -47,7 +48,7 @@ The homepage now includes a Latest market news panel and polls the Worker `/news
 
 ### 4. Feed permissions
 
-The Worker is configurable through `RSS_FEEDS` in `cloudflare/wrangler.toml`. Before enabling a feed on a public product, verify that its terms allow automated access and public display of headline metadata and source links. Do not republish article bodies or full summaries without permission. Add NSE/BSE feed URLs only after verifying the exact official endpoints and permitted use.
+The Worker is configurable through `RSS_FEEDS` in `cloudflare/wrangler.toml`. Before enabling a feed on a public product, verify that its terms allow automated access and public display of headline metadata and source links. The existing scraper's RSS sources (Economic Times, Moneycontrol, Zerodha Pulse, Business Standard and Mint) are candidates to review, not pre-approved feeds. Do not republish article bodies or full summaries without permission. Add NSE/BSE feed URLs only after verifying the exact official endpoints and permitted use.
 
 ## Market prices: what remains blocked
 
