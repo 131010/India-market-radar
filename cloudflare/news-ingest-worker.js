@@ -122,6 +122,36 @@ async function fingerprint(item) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Saves the latest outcome of every feed so failures are visible without Cloudflare dashboard access.
+async function saveFeedStatus(env, telemetry) {
+  const now = new Date().toISOString();
+  const base = (t) => ({
+    source: t.source, status: t.status, items: t.items ?? null, error: t.error ?? null,
+    attempts: t.attempts && t.attempts.length ? t.attempts : null,
+    duration_ms: t.duration_ms ?? null, last_attempt_at: now
+  });
+  const ok = telemetry.filter((t) => t.status === "ok").map((t) => ({ ...base(t), last_success_at: now }));
+  const bad = telemetry.filter((t) => t.status !== "ok").map(base);
+  for (const rows of [ok, bad]) {
+    if (!rows.length) continue;
+    try {
+      const response = await fetch(getSupabaseUrl(env) + "/rest/v1/news_feed_status?on_conflict=source", {
+        method: "POST",
+        headers: {
+          "apikey": env.SUPABASE_SERVICE_ROLE_KEY,
+          "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify(rows)
+      });
+      if (!response.ok) console.error("news_feed_status save failed: HTTP " + response.status);
+    } catch (error) {
+      console.error("news_feed_status save error: " + String(error).slice(0, 200));
+    }
+  }
+}
+
 async function ingest(env) {
   const supabaseUrl = getSupabaseUrl(env);
   if (!env.SUPABASE_SERVICE_ROLE_KEY) {
@@ -149,44 +179,62 @@ async function ingest(env) {
   const telemetry = [];
   const results = await Promise.all(feeds.map(async (feed) => {
     const started = Date.now();
+    const attempts = [];
+    let usedHost = null;
     try {
       const candidateUrls = [feed.url, ...(Array.isArray(feed.fallbackUrls) ? feed.fallbackUrls : [])];
       let parsed = null;
       let lastError = null;
       for (const candidateUrl of candidateUrls) {
-        try {
-          const isPib = /pib\.gov\.in/i.test(candidateUrl);
-          const response = await fetch(candidateUrl, {
-            headers: {
-              "User-Agent": USER_AGENT,
-              "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
-              "Accept-Language": "en-IN,en;q=0.9",
-              "Referer": isPib ? "https://pib.gov.in/" : "https://www.nseindia.com/"
-            },
-            signal: AbortSignal.timeout(12000)
-          });
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          parsed = parseFeed(await response.text(), feed.name);
-          break;
-        } catch (error) {
-          lastError = error;
+        const host = new URL(candidateUrl).host;
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            const isPib = /pib\.gov\.in/i.test(candidateUrl);
+            const response = await fetch(candidateUrl, {
+              headers: {
+                "User-Agent": USER_AGENT,
+                "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+                "Accept-Language": "en-IN,en;q=0.9",
+                "Referer": isPib ? "https://pib.gov.in/" : "https://www.nseindia.com/"
+              },
+              signal: AbortSignal.timeout(12000)
+            });
+            if (!response.ok) {
+              const httpError = new Error("HTTP " + response.status);
+              httpError.status = response.status;
+              throw httpError;
+            }
+            parsed = parseFeed(await response.text(), feed.name);
+            usedHost = host;
+            break;
+          } catch (error) {
+            lastError = error;
+            attempts.push(host + " #" + attempt + ": " + String(error.message || error).slice(0, 80));
+            // Retry once for transient failures (5xx, 429, timeouts); never for 4xx blocks.
+            const retryable = !error.status || error.status >= 500 || error.status === 429;
+            if (!retryable || attempt === 2) break;
+            await new Promise((resolve) => setTimeout(resolve, 400));
+          }
         }
+        if (parsed !== null) break;
       }
       if (parsed === null) throw lastError || new Error("All feed endpoints failed");
       telemetry.push({
-        source: feed.name, status: "ok", items: parsed.length,
+        source: feed.name, status: "ok", items: parsed.length, used_host: usedHost, attempts,
         duration_ms: Date.now() - started
       });
       return parsed;
     } catch (error) {
       telemetry.push({
-        source: feed.name, status: "error",
+        source: feed.name, status: "error", attempts,
         error: String(error).slice(0, 240),
         duration_ms: Date.now() - started
       });
       return [];
     }
   }));
+
+  await saveFeedStatus(env, telemetry);
 
   const all = results.flat();
   const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
@@ -313,6 +361,21 @@ export default {
       return Response.json({ ok: true, items }, {
         headers: { ...cors, "Cache-Control": "public, max-age=20, s-maxage=20" }
       });
+    }
+
+    if (url.pathname === "/feeds" && request.method === "GET") {
+      if (!env.SUPABASE_SERVICE_ROLE_KEY) {
+        return Response.json({ ok: false, error: "Worker configuration is missing required bindings" }, { status: 503, headers: cors });
+      }
+      const response = await fetch(getSupabaseUrl(env) + "/rest/v1/news_feed_status?select=*&order=source.asc", {
+        headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY }
+      });
+      if (!response.ok) return Response.json({ ok: false, error: "Feed status unavailable" }, { status: 502, headers: cors });
+      const feeds = await response.json();
+      return Response.json({
+        ok: true, total: feeds.length,
+        failing: feeds.filter((f) => f.status !== "ok").map((f) => f.source), feeds
+      }, { headers: { ...cors, "Cache-Control": "public, max-age=30, s-maxage=30" } });
     }
 
     if (url.pathname === "/run" && request.method === "POST") {
