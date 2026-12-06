@@ -134,7 +134,8 @@ export default {
       if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
         return Response.json({ ok: false, error: "Worker secrets are not configured" }, { status: 503, headers: cors });
       }
-      const endpoint = env.SUPABASE_URL.replace(/\\/$/, "") +
+      const baseUrl = env.SUPABASE_URL.endsWith("/") ? env.SUPABASE_URL.slice(0, -1) : env.SUPABASE_URL;
+      const endpoint = baseUrl +
         "/rest/v1/live_news_items?select=id,title,source,source_url,published_at,ingested_at&order=published_at.desc&limit=30";
       const response = await fetch(endpoint, {
         headers: {
