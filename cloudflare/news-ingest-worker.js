@@ -135,7 +135,7 @@ async function ingest(env) {
       let lastError = null;
       for (const candidateUrl of candidateUrls) {
         try {
-          const isPib = /pib\\.gov\\.in/i.test(candidateUrl);
+          const isPib = /pib\.gov\.in/i.test(candidateUrl);
           const response = await fetch(candidateUrl, {
             headers: {
               "User-Agent": USER_AGENT,
