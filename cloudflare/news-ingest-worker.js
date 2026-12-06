@@ -77,9 +77,9 @@ function tagText(xml, tagName) {
 // NSE/BSE/PIB/RBI often publish Indian local times without a timezone.
 function parsePubDate(raw, sourceName, now) {
   const s = String(raw).trim();
-  const hasZone = /(?:\\bGMT|\\bUTC?|Z|[+-]\\d{2}:?\\d{2})\\s*$/i.test(s);
-  const indian = /^(NSE|BSE|PIB|RBI)\\b/i.test(sourceName);
-  const iso = /^\\d{4}-\\d{2}-\\d{2}T/.test(s);
+  const hasZone = /(?:GMT|UTC|Z|[+-][0-9]{2}:?[0-9]{2})$/i.test(s);
+  const indian = /^(NSE|BSE|PIB|RBI)/i.test(sourceName);
+  const iso = /^[0-9]{4}-[0-9]{2}-[0-9]{2}T/.test(s);
   let ms = hasZone ? Date.parse(s) : Date.parse(iso ? s + "Z" : s + " GMT");
   if (Number.isNaN(ms)) return null;
   const IST = 330 * 60 * 1000;
