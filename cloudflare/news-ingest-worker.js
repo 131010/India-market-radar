@@ -39,7 +39,29 @@ const DEFAULT_FEEDS = [
   { name: "Yahoo Finance — L&T", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=LT.NS&region=IN&lang=en-IN" }
 ];
 
-function textOf(node, tag) {
+// Cloudflare Workers do not provide the browser DOMParser API. Parse the
+// small RSS/Atom subset we need using XML-safe tag boundaries instead.
+function decodeXml(value) {
+  return value
+    .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (_, code) => {
+      const n = code[0].toLowerCase() === "x"
+        ? parseInt(code.slice(1), 16) : parseInt(code, 10);
+      return Number.isFinite(n) && n >= 0 && n <= 0x10ffff
+        ? String.fromCodePoint(n) : "";
+    })
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .trim();
+}
+
+function tagText(xml, tagName) {
+  const escaped = tagName.replace(/[.*+?^{}()|[\\]\\\\]/g, "\\\\function textOf(node, tag) {
   const el = node.getElementsByTagName(tag)[0];
   return el ? (el.textContent || "") : "";
 }
@@ -57,6 +79,41 @@ function parseFeed(xmlText, sourceName) {
     if (!link) {
       const linkNode = node.getElementsByTagName("link")[0];
       if (linkNode) link = linkNode.getAttribute("href") || "";
+    }
+    const date = published ? new Date(published.trim()) : null;
+    if (!title.trim() || !link.trim() || !date || Number.isNaN(date.getTime())) return null;
+    return {
+      title: title,
+      source: sourceName.slice(0, 120),
+      source_url: link.trim().slice(0, 2000),
+      published_at: date.toISOString()
+    };
+  }).filter(Boolean);
+}");
+  const match = xml.match(new RegExp(
+    "<(?:[\\w.-]+:)?" + escaped + "\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?" + escaped + "\\s*>", "i"
+  ));
+  return match ? decodeXml(match[1]) : "";
+}
+
+function parseFeed(xmlText, sourceName) {
+  if (!/<(?:[\\w.-]+:)?(?:rss|feed|rdf:RDF|RDF)\\b/i.test(xmlText) &&
+      !/<(?:[\\w.-]+:)?(?:item|entry)\\b/i.test(xmlText)) {
+    throw new Error("Feed response does not look like RSS or Atom XML");
+  }
+  const nodes = xmlText.match(/<(?:[\\w.-]+:)?(?:item|entry)\\b[^>]*>[\\s\\S]*?<\\/(?:[\\w.-]+:)?(?:item|entry)\\s*>/gi) || [];
+  return nodes.map((node) => {
+    // Keep feed-provided title text intact; Yahoo RSS terms require unmodified display.
+    const title = tagText(node, "title");
+    const published = tagText(node, "pubDate") || tagText(node, "published") ||
+      tagText(node, "updated") || tagText(node, "date");
+    let link = tagText(node, "link");
+    if (!link) {
+      const linkTag = node.match(/<(?:[\\w.-]+:)?link\\b([^>]*)\\/?\\s*>/i);
+      if (linkTag) {
+        const href = linkTag[1].match(/\\bhref\\s*=\\s*(["'])(.*?)\\1/i);
+        if (href) link = decodeXml(href[2]);
+      }
     }
     const date = published ? new Date(published.trim()) : null;
     if (!title.trim() || !link.trim() || !date || Number.isNaN(date.getTime())) return null;
