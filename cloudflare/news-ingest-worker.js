@@ -1,5 +1,6 @@
 /**
  * India Market Radar — full-market news ingestion worker.
+ * Deploy verification marker: Worker-native RSS parser is active.
  *
  * Primary coverage:
  *   - NSE market-wide corporate announcements RSS
