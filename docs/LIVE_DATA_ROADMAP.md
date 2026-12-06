@@ -36,11 +36,16 @@ The table is public-read only. The Worker uses a server-side service-role key to
 6. Add the Worker secret: `npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY` (value from Supabase project API keys; never send it in chat).
 7. Confirm the Worker Cron Trigger is listed as `*/5 * * * *` and inspect Worker logs.
 
-The Worker has a `/health` endpoint. A manual POST to `/run` can test ingestion after secrets are configured.
+7. Add a strong manual-trigger secret with `npx wrangler secret put WORKER_ADMIN_TOKEN`.
+8. Confirm the Worker Cron Trigger is listed as `*/5 * * * *` and inspect Worker logs.
+9. Test `https://YOUR-WORKER.workers.dev/health` in a browser.
+10. Test ingestion with `curl -X POST -H "Authorization: Bearer YOUR_WORKER_ADMIN_TOKEN" https://YOUR-WORKER.workers.dev/run` (keep the admin token private).
+
+The Worker exposes `/news` as a read-only, limited JSON endpoint. It exposes `/run` only when the `WORKER_ADMIN_TOKEN` is configured and supplied.
 
 ### 3. Frontend connection
 
-The existing site currently hydrates from `data.json` and polls it every five minutes. The new table is not yet wired into the visible news UI: that requires the Supabase project public anon/publishable key and a deliberate UI integration. The anon key is intended for browser use when RLS is correctly configured; never use the service-role key in the browser.
+The homepage now includes a Latest market news panel and polls the Worker `/news` endpoint once per minute. After deploying the Worker, edit `const LIVE_NEWS_API = "";` in `index.html` to the full Worker URL ending in `/news`, commit the change, and allow GitHub Pages to redeploy. No Supabase anon key is needed in the browser: the Worker reads the limited headline fields server-side. Never expose the service-role key in the website.
 
 ### 4. Feed permissions
 
@@ -62,4 +67,4 @@ Until that licence exists, the public site must label prices accurately as delay
 
 ## Next implementation step
 
-Once the owner provides the Supabase anon/publishable key (not the service-role key), and confirms the migration and Worker deployment, wire `live_news_items` into the existing news UI using Supabase Realtime with a polling fallback. Do not ask the owner to disclose the service-role key in chat.
+After the owner applies the SQL migration, deploys the Worker, configures its secrets, and supplies the deployed Worker URL (not any secret), set `LIVE_NEWS_API` in `index.html` and verify that headlines render. Do not ask the owner to disclose the service-role key or Worker admin token in chat.
