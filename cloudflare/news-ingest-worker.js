@@ -120,13 +120,38 @@ export default {
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    const cors = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Cache-Control": "no-store",
+    };
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (url.pathname === "/health") {
-      return Response.json({ ok: true, service: "india-market-radar-news-ingest", schedule: "*/5 * * * *" });
+      return Response.json({ ok: true, service: "india-market-radar-news-ingest", schedule: "*/5 * * * *" }, { headers: cors });
+    }
+    if (url.pathname === "/news" && request.method === "GET") {
+      if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+        return Response.json({ ok: false, error: "Worker secrets are not configured" }, { status: 503, headers: cors });
+      }
+      const endpoint = env.SUPABASE_URL.replace(/\\/$/, "") +
+        "/rest/v1/live_news_items?select=id,title,source,source_url,published_at,ingested_at&order=published_at.desc&limit=30";
+      const response = await fetch(endpoint, {
+        headers: {
+          "apikey": env.SUPABASE_SERVICE_ROLE_KEY,
+          "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
+        },
+      });
+      if (!response.ok) {
+        return Response.json({ ok: false, error: "News database unavailable" }, { status: 502, headers: cors });
+      }
+      const items = await response.json();
+      return Response.json({ ok: true, items }, { headers: { ...cors, "Cache-Control": "public, max-age=20, s-maxage=20" } });
     }
     if (url.pathname === "/run" && request.method === "POST") {
       const result = await ingest(env);
-      return Response.json({ ok: true, ...result });
+      return Response.json({ ok: true, ...result }, { headers: cors });
     }
-    return new Response("India Market Radar news ingestion worker", { status: 200 });
+    return new Response("India Market Radar news ingestion worker", { status: 200, headers: cors });
   },
 };
