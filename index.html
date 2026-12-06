@@ -455,6 +455,57 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}}
 .sv,.fno{max-width:1060px;margin:0 auto;padding:110px 18px 40px}.sv h1,.fno h1{font:800 clamp(28px,5vw,42px)/1.1 var(--h);margin:0 0 10px}.sv-sub,.fno .sub{color:#9aa0b4;margin:0 0 16px}.sv-how,.fno .note,.sv-card,.fno .card{background:var(--surf);border:1px solid var(--line-hi);border-radius:15px;padding:15px;margin-bottom:14px}.sv-tools{display:grid;gap:12px}.sv-tools input,.fno input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line-hi);background:var(--surf-solid);color:inherit}.sv-chips,.fno .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sv-chips button,.fno .chips button{padding:10px 14px;border-radius:999px;border:1px solid var(--line-hi);background:transparent;color:inherit;min-height:42px}.sv-chips button.on,.fno .chips button.on{background:#fff;color:#000}.sv-list{display:grid;gap:12px}.sv-top{display:flex;justify-content:space-between;gap:12px}.sv-top small{display:block;color:#9aa0b4}.sv-why{line-height:1.5}.sv-facts{display:flex;gap:18px;flex-wrap:wrap;color:#b8bdd0;font-size:13px}.sv-act{display:flex;gap:8px}.sv-act button{padding:10px 14px;border-radius:10px}.sv-more{color:#9aa0b4;line-height:1.8}.sv-more a{color:#8ab4ff;text-decoration:underline;cursor:pointer}.sv-empty{text-align:center;padding:28px;color:#9aa0b4}.fno .two{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.fno .row,.fno .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.fno .stat{padding:10px;background:#080a12;border:1px solid #262a3d;border-radius:12px}.fno .stat small{display:block;color:#9aa0b4}.fno .g{color:#2ee59d}.fno .r{color:#ff5c7a}.fno table{width:100%;border-collapse:collapse}.fno td,.fno th{padding:8px;border-bottom:1px solid #262a3d}@media(max-width:820px){.fno .two{grid-template-columns:1fr}}@media(max-width:760px){.nav-center{overflow-x:auto;flex:1 1 auto;min-width:0}.brand .logo{display:none}}
 .sample-note{margin:0 0 16px;padding:10px 14px;border-radius:14px;background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.35);color:#ffd073;font-size:13px;line-height:1.5}.sample-note b{color:#ffe0a0}
+
+/* ===== User-approved multi-page interface layer ===== */
+:root{--bg:#05060c;--surf:rgba(14,16,25,.96);--surf-solid:#0e1019;--surf2:#131522;--line:#262a3d;--line-hi:#3a4058;--ink:#eef0f8;--mut:#9aa0b4;--grn:#2ee59d;--red:#ff5c7a;--blue:#6ea8ff;--accent-a:#6ea8ff;--accent-b:#2ee59d;--h:system-ui,"Segoe UI",Roboto,sans-serif;--b:system-ui,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(900px 500px at 15% -10%,#14204a,transparent),#05060c;font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+.bg-mesh,.bg-grid,#pg{display:none}
+nav{position:sticky;top:0;left:auto;transform:none;width:100%;border-radius:0;padding:10px 16px;background:#05060cee;backdrop-filter:blur(10px);box-shadow:none;border:0;border-bottom:1px solid var(--line);justify-content:flex-start;flex-wrap:nowrap}
+nav .brand{margin-right:10px}.brand-mark{width:25px;height:25px}
+.logo{font:700 14px system-ui,sans-serif;letter-spacing:0}
+.nav-center{flex:1;justify-content:flex-start;gap:6px}
+.nav-btn{font-size:14px;padding:9px 14px}
+.nav-btn.active{background:#fff;color:#000}
+.nav-right{gap:8px}
+.subnav{display:none}
+main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
+#page-homehub .sub{max-width:none}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:22px}
+.hub-tile{background:var(--surf-solid);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;display:block;color:inherit;text-decoration:none;min-height:145px;transition:border-color .2s,transform .2s}
+.hub-tile:hover{border-color:var(--blue);transform:translateY(-2px)}
+.hub-tile .tile-icon{font-size:24px}.hub-tile h2{font:700 18px/1.3 system-ui,sans-serif;letter-spacing:0;margin:8px 0 4px}
+.hub-tile p{margin:0;color:var(--mut);font-size:13.5px}
+.hub-tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:6px;white-space:nowrap}
+.hub-tag.new{color:var(--grn);border-color:var(--grn)}
+.hub-tag.soon{color:var(--mut)}
+.hub-lead{color:var(--mut);margin:0 0 18px}
+.hub-card,.fin-card{background:var(--surf-solid);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.fin-note{background:#2a1f05;border:1px solid #6b4e0a;color:#ffd78a;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:14px}
+.fin-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.fin-row label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+.fin-row input,.fin-row select{background:#080a12;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;width:100%}
+.fin-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fin-chips button{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px;min-height:42px}
+.fin-chips button.on{background:#fff;color:#000;font-weight:700}
+.fin-table-wrap{overflow-x:auto}
+.fin-table{width:100%;border-collapse:collapse;font-size:14px}
+.fin-table th,.fin-table td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.fin-table th:first-child,.fin-table td:first-child{text-align:left}
+.fin-table th{color:var(--mut);font-weight:600}
+.fin-chart{width:100%;height:auto;display:block}
+.fin-chart text{fill:var(--mut);font-size:11px}
+#page-fno .fno{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+#page-fno h1{font:700 clamp(26px,4.5vw,38px)/1.2 system-ui,sans-serif;letter-spacing:0}
+#page-fno .sub{font-size:15px}
+#page-fno .card{background:var(--surf-solid);border:1px solid var(--line);border-radius:16px}
+#page-fno .chips button{border-color:var(--line);border-radius:999px}
+#page-fno .chips button.on{background:#fff;color:#000}
+#page-simple h1{font:700 clamp(26px,4.5vw,38px)/1.2 system-ui,sans-serif;letter-spacing:0}
+#page-simple .sv-sub{color:var(--mut)}
+#page-simple .sv{max-width:1060px}
+@media(max-width:900px){nav{overflow-x:auto}.nav-center{flex:0 0 auto}.nav-right{display:none}}
+@media(max-width:600px){main.page{padding:20px 12px 48px}.hub-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body data-regime="calm">
@@ -464,25 +515,24 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
 
 <!-- FLOATING GLASSMORPHIC NAVBAR -->
 <nav>
-  <div class="brand" onclick="go('home')">
-    <div class="brand-mark"></div>
-    <span class="logo">India Market Radar<i>.</i></span>
+  <div class="brand" onclick="go('homehub')" aria-label="India Market Radar home">
+    <div class="brand-mark"></div><span class="logo">📡 India Market Radar</span>
   </div>
-
   <div class="nav-center" role="navigation" aria-label="Main pages">
-    <button class="nav-btn active" data-page="simple" onclick="go('simple')">Start here</button>
-    <button class="nav-btn" data-page="home" onclick="go('home')">Radar</button>
+    <button class="nav-btn active" data-page="homehub" onclick="go('homehub')">Home</button>
+    <button class="nav-btn" data-page="simple" onclick="go('simple')">Today's Stocks</button>
+    <button class="nav-btn" data-page="financials" onclick="go('financials')">Financials</button>
     <button class="nav-btn" data-page="fno" onclick="go('fno')">F&amp;O Strategies</button>
-    <button class="nav-btn" data-page="screener" onclick="go('screener')">Screener</button>
-    <button class="nav-btn" data-page="dossier" onclick="go('dossier')">Stock Report</button>
-    <button class="nav-btn" data-page="sectors" onclick="go('sectors')">Sectors</button>
-    <button class="nav-btn" data-page="silent" onclick="go('silent')">Hidden Gems</button>
-    <button class="nav-btn" data-page="leakage" onclick="go('leakage')">Early Movers</button>
   </div>
-
   <div class="nav-right">
     <div class="more" id="moreWrap"><button class="nav-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleMore(event)">More ▾</button>
       <div class="more-menu" role="menu">
+        <button role="menuitem" onclick="go('home')">3D Radar<small>Market overview and live radar</small></button>
+        <button role="menuitem" onclick="go('screener')">Screener<small>Browse and sort stocks</small></button>
+        <button role="menuitem" onclick="go('dossier')">Stock Report<small>Detailed company view</small></button>
+        <button role="menuitem" onclick="go('sectors')">Sectors<small>Sector performance</small></button>
+        <button role="menuitem" onclick="go('silent')">Hidden Gems<small>Quietly interesting stocks</small></button>
+        <button role="menuitem" onclick="go('leakage')">Early Movers<small>Price moves before news</small></button>
         <button role="menuitem" onclick="go('events')">Event Guide<small>What usually happens after each kind of news</small></button>
         <button role="menuitem" onclick="go('track')">Track Record &amp; Simulator<small>Test rules on sample examples</small></button>
         <button role="menuitem" onclick="go('watchlist')">My Watchlist<small>Follow your own stocks</small></button>
@@ -490,7 +540,7 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
         <button role="menuitem" onclick="go('about')">About &amp; Disclaimer<small>Data, updates and important notes</small></button>
       </div></div>
     <span class="live-pill" id="livePill"><span class="dot"></span> <span id="pillTxt">NSE · IST</span></span>
-    <span class="demo-pill" data-tip="The stocks, prices and headlines in this version are sample examples showing how the tool works.">DEMO DATA</span>
+    <span class="demo-pill" data-tip="Some pages use sample examples; live market data is separately labelled.">DATA STATUS</span>
     <button class="cmd-btn" onclick="openCmd()"><span>Search</span> <kbd>⌘K</kbd></button>
   </div>
 </nav>
@@ -510,6 +560,44 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
 <!-- ====================================================================== -->
 <!-- PAGE 01: HOME                                                          -->
 <!-- ====================================================================== -->
+<main id="page-homehub" class="page active">
+  <h1>Everything about Indian markets, in one place</h1>
+  <p class="hub-lead">Each tool has its own page. Price-vs-news is one part of the bigger picture.</p>
+  <div class="hub-grid">
+    <a class="hub-tile" href="#stocks" onclick="event.preventDefault();go('simple')"><span class="tile-icon">📰</span><h2>Today's Stocks</h2><p>Your live price-vs-news analysis, explained in plain English.</p></a>
+    <a class="hub-tile" href="#financials" onclick="event.preventDefault();go('financials')"><span class="tile-icon">📊</span><h2>Financial Statements <span class="hub-tag new">NEW</span></h2><p>Profit &amp; loss, balance sheet and cash flow. Yearly or quarterly, compare peers and growth.</p></a>
+    <a class="hub-tile" href="#fno" onclick="event.preventDefault();go('fno')"><span class="tile-icon">🎯</span><h2>F&amp;O Strategies <span class="hub-tag new">NEW</span></h2><p>Pick a strategy, edit the legs and inspect the expiry payoff graph.</p></a>
+    <div class="hub-tile" onclick="toast('Results Calendar is planned for a future release.')"><span class="tile-icon">📅</span><h2>Results Calendar <span class="hub-tag soon">SOON</span></h2><p>Who reports when, with last quarter's numbers.</p></div>
+    <div class="hub-tile" onclick="toast('Valuation is planned for a future release.')"><span class="tile-icon">⚖️</span><h2>Valuation <span class="hub-tag soon">SOON</span></h2><p>P/E vs own 5-year average and vs peers.</p></div>
+    <div class="hub-tile" onclick="toast('Shareholding is planned for a future release.')"><span class="tile-icon">🏛️</span><h2>Shareholding <span class="hub-tag soon">SOON</span></h2><p>Promoter, FII and DII holding over time.</p></div>
+    <div class="hub-tile" onclick="toast('Structured Products is planned for a future release.')"><span class="tile-icon">🧾</span><h2>Structured Products <span class="hub-tag soon">SOON</span></h2><p>Payoff simulator: Phoenix Autocall, Reverse Convertible, Digital.</p></div>
+    <div class="hub-tile" onclick="toast('Macro & Flows is planned for a future release.')"><span class="tile-icon">🌐</span><h2>Macro &amp; Flows <span class="hub-tag soon">SOON</span></h2><p>RBI rates, CPI, FII/DII flows and sector heatmap.</p></div>
+  </div>
+</main>
+<main id="page-financials" class="page">
+  <h1>Financial Statements</h1>
+  <p class="hub-lead">Search a company, pick yearly or quarterly, add a competitor and inspect growth.</p>
+  <div class="fin-note">⚠ This is a layout preview with clearly labelled synthetic sample figures. It is not actual company financial data. Live NSE/BSE filing integration is not connected yet.</div>
+  <div class="fin-card">
+    <div class="fin-row">
+      <div><label for="fin-company">Company</label><input id="fin-company" list="fin-companies" value="SAMPLETECH" oninput="finRender()"><datalist id="fin-companies"><option value="SAMPLETECH"><option value="SAMPLEAUTO"><option value="SAMPLEBANK"></datalist></div>
+      <div><label for="fin-peer">Compare with competitor</label><select id="fin-peer" onchange="finRender()"><option value="">None</option><option value="SAMPLETECH">SAMPLETECH</option><option value="SAMPLEAUTO">SAMPLEAUTO</option><option value="SAMPLEBANK">SAMPLEBANK</option></select></div>
+      <div><label for="fin-basis">Basis</label><select id="fin-basis"><option>Consolidated</option><option>Standalone</option></select></div>
+    </div>
+    <div class="fin-chips" id="fin-controls">
+      <button class="on" data-group="view" data-value="Y" onclick="finSet('view','Y')">Yearly</button>
+      <button data-group="view" data-value="Q" onclick="finSet('view','Q')">Quarterly</button>
+      <span style="width:8px"></span>
+      <button class="on" data-group="statement" data-value="pl" onclick="finSet('statement','pl')">Profit &amp; Loss</button>
+      <button data-group="statement" data-value="bs" onclick="finSet('statement','bs')">Balance Sheet</button>
+      <button data-group="statement" data-value="cf" onclick="finSet('statement','cf')">Cash Flow</button>
+      <button id="fin-growth" onclick="finSet('growth')">📈 Show growth vs 5 years ago</button>
+    </div>
+    <div id="fin-message" class="hub-lead"></div>
+    <div class="fin-table-wrap" id="fin-table"></div>
+  </div>
+  <div class="fin-card"><h2 id="fin-chart-title">Net profit, 5 years</h2><div class="fin-table-wrap"><svg id="fin-chart" class="fin-chart" viewBox="0 0 640 230" role="img" aria-label="Illustrative sample net profit chart"></svg></div></div>
+</main>
 <main id="page-simple" class="page active">
 <section class="sv"><h1>Today’s stocks, in plain English</h1><p class="sv-sub" id="svSub"></p>
 <div class="sv-how"><b>How to read this:</b> “Still early” means most of the move has not happened yet. “Mostly priced in” means you may be arriving late. Tap Details for reasons.</div>
@@ -2640,5 +2728,45 @@ window.fnoChoose=k=>{current=k;load(false);};
 load(false);
 })();
 </script>
+
+<script>
+/* ===== Financial Statements layout preview (synthetic figures only) ===== */
+const FIN_YEARS=[2021,2022,2023,2024,2025],FIN_QUARTERS=["Mar 25","Dec 24","Sep 24","Jun 24","Mar 24"];
+const FIN_COMPANIES={
+ SAMPLETECH:{name:"Sample Tech Ltd",base:60000,growth:.11,op:.24,net:.18},
+ SAMPLEAUTO:{name:"Sample Auto Ltd",base:90000,growth:.07,op:.13,net:.07},
+ SAMPLEBANK:{name:"Sample Bank Ltd",base:45000,growth:.14,op:.35,net:.22}
+};
+let FIN_STATE={view:"Y",statement:"pl",growth:false};
+function finData(code){
+ const c=FIN_COMPANIES[code];if(!c)return null;
+ const revenue=FIN_YEARS.map((_,i)=>c.base*Math.pow(1+c.growth,i)*(1+(i%2?.01:-.01)));
+ const op=revenue.map(x=>x*c.op),net=revenue.map(x=>x*c.net);
+ return {pl:{Revenue:revenue,"Operating profit":op,"Net profit":net,"EPS (₹)":net.map(x=>x/400)},
+ bs:{Equity:revenue.map(x=>x*.55),Borrowings:revenue.map(x=>x*.12),"Total assets":revenue.map(x=>x*.95)},
+ cf:{"Operating cash flow":net.map(x=>x*1.15),"Investing":revenue.map(x=>-x*.07),"Financing":net.map(x=>-x*.6)}};
+}
+function finQuarterData(code){const d=finData(code).pl,season=[1.04,1.02,.98,.96,1];return{Revenue:season.map(x=>d.Revenue[4]/4*x),"Operating profit":season.map(x=>d["Operating profit"][4]/4*x),"Net profit":season.map(x=>d["Net profit"][4]/4*x)};}
+function finSet(group,value){if(group==="growth")FIN_STATE.growth=!FIN_STATE.growth;else FIN_STATE[group]=value;document.querySelectorAll("#fin-controls [data-group]").forEach(b=>b.classList.toggle("on",b.dataset.group===group&&b.dataset.value===value));$("fin-growth").classList.toggle("on",FIN_STATE.growth);finRender();}
+function finRender(){
+ const code=$("fin-company").value.trim().toUpperCase(),peer=$("fin-peer").value;
+ const company=FIN_COMPANIES[code];if(!company){$("fin-table").innerHTML="";$("fin-message").textContent="No sample company found. Live company search will be enabled when the financial-data source is integrated.";return;}
+ $("fin-message").textContent=company.name+" · ₹ crore · "+(FIN_STATE.view==="Y"?"yearly":"quarterly")+" · illustrative sample only";
+ let rows,cols=FIN_STATE.view==="Y"?FIN_YEARS.map(y=>"Mar "+y):FIN_QUARTERS,note="";
+ if(FIN_STATE.view==="Q"&&FIN_STATE.statement==="pl")rows=finQuarterData(code);
+ else {rows=finData(code)[FIN_STATE.statement];if(FIN_STATE.view==="Q"){note="For this preview, balance sheet and cash flow are shown yearly; quarterly filing integration is not yet connected.";cols=FIN_YEARS.map(y=>"Mar "+y);}}
+ const showGrowth=FIN_STATE.growth&&FIN_STATE.view==="Y",fmt=(n,eps)=>eps?n.toFixed(2):Math.round(n).toLocaleString("en-IN");
+ let html="<tr><th>Particulars</th>"+cols.map(x=>"<th>"+x+"</th>").join("")+(showGrowth?"<th>5-year CAGR</th>":"")+"</tr>";
+ for(const key of Object.keys(rows)){const vals=rows[key],eps=key.startsWith("EPS");const cagr=vals[0]>0?((Math.pow(vals[vals.length-1]/vals[0],1/(vals.length-1))-1)*100):null;html+="<tr><td>"+key+"</td>"+vals.map(v=>"<td class='"+(v<0?"r":"")+"'>"+fmt(v,eps)+"</td>").join("")+(showGrowth?"<td class='g'>"+(cagr===null?"—":cagr.toFixed(1)+"%")+"</td>":"")+"</tr>";}
+ $("fin-table").innerHTML=(note?'<p class="fin-note">'+note+'</p>':"")+'<table class="fin-table">'+html+"</table>";
+ const current=finData(code).pl["Net profit"],competitor=peer&&FIN_COMPANIES[peer]?finData(peer).pl["Net profit"]:null,max=Math.max(...current,...(competitor||[1]));
+ $("fin-chart-title").textContent="Net profit, 5 years"+(competitor?" · "+code+" vs "+peer:"");
+ let svg="";FIN_YEARS.forEach((year,i)=>{const x=42+i*118,w=competitor?34:60,h=current[i]/max*170;svg+='<rect x="'+x+'" y="'+(200-h)+'" width="'+w+'" height="'+h+'" fill="#6ea8ff" rx="3"/>';if(competitor){const ph=competitor[i]/max*170;svg+='<rect x="'+(x+40)+'" y="'+(200-ph)+'" width="'+w+'" height="'+ph+'" fill="#ff9f5c" rx="3"/>';}svg+='<text x="'+(x+(competitor?38:30))+'" y="220" text-anchor="middle">'+year+"</text>";});
+ svg+='<text x="42" y="14" style="fill:#6ea8ff">'+code+"</text>"+(competitor?'<text x="150" y="14" style="fill:#ff9f5c">'+peer+"</text>":"");
+ $("fin-chart").innerHTML=svg;
+}
+</script>
+
+<script>go('homehub');</script>
 </body>
 </html>
