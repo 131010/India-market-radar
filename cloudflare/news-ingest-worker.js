@@ -182,14 +182,26 @@ export default {
       cron: controller.cron || "unknown",
       scheduled_at: scheduledAt
     }));
-    ctx.waitUntil(ingest(env).catch((error) => {
+
+    // Return/await the ingestion promise so Cloudflare records the real
+    // scheduled invocation outcome in Cron Events.
+    try {
+      const result = await ingest(env);
+      console.log(JSON.stringify({
+        event: "full_market_news_scheduled_run_succeeded",
+        scheduled_at: scheduledAt,
+        items_sent: result.items_sent,
+        completed_at: new Date().toISOString()
+      }));
+    } catch (error) {
       console.error(JSON.stringify({
         event: "full_market_news_ingestion_failed",
         scheduled_at: scheduledAt,
         error: String(error).slice(0, 1000),
         failed_at: new Date().toISOString()
       }));
-    }));
+      throw error;
+    }
   },
   async fetch(request, env) {
     const url = new URL(request.url);
