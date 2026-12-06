@@ -1,0 +1,26 @@
+name: Validate live news worker
+
+on:
+  push:
+    paths:
+      - 'cloudflare/**'
+      - '.github/workflows/validate-news-worker.yml'
+  pull_request:
+    paths:
+      - 'cloudflare/**'
+      - '.github/workflows/validate-news-worker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Worker JavaScript syntax
+        run: node --check cloudflare/news-ingest-worker.js
