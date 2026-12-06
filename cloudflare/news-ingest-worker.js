@@ -55,7 +55,11 @@ async function ingest(env) {
   let feeds;
   try { feeds = JSON.parse(env.RSS_FEEDS || "[]"); }
   catch { throw new Error("RSS_FEEDS must be a JSON array"); }
-  if (!Array.isArray(feeds) || !feeds.length) throw new Error("Configure at least one RSS_FEEDS entry");
+  if (!Array.isArray(feeds)) throw new Error("RSS_FEEDS must be a JSON array");
+  if (!feeds.length) {
+    console.log("RSS_FEEDS is empty; ingestion is safely idle until approved sources are configured.");
+    return { feeds: [], items_sent: 0, configured: false };
+  }
 
   const all = [];
   const telemetry = [];
