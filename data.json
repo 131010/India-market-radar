@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:23:48.600791+00:00",
+  "generated_at": "2026-12-06T16:53:49.337214+00:00",
   "universe_count": 2429,
   "market": {
     "regime": "calm",
@@ -25,41 +25,41 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 19,
-      "latency_ms": 100,
+      "latency_ms": 261,
       "detail": "19 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "warn",
+      "status": "ok",
       "count": 0,
-      "latency_ms": 436,
+      "latency_ms": 485,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 98,
-      "latency_ms": 374,
-      "detail": "98 headlines"
+      "count": 97,
+      "latency_ms": 1455,
+      "detail": "97 headlines"
     },
     {
       "name": "Business Standard",
       "status": "warn",
       "count": 0,
-      "latency_ms": 76,
+      "latency_ms": 166,
       "detail": "0 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 83,
+      "latency_ms": 159,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "collecting",
-    "total_tracked": 264,
+    "total_tracked": 265,
     "matured_count": 0,
     "calibrated_events": {},
     "history_log": []
@@ -358,6 +358,296 @@
           "source": "Economic Times",
           "link": "https://economictimes.indiatimes.com/markets/stocks/news/goldman-sachs-jpmorgan-and-other-wall-street-banks-see-more-upside-in-jio-platforms-after-its-bumper-ipo/articleshow/136442012.cms",
           "published": "2026-12-04T05:45:31+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "SUKHJITS",
+      "name": "Sukhjit Starch & Chemicals Limited",
+      "sector": "Basic Materials",
+      "event": "Capital action",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 2,
+      "heat": 9,
+      "news_age_days": 0,
+      "usual_move": 3.0,
+      "priced_in": 0,
+      "price": 188.55,
+      "rsi": 80.9,
+      "d50": 24.1,
+      "d200": 13.1,
+      "high_gap": 13.0,
+      "volume_x": 1.9,
+      "vol_persist": true,
+      "close_str": 0.66,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": 20.6,
+      "pre_news_vol_x": 15.37,
+      "leaky": true,
+      "conviction_tag": "Quiet Accumulation",
+      "timing_score": 4.5,
+      "quality_score": 2.5,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 8.78,
+          "own": 14.46,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.61,
+          "own": 0.64,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 0.14,
+          "own": 1.3,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 3.37,
+          "own": 6.51,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 1,
+        "to": 4,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          8.8,
+          15.0
+        ],
+        "margin": [
+          3.4,
+          14.0
+        ],
+        "debt": [
+          79,
+          75
+        ],
+        "cf": [
+          11,
+          70
+        ],
+        "val": [
+          92,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 13.0,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        102.55,
+        102.55,
+        104.66,
+        104.32,
+        103.97,
+        103.19,
+        101.79,
+        102.72,
+        102.34,
+        103.43,
+        104.58,
+        103.37,
+        118.33,
+        124.75,
+        124.69
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-05",
+          "o": 145.49,
+          "h": 147.23,
+          "l": 144.0,
+          "c": 145.07,
+          "v": 12692
+        },
+        {
+          "d": "2026-11-06",
+          "o": 146.9,
+          "h": 148.0,
+          "l": 142.3,
+          "c": 145.14,
+          "v": 15701
+        },
+        {
+          "d": "2026-11-09",
+          "o": 147.13,
+          "h": 148.95,
+          "l": 141.75,
+          "c": 142.25,
+          "v": 18714
+        },
+        {
+          "d": "2026-11-11",
+          "o": 144.0,
+          "h": 146.5,
+          "l": 135.8,
+          "c": 138.05,
+          "v": 166636
+        },
+        {
+          "d": "2026-11-12",
+          "o": 139.65,
+          "h": 155.0,
+          "l": 138.95,
+          "c": 151.22,
+          "v": 178497
+        },
+        {
+          "d": "2026-11-13",
+          "o": 154.99,
+          "h": 156.0,
+          "l": 151.22,
+          "c": 155.07,
+          "v": 48237
+        },
+        {
+          "d": "2026-11-16",
+          "o": 157.0,
+          "h": 160.0,
+          "l": 154.5,
+          "c": 155.07,
+          "v": 54755
+        },
+        {
+          "d": "2026-11-17",
+          "o": 157.9,
+          "h": 160.76,
+          "l": 155.1,
+          "c": 158.27,
+          "v": 61610
+        },
+        {
+          "d": "2026-11-18",
+          "o": 157.89,
+          "h": 161.0,
+          "l": 157.11,
+          "c": 157.75,
+          "v": 16867
+        },
+        {
+          "d": "2026-11-19",
+          "o": 168.49,
+          "h": 168.49,
+          "l": 155.1,
+          "c": 157.22,
+          "v": 46593
+        },
+        {
+          "d": "2026-11-20",
+          "o": 156.9,
+          "h": 156.9,
+          "l": 155.2,
+          "c": 156.04,
+          "v": 11653
+        },
+        {
+          "d": "2026-11-23",
+          "o": 154.1,
+          "h": 154.99,
+          "l": 153.01,
+          "c": 153.92,
+          "v": 9386
+        },
+        {
+          "d": "2026-11-25",
+          "o": 161.5,
+          "h": 161.5,
+          "l": 154.24,
+          "c": 155.33,
+          "v": 11687
+        },
+        {
+          "d": "2026-11-26",
+          "o": 155.33,
+          "h": 156.86,
+          "l": 150.0,
+          "c": 154.76,
+          "v": 17462
+        },
+        {
+          "d": "2026-11-27",
+          "o": 156.94,
+          "h": 158.5,
+          "l": 155.11,
+          "c": 156.4,
+          "v": 12624
+        },
+        {
+          "d": "2026-11-30",
+          "o": 159.8,
+          "h": 159.8,
+          "l": 154.77,
+          "c": 158.14,
+          "v": 29716
+        },
+        {
+          "d": "2026-12-01",
+          "o": 159.72,
+          "h": 159.72,
+          "l": 155.01,
+          "c": 156.31,
+          "v": 20256
+        },
+        {
+          "d": "2026-12-02",
+          "o": 158.05,
+          "h": 183.0,
+          "l": 156.0,
+          "c": 178.94,
+          "v": 1036158
+        },
+        {
+          "d": "2026-12-03",
+          "o": 181.2,
+          "h": 192.0,
+          "l": 181.2,
+          "c": 188.65,
+          "v": 574859
+        },
+        {
+          "d": "2026-12-04",
+          "o": 189.0,
+          "h": 191.0,
+          "l": 183.71,
+          "c": 188.55,
+          "v": 228810
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Corporate Actions Next Week: Sukhjit Starch Buyback, Stock Splits And More",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/corporate-actions-next-week-sukhjit-starch-buyback-stock-splits-and-more-dividend-indian-stock-market-bse-nse-nifty-sensex-12425727#publisher=newsstand",
+          "published": "2026-12-06T14:11:57+00:00",
           "roundup": false
         }
       ]
@@ -1800,296 +2090,6 @@
           "source": "Zerodha Pulse",
           "link": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/puravankara-eyes-rs-650cr-revenue-from-new-housing-project-in-bengaluru/articleshow/136454974.cms",
           "published": "2026-12-04T13:01:22+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "RENTOMOJO",
-      "name": "Rentomojo Limited",
-      "sector": "Industrials",
-      "event": "Fundraise",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": 3.0,
-      "priced_in": 0,
-      "price": 607.4,
-      "rsi": 56.7,
-      "d50": 7.7,
-      "d200": null,
-      "high_gap": 2.0,
-      "volume_x": 0.1,
-      "vol_persist": false,
-      "close_str": 0.33,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": 5.6,
-      "pre_news_vol_x": 0.12,
-      "leaky": true,
-      "conviction_tag": "Neutral",
-      "timing_score": 8.0,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 21.14,
-          "own": 22.25,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.79,
-          "own": 2.43,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 1.66,
-          "own": 6.34,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 25.81,
-          "own": 22.19,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 2,
-        "to": 4,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          21.1,
-          15.0
-        ],
-        "margin": [
-          25.8,
-          14.0
-        ],
-        "debt": [
-          72,
-          75
-        ],
-        "cf": [
-          100,
-          70
-        ],
-        "val": [
-          64,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 60.5,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        98.68,
-        96.68,
-        94.76,
-        92.31,
-        92.02,
-        89.6,
-        89.17,
-        88.92,
-        90.39,
-        92.83,
-        95.86,
-        98.97,
-        98.02,
-        99.31,
-        97.98
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-05",
-          "o": 602.5,
-          "h": 618.75,
-          "l": 580.5,
-          "c": 586.4,
-          "v": 1251359
-        },
-        {
-          "d": "2026-11-06",
-          "o": 586.4,
-          "h": 602.75,
-          "l": 563.35,
-          "c": 579.35,
-          "v": 920177
-        },
-        {
-          "d": "2026-11-09",
-          "o": 599.8,
-          "h": 607.4,
-          "l": 584.0,
-          "c": 591.45,
-          "v": 527408
-        },
-        {
-          "d": "2026-11-11",
-          "o": 600.0,
-          "h": 649.8,
-          "l": 574.85,
-          "c": 610.8,
-          "v": 11989879
-        },
-        {
-          "d": "2026-11-12",
-          "o": 617.0,
-          "h": 652.0,
-          "l": 608.9,
-          "c": 619.9,
-          "v": 4967030
-        },
-        {
-          "d": "2026-11-13",
-          "o": 617.95,
-          "h": 621.5,
-          "l": 602.45,
-          "c": 611.7,
-          "v": 861200
-        },
-        {
-          "d": "2026-11-16",
-          "o": 611.65,
-          "h": 620.2,
-          "l": 596.0,
-          "c": 599.3,
-          "v": 490138
-        },
-        {
-          "d": "2026-11-17",
-          "o": 598.05,
-          "h": 616.5,
-          "l": 584.25,
-          "c": 587.4,
-          "v": 609763
-        },
-        {
-          "d": "2026-11-18",
-          "o": 587.0,
-          "h": 592.8,
-          "l": 570.05,
-          "c": 572.2,
-          "v": 349532
-        },
-        {
-          "d": "2026-11-19",
-          "o": 577.4,
-          "h": 577.4,
-          "l": 563.55,
-          "c": 570.45,
-          "v": 300694
-        },
-        {
-          "d": "2026-11-20",
-          "o": 564.5,
-          "h": 566.9,
-          "l": 551.15,
-          "c": 555.45,
-          "v": 459088
-        },
-        {
-          "d": "2026-11-23",
-          "o": 559.0,
-          "h": 559.0,
-          "l": 543.85,
-          "c": 552.75,
-          "v": 390334
-        },
-        {
-          "d": "2026-11-25",
-          "o": 550.1,
-          "h": 557.8,
-          "l": 531.4,
-          "c": 551.2,
-          "v": 607401
-        },
-        {
-          "d": "2026-11-26",
-          "o": 551.0,
-          "h": 579.4,
-          "l": 547.0,
-          "c": 560.3,
-          "v": 509836
-        },
-        {
-          "d": "2026-11-27",
-          "o": 562.0,
-          "h": 578.0,
-          "l": 560.0,
-          "c": 575.45,
-          "v": 508644
-        },
-        {
-          "d": "2026-11-30",
-          "o": 579.9,
-          "h": 597.2,
-          "l": 575.9,
-          "c": 594.25,
-          "v": 481210
-        },
-        {
-          "d": "2026-12-01",
-          "o": 594.85,
-          "h": 615.25,
-          "l": 587.05,
-          "c": 613.5,
-          "v": 816997
-        },
-        {
-          "d": "2026-12-02",
-          "o": 613.5,
-          "h": 615.75,
-          "l": 600.05,
-          "c": 607.65,
-          "v": 431021
-        },
-        {
-          "d": "2026-12-03",
-          "o": 611.9,
-          "h": 621.0,
-          "l": 596.1,
-          "c": 615.6,
-          "v": 513690
-        },
-        {
-          "d": "2026-12-04",
-          "o": 611.0,
-          "h": 616.0,
-          "l": 603.1,
-          "c": 607.4,
-          "v": 145152
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "IPO Lock-In Expiry Alert: NSE, Rentomojo Among Over 100 Companies Set To Unlock Shares Till March 2027",
-          "source": "Zerodha Pulse",
-          "link": "https://www.ndtvprofit.com/markets/ipo-lock-in-expiry-alert-nse-rentomojo-among-over-100-companies-set-to-unlock-shares-till-march-2027-check-full-list-12425416#publisher=newsstand",
-          "published": "2026-12-06T12:28:31+00:00",
           "roundup": false
         }
       ]
