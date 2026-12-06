@@ -62,11 +62,10 @@ function decodeXml(value) {
 
 function tagText(xml, tagName) {
   const match = xml.match(new RegExp(
-    "<(?:[\\\\w.-]+:)?" + tagName + "\\\\b[^>]*>([\\\\s\\\\S]*?)<\\\\/(?:[\\\\w.-]+:)?" + tagName + "\\\\s*>", "i"
+    "<(?:[\\w.-]+:)?" + tagName + "\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?" + tagName + "\\s*>", "i"
   ));
   return match ? decodeXml(match[1]) : "";
 }
-
 function parseFeed(xmlText, sourceName) {
   if (!/<(?:[\w.-]+:)?(?:rss|feed|RDF)\b/i.test(xmlText) &&
       !/<(?:[\w.-]+:)?(?:item|entry)\b/i.test(xmlText)) {
