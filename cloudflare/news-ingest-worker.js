@@ -74,6 +74,19 @@ function tagText(xml, tagName) {
   ));
   return match ? decodeXml(match[1]) : "";
 }
+// NSE/BSE/PIB/RBI often publish Indian local times without a timezone.
+function parsePubDate(raw, sourceName, now) {
+  const s = String(raw).trim();
+  const hasZone = /(?:\\bGMT|\\bUTC?|Z|[+-]\\d{2}:?\\d{2})\\s*$/i.test(s);
+  const indian = /^(NSE|BSE|PIB|RBI)\\b/i.test(sourceName);
+  const iso = /^\\d{4}-\\d{2}-\\d{2}T/.test(s);
+  let ms = hasZone ? Date.parse(s) : Date.parse(iso ? s + "Z" : s + " GMT");
+  if (Number.isNaN(ms)) return null;
+  const IST = 330 * 60 * 1000;
+  if (indian && (!hasZone || ms > (now || Date.now()) + 10 * 60 * 1000)) ms -= IST;
+  return new Date(ms);
+}
+
 function parseFeed(xmlText, sourceName) {
   if (!/<(?:[\w.-]+:)?(?:rss|feed|RDF)\b/i.test(xmlText) &&
       !/<(?:[\w.-]+:)?(?:item|entry)\b/i.test(xmlText)) {
@@ -92,7 +105,7 @@ function parseFeed(xmlText, sourceName) {
         if (href) link = decodeXml(href[2]);
       }
     }
-    const date = published ? new Date(published.trim()) : null;
+    const date = published ? parsePubDate(published, sourceName) : null;
     if (!title.trim() || !link.trim() || !date || Number.isNaN(date.getTime())) return null;
     return {
       title,
@@ -104,7 +117,7 @@ function parseFeed(xmlText, sourceName) {
 }
 
 async function fingerprint(item) {
-  const raw = [item.source_url, item.title, item.published_at].join("|").toLowerCase();
+  const raw = [item.source, item.source_url].join("|").toLowerCase();
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
