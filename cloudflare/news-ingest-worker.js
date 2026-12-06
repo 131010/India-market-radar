@@ -149,6 +149,10 @@ export default {
       return Response.json({ ok: true, items }, { headers: { ...cors, "Cache-Control": "public, max-age=20, s-maxage=20" } });
     }
     if (url.pathname === "/run" && request.method === "POST") {
+      const supplied = request.headers.get("Authorization") || "";
+      if (!env.WORKER_ADMIN_TOKEN || supplied !== "Bearer " + env.WORKER_ADMIN_TOKEN) {
+        return Response.json({ ok: false, error: "Unauthorized" }, { status: 401, headers: cors });
+      }
       const result = await ingest(env);
       return Response.json({ ok: true, ...result }, { headers: cors });
     }
