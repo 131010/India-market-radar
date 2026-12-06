@@ -17,6 +17,11 @@
  *   RSS_FEEDS (optional Text JSON array)
  */
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const SUPABASE_URL_FALLBACK = "https://frwehaewtfpjzjuhtfit.supabase.co";
+
+function getSupabaseUrl(env) {
+  return (env.SUPABASE_URL || SUPABASE_URL_FALLBACK).replace(/\\/+$/, "");
+}
 
 const DEFAULT_FEEDS = [
   { name: "NSE — All-company announcements", url: "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml", fallbackUrls: ["https://archives.nseindia.com/content/RSS/Online_announcements.xml"] },
@@ -104,8 +109,9 @@ async function fingerprint(item) {
 }
 
 async function ingest(env) {
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
-    throw new Error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY Worker secret");
+  const supabaseUrl = getSupabaseUrl(env);
+  if (!env.SUPABASE_SERVICE_ROLE_KEY) {
+    throw new Error("Missing SUPABASE_SERVICE_ROLE_KEY Worker secret");
   }
 
   let extraFeeds = [];
@@ -182,7 +188,7 @@ async function ingest(env) {
   // Keep request bodies comfortably sized for PostgREST.
   for (let i = 0; i < rows.length; i += 200) {
     const batch = rows.slice(i, i + 200);
-    const endpoint = env.SUPABASE_URL.replace(/\/$/, "") +
+    const endpoint = supabaseUrl +
       "/rest/v1/live_news_items?on_conflict=fingerprint";
     const response = await fetch(endpoint, {
       method: "POST",
@@ -267,7 +273,6 @@ export default {
 
     if (url.pathname === "/news" && request.method === "GET") {
       const missingBindings = [];
-      if (!env.SUPABASE_URL) missingBindings.push("SUPABASE_URL");
       if (!env.SUPABASE_SERVICE_ROLE_KEY) missingBindings.push("SUPABASE_SERVICE_ROLE_KEY");
       if (missingBindings.length) {
         return Response.json({
@@ -278,7 +283,7 @@ export default {
       }
       const requestedLimit = Number(url.searchParams.get("limit") || 100);
       const limit = Math.max(1, Math.min(250, Number.isFinite(requestedLimit) ? requestedLimit : 100));
-      const baseUrl = env.SUPABASE_URL.endsWith("/") ? env.SUPABASE_URL.slice(0, -1) : env.SUPABASE_URL;
+      const baseUrl = getSupabaseUrl(env);
       const endpoint = baseUrl +
         "/rest/v1/live_news_items?select=id,title,source,source_url,published_at,ingested_at&order=published_at.desc&limit=" + limit;
       const response = await fetch(endpoint, {
