@@ -251,8 +251,15 @@ export default {
     }
 
     if (url.pathname === "/news" && request.method === "GET") {
-      if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
-        return Response.json({ ok: false, error: "Worker secrets are not configured" }, { status: 503, headers: cors });
+      const missingBindings = [];
+      if (!env.SUPABASE_URL) missingBindings.push("SUPABASE_URL");
+      if (!env.SUPABASE_SERVICE_ROLE_KEY) missingBindings.push("SUPABASE_SERVICE_ROLE_KEY");
+      if (missingBindings.length) {
+        return Response.json({
+          ok: false,
+          error: "Worker configuration is missing required bindings",
+          missing: missingBindings
+        }, { status: 503, headers: cors });
       }
       const requestedLimit = Number(url.searchParams.get("limit") || 100);
       const limit = Math.max(1, Math.min(250, Number.isFinite(requestedLimit) ? requestedLimit : 100));
