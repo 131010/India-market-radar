@@ -12,7 +12,7 @@
  * universe; NSE/BSE market-wide feeds are the all-listed-company backbone.
  *
  * Required Worker bindings/secrets:
- *   SUPABASE_URL
+ *   SUPABASE_URL (optional; built-in project URL fallback)
  *   SUPABASE_SERVICE_ROLE_KEY (secret; never expose to the browser)
  *   RSS_FEEDS (optional Text JSON array)
  */
