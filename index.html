@@ -2576,6 +2576,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollLiveNe
 
 /* ==================== BOOT IN PROPER ORDER ==================== */
 renderHome();
+renderSimple();
 buildGuides();
 updateStrip("home");
 reveal("home");
@@ -2584,6 +2585,59 @@ setInterval(tickClock,1000);
 if(!LS.get("imr_toured"))setTimeout(()=>$("tourChip").classList.add("on"),2200);
 resizeRadar();
 requestAnimationFrame(animateRadar);
+</script>
+<script>
+(function(){
+const strategies={
+"Long Call":{legs:[["C",1,0,150]],why:"Bullish: you expect a strong rise.",risk:"Maximum loss is the premium paid; upside is unlimited."},
+"Long Put":{legs:[["P",1,0,140]],why:"Bearish: you expect a fall.",risk:"Maximum loss is the premium paid; profit is limited by the underlying reaching zero."},
+"Bull Call Spread":{legs:[["C",1,0,150],["C",-1,200,70]],why:"Mildly bullish: lower cost than a long call, with capped upside.",risk:"Both maximum profit and maximum loss are limited."},
+"Long Straddle":{legs:[["C",1,0,150],["P",1,0,140]],why:"You expect a large move but do not know the direction.",risk:"Maximum loss is the combined premium if expiry is near the strike."},
+"Iron Condor":{legs:[["P",1,-400,40],["P",-1,-200,80],["C",-1,200,75],["C",1,400,35]],why:"You expect the market to stay within a range.",risk:"Limited reward; loss is limited by the protective wings."},
+"Long Call Butterfly":{legs:[["C",1,-200,260],["C",-2,0,150],["C",1,200,80]],why:"You expect expiry near the middle strike.",risk:"Limited loss; maximum profit occurs at the middle strike."}
+};
+let current="Long Call",legs=[];
+const el=id=>document.getElementById(id);
+const money=n=>(n<0?"-":"")+"₹"+Math.abs(Math.round(n)).toLocaleString("en-IN");
+function load(keep){
+ const spot=Number(el("fno-sp").value)||24000,atm=Math.round(spot/50)*50;
+ if(!keep||!legs.length||legs._strategy!==current){legs=strategies[current].legs.map(x=>({type:x[0],qty:x[1],strike:atm+x[2],premium:x[3]}));legs._strategy=current;}
+ else {legs=strategies[current].legs.map((x,i)=>({type:x[0],qty:x[1],strike:atm+x[2],premium:legs[i].premium}));legs._strategy=current;}
+ document.querySelectorAll("#fno-sl button").forEach(b=>b.classList.toggle("on",b.dataset.strategy===current));
+ draw();
+}
+function pnl(spot,lot){return lot*legs.reduce((sum,x)=>sum+x.qty*(Math.max(x.type==="C"?spot-x.strike:x.strike-spot,0)-x.premium),0);}
+function draw(){
+ const spot=Number(el("fno-sp").value)||24000,lot=Math.max(1,Number(el("fno-lot").value)||1),strikes=legs.map(x=>x.strike).sort((a,b)=>a-b);
+ const low=Math.max(0,Math.min(spot*.94,strikes[0]*.97)),high=Math.max(spot*1.06,strikes[strikes.length-1]*1.03);
+ const pts=[low,...strikes.filter(x=>x>low&&x<high),high].sort((a,b)=>a-b),vals=pts.map(x=>pnl(x,lot));
+ const callQty=legs.filter(x=>x.type==="C").reduce((a,x)=>a+x.qty,0);
+ let maxProfit=callQty>0?"Unlimited":money(Math.max.apply(null,vals));
+ let maxLoss=callQty<0?"Unlimited":money(Math.min.apply(null,vals));
+ const breakevens=[];
+ for(let i=0;i<pts.length-1;i++){const a=vals[i],b=vals[i+1];if(a===0)breakevens.push(Math.round(pts[i]));else if(a*b<0)breakevens.push(Math.round(pts[i]+(pts[i+1]-pts[i])*(-a/(b-a))));}
+ const net=legs.reduce((a,x)=>a+x.qty*x.premium,0)*lot;
+ el("fno-st").innerHTML='<div class="stat"><small>Max profit</small><b class="g">'+maxProfit+'</b></div><div class="stat"><small>Max loss</small><b class="r">'+maxLoss+'</b></div><div class="stat"><small>Break-even</small><b>'+(Array.from(new Set(breakevens)).join(" / ")||"—")+'</b></div><div class="stat"><small>'+(net>0?"Net debit":"Net credit")+'</small><b>'+money(Math.abs(net))+'</b></div>';
+ const N=160,xs=[],ys=[];for(let i=0;i<=N;i++){const x=low+(high-low)*i/N;xs.push(x);ys.push(pnl(x,lot));}
+ const ymin=Math.min(0,...ys),ymax=Math.max(0,...ys),pad=(ymax-ymin)*.12||1,Y0=ymin-pad,Y1=ymax+pad,W=640,H=300,L=66,R=12,T=12,B=30;
+ const X=x=>L+(x-low)/(high-low)*(W-L-R),Y=y=>T+(Y1-y)/(Y1-Y0)*(H-T-B),zero=Y(0);
+ let grid="";
+ for(let i=0;i<=4;i++){const y=Y0+(Y1-Y0)*i/4;grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="#262a3d"/><text x="'+(L-7)+'" y="'+(Y(y)+4)+'" text-anchor="end">'+money(y)+'</text>';}
+ for(let i=0;i<=5;i++){const x=low+(high-low)*i/5;grid+='<text x="'+X(x)+'" y="'+(H-8)+'" text-anchor="middle">'+Math.round(x)+'</text>';}
+ const line=xs.map((x,i)=>(i?"L":"M")+X(x).toFixed(1)+","+Y(ys[i]).toFixed(1)).join("");
+ el("fno-ch").innerHTML=grid+'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+zero+'" y2="'+zero+'" stroke="#9aa0b4"/><line x1="'+X(spot)+'" x2="'+X(spot)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#6ea8ff" stroke-dasharray="4 4"/><path d="'+line+'" fill="none" stroke="#fff" stroke-width="2"/>';
+ el("fno-ch").onmousemove=el("fno-ch").ontouchmove=function(e){const r=el("fno-ch").getBoundingClientRect(),p=e.touches?e.touches[0].clientX:e.clientX,x=low+(((p-r.left)/r.width*W)-L)/(W-L-R)*(high-low);if(x<low||x>high)return;const v=pnl(x,lot);el("fno-hv").innerHTML="If Nifty expires at <b>"+Math.round(x)+"</b>: <b class='"+(v>=0?"g":"r")+"'>"+(v>=0?"profit ":"loss ")+money(Math.abs(v))+"</b>";};
+ el("fno-sn").textContent=current;el("fno-sw").textContent=strategies[current].why;
+ el("fno-sr").textContent="Risk: "+strategies[current].risk+" Payoff shown at expiry; excludes charges and slippage.";
+ el("fno-stp").innerHTML=legs.map(x=>"<li><b>"+(x.qty>0?"Buy ":"Sell ")+Math.abs(x.qty)+"</b> "+x.strike+" "+(x.type==="C"?"Call":"Put")+" @ ₹"+x.premium+"</li>").join("");
+ el("fno-lg").innerHTML="<tr><th>Leg</th><th>Strike</th><th>Premium ₹</th></tr>"+legs.map((x,i)=>"<tr><td>"+(x.qty>0?"Buy ":"Sell ")+Math.abs(x.qty)+" "+(x.type==="C"?"Call":"Put")+"</td><td><input type='number' style='width:90px' value='"+x.strike+"' onchange='window.fnoEdit("+i+","strike",this.value)'></td><td><input type='number' style='width:80px' value='"+x.premium+"' onchange='window.fnoEdit("+i+","premium",this.value)'></td></tr>").join("");
+}
+window.fnoEdit=(i,k,v)=>{legs[i][k]=Number(v)||0;draw();};
+window.fnoLoad=load;window.fnoDraw=draw;
+el("fno-sl").innerHTML=Object.keys(strategies).map(k=>'<button data-strategy="'+k+'" onclick="window.fnoChoose(\''+k+'\')">'+k+'</button>').join("");
+window.fnoChoose=k=>{current=k;load(false);};
+load(false);
+})();
 </script>
 </body>
 </html>
