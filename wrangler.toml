@@ -7,3 +7,10 @@ crons = ["*/5 * * * *"]
 
 [vars]
 RSS_FEEDS = '[]'
+SUPABASE_URL = "https://frwehaewtfpjzjuhtfit.supabase.co"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
