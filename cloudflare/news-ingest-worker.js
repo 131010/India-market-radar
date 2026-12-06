@@ -176,7 +176,20 @@ async function ingest(env) {
 
 export default {
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(ingest(env));
+    const scheduledAt = new Date(controller.scheduledTime || Date.now()).toISOString();
+    console.log(JSON.stringify({
+      event: "full_market_news_ingestion_started",
+      cron: controller.cron || "unknown",
+      scheduled_at: scheduledAt
+    }));
+    ctx.waitUntil(ingest(env).catch((error) => {
+      console.error(JSON.stringify({
+        event: "full_market_news_ingestion_failed",
+        scheduled_at: scheduledAt,
+        error: String(error).slice(0, 1000),
+        failed_at: new Date().toISOString()
+      }));
+    }));
   },
   async fetch(request, env) {
     const url = new URL(request.url);
