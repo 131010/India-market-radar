@@ -1,6 +1,10 @@
 name = "india-market-radar"
 main = "cloudflare/news-ingest-worker.js"
 compatibility_date = "2026-12-01"
+keep_vars = true
+
+[secrets]
+required = ["SUPABASE_SERVICE_ROLE_KEY"]
 
 [triggers]
 crons = ["*/5 * * * *"]
