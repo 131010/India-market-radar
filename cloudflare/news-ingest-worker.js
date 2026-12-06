@@ -39,6 +39,7 @@ const DEFAULT_FEEDS = [
   { name: "Yahoo Finance — L&T", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=LT.NS&region=IN&lang=en-IN" }
 ];
 
+// RSS parser compatibility fix (kept Worker-native; no DOMParser dependency).
 // Cloudflare Workers do not provide the browser DOMParser API. Parse the
 // small RSS/Atom subset we need using XML tag boundaries instead.
 function decodeXml(value) {
