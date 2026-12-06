@@ -40,10 +40,10 @@ const DEFAULT_FEEDS = [
 ];
 
 // Cloudflare Workers do not provide the browser DOMParser API. Parse the
-// small RSS/Atom subset we need using XML-safe tag boundaries instead.
+// small RSS/Atom subset we need using XML tag boundaries instead.
 function decodeXml(value) {
   return value
-    .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/<[^>]*>/g, "")
     .replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (_, code) => {
       const n = code[0].toLowerCase() === "x"
@@ -61,64 +61,34 @@ function decodeXml(value) {
 }
 
 function tagText(xml, tagName) {
-  const escaped = tagName.replace(/[.*+?^{}()|[\\]\\\\]/g, "\\\\function textOf(node, tag) {
-  const el = node.getElementsByTagName(tag)[0];
-  return el ? (el.textContent || "") : "";
-}
-
-function parseFeed(xmlText, sourceName) {
-  const doc = new DOMParser().parseFromString(xmlText, "application/xml");
-  if (doc.querySelector("parsererror")) throw new Error("Feed returned invalid XML");
-  const nodes = [...doc.getElementsByTagName("item"), ...doc.getElementsByTagName("entry")];
-  return nodes.map((node) => {
-    // Keep feed-provided title text intact; Yahoo RSS terms require unmodified display.
-    const title = textOf(node, "title");
-    const published = textOf(node, "pubDate") || textOf(node, "published") ||
-      textOf(node, "updated") || textOf(node, "dc:date");
-    let link = textOf(node, "link");
-    if (!link) {
-      const linkNode = node.getElementsByTagName("link")[0];
-      if (linkNode) link = linkNode.getAttribute("href") || "";
-    }
-    const date = published ? new Date(published.trim()) : null;
-    if (!title.trim() || !link.trim() || !date || Number.isNaN(date.getTime())) return null;
-    return {
-      title: title,
-      source: sourceName.slice(0, 120),
-      source_url: link.trim().slice(0, 2000),
-      published_at: date.toISOString()
-    };
-  }).filter(Boolean);
-}");
   const match = xml.match(new RegExp(
-    "<(?:[\\w.-]+:)?" + escaped + "\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?" + escaped + "\\s*>", "i"
+    "<(?:[\\\\w.-]+:)?" + tagName + "\\\\b[^>]*>([\\\\s\\\\S]*?)<\\\\/(?:[\\\\w.-]+:)?" + tagName + "\\\\s*>", "i"
   ));
   return match ? decodeXml(match[1]) : "";
 }
 
 function parseFeed(xmlText, sourceName) {
-  if (!/<(?:[\\w.-]+:)?(?:rss|feed|rdf:RDF|RDF)\\b/i.test(xmlText) &&
-      !/<(?:[\\w.-]+:)?(?:item|entry)\\b/i.test(xmlText)) {
+  if (!/<(?:[\w.-]+:)?(?:rss|feed|RDF)\b/i.test(xmlText) &&
+      !/<(?:[\w.-]+:)?(?:item|entry)\b/i.test(xmlText)) {
     throw new Error("Feed response does not look like RSS or Atom XML");
   }
-  const nodes = xmlText.match(/<(?:[\\w.-]+:)?(?:item|entry)\\b[^>]*>[\\s\\S]*?<\\/(?:[\\w.-]+:)?(?:item|entry)\\s*>/gi) || [];
+  const nodes = xmlText.match(/<(?:[\w.-]+:)?(?:item|entry)\b[^>]*>[\s\S]*?<\/(?:[\w.-]+:)?(?:item|entry)\s*>/gi) || [];
   return nodes.map((node) => {
-    // Keep feed-provided title text intact; Yahoo RSS terms require unmodified display.
     const title = tagText(node, "title");
     const published = tagText(node, "pubDate") || tagText(node, "published") ||
       tagText(node, "updated") || tagText(node, "date");
     let link = tagText(node, "link");
     if (!link) {
-      const linkTag = node.match(/<(?:[\\w.-]+:)?link\\b([^>]*)\\/?\\s*>/i);
+      const linkTag = node.match(/<(?:[\w.-]+:)?link\b([^>]*)\/?\s*>/i);
       if (linkTag) {
-        const href = linkTag[1].match(/\\bhref\\s*=\\s*(["'])(.*?)\\1/i);
+        const href = linkTag[1].match(/\bhref\s*=\s*(["'])(.*?)\1/i);
         if (href) link = decodeXml(href[2]);
       }
     }
     const date = published ? new Date(published.trim()) : null;
     if (!title.trim() || !link.trim() || !date || Number.isNaN(date.getTime())) return null;
     return {
-      title: title,
+      title,
       source: sourceName.slice(0, 120),
       source_url: link.trim().slice(0, 2000),
       published_at: date.toISOString()
