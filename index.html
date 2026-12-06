@@ -2509,7 +2509,7 @@ window.addEventListener("online", pollData);
 /* ==================== LIVE NEWS STREAM ==================== */
 // Set this to the deployed Cloudflare Worker URL ending in /news.
 // The Worker keeps the Supabase service-role key server-side.
-const LIVE_NEWS_API = "";
+const LIVE_NEWS_API = "https://india-market-radar.hanshulrao789.workers.dev/news";
 function escNews(value){
   return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
