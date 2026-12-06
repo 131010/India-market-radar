@@ -453,6 +453,7 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 @media(max-width:640px){.guide{padding:18px}.m-stats{grid-template-columns:1fr 1fr 1fr}.m-stats b{font-size:22px}.mod{padding:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}}
+.sv,.fno{max-width:1060px;margin:0 auto;padding:110px 18px 40px}.sv h1,.fno h1{font:800 clamp(28px,5vw,42px)/1.1 var(--h);margin:0 0 10px}.sv-sub,.fno .sub{color:#9aa0b4;margin:0 0 16px}.sv-how,.fno .note,.sv-card,.fno .card{background:var(--surf);border:1px solid var(--line-hi);border-radius:15px;padding:15px;margin-bottom:14px}.sv-tools{display:grid;gap:12px}.sv-tools input,.fno input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line-hi);background:var(--surf-solid);color:inherit}.sv-chips,.fno .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sv-chips button,.fno .chips button{padding:10px 14px;border-radius:999px;border:1px solid var(--line-hi);background:transparent;color:inherit;min-height:42px}.sv-chips button.on,.fno .chips button.on{background:#fff;color:#000}.sv-list{display:grid;gap:12px}.sv-top{display:flex;justify-content:space-between;gap:12px}.sv-top small{display:block;color:#9aa0b4}.sv-why{line-height:1.5}.sv-facts{display:flex;gap:18px;flex-wrap:wrap;color:#b8bdd0;font-size:13px}.sv-act{display:flex;gap:8px}.sv-act button{padding:10px 14px;border-radius:10px}.sv-more{color:#9aa0b4;line-height:1.8}.sv-more a{color:#8ab4ff;text-decoration:underline;cursor:pointer}.sv-empty{text-align:center;padding:28px;color:#9aa0b4}.fno .two{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.fno .row,.fno .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.fno .stat{padding:10px;background:#080a12;border:1px solid #262a3d;border-radius:12px}.fno .stat small{display:block;color:#9aa0b4}.fno .g{color:#2ee59d}.fno .r{color:#ff5c7a}.fno table{width:100%;border-collapse:collapse}.fno td,.fno th{padding:8px;border-bottom:1px solid #262a3d}@media(max-width:820px){.fno .two{grid-template-columns:1fr}}@media(max-width:760px){.nav-center{overflow-x:auto;flex:1 1 auto;min-width:0}.brand .logo{display:none}}
 .sample-note{margin:0 0 16px;padding:10px 14px;border-radius:14px;background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.35);color:#ffd073;font-size:13px;line-height:1.5}.sample-note b{color:#ffe0a0}
 </style>
 </head>
@@ -469,7 +470,9 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
   </div>
 
   <div class="nav-center" role="navigation" aria-label="Main pages">
-    <button class="nav-btn active" data-page="home" onclick="go('home')">Home</button>
+    <button class="nav-btn active" data-page="simple" onclick="go('simple')">Start here</button>
+    <button class="nav-btn" data-page="home" onclick="go('home')">Radar</button>
+    <button class="nav-btn" data-page="fno" onclick="go('fno')">F&amp;O Strategies</button>
     <button class="nav-btn" data-page="screener" onclick="go('screener')">Screener</button>
     <button class="nav-btn" data-page="dossier" onclick="go('dossier')">Stock Report</button>
     <button class="nav-btn" data-page="sectors" onclick="go('sectors')">Sectors</button>
@@ -507,7 +510,14 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
 <!-- ====================================================================== -->
 <!-- PAGE 01: HOME                                                          -->
 <!-- ====================================================================== -->
-<main id="page-home" class="page active">
+<main id="page-simple" class="page active">
+<section class="sv"><h1>Today’s stocks, in plain English</h1><p class="sv-sub" id="svSub"></p>
+<div class="sv-how"><b>How to read this:</b> “Still early” means most of the move has not happened yet. “Mostly priced in” means you may be arriving late. Tap Details for reasons.</div>
+<div class="sv-tools"><input id="svQ" type="search" placeholder="Search a stock, e.g. TATASTEEL" oninput="svQ=this.value;renderSimple()" aria-label="Search a stock">
+<div class="sv-chips" role="group" aria-label="Filter"><button data-f="all" class="on" onclick="svSet('all')">All</button><button data-f="early" onclick="svSet('early')">🟢 Still early</button><button data-f="part" onclick="svSet('part')">🟡 Partly priced in</button><button data-f="late" onclick="svSet('late')">🔴 Mostly priced in</button><button data-f="leak" onclick="svSet('leak')">⚠ Moved before the news</button></div></div>
+<div id="svList" class="sv-list"></div><div class="sv-more">Explore: <a onclick="go('screener')">Screener</a> · <a onclick="go('home')">3D Radar</a> · <a onclick="go('fno')">F&amp;O Strategies</a> · <a onclick="go('methodology')">Formula Sandbox</a> · <a onclick="go('watchlist')">My Watchlist</a> · <a onclick="openHelp()">Word guide</a><br>Information only, not investment advice.</div></section></main>
+<main id="page-fno" class="page"><div class="fno"><h1>F&amp;O Strategies</h1><p class="sub">Explore option strategies and their expiry payoffs.</p><div class="note">Educational tool with sample premiums only. Check current NSE lot size and live option prices before trading.</div><div class="chips" id="fno-sl"></div><div class="two"><div class="card"><div class="row"><div><label>Nifty level (spot)</label><input id="fno-sp" type="number" value="24000" oninput="fnoLoad(true)"></div><div><label>Lot size</label><input id="fno-lot" type="number" value="75" oninput="fnoDraw()"></div></div><div class="sc"><svg id="fno-ch" viewBox="0 0 640 300" width="100%"></svg></div><div id="fno-hv" class="sub">Move over graph to see expiry P&amp;L.</div><div class="stats" id="fno-st"></div></div><div class="card"><h2 id="fno-sn"></h2><div id="fno-sw" class="sub"></div><h2>Trade legs</h2><ol id="fno-stp"></ol><table id="fno-lg"></table><p class="sub" id="fno-sr"></p></div></div></div></main>
+<main id="page-home" class="page">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -1193,6 +1203,8 @@ function go(page, param){
   if(param && page === "dossier") curDossier = param;
 
   requestAnimationFrame(() => {
+    if(page === "simple"){ renderSimple(); }
+    if(page === "fno" && window.fnoLoad){ fnoLoad(true); }
     if(page === "home"){ resizeRadar(); }
     if(page === "screener"){ renderTerminal(); }
     if(page === "dossier"){ openDossier(curDossier); }
@@ -2368,6 +2380,11 @@ function relAge(iso){
   return Math.floor(mins / 1440) + "d ago";
 }
 
+let svF="all",svQ="";
+function svSet(f){svF=f;document.querySelectorAll(".sv-chips button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));renderSimple()}
+function svEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function svBand(s){return s.priced_in<40?"early":s.priced_in<85?"part":"late"}
+function renderSimple(){const box=$("svList");if(!box)return;const lab={early:["t-b","🟢 Still early"],part:["t-a","🟡 Partly priced in"],late:["t-r","🔴 Mostly priced in"]};const q=svQ.trim().toLowerCase();const list=[...STOCKS].filter(s=>(svF==="all"||(svF==="leak"?s.leaky:svBand(s)===svF))&&(!q||(s.symbol+" "+s.name).toLowerCase().includes(q))).sort((a,b)=>((b.leaky?-3:0)+b.quality+b.timing-b.priced_in/40)-((a.leaky?-3:0)+a.quality+a.timing-a.priced_in/40));const when=(typeof LIVE_META!=="undefined"&&LIVE_META&&LIVE_META.scan_ist)?"Last checked "+LIVE_META.scan_ist+" IST":"Sample data shown";$("svSub").textContent=when+" · "+STOCKS.length+" stocks in the news · best opportunities first";box.innerHTML=list.length?list.map(s=>{const b=svBand(s),sym=svEsc(s.symbol),why=svEsc(s.event)+" news. Since then the stock is "+(s.alpha>=0?"up ":"down ")+Math.abs(s.alpha).toFixed(1)+"% compared with Nifty 50, and about "+Math.round(s.priced_in)+"% of its usual move has happened."+(s.leaky?" ⚠ Price started rising before the news.":"");return '<article class="sv-card"><div class="sv-top"><div><b>'+sym+'</b><small>'+svEsc(s.name)+' · '+svEsc(s.sector)+'</small></div><div><span class="tag '+lab[b][0]+'">'+lab[b][1]+'</span><small>₹'+svEsc(s.price)+'</small></div></div><p class="sv-why">'+why+'</p><div class="sv-facts"><span>Business quality: <b>'+Number(s.quality).toFixed(1)+'/10</b></span><span>Good time: <b>'+Number(s.timing).toFixed(1)+'/10</b></span></div><div class="sv-act"><button onclick="openDrawer(\''+sym+'\')">Details</button><button onclick="go(\'dossier\',\''+sym+'\')">Full report</button></div></article>'}).join(""):'<div class="sv-empty">No stocks match. Try All or clear the search.</div>'}
 function mapLiveStock(s, defaultMode){
   const qRows = s.quality || [];
   const defaultMetrics = { roce:[15,15], margin:[14,14], debt:[75,75], cf:[75,75], val:[65,65] };
@@ -2496,7 +2513,7 @@ async function pollData(){
     // Tolerate NaN/Infinity (invalid JSON) so one bad price cannot knock the whole site back to demo data.
     const txt = (await r.text()).replace(/([:\[,]\s*)-?(?:NaN|Infinity)(?=\s*[,\]}])/g, "$1null");
     const j = JSON.parse(txt);
-    if(j && j.generated_at && j.generated_at !== _lastGen){ _lastGen = j.generated_at; applyLiveData(j); }
+    if(j && j.generated_at && j.generated_at !== _lastGen){ _lastGen = j.generated_at; applyLiveData(j); renderSimple(); }
   }catch(e){ console.warn("data.json refresh failed:", e); }
   updateStale();
 }
