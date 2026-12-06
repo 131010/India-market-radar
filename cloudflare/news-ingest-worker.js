@@ -20,7 +20,8 @@ const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 const SUPABASE_URL_FALLBACK = "https://frwehaewtfpjzjuhtfit.supabase.co";
 
 function getSupabaseUrl(env) {
-  return (env.SUPABASE_URL || SUPABASE_URL_FALLBACK).replace(/\/+$/, "");
+  const url = env.SUPABASE_URL || SUPABASE_URL_FALLBACK;
+  return url.endsWith("/") ? url.slice(0, -1) : url;
 }
 
 const DEFAULT_FEEDS = [
