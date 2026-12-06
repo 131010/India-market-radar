@@ -457,6 +457,8 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
 .sample-note{margin:0 0 16px;padding:10px 14px;border-radius:14px;background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.35);color:#ffd073;font-size:13px;line-height:1.5}.sample-note b{color:#ffe0a0}
 
 /* ===== User-approved multi-page interface layer ===== */
+h1{font:700 clamp(26px,4.5vw,38px)/1.2 system-ui,sans-serif;letter-spacing:0;margin:.2em 0}h2{font:700 18px/1.3 system-ui,sans-serif;letter-spacing:0;margin:.2em 0 .6em}
+
 :root{--bg:#05060c;--surf:rgba(14,16,25,.96);--surf-solid:#0e1019;--surf2:#131522;--line:#262a3d;--line-hi:#3a4058;--ink:#eef0f8;--mut:#9aa0b4;--grn:#2ee59d;--red:#ff5c7a;--blue:#6ea8ff;--accent-a:#6ea8ff;--accent-b:#2ee59d;--h:system-ui,"Segoe UI",Roboto,sans-serif;--b:system-ui,"Segoe UI",Roboto,sans-serif}
 body{background:radial-gradient(900px 500px at 15% -10%,#14204a,transparent),#05060c;font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
 .bg-mesh,.bg-grid,#pg{display:none}
@@ -2747,7 +2749,7 @@ function finData(code){
  cf:{"Operating cash flow":net.map(x=>x*1.15),"Investing":revenue.map(x=>-x*.07),"Financing":net.map(x=>-x*.6)}};
 }
 function finQuarterData(code){const d=finData(code).pl,season=[1.04,1.02,.98,.96,1];return{Revenue:season.map(x=>d.Revenue[4]/4*x),"Operating profit":season.map(x=>d["Operating profit"][4]/4*x),"Net profit":season.map(x=>d["Net profit"][4]/4*x)};}
-function finSet(group,value){if(group==="growth")FIN_STATE.growth=!FIN_STATE.growth;else FIN_STATE[group]=value;document.querySelectorAll("#fin-controls [data-group]").forEach(b=>b.classList.toggle("on",b.dataset.group===group&&b.dataset.value===value));$("fin-growth").classList.toggle("on",FIN_STATE.growth);finRender();}
+function finSet(group,value){if(group==="growth")FIN_STATE.growth=!FIN_STATE.growth;else FIN_STATE[group]=value;document.querySelectorAll("#fin-controls [data-group]").forEach(b=>b.classList.toggle("on",b.dataset.value===FIN_STATE[b.dataset.group]));$("fin-growth").classList.toggle("on",FIN_STATE.growth);finRender();}
 function finRender(){
  const code=$("fin-company").value.trim().toUpperCase(),peer=$("fin-peer").value;
  const company=FIN_COMPANIES[code];if(!company){$("fin-table").innerHTML="";$("fin-message").textContent="No sample company found. Live company search will be enabled when the financial-data source is integrated.";return;}
