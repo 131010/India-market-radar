@@ -34,8 +34,6 @@ The table is public-read only. The Worker uses a server-side service-role key to
 4. Deploy: `npx wrangler deploy --config cloudflare/wrangler.toml`.
 5. Add the Worker secret: `npx wrangler secret put SUPABASE_URL` (value: existing Supabase project URL).
 6. Add the Worker secret: `npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY` (value from Supabase project API keys; never send it in chat).
-7. Confirm the Worker Cron Trigger is listed as `*/5 * * * *` and inspect Worker logs.
-
 7. Add a strong manual-trigger secret with `npx wrangler secret put WORKER_ADMIN_TOKEN`.
 8. Confirm the Worker Cron Trigger is listed as `*/5 * * * *` and inspect Worker logs.
 9. Test `https://YOUR-WORKER.workers.dev/health` in a browser.
