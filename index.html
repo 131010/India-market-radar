@@ -2612,8 +2612,9 @@ function draw(){
  const low=Math.max(0,Math.min(spot*.94,strikes[0]*.97)),high=Math.max(spot*1.06,strikes[strikes.length-1]*1.03);
  const pts=[low,...strikes.filter(x=>x>low&&x<high),high].sort((a,b)=>a-b),vals=pts.map(x=>pnl(x,lot));
  const callQty=legs.filter(x=>x.type==="C").reduce((a,x)=>a+x.qty,0);
- let maxProfit=callQty>0?"Unlimited":money(Math.max.apply(null,vals));
- let maxLoss=callQty<0?"Unlimited":money(Math.min.apply(null,vals));
+ const riskPoints=[0,...strikes,high],riskValues=riskPoints.map(x=>pnl(x,lot));
+ let maxProfit=callQty>0?"Unlimited":money(Math.max.apply(null,riskValues));
+ let maxLoss=callQty<0?"Unlimited":money(Math.min.apply(null,riskValues));
  const breakevens=[];
  for(let i=0;i<pts.length-1;i++){const a=vals[i],b=vals[i+1];if(a===0)breakevens.push(Math.round(pts[i]));else if(a*b<0)breakevens.push(Math.round(pts[i]+(pts[i+1]-pts[i])*(-a/(b-a))));}
  const net=legs.reduce((a,x)=>a+x.qty*x.premium,0)*lot;
@@ -2630,7 +2631,7 @@ function draw(){
  el("fno-sn").textContent=current;el("fno-sw").textContent=strategies[current].why;
  el("fno-sr").textContent="Risk: "+strategies[current].risk+" Payoff shown at expiry; excludes charges and slippage.";
  el("fno-stp").innerHTML=legs.map(x=>"<li><b>"+(x.qty>0?"Buy ":"Sell ")+Math.abs(x.qty)+"</b> "+x.strike+" "+(x.type==="C"?"Call":"Put")+" @ ₹"+x.premium+"</li>").join("");
- el("fno-lg").innerHTML="<tr><th>Leg</th><th>Strike</th><th>Premium ₹</th></tr>"+legs.map((x,i)=>"<tr><td>"+(x.qty>0?"Buy ":"Sell ")+Math.abs(x.qty)+" "+(x.type==="C"?"Call":"Put")+"</td><td><input type='number' style='width:90px' value='"+x.strike+"' onchange='window.fnoEdit("+i+","strike",this.value)'></td><td><input type='number' style='width:80px' value='"+x.premium+"' onchange='window.fnoEdit("+i+","premium",this.value)'></td></tr>").join("");
+ el("fno-lg").innerHTML="<tr><th>Leg</th><th>Strike</th><th>Premium ₹</th></tr>"+legs.map((x,i)=>"<tr><td>"+(x.qty>0?"Buy ":"Sell ")+Math.abs(x.qty)+" "+(x.type==="C"?"Call":"Put")+"</td><td><input type='number' style='width:90px' value='"+x.strike+"' onchange='window.fnoEdit("+i+",&#39;strike&#39;,this.value)'></td><td><input type='number' style='width:80px' value='"+x.premium+"' onchange='window.fnoEdit("+i+",&#39;premium&#39;,this.value)'></td></tr>").join("");
 }
 window.fnoEdit=(i,k,v)=>{legs[i][k]=Number(v)||0;draw();};
 window.fnoLoad=load;window.fnoDraw=draw;
