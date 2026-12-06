@@ -553,6 +553,17 @@ footer p{max-width:86ch;margin:10px auto 0;line-height:1.65}
     <!-- Live KPI Strip -->
     <div class="kpi-row" id="homeKpis"></div>
 
+    <div class="spot-card" id="liveNewsPanel" style="padding:22px;margin:0 0 30px;border-color:rgba(0,229,255,.24)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div><div class="eyebrow">Incoming market updates</div><h2 style="margin:0">Latest market news</h2></div>
+        <span id="liveNewsStatus" class="mono" style="font-size:11px;color:var(--mut)">NEWS STREAM · SETUP PENDING</span>
+      </div>
+      <div id="liveNewsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+        <div style="padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:13px">The headline stream will appear here after the news ingestion service is deployed and connected.</div>
+      </div>
+      <div style="margin-top:12px;color:var(--mut);font-size:11px">Headlines link to their original publishers. Feed timing depends on the source and its refresh interval.</div>
+    </div>
+
     <!-- Top 3 Asymmetric Setups -->
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px">
       <div>
@@ -2494,6 +2505,57 @@ setInterval(pollData, 5 * 60000);
 setInterval(updateStale, 60000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) pollData(); });
 window.addEventListener("online", pollData);
+
+/* ==================== LIVE NEWS STREAM ==================== */
+// Set this to the deployed Cloudflare Worker URL ending in /news.
+// The Worker keeps the Supabase service-role key server-side.
+const LIVE_NEWS_API = "";
+function escNews(value){
+  return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+function newsTime(iso){
+  const d = new Date(iso);
+  if(Number.isNaN(d.getTime())) return "Time unavailable";
+  return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+}
+async function pollLiveNews(){
+  const status = $("liveNewsStatus"), list = $("liveNewsList");
+  if(!LIVE_NEWS_API){
+    if(status) status.textContent = "NEWS STREAM · SETUP PENDING";
+    return;
+  }
+  try{
+    const response = await fetch(LIVE_NEWS_API,{cache:"no-store"});
+    if(!response.ok) throw new Error("HTTP "+response.status);
+    const payload = await response.json();
+    const items = Array.isArray(payload.items) ? payload.items : [];
+    if(!list) return;
+    if(!items.length){
+      list.innerHTML = '<div style="padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:13px">No headlines have been ingested yet. Check the Worker logs and configured RSS feeds.</div>';
+    }else{
+      list.innerHTML = items.map(item => {
+        const title = escNews(item.title);
+        const source = escNews(item.source);
+        const url = /^https?:\/\//i.test(item.source_url || "") ? escNews(item.source_url) : "";
+        const headline = url
+          ? '<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;font-weight:700">'+title+'</a>'
+          : '<span style="color:var(--ink);font-weight:700">'+title+'</span>';
+        return '<article style="padding:14px;border:1px solid var(--line);border-radius:12px;min-width:0">'+
+          '<div style="font:600 10px var(--m);color:var(--cyan);margin-bottom:7px">'+source+' · '+escNews(newsTime(item.published_at))+'</div>'+
+          '<div style="font-size:13px;line-height:1.5">'+headline+'</div></article>';
+      }).join("");
+    }
+    if(status) status.textContent = "CONNECTED · "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"});
+  }catch(error){
+    console.warn("Live news stream unavailable:",error);
+    if(status) status.textContent = "NEWS STREAM · RECONNECTING";
+  }
+}
+pollLiveNews();
+setInterval(pollLiveNews,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollLiveNews();});
 
 /* ==================== BOOT IN PROPER ORDER ==================== */
 renderHome();
