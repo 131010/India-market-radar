@@ -24,7 +24,19 @@ const DEFAULT_FEEDS = [
   { name: "RBI — Press releases", url: "https://rbi.org.in/pressreleases_rss.xml" },
   { name: "RBI — Notifications", url: "https://rbi.org.in/notifications_rss.xml" },
   { name: "RBI — Speeches", url: "https://rbi.org.in/speeches_rss.xml" },
-  { name: "RBI — Publications", url: "https://rbi.org.in/Publication_rss.xml" }
+  { name: "RBI — Publications", url: "https://rbi.org.in/Publication_rss.xml" },
+  // Yahoo Finance symbol feeds are supplementary only; NSE/BSE feeds above
+  // remain the market-wide source for all listed-company announcements.
+  { name: "Yahoo Finance — NIFTY 50", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEI&region=IN&lang=en-IN" },
+  { name: "Yahoo Finance — BSE Sensex", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EBSESN&region=IN&lang=en-IN" },
+  { name: "Yahoo Finance — Bank Nifty", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEBANK&region=IN&lang=en-IN" },
+  { name: "Yahoo Finance — Reliance", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=RELIANCE.NS&region=IN&lang=en-IN" },
+  { name: "Yahoo Finance — HDFC Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=HDFCBANK.NS&region=IN&lang=en-IN" },
+  { name: "Yahoo Finance — ICICI Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=ICICIBANK.NS&region=IN&lang=en-IN" },
+  { name: "Yahoo Finance — Infosys", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=INFY.NS&region=IN&lang=en-IN" },
+  { name: "Yahoo Finance — TCS", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TCS.NS&region=IN&lang=en-IN" },
+  { name: "Yahoo Finance — SBI", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SBIN.NS&region=IN&lang=en-IN" },
+  { name: "Yahoo Finance — L&T", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=LT.NS&region=IN&lang=en-IN" }
 ];
 
 function textOf(node, tag) {
