@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T12:23:47.488136+00:00",
+  "generated_at": "2026-12-06T13:53:51.063640+00:00",
   "universe_count": 2429,
   "market": {
     "regime": "calm",
@@ -25,41 +25,41 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 19,
-      "latency_ms": 83,
+      "latency_ms": 156,
       "detail": "19 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 368,
+      "latency_ms": 86,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 102,
+      "count": 100,
       "latency_ms": 345,
-      "detail": "102 headlines"
+      "detail": "100 headlines"
     },
     {
       "name": "Business Standard",
       "status": "warn",
       "count": 0,
-      "latency_ms": 76,
+      "latency_ms": 57,
       "detail": "0 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
-      "count": 34,
-      "latency_ms": 83,
-      "detail": "34 headlines"
+      "count": 35,
+      "latency_ms": 155,
+      "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "collecting",
-    "total_tracked": 262,
+    "total_tracked": 263,
     "matured_count": 0,
     "calibrated_events": {},
     "history_log": []
@@ -371,7 +371,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 1,
+      "news_age_days": 2,
       "usual_move": 3.0,
       "priced_in": 117,
       "price": 81.63,
@@ -639,6 +639,301 @@
           "source": "Economic Times",
           "link": "https://economictimes.indiatimes.com/markets/stocks/news/geojit-financial-services-launches-digital-account-opening-facility-for-nris/articleshow/136455016.cms",
           "published": "2026-12-04T13:03:19+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "IOC",
+      "name": "Indian Oil Corporation Limited",
+      "sector": "Oil Gas & Consumable Fuels",
+      "event": "Regulatory",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 5.0,
+      "priced_in": 0,
+      "price": 144.31,
+      "rsi": 54.7,
+      "d50": 5.3,
+      "d200": 0.8,
+      "high_gap": 23.0,
+      "volume_x": 0.7,
+      "vol_persist": false,
+      "close_str": 0.92,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": 0.1,
+      "pre_news_vol_x": 1.18,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 10.0,
+      "quality_score": 6.2,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 20.53,
+          "own": 14.28,
+          "own_years": 3,
+          "peer": 10.77,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.6,
+          "own": 0.87,
+          "own_years": 3,
+          "peer": 0.64,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.81,
+          "own": 2.42,
+          "own_years": 3,
+          "peer": 2.0,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 8.82,
+          "own": 4.65,
+          "own_years": 3,
+          "peer": 15.91,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 4,
+        "bp": 2,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          20.5,
+          10.8
+        ],
+        "margin": [
+          8.8,
+          15.9
+        ],
+        "debt": [
+          79,
+          78
+        ],
+        "cf": [
+          100,
+          100
+        ],
+        "val": [
+          98,
+          68
+        ]
+      },
+      "peers": [
+        "AEGISLOG",
+        "AEGISVOPAK",
+        "ATGL",
+        "BHARATCOAL"
+      ],
+      "pe": 4.2,
+      "pe_peer": 105.9,
+      "series": [
+        100.0,
+        98.54,
+        98.54,
+        99.58,
+        98.39,
+        101.12,
+        102.96,
+        99.2,
+        101.11,
+        98.8,
+        98.66,
+        97.77,
+        98.23,
+        96.56,
+        97.12,
+        98.73
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-05",
+          "o": 146.1,
+          "h": 147.31,
+          "l": 144.2,
+          "c": 144.5,
+          "v": 25830379
+        },
+        {
+          "d": "2026-11-06",
+          "o": 143.0,
+          "h": 146.49,
+          "l": 142.31,
+          "c": 146.25,
+          "v": 23197783
+        },
+        {
+          "d": "2026-11-09",
+          "o": 145.61,
+          "h": 149.08,
+          "l": 145.61,
+          "c": 146.85,
+          "v": 22650357
+        },
+        {
+          "d": "2026-11-11",
+          "o": 149.01,
+          "h": 150.05,
+          "l": 146.85,
+          "c": 148.38,
+          "v": 19133588
+        },
+        {
+          "d": "2026-11-12",
+          "o": 148.35,
+          "h": 148.35,
+          "l": 145.05,
+          "c": 146.17,
+          "v": 11065315
+        },
+        {
+          "d": "2026-11-13",
+          "o": 145.38,
+          "h": 145.38,
+          "l": 143.24,
+          "c": 144.04,
+          "v": 5852790
+        },
+        {
+          "d": "2026-11-16",
+          "o": 144.04,
+          "h": 144.48,
+          "l": 142.26,
+          "c": 144.03,
+          "v": 7559015
+        },
+        {
+          "d": "2026-11-17",
+          "o": 144.1,
+          "h": 146.62,
+          "l": 143.7,
+          "c": 145.56,
+          "v": 10228348
+        },
+        {
+          "d": "2026-11-18",
+          "o": 145.0,
+          "h": 145.96,
+          "l": 143.09,
+          "c": 143.82,
+          "v": 8593111
+        },
+        {
+          "d": "2026-11-19",
+          "o": 144.02,
+          "h": 147.8,
+          "l": 143.92,
+          "c": 147.8,
+          "v": 12321406
+        },
+        {
+          "d": "2026-11-20",
+          "o": 147.0,
+          "h": 150.5,
+          "l": 145.44,
+          "c": 150.5,
+          "v": 15301689
+        },
+        {
+          "d": "2026-11-23",
+          "o": 150.95,
+          "h": 151.84,
+          "l": 145.0,
+          "c": 145.0,
+          "v": 13235320
+        },
+        {
+          "d": "2026-11-25",
+          "o": 146.86,
+          "h": 147.79,
+          "l": 145.6,
+          "c": 147.79,
+          "v": 9269998
+        },
+        {
+          "d": "2026-11-26",
+          "o": 146.1,
+          "h": 146.11,
+          "l": 144.18,
+          "c": 144.42,
+          "v": 9551398
+        },
+        {
+          "d": "2026-11-27",
+          "o": 144.0,
+          "h": 144.89,
+          "l": 143.2,
+          "c": 144.21,
+          "v": 7048617
+        },
+        {
+          "d": "2026-11-30",
+          "o": 144.38,
+          "h": 144.9,
+          "l": 142.91,
+          "c": 142.91,
+          "v": 13060182
+        },
+        {
+          "d": "2026-12-01",
+          "o": 143.85,
+          "h": 146.18,
+          "l": 143.31,
+          "c": 143.59,
+          "v": 15576457
+        },
+        {
+          "d": "2026-12-02",
+          "o": 143.05,
+          "h": 143.3,
+          "l": 140.51,
+          "c": 141.14,
+          "v": 14817990
+        },
+        {
+          "d": "2026-12-03",
+          "o": 141.1,
+          "h": 142.41,
+          "l": 140.62,
+          "c": 141.96,
+          "v": 6911441
+        },
+        {
+          "d": "2026-12-04",
+          "o": 142.7,
+          "h": 144.53,
+          "l": 141.78,
+          "c": 144.31,
+          "v": 10081889
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Indian Oil approves projects worth ₹16,649 crore for green ammonia, petrochemicals",
+          "source": "Zerodha Pulse",
+          "link": "https://www.thehindu.com/business/Industry/indian-oil-approves-projects-worth-16649-crore-for-green-ammonia-petrochemicals/article71783573.ece",
+          "published": "2026-12-06T12:00:13+00:00",
           "roundup": false
         }
       ]
@@ -938,7 +1233,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 1,
+      "news_age_days": 2,
       "usual_move": 3.5,
       "priced_in": 0,
       "price": 2234.0,
@@ -1228,7 +1523,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 1,
+      "news_age_days": 2,
       "usual_move": 6.0,
       "priced_in": 0,
       "price": 198.73,
