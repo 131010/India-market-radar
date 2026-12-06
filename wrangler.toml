@@ -1,0 +1,9 @@
+name = "india-market-radar"
+main = "cloudflare/news-ingest-worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+RSS_FEEDS = '[]'
