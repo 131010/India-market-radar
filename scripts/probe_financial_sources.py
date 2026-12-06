@@ -43,8 +43,8 @@ for name, url in (("homepage", "https://www.bseindia.com/"), ("api host", "https
     except Exception as e:
         add("BSE", name, False, e)
 
-md = "## Financial source probe\\n\\n| Source | Check | Result | Detail |\\n|---|---|---|---|\\n" + "\\n".join("| " + " | ".join(x) + " |" for x in rows)
+md = "## Financial source probe\n\n| Source | Check | Result | Detail |\n|---|---|---|---|\n" + "\n".join("| " + " | ".join(x) + " |" for x in rows)
 print(md)
 if os.environ.get("GITHUB_STEP_SUMMARY"):
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-        f.write(md + "\\n")
+        f.write(md + "\n")
