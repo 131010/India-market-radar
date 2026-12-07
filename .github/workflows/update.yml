@@ -47,8 +47,22 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
+      - name: Snapshot previous data for validation
+        run: |
+          mkdir -p /tmp/prev
+          for f in data.json history.csv universe.csv nifty500.csv fundamentals_cache.json; do
+            if [ -f "$f" ]; then cp "$f" /tmp/prev/; fi
+          done
       - run: python radar_data.py
+      - name: Validate generated data (stops the run if it looks broken)
+        run: |
+          if ! python scripts/validate_radar_output.py --prev /tmp/prev; then
+            echo "::error::Generated radar data failed validation. Previous files restored; nothing was saved or deployed."
+            cp -f /tmp/prev/* .
+            exit 1
+          fi
       - name: Sync historical data to Supabase
+        id: sync
         run: python scripts/supabase_sync.py
         continue-on-error: true
       - name: Save updated data
@@ -71,9 +85,22 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Confirm successful refresh to external monitor
+        if: steps.sync.outcome != 'failure'
         run: |
           if [ -n "$HEALTHCHECKS_PING_URL" ]; then
             curl --fail --silent --show-error "$HEALTHCHECKS_PING_URL"
           else
             echo "Healthchecks.io not configured; skipping success ping."
+          fi
+      - name: Fail the run if the Supabase sync failed
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "::error::Supabase sync failed. Data was refreshed and deployed, but the database was not updated. See the 'Sync historical data to Supabase' step."
+          echo "## Supabase sync FAILED" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - name: Report failed refresh to external monitor
+        if: failure() || steps.sync.outcome == 'failure'
+        run: |
+          if [ -n "$HEALTHCHECKS_PING_URL" ]; then
+            curl --fail --silent --show-error "${HEALTHCHECKS_PING_URL}/fail" || true
           fi

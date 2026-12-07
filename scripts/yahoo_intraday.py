@@ -7,6 +7,7 @@ verified exchange-delay/licence.
 import json
 import os
 import sys
+import time as _time
 from datetime import datetime, time, timezone
 from zoneinfo import ZoneInfo
 
@@ -40,7 +41,8 @@ def market_session_open(now=None):
     if now.weekday() >= 5:
         return False
     current = now.time().replace(tzinfo=None)
-    return time(9, 15) <= current <= time(15, 35)
+    # Runs until 16:00 IST so a late run can still backfill the closing bars.
+    return time(9, 15) <= current <= time(16, 0)
 
 
 def yahoo_symbol(symbol):
@@ -66,20 +68,21 @@ def extract_ticker_frame(downloaded, ticker):
 
 def download_batch(symbols):
     tickers = [yahoo_symbol(s) for s in symbols]
-    try:
-        data = yf.download(
-            tickers=tickers,
-            period="1d",
-            interval=INTERVAL,
-            group_by="ticker",
-            auto_adjust=False,
-            prepost=False,
-            threads=True,
-            progress=False,
-            timeout=20,
-        )
-    except Exception as exc:
-        print(f"WARNING: Yahoo batch download failed: {exc}")
+    data = None
+    for attempt in (1, 2):
+        try:
+            data = yf.download(
+                tickers=tickers, period="1d", interval=INTERVAL, group_by="ticker",
+                auto_adjust=False, prepost=False, threads=True, progress=False, timeout=20,
+            )
+            if data is not None and not data.empty:
+                break
+            print(f"WARNING: Yahoo returned no data for this batch (attempt {attempt}).")
+        except Exception as exc:
+            print(f"WARNING: Yahoo batch download failed (attempt {attempt}): {exc}")
+        if attempt == 1:
+            _time.sleep(3)
+    if data is None:
         return {}
     result = {}
     for symbol, ticker in zip(symbols, tickers):
@@ -204,6 +207,13 @@ def main():
             f"Yahoo intraday run: {len(symbols)} tracked stocks, "
             f"{len(frames)} symbols returned, {written} bars upserted."
         )
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as handle:
+                handle.write(f"## Yahoo intraday: {len(frames)}/{len(all_symbols)} symbols, {written} bars, status {status}\n")
+        if not frames:
+            print("::warning::Yahoo returned no intraday data during market hours (market holiday or throttling). "
+                  "Run recorded as no_data in ingestion_runs.")
     except Exception as exc:
         if run_id is not None:
             try:

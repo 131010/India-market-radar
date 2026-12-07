@@ -87,13 +87,15 @@ function parsePubDate(raw, sourceName, now) {
   return new Date(ms);
 }
 
-function parseFeed(xmlText, sourceName) {
+function parseFeedDetailed(xmlText, sourceName) {
   if (!/<(?:[\w.-]+:)?(?:rss|feed|RDF)\b/i.test(xmlText) &&
       !/<(?:[\w.-]+:)?(?:item|entry)\b/i.test(xmlText)) {
     throw new Error("Feed response does not look like RSS or Atom XML");
   }
   const nodes = xmlText.match(/<(?:[\w.-]+:)?(?:item|entry)\b[^>]*>[\s\S]*?<\/(?:[\w.-]+:)?(?:item|entry)\s*>/gi) || [];
-  return nodes.map((node) => {
+  const skipped = { no_title: 0, no_link: 0, no_date: 0 };
+  const items = [];
+  for (const node of nodes) {
     const title = tagText(node, "title");
     const published = tagText(node, "pubDate") || tagText(node, "published") ||
       tagText(node, "updated") || tagText(node, "date");
@@ -106,14 +108,22 @@ function parseFeed(xmlText, sourceName) {
       }
     }
     const date = published ? parsePubDate(published, sourceName) : null;
-    if (!title.trim() || !link.trim() || !date || Number.isNaN(date.getTime())) return null;
-    return {
-      title,
-      source: sourceName.slice(0, 120),
-      source_url: link.trim().slice(0, 2000),
-      published_at: date.toISOString()
-    };
-  }).filter(Boolean);
+    if (!title.trim()) { skipped.no_title++; continue; }
+    if (!link.trim()) { skipped.no_link++; continue; }
+    if (!date || Number.isNaN(date.getTime())) { skipped.no_date++; continue; }
+    items.push({ title, source: sourceName.slice(0, 120), source_url: link.trim().slice(0, 2000), published_at: date.toISOString() });
+  }
+  return { items, raw: nodes.length, skipped };
+}
+function parseFeed(xmlText, sourceName) { return parseFeedDetailed(xmlText, sourceName).items; }
+function snippetOf(text) { return String(text || "").replace(/[\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 220); }
+function diagnose(t) {
+  if (t.status === "ok") return t.items > 0 ? "items_found" : (t.raw_items > 0 ? "all_items_rejected" : "empty_feed");
+  if (t.http_status === 403 || t.http_status === 401) return "blocked_" + t.http_status;
+  if (t.http_status >= 500) return "server_error";
+  if (/does not look like RSS/i.test(t.error || "")) return "not_a_feed";
+  if (t.http_status >= 400) return "http_" + t.http_status;
+  return "network_error";
 }
 
 async function fingerprint(item) {
@@ -128,11 +138,19 @@ async function saveFeedStatus(env, telemetry) {
   const base = (t) => ({
     source: t.source, status: t.status, items: t.items ?? null, error: t.error ?? null,
     attempts: t.attempts && t.attempts.length ? t.attempts : null,
-    duration_ms: t.duration_ms ?? null, last_attempt_at: now
+    duration_ms: t.duration_ms ?? null, last_attempt_at: now,
+    http_status: t.http_status ?? null, content_type: t.content_type ?? null,
+    body_bytes: t.body_bytes ?? null, raw_items: t.raw_items ?? null,
+    recent_items: t.recent_items ?? null, skipped: t.skipped ?? null,
+    diagnosis: diagnose(t), snippet: t.snippet ?? null, newest_item_at: t.newest_item_at ?? null
   });
-  const ok = telemetry.filter((t) => t.status === "ok").map((t) => ({ ...base(t), last_success_at: now }));
+  const okItems = telemetry.filter((t) => t.status === "ok" && t.items > 0)
+    .map((t) => ({ ...base(t), last_success_at: now, last_items_at: now }));
+  const okEmpty = telemetry.filter((t) => t.status === "ok" && !(t.items > 0) && !(t.raw_items > 0))
+    .map((t) => ({ ...base(t), last_success_at: now }));
+  const suspect = telemetry.filter((t) => t.status === "ok" && !(t.items > 0) && t.raw_items > 0).map(base);
   const bad = telemetry.filter((t) => t.status !== "ok").map(base);
-  for (const rows of [ok, bad]) {
+  for (const rows of [okItems, okEmpty, suspect, bad]) {
     if (!rows.length) continue;
     try {
       const response = await fetch(getSupabaseUrl(env) + "/rest/v1/news_feed_status?on_conflict=source", {
@@ -181,6 +199,7 @@ async function ingest(env) {
     const started = Date.now();
     const attempts = [];
     let usedHost = null;
+    let diag = {};
     try {
       const candidateUrls = [feed.url, ...(Array.isArray(feed.fallbackUrls) ? feed.fallbackUrls : [])];
       let parsed = null;
@@ -188,6 +207,8 @@ async function ingest(env) {
       for (const candidateUrl of candidateUrls) {
         const host = new URL(candidateUrl).host;
         for (let attempt = 1; attempt <= 2; attempt++) {
+          let bodyText = "";
+          diag = {};
           try {
             const isPib = /pib\.gov\.in/i.test(candidateUrl);
             const response = await fetch(candidateUrl, {
@@ -199,15 +220,22 @@ async function ingest(env) {
               },
               signal: AbortSignal.timeout(12000)
             });
+            bodyText = await response.text();
+            diag = { http_status: response.status, content_type: (response.headers.get("content-type") || "").slice(0,80), body_bytes: new TextEncoder().encode(bodyText).length };
             if (!response.ok) {
               const httpError = new Error("HTTP " + response.status);
               httpError.status = response.status;
               throw httpError;
             }
-            parsed = parseFeed(await response.text(), feed.name);
+            const detail = parseFeedDetailed(bodyText, feed.name);
+            parsed = detail.items;
+            diag.raw_items = detail.raw;
+            diag.skipped = detail.skipped;
+            if (!parsed.length) diag.snippet = snippetOf(bodyText);
             usedHost = host;
             break;
           } catch (error) {
+            diag.snippet = snippetOf(bodyText);
             lastError = error;
             attempts.push(host + " #" + attempt + ": " + String(error.message || error).slice(0, 80));
             // Retry once for transient failures (5xx, 429, timeouts); never for 4xx blocks.
@@ -219,16 +247,18 @@ async function ingest(env) {
         if (parsed !== null) break;
       }
       if (parsed === null) throw lastError || new Error("All feed endpoints failed");
+      const newest = parsed.reduce((m, i) => (i.published_at > m ? i.published_at : m), "");
+      const windowStart = Date.now() - 7 * 24 * 60 * 60 * 1000;
       telemetry.push({
         source: feed.name, status: "ok", items: parsed.length, used_host: usedHost, attempts,
-        duration_ms: Date.now() - started
+        duration_ms: Date.now() - started, ...diag, newest_item_at: newest || null,
+        recent_items: parsed.filter((i) => Date.parse(i.published_at) >= windowStart).length
       });
       return parsed;
     } catch (error) {
       telemetry.push({
         source: feed.name, status: "error", attempts,
-        error: String(error).slice(0, 240),
-        duration_ms: Date.now() - started
+        error: String(error).slice(0, 240), duration_ms: Date.now() - started, ...diag
       });
       return [];
     }
@@ -371,10 +401,16 @@ export default {
         headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY }
       });
       if (!response.ok) return Response.json({ ok: false, error: "Feed status unavailable" }, { status: 502, headers: cors });
-      const feeds = await response.json();
+      const rows = await response.json();
+      const nowMs = Date.now();
+      const feeds = rows.map((f) => ({
+        ...f, minutes_since_success: f.last_success_at ? Math.round((nowMs - Date.parse(f.last_success_at)) / 60000) : null
+      }));
       return Response.json({
-        ok: true, total: feeds.length,
-        failing: feeds.filter((f) => f.status !== "ok").map((f) => f.source), feeds
+        ok: true, generated_at: new Date(nowMs).toISOString(), total: feeds.length,
+        failing: feeds.filter((f) => f.status !== "ok").map((f) => f.source),
+        suspect: feeds.filter((f) => f.diagnosis === "all_items_rejected" || f.diagnosis === "not_a_feed").map((f) => f.source),
+        empty: feeds.filter((f) => f.diagnosis === "empty_feed").map((f) => f.source), feeds
       }, { headers: { ...cors, "Cache-Control": "public, max-age=30, s-maxage=30" } });
     }
 

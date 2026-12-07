@@ -44,3 +44,14 @@ If you configure Healthchecks.io, set the check's period to 90 minutes with a
 30 minute grace time, so you are alerted when a refresh does not complete. The
 repository currently skips Healthchecks pings unless its
 `HEALTHCHECKS_PING_URL` secret is configured.
+
+## 5. Intraday price job (Collect Yahoo intraday prices)
+
+GitHub's own cron for `yahoo-intraday.yml` is unreliable: only one run has ever been recorded. Add a third
+cron-job.org job that POSTs to
+`https://api.github.com/repos/131010/India-market-radar/actions/workflows/yahoo-intraday.yml/dispatches`
+with the same token, headers and body (`{"ref":"main"}`) as above.
+
+- Schedule (UTC): every 15 minutes, 03:45 to 10:30, Monday to Friday (09:15 to 16:00 IST).
+- Each run fetches the whole day's 15-minute bars and upserts them, so a missed run is repaired by the next one.
+- The job itself checks NSE hours and does nothing outside them, so extra triggers are harmless.
