@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T13:53:43.635042+00:00",
+  "generated_at": "2026-12-07T15:23:47.836155+00:00",
   "universe_count": 2437,
   "market": {
     "regime": "calm",
@@ -24,42 +24,42 @@
     {
       "name": "Economic Times",
       "status": "ok",
-      "count": 23,
-      "latency_ms": 80,
-      "detail": "23 headlines"
+      "count": 20,
+      "latency_ms": 200,
+      "detail": "20 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 41,
+      "latency_ms": 75,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 99,
-      "latency_ms": 352,
-      "detail": "99 headlines"
+      "count": 96,
+      "latency_ms": 1124,
+      "detail": "96 headlines"
     },
     {
       "name": "Business Standard",
       "status": "warn",
       "count": 0,
-      "latency_ms": 169,
+      "latency_ms": 133,
       "detail": "0 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 100,
+      "latency_ms": 61,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 287,
+    "total_tracked": 288,
     "matured_count": 101,
     "early_avg_5d": 2.0,
     "early_avg_15d": 2.0,
@@ -1962,6 +1962,296 @@
           "source": "Economic Times",
           "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-adani-enterprises-iocl-share-price-07-december-2026/liveblog/136512124.cms",
           "published": "2026-12-07T01:40:01+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "CHEMPLASTS",
+      "name": "Chemplast Sanmar Limited",
+      "sector": "Basic Materials",
+      "event": "M&A or stake",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 4.0,
+      "priced_in": 222,
+      "price": 299.6,
+      "rsi": 82.2,
+      "d50": 35.7,
+      "d200": 36.2,
+      "high_gap": 10.3,
+      "volume_x": 2.1,
+      "vol_persist": false,
+      "close_str": 0.7,
+      "move_since_news": 9.8,
+      "nifty_move": 0.9,
+      "alpha_since_news": 8.9,
+      "pre_news_move": 7.6,
+      "pre_news_vol_x": 0.3,
+      "leaky": true,
+      "conviction_tag": "Quiet Accumulation",
+      "timing_score": 0.5,
+      "quality_score": 0.0,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": -7.06,
+          "own": 0.59,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 1.11,
+          "own": 0.78,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 2.33,
+          "own": null,
+          "own_years": 0,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 0.52,
+          "own": 2.29,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 0,
+        "to": 3,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          -7.1,
+          15.0
+        ],
+        "margin": [
+          0.5,
+          14.0
+        ],
+        "debt": [
+          61,
+          75
+        ],
+        "cf": [
+          100,
+          70
+        ],
+        "val": [
+          60,
+          60
+        ]
+      },
+      "peers": [],
+      "pe": null,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        103.55,
+        106.5,
+        104.87,
+        105.56,
+        105.57,
+        103.16,
+        105.73,
+        106.47,
+        107.07,
+        108.6,
+        110.21,
+        111.85,
+        110.31,
+        115.17,
+        126.48
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-06",
+          "o": 211.0,
+          "h": 214.9,
+          "l": 201.81,
+          "c": 212.29,
+          "v": 357436
+        },
+        {
+          "d": "2026-11-09",
+          "o": 212.33,
+          "h": 255.0,
+          "l": 209.01,
+          "c": 237.83,
+          "v": 16043620
+        },
+        {
+          "d": "2026-11-11",
+          "o": 231.99,
+          "h": 239.9,
+          "l": 228.84,
+          "c": 235.67,
+          "v": 1364227
+        },
+        {
+          "d": "2026-11-12",
+          "o": 234.0,
+          "h": 244.0,
+          "l": 234.0,
+          "c": 235.68,
+          "v": 611853
+        },
+        {
+          "d": "2026-11-13",
+          "o": 235.75,
+          "h": 243.79,
+          "l": 232.7,
+          "c": 236.87,
+          "v": 318249
+        },
+        {
+          "d": "2026-11-16",
+          "o": 237.98,
+          "h": 249.38,
+          "l": 229.65,
+          "c": 245.28,
+          "v": 1178537
+        },
+        {
+          "d": "2026-11-17",
+          "o": 242.5,
+          "h": 253.38,
+          "l": 241.8,
+          "c": 252.27,
+          "v": 583426
+        },
+        {
+          "d": "2026-11-18",
+          "o": 250.0,
+          "h": 259.78,
+          "l": 240.55,
+          "c": 248.4,
+          "v": 416790
+        },
+        {
+          "d": "2026-11-19",
+          "o": 247.2,
+          "h": 251.89,
+          "l": 244.22,
+          "c": 250.03,
+          "v": 297126
+        },
+        {
+          "d": "2026-11-20",
+          "o": 248.4,
+          "h": 252.35,
+          "l": 245.2,
+          "c": 250.06,
+          "v": 227644
+        },
+        {
+          "d": "2026-11-23",
+          "o": 250.55,
+          "h": 252.0,
+          "l": 241.3,
+          "c": 244.35,
+          "v": 187358
+        },
+        {
+          "d": "2026-11-25",
+          "o": 243.27,
+          "h": 258.39,
+          "l": 242.65,
+          "c": 250.45,
+          "v": 535484
+        },
+        {
+          "d": "2026-11-26",
+          "o": 250.0,
+          "h": 253.73,
+          "l": 246.88,
+          "c": 252.2,
+          "v": 272876
+        },
+        {
+          "d": "2026-11-27",
+          "o": 251.0,
+          "h": 255.87,
+          "l": 251.0,
+          "c": 253.62,
+          "v": 226012
+        },
+        {
+          "d": "2026-11-30",
+          "o": 255.5,
+          "h": 262.69,
+          "l": 254.71,
+          "c": 257.23,
+          "v": 329579
+        },
+        {
+          "d": "2026-12-01",
+          "o": 258.0,
+          "h": 264.0,
+          "l": 254.55,
+          "c": 261.05,
+          "v": 282880
+        },
+        {
+          "d": "2026-12-02",
+          "o": 261.9,
+          "h": 274.5,
+          "l": 260.0,
+          "c": 264.95,
+          "v": 465807
+        },
+        {
+          "d": "2026-12-03",
+          "o": 266.25,
+          "h": 270.0,
+          "l": 253.85,
+          "c": 261.3,
+          "v": 251826
+        },
+        {
+          "d": "2026-12-04",
+          "o": 262.85,
+          "h": 274.45,
+          "l": 259.55,
+          "c": 272.8,
+          "v": 406509
+        },
+        {
+          "d": "2026-12-07",
+          "o": 272.8,
+          "h": 312.35,
+          "l": 269.75,
+          "c": 299.6,
+          "v": 2661183
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Chemplast Sanmar to exit commodity chemicals, acquire control of fumed silica maker",
+          "source": "Zerodha Pulse",
+          "link": "https://www.thehindu.com/business/chemplast-sanmar-to-exit-commodity-chemicals-acquire-control-of-fumed-silica-maker/article71787865.ece",
+          "published": "2026-12-07T14:41:17+00:00",
           "roundup": false
         }
       ]
@@ -5178,296 +5468,6 @@
           "source": "Mint",
           "link": "https://www.livemint.com/market/stock-market-news/kpit-technologies-shares-jump-7-despite-57-fall-in-a-year-buy-or-sell-brokerages-views-target-price-11796624214073.html",
           "published": "2026-12-07T07:05:38+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "AGARIND",
-      "name": "Agarwal Industrial Corporation Limited",
-      "sector": "Basic Materials",
-      "event": "Other",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 383.9,
-      "rsi": 46.9,
-      "d50": 1.0,
-      "d200": -15.0,
-      "high_gap": 49.1,
-      "volume_x": 0.2,
-      "vol_persist": false,
-      "close_str": 0.19,
-      "move_since_news": -1.3,
-      "nifty_move": 0.9,
-      "alpha_since_news": -2.2,
-      "pre_news_move": -3.0,
-      "pre_news_vol_x": 0.23,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.5,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 9.99,
-          "own": 22.01,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.5,
-          "own": 0.6,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 5.39,
-          "own": 1.2,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 3.95,
-          "own": 6.27,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 2,
-        "to": 4,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          10.0,
-          15.0
-        ],
-        "margin": [
-          4.0,
-          14.0
-        ],
-        "debt": [
-          82,
-          75
-        ],
-        "cf": [
-          100,
-          70
-        ],
-        "val": [
-          92,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 12.9,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        97.14,
-        101.38,
-        95.2,
-        96.36,
-        96.03,
-        93.85,
-        92.7,
-        92.64,
-        94.82,
-        95.25,
-        95.72,
-        92.63,
-        91.56,
-        92.0,
-        90.81
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-06",
-          "o": 418.0,
-          "h": 418.0,
-          "l": 387.15,
-          "c": 390.0,
-          "v": 188719
-        },
-        {
-          "d": "2026-11-09",
-          "o": 402.55,
-          "h": 403.45,
-          "l": 384.5,
-          "c": 387.8,
-          "v": 22912
-        },
-        {
-          "d": "2026-11-11",
-          "o": 391.0,
-          "h": 444.3,
-          "l": 391.0,
-          "c": 429.35,
-          "v": 168883
-        },
-        {
-          "d": "2026-11-12",
-          "o": 434.0,
-          "h": 443.0,
-          "l": 421.35,
-          "c": 441.85,
-          "v": 50310
-        },
-        {
-          "d": "2026-11-13",
-          "o": 441.85,
-          "h": 441.85,
-          "l": 419.65,
-          "c": 422.75,
-          "v": 32110
-        },
-        {
-          "d": "2026-11-16",
-          "o": 421.05,
-          "h": 429.7,
-          "l": 407.2,
-          "c": 410.65,
-          "v": 23269
-        },
-        {
-          "d": "2026-11-17",
-          "o": 408.2,
-          "h": 437.0,
-          "l": 408.2,
-          "c": 428.6,
-          "v": 36830
-        },
-        {
-          "d": "2026-11-18",
-          "o": 430.75,
-          "h": 430.75,
-          "l": 397.95,
-          "c": 402.45,
-          "v": 31842
-        },
-        {
-          "d": "2026-11-19",
-          "o": 402.4,
-          "h": 410.0,
-          "l": 395.0,
-          "c": 407.35,
-          "v": 17053
-        },
-        {
-          "d": "2026-11-20",
-          "o": 408.5,
-          "h": 414.6,
-          "l": 396.0,
-          "c": 405.95,
-          "v": 24883
-        },
-        {
-          "d": "2026-11-23",
-          "o": 406.95,
-          "h": 408.05,
-          "l": 388.0,
-          "c": 396.75,
-          "v": 10310
-        },
-        {
-          "d": "2026-11-25",
-          "o": 394.1,
-          "h": 401.95,
-          "l": 388.6,
-          "c": 391.9,
-          "v": 8368
-        },
-        {
-          "d": "2026-11-26",
-          "o": 386.2,
-          "h": 401.9,
-          "l": 386.2,
-          "c": 391.65,
-          "v": 9163
-        },
-        {
-          "d": "2026-11-27",
-          "o": 391.95,
-          "h": 411.0,
-          "l": 391.85,
-          "c": 400.85,
-          "v": 11990
-        },
-        {
-          "d": "2026-11-30",
-          "o": 399.2,
-          "h": 410.25,
-          "l": 399.2,
-          "c": 402.65,
-          "v": 10933
-        },
-        {
-          "d": "2026-12-01",
-          "o": 404.9,
-          "h": 408.15,
-          "l": 400.0,
-          "c": 404.65,
-          "v": 8099
-        },
-        {
-          "d": "2026-12-02",
-          "o": 403.65,
-          "h": 405.7,
-          "l": 389.3,
-          "c": 391.6,
-          "v": 12254
-        },
-        {
-          "d": "2026-12-03",
-          "o": 393.0,
-          "h": 396.95,
-          "l": 385.1,
-          "c": 387.05,
-          "v": 7425
-        },
-        {
-          "d": "2026-12-04",
-          "o": 389.6,
-          "h": 393.75,
-          "l": 386.55,
-          "c": 388.95,
-          "v": 6996
-        },
-        {
-          "d": "2026-12-07",
-          "o": 389.9,
-          "h": 391.95,
-          "l": 382.0,
-          "c": 383.9,
-          "v": 8710
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Vedanta Power shares: Down 11% in 6 months! Should you buy this Anil Agarwal-owned stock? Experts' views, target, SL",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/vedanta-power-shares-down-11-in-6-months-should-you-buy-this-anil-agarwal-owned-stock-experts-views-target-sl-11796617707206.html",
-          "published": "2026-12-07T05:19:03+00:00",
           "roundup": false
         }
       ]
