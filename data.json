@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T00:23:44.044213+00:00",
+  "generated_at": "2026-12-07T01:48:37.199742+00:00",
   "universe_count": 2437,
   "market": {
     "regime": "calm",
@@ -25,35 +25,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 19,
-      "latency_ms": 207,
+      "latency_ms": 128,
       "detail": "19 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "warn",
+      "status": "ok",
       "count": 0,
-      "latency_ms": 115,
+      "latency_ms": 354,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 91,
-      "latency_ms": 1290,
-      "detail": "91 headlines"
+      "count": 95,
+      "latency_ms": 345,
+      "detail": "95 headlines"
     },
     {
       "name": "Business Standard",
       "status": "warn",
       "count": 0,
-      "latency_ms": 250,
+      "latency_ms": 107,
       "detail": "0 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 121,
+      "latency_ms": 138,
       "detail": "35 headlines"
     }
   ],
@@ -65,303 +65,6 @@
     "history_log": []
   },
   "stocks": [
-    {
-      "symbol": "JPL",
-      "name": "Jio Platforms Limited",
-      "sector": "Technology",
-      "event": "Fundraise",
-      "mode": "heat",
-      "mentions": 2,
-      "sources": 2,
-      "heat": 10,
-      "news_age_days": 2,
-      "usual_move": 3.0,
-      "priced_in": 0,
-      "price": 1400.8,
-      "rsi": 53.0,
-      "d50": null,
-      "d200": null,
-      "high_gap": 2.5,
-      "volume_x": 1.6,
-      "vol_persist": false,
-      "close_str": 0.14,
-      "move_since_news": -0.2,
-      "nifty_move": 0.2,
-      "alpha_since_news": -0.4,
-      "pre_news_move": 1.3,
-      "pre_news_vol_x": 0.31,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.0,
-      "quality_score": 7.5,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 8.94,
-          "own": 7.48,
-          "own_years": 2,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.25,
-          "own": 0.26,
-          "own_years": 2,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 2.58,
-          "own": 2.65,
-          "own_years": 2,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 31.42,
-          "own": 29.97,
-          "own_years": 2,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 4,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          8.9,
-          15.0
-        ],
-        "margin": [
-          31.4,
-          14.0
-        ],
-        "debt": [
-          91,
-          75
-        ],
-        "cf": [
-          100,
-          70
-        ],
-        "val": [
-          76,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 40.8,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        100.34,
-        100.44,
-        100.0,
-        99.47,
-        100.01,
-        99.38,
-        98.08,
-        100.12,
-        99.24,
-        98.24,
-        100.8,
-        100.52,
-        100.01,
-        100.51,
-        100.35
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-05",
-          "o": 1434.9,
-          "h": 1443.0,
-          "l": 1410.0,
-          "c": 1417.8,
-          "v": 3715201
-        },
-        {
-          "d": "2026-11-06",
-          "o": 1416.0,
-          "h": 1416.0,
-          "l": 1388.1,
-          "c": 1406.4,
-          "v": 5014187
-        },
-        {
-          "d": "2026-11-09",
-          "o": 1420.0,
-          "h": 1421.5,
-          "l": 1406.7,
-          "c": 1412.7,
-          "v": 1773973
-        },
-        {
-          "d": "2026-11-11",
-          "o": 1419.8,
-          "h": 1423.4,
-          "l": 1396.6,
-          "c": 1403.5,
-          "v": 2769954
-        },
-        {
-          "d": "2026-11-12",
-          "o": 1410.0,
-          "h": 1417.8,
-          "l": 1390.3,
-          "c": 1395.9,
-          "v": 2865431
-        },
-        {
-          "d": "2026-11-13",
-          "o": 1395.9,
-          "h": 1411.1,
-          "l": 1391.5,
-          "c": 1400.7,
-          "v": 4258007
-        },
-        {
-          "d": "2026-11-16",
-          "o": 1400.0,
-          "h": 1434.0,
-          "l": 1399.0,
-          "c": 1402.0,
-          "v": 6748111
-        },
-        {
-          "d": "2026-11-17",
-          "o": 1403.1,
-          "h": 1408.3,
-          "l": 1391.1,
-          "c": 1395.9,
-          "v": 6937593
-        },
-        {
-          "d": "2026-11-18",
-          "o": 1398.9,
-          "h": 1413.5,
-          "l": 1381.3,
-          "c": 1388.5,
-          "v": 6616715
-        },
-        {
-          "d": "2026-11-19",
-          "o": 1390.0,
-          "h": 1398.7,
-          "l": 1366.2,
-          "c": 1396.0,
-          "v": 7129788
-        },
-        {
-          "d": "2026-11-20",
-          "o": 1385.2,
-          "h": 1395.3,
-          "l": 1370.1,
-          "c": 1387.2,
-          "v": 6847345
-        },
-        {
-          "d": "2026-11-23",
-          "o": 1387.2,
-          "h": 1394.0,
-          "l": 1365.0,
-          "c": 1369.1,
-          "v": 2516018
-        },
-        {
-          "d": "2026-11-25",
-          "o": 1365.0,
-          "h": 1414.0,
-          "l": 1360.0,
-          "c": 1397.6,
-          "v": 7589169
-        },
-        {
-          "d": "2026-11-26",
-          "o": 1396.5,
-          "h": 1410.0,
-          "l": 1383.0,
-          "c": 1385.3,
-          "v": 4024939
-        },
-        {
-          "d": "2026-11-27",
-          "o": 1385.3,
-          "h": 1391.5,
-          "l": 1366.1,
-          "c": 1371.4,
-          "v": 10537647
-        },
-        {
-          "d": "2026-11-30",
-          "o": 1373.0,
-          "h": 1413.9,
-          "l": 1373.0,
-          "c": 1407.0,
-          "v": 3680836
-        },
-        {
-          "d": "2026-12-01",
-          "o": 1405.2,
-          "h": 1429.7,
-          "l": 1398.3,
-          "c": 1403.1,
-          "v": 4016599
-        },
-        {
-          "d": "2026-12-02",
-          "o": 1403.1,
-          "h": 1421.5,
-          "l": 1394.0,
-          "c": 1396.0,
-          "v": 4914573
-        },
-        {
-          "d": "2026-12-03",
-          "o": 1415.9,
-          "h": 1424.0,
-          "l": 1400.2,
-          "c": 1403.0,
-          "v": 5431311
-        },
-        {
-          "d": "2026-12-04",
-          "o": 1410.9,
-          "h": 1428.0,
-          "l": 1396.3,
-          "c": 1400.8,
-          "v": 8603451
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Jio Platforms share price target: Jefferies, Morgan Stanley: Mukesh Ambani stock gets buy calls, up 25% from IPO price",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/jio-platforms-share-price-target-jefferies-morgan-stanley-mukesh-ambani-stock-gets-buy-calls-up-25-from-ipo-price-11796466012512.html",
-          "published": "2026-12-05T10:40:07+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Goldman Sachs, JPMorgan and other Wall Street banks see more upside in Jio Platforms after its bumper IPO",
-          "source": "Economic Times",
-          "link": "https://economictimes.indiatimes.com/markets/stocks/news/goldman-sachs-jpmorgan-and-other-wall-street-banks-see-more-upside-in-jio-platforms-after-its-bumper-ipo/articleshow/136442012.cms",
-          "published": "2026-12-04T05:45:31+00:00",
-          "roundup": false
-        }
-      ]
-    },
     {
       "symbol": "FMGOETZE",
       "name": "Federal-Mogul Goetze (India) Limited.",
@@ -929,6 +632,296 @@
           "source": "Economic Times",
           "link": "https://economictimes.indiatimes.com/markets/stocks/news/geojit-financial-services-launches-digital-account-opening-facility-for-nris/articleshow/136455016.cms",
           "published": "2026-12-04T13:03:19+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "JPL",
+      "name": "Jio Platforms Limited",
+      "sector": "Technology",
+      "event": "Fundraise",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 2,
+      "usual_move": 3.0,
+      "priced_in": 0,
+      "price": 1400.8,
+      "rsi": 53.0,
+      "d50": null,
+      "d200": null,
+      "high_gap": 2.5,
+      "volume_x": 1.6,
+      "vol_persist": false,
+      "close_str": 0.14,
+      "move_since_news": -0.2,
+      "nifty_move": 0.2,
+      "alpha_since_news": -0.4,
+      "pre_news_move": 1.3,
+      "pre_news_vol_x": 0.31,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.0,
+      "quality_score": 7.5,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 8.94,
+          "own": 7.48,
+          "own_years": 2,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.25,
+          "own": 0.26,
+          "own_years": 2,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 2.58,
+          "own": 2.65,
+          "own_years": 2,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 31.42,
+          "own": 29.97,
+          "own_years": 2,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 4,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          8.9,
+          15.0
+        ],
+        "margin": [
+          31.4,
+          14.0
+        ],
+        "debt": [
+          91,
+          75
+        ],
+        "cf": [
+          100,
+          70
+        ],
+        "val": [
+          76,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 40.8,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        100.34,
+        100.44,
+        100.0,
+        99.47,
+        100.01,
+        99.38,
+        98.08,
+        100.12,
+        99.24,
+        98.24,
+        100.8,
+        100.52,
+        100.01,
+        100.51,
+        100.35
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-05",
+          "o": 1434.9,
+          "h": 1443.0,
+          "l": 1410.0,
+          "c": 1417.8,
+          "v": 3715201
+        },
+        {
+          "d": "2026-11-06",
+          "o": 1416.0,
+          "h": 1416.0,
+          "l": 1388.1,
+          "c": 1406.4,
+          "v": 5014187
+        },
+        {
+          "d": "2026-11-09",
+          "o": 1420.0,
+          "h": 1421.5,
+          "l": 1406.7,
+          "c": 1412.7,
+          "v": 1773973
+        },
+        {
+          "d": "2026-11-11",
+          "o": 1419.8,
+          "h": 1423.4,
+          "l": 1396.6,
+          "c": 1403.5,
+          "v": 2769954
+        },
+        {
+          "d": "2026-11-12",
+          "o": 1410.0,
+          "h": 1417.8,
+          "l": 1390.3,
+          "c": 1395.9,
+          "v": 2865431
+        },
+        {
+          "d": "2026-11-13",
+          "o": 1395.9,
+          "h": 1411.1,
+          "l": 1391.5,
+          "c": 1400.7,
+          "v": 4258007
+        },
+        {
+          "d": "2026-11-16",
+          "o": 1400.0,
+          "h": 1434.0,
+          "l": 1399.0,
+          "c": 1402.0,
+          "v": 6748111
+        },
+        {
+          "d": "2026-11-17",
+          "o": 1403.1,
+          "h": 1408.3,
+          "l": 1391.1,
+          "c": 1395.9,
+          "v": 6937593
+        },
+        {
+          "d": "2026-11-18",
+          "o": 1398.9,
+          "h": 1413.5,
+          "l": 1381.3,
+          "c": 1388.5,
+          "v": 6616715
+        },
+        {
+          "d": "2026-11-19",
+          "o": 1390.0,
+          "h": 1398.7,
+          "l": 1366.2,
+          "c": 1396.0,
+          "v": 7129788
+        },
+        {
+          "d": "2026-11-20",
+          "o": 1385.2,
+          "h": 1395.3,
+          "l": 1370.1,
+          "c": 1387.2,
+          "v": 6847345
+        },
+        {
+          "d": "2026-11-23",
+          "o": 1387.2,
+          "h": 1394.0,
+          "l": 1365.0,
+          "c": 1369.1,
+          "v": 2516018
+        },
+        {
+          "d": "2026-11-25",
+          "o": 1365.0,
+          "h": 1414.0,
+          "l": 1360.0,
+          "c": 1397.6,
+          "v": 7589169
+        },
+        {
+          "d": "2026-11-26",
+          "o": 1396.5,
+          "h": 1410.0,
+          "l": 1383.0,
+          "c": 1385.3,
+          "v": 4024939
+        },
+        {
+          "d": "2026-11-27",
+          "o": 1385.3,
+          "h": 1391.5,
+          "l": 1366.1,
+          "c": 1371.4,
+          "v": 10537647
+        },
+        {
+          "d": "2026-11-30",
+          "o": 1373.0,
+          "h": 1413.9,
+          "l": 1373.0,
+          "c": 1407.0,
+          "v": 3680836
+        },
+        {
+          "d": "2026-12-01",
+          "o": 1405.2,
+          "h": 1429.7,
+          "l": 1398.3,
+          "c": 1403.1,
+          "v": 4016599
+        },
+        {
+          "d": "2026-12-02",
+          "o": 1403.1,
+          "h": 1421.5,
+          "l": 1394.0,
+          "c": 1396.0,
+          "v": 4914573
+        },
+        {
+          "d": "2026-12-03",
+          "o": 1415.9,
+          "h": 1424.0,
+          "l": 1400.2,
+          "c": 1403.0,
+          "v": 5431311
+        },
+        {
+          "d": "2026-12-04",
+          "o": 1410.9,
+          "h": 1428.0,
+          "l": 1396.3,
+          "c": 1400.8,
+          "v": 8603451
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Goldman Sachs, JPMorgan and other Wall Street banks see more upside in Jio Platforms after its bumper IPO",
+          "source": "Economic Times",
+          "link": "https://economictimes.indiatimes.com/markets/stocks/news/goldman-sachs-jpmorgan-and-other-wall-street-banks-see-more-upside-in-jio-platforms-after-its-bumper-ipo/articleshow/136442012.cms",
+          "published": "2026-12-04T05:45:31+00:00",
           "roundup": false
         }
       ]
@@ -2117,7 +2110,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 1,
+      "news_age_days": 2,
       "usual_move": null,
       "priced_in": null,
       "price": 161.9,
@@ -2399,287 +2392,6 @@
           "source": "Zerodha Pulse",
           "link": "https://finshots.in/archive/tvs-group-drama-the-tata-steel-apl-apollo-deal-more/",
           "published": "2026-12-05T01:30:47+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "MUKESHB",
-      "name": "Mukesh Babu Financial Services Limited",
-      "sector": "Financial Services",
-      "event": "Fundraise",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 1,
-      "usual_move": 3.0,
-      "priced_in": 0,
-      "price": 119.7,
-      "rsi": 40.3,
-      "d50": -3.6,
-      "d200": null,
-      "high_gap": 18.0,
-      "volume_x": 0.0,
-      "vol_persist": false,
-      "close_str": 0.0,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -4.2,
-      "pre_news_vol_x": 0.0,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.0,
-      "quality_score": 0.0,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 1.51,
-          "own": 1.63,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 1.04,
-          "own": 1.17,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 22.28,
-          "own": 50.23,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 0,
-        "to": 3,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          1.5,
-          15.0
-        ],
-        "margin": [
-          22.3,
-          14.0
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          95,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 2.8,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        98.47,
-        102.28,
-        106.03,
-        105.95,
-        97.85,
-        95.73,
-        95.73,
-        95.42,
-        95.42,
-        95.42,
-        101.53,
-        101.53,
-        101.53,
-        101.53,
-        91.37
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-05",
-          "o": 115.6,
-          "h": 115.6,
-          "l": 115.6,
-          "c": 115.6,
-          "v": 0
-        },
-        {
-          "d": "2026-11-06",
-          "o": 115.6,
-          "h": 115.6,
-          "l": 115.6,
-          "c": 115.6,
-          "v": 127
-        },
-        {
-          "d": "2026-11-09",
-          "o": 121.0,
-          "h": 121.0,
-          "l": 121.0,
-          "c": 121.0,
-          "v": 60
-        },
-        {
-          "d": "2026-11-11",
-          "o": 121.0,
-          "h": 121.0,
-          "l": 121.0,
-          "c": 121.0,
-          "v": 25
-        },
-        {
-          "d": "2026-11-12",
-          "o": 121.0,
-          "h": 131.0,
-          "l": 121.0,
-          "c": 131.0,
-          "v": 19
-        },
-        {
-          "d": "2026-11-13",
-          "o": 129.95,
-          "h": 129.95,
-          "l": 125.0,
-          "c": 129.0,
-          "v": 6
-        },
-        {
-          "d": "2026-11-16",
-          "o": 140.0,
-          "h": 141.9,
-          "l": 123.02,
-          "c": 133.99,
-          "v": 3411
-        },
-        {
-          "d": "2026-11-17",
-          "o": 140.0,
-          "h": 140.0,
-          "l": 135.0,
-          "c": 138.9,
-          "v": 124
-        },
-        {
-          "d": "2026-11-18",
-          "o": 125.1,
-          "h": 138.79,
-          "l": 125.1,
-          "c": 138.79,
-          "v": 192
-        },
-        {
-          "d": "2026-11-19",
-          "o": 135.0,
-          "h": 135.0,
-          "l": 125.0,
-          "c": 128.18,
-          "v": 1611
-        },
-        {
-          "d": "2026-11-20",
-          "o": 125.11,
-          "h": 125.4,
-          "l": 125.11,
-          "c": 125.4,
-          "v": 13
-        },
-        {
-          "d": "2026-11-23",
-          "o": 125.4,
-          "h": 125.4,
-          "l": 125.4,
-          "c": 125.4,
-          "v": 9
-        },
-        {
-          "d": "2026-11-25",
-          "o": 125.5,
-          "h": 125.5,
-          "l": 125.0,
-          "c": 125.0,
-          "v": 102
-        },
-        {
-          "d": "2026-11-26",
-          "o": 125.0,
-          "h": 125.0,
-          "l": 125.0,
-          "c": 125.0,
-          "v": 20
-        },
-        {
-          "d": "2026-11-27",
-          "o": 125.0,
-          "h": 125.0,
-          "l": 125.0,
-          "c": 125.0,
-          "v": 14
-        },
-        {
-          "d": "2026-11-30",
-          "o": 125.0,
-          "h": 133.0,
-          "l": 125.0,
-          "c": 133.0,
-          "v": 117
-        },
-        {
-          "d": "2026-12-01",
-          "o": 133.0,
-          "h": 133.0,
-          "l": 133.0,
-          "c": 133.0,
-          "v": 0
-        },
-        {
-          "d": "2026-12-02",
-          "o": 133.0,
-          "h": 133.0,
-          "l": 133.0,
-          "c": 133.0,
-          "v": 0
-        },
-        {
-          "d": "2026-12-03",
-          "o": 133.0,
-          "h": 133.0,
-          "l": 133.0,
-          "c": 133.0,
-          "v": 0
-        },
-        {
-          "d": "2026-12-04",
-          "o": 132.5,
-          "h": 132.5,
-          "l": 119.7,
-          "c": 119.7,
-          "v": 10
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Jio Platforms share price target: Jefferies, Morgan Stanley: Mukesh Ambani stock gets buy calls, up 25% from IPO price",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/jio-platforms-share-price-target-jefferies-morgan-stanley-mukesh-ambani-stock-gets-buy-calls-up-25-from-ipo-price-11796466012512.html",
-          "published": "2026-12-05T10:40:07+00:00",
           "roundup": false
         }
       ]
