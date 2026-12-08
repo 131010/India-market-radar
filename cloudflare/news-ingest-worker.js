@@ -75,16 +75,62 @@ function tagText(xml, tagName) {
   return match ? decodeXml(match[1]) : "";
 }
 // NSE/BSE/PIB/RBI often publish Indian local times without a timezone.
+const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+// "07 Dec 2026 10:15 AM", "07-Dec-2026 10:15:30", "07/12/2026 10:15": Indian local time, returned as UTC ms.
+function parseLooseIstDate(s) {
+  const time = String.raw`(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?)?$`;
+  let day, mon, year, m = s.match(new RegExp(String.raw`^(\d{1,2})[ \-/]([A-Za-z]{3})[a-z]*[ \-/,]+(\d{4})` + time));
+  if (m) { day = +m[1]; mon = MONTHS[m[2].toLowerCase()]; year = +m[3]; }
+  else {
+    m = s.match(new RegExp(String.raw`^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})` + time));
+    if (!m) return null;
+    day = +m[1]; mon = +m[2] - 1; year = +m[3];
+  }
+  if (mon === undefined || mon < 0 || mon > 11 || day < 1 || day > 31) return null;
+  let hh = +(m[4] || 0); const mm = +(m[5] || 0), ss = +(m[6] || 0);
+  if (m[7]) { const pm = /p/i.test(m[7]); if (hh < 1 || hh > 12) return null; if (hh === 12) hh = pm ? 12 : 0; else if (pm) hh += 12; }
+  if (hh > 23 || mm > 59 || ss > 59) return null;
+  const check = new Date(Date.UTC(year, mon, day));
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() !== mon || check.getUTCDate() !== day) return null;
+  return Date.UTC(year, mon, day, hh, mm, ss) - 330 * 60 * 1000;
+}
+
 function parsePubDate(raw, sourceName, now) {
   const s = String(raw).trim();
   const hasZone = /(?:GMT|UTC|Z|[+-][0-9]{2}:?[0-9]{2})$/i.test(s);
   const indian = /^(NSE|BSE|PIB|RBI)/i.test(sourceName);
-  const iso = /^[0-9]{4}-[0-9]{2}-[0-9]{2}T/.test(s);
+  const iso = /^\d{4}-\d{2}-\d{2}T/.test(s);
+  // Day-first numeric dates (07/12/2026 = 7 December) must not reach Date.parse, which reads them month-first.
+  if (indian && /^\d{1,2}[/.-]\d{1,2}[/.-]\d{4}/.test(s)) {
+    const dayFirst = parseLooseIstDate(s);
+    return dayFirst === null ? null : new Date(dayFirst);
+  }
   let ms = hasZone ? Date.parse(s) : Date.parse(iso ? s + "Z" : s + " GMT");
-  if (Number.isNaN(ms)) return null;
+  if (Number.isNaN(ms)) {
+    const loose = indian ? parseLooseIstDate(s) : null;
+    return loose === null ? null : new Date(loose);
+  }
   const IST = 330 * 60 * 1000;
   if (indian && (!hasZone || ms > (now || Date.now()) + 10 * 60 * 1000)) ms -= IST;
   return new Date(ms);
+}
+
+// When <link> is empty: a URL guid, an enclosure, or (exchange feeds only) a URL on the exchange's own domain inside the item.
+function fallbackLink(node, sourceName) {
+  const guid = tagText(node, "guid");
+  if (/^https?:\/\//i.test(guid)) return guid;
+  const enc = node.match(/<(?:[\w.-]+:)?enclosure\b[^>]*\burl\s*=\s*(["'])(.*?)\1/i);
+  if (enc) return decodeXml(enc[2]);
+  const suffix = /^NSE/i.test(sourceName) ? "nseindia.com" : /^BSE/i.test(sourceName) ? "bseindia.com" : null;
+  if (!suffix) return "";
+  for (const raw of node.match(/https?:\/\/[^\s"'< >\]]+/gi) || []) {
+    try {
+      const url = decodeXml(raw);
+      const host = new URL(url).hostname.toLowerCase();
+      if (host === suffix || host.endsWith("." + suffix)) return url;
+    } catch { /* ignore malformed URLs */ }
+  }
+  return "";
 }
 
 function parseFeedDetailed(xmlText, sourceName) {
@@ -93,7 +139,9 @@ function parseFeedDetailed(xmlText, sourceName) {
     throw new Error("Feed response does not look like RSS or Atom XML");
   }
   const nodes = xmlText.match(/<(?:[\w.-]+:)?(?:item|entry)\b[^>]*>[\s\S]*?<\/(?:[\w.-]+:)?(?:item|entry)\s*>/gi) || [];
-  const skipped = { no_title: 0, no_link: 0, no_date: 0 };
+  const skipped = { no_title: 0, no_link: 0, no_date: 0, link_fallback_used: 0 };
+  let rejectedSample = null;
+  const reject = (reason, node) => { skipped[reason]++; if (!rejectedSample) rejectedSample = reason + ": " + snippetOf(node, 420); };
   const items = [];
   for (const node of nodes) {
     const title = tagText(node, "title");
@@ -107,18 +155,28 @@ function parseFeedDetailed(xmlText, sourceName) {
         if (href) link = decodeXml(href[2]);
       }
     }
+    if (!link.trim()) {
+      const fallback = fallbackLink(node, sourceName);
+      if (fallback) { link = fallback; skipped.link_fallback_used++; }
+    }
     const date = published ? parsePubDate(published, sourceName) : null;
-    if (!title.trim()) { skipped.no_title++; continue; }
-    if (!link.trim()) { skipped.no_link++; continue; }
-    if (!date || Number.isNaN(date.getTime())) { skipped.no_date++; continue; }
+    if (!title.trim()) { reject("no_title", node); continue; }
+    if (!link.trim()) { reject("no_link", node); continue; }
+    if (!date || Number.isNaN(date.getTime())) { reject("no_date", node); continue; }
     items.push({ title, source: sourceName.slice(0, 120), source_url: link.trim().slice(0, 2000), published_at: date.toISOString() });
   }
-  return { items, raw: nodes.length, skipped };
+  return { items, raw: nodes.length, skipped, rejected_sample: rejectedSample };
 }
 function parseFeed(xmlText, sourceName) { return parseFeedDetailed(xmlText, sourceName).items; }
-function snippetOf(text) { return String(text || "").replace(/[\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 220); }
+function snippetOf(text, max = 220) { return String(text || "").replace(/[\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max); }
 function diagnose(t) {
-  if (t.status === "ok") return t.items > 0 ? "items_found" : (t.raw_items > 0 ? "all_items_rejected" : "empty_feed");
+  if (t.status === "ok") {
+    if (t.items > 0) {
+      const rejected = (t.raw_items || 0) - t.items;
+      return rejected > 0 && rejected / t.raw_items >= 0.2 ? "partial_rejection" : "items_found";
+    }
+    return t.raw_items > 0 ? "all_items_rejected" : "empty_feed";
+  }
   if (t.http_status === 403 || t.http_status === 401) return "blocked_" + t.http_status;
   if (t.http_status >= 500) return "server_error";
   if (/does not look like RSS/i.test(t.error || "")) return "not_a_feed";
@@ -142,7 +200,7 @@ async function saveFeedStatus(env, telemetry) {
     http_status: t.http_status ?? null, content_type: t.content_type ?? null,
     body_bytes: t.body_bytes ?? null, raw_items: t.raw_items ?? null,
     recent_items: t.recent_items ?? null, skipped: t.skipped ?? null,
-    diagnosis: diagnose(t), snippet: t.snippet ?? null, newest_item_at: t.newest_item_at ?? null
+    diagnosis: diagnose(t), snippet: t.snippet ?? null, rejected_sample: t.rejected_sample ?? null, newest_item_at: t.newest_item_at ?? null
   });
   const okItems = telemetry.filter((t) => t.status === "ok" && t.items > 0)
     .map((t) => ({ ...base(t), last_success_at: now, last_items_at: now }));
@@ -231,6 +289,7 @@ async function ingest(env) {
             parsed = detail.items;
             diag.raw_items = detail.raw;
             diag.skipped = detail.skipped;
+            diag.rejected_sample = detail.rejected_sample;
             if (!parsed.length) diag.snippet = snippetOf(bodyText);
             usedHost = host;
             break;
@@ -409,7 +468,7 @@ export default {
       return Response.json({
         ok: true, generated_at: new Date(nowMs).toISOString(), total: feeds.length,
         failing: feeds.filter((f) => f.status !== "ok").map((f) => f.source),
-        suspect: feeds.filter((f) => f.diagnosis === "all_items_rejected" || f.diagnosis === "not_a_feed").map((f) => f.source),
+        suspect: feeds.filter((f) => ["all_items_rejected", "partial_rejection", "not_a_feed"].includes(f.diagnosis)).map((f) => f.source),
         empty: feeds.filter((f) => f.diagnosis === "empty_feed").map((f) => f.source), feeds
       }, { headers: { ...cors, "Cache-Control": "public, max-age=30, s-maxage=30" } });
     }
