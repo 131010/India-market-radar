@@ -2645,13 +2645,21 @@ async function pollLiveNews(){
       list.innerHTML = items.map(item => {
         const title = escNews(item.title);
         const source = escNews(item.source);
-        const url = /^https?:\/\//i.test(item.source_url || "") ? escNews(item.source_url) : "";
+        // NSE items without a document of their own point at the generic announcements page: show them as plain text.
+        const generic = /corporate-filings-announcements\/?$/i.test(item.source_url || "");
+        const url = !generic && /^https?:\/\//i.test(item.source_url || "") ? escNews(item.source_url) : "";
+        const subjectMatch = /\|\s*SUBJECT:\s*(.+)$/i.exec(item.summary || "");
+        const subject = subjectMatch ? escNews(subjectMatch[1].trim().slice(0, 90)) : "";
+        const detail = item.summary ? escNews(String(item.summary).replace(/\|\s*SUBJECT:.*$/i, "").trim().slice(0, 140)) : "";
+        const when = (item.date_source === "first_seen" ? "first seen " : "") + newsTime(item.published_at);
         const headline = url
           ? '<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;font-weight:700">'+title+'</a>'
           : '<span style="color:var(--ink);font-weight:700">'+title+'</span>';
         return '<article style="padding:14px;border:1px solid var(--line);border-radius:12px;min-width:0">'+
-          '<div style="font:600 10px var(--m);color:var(--cyan);margin-bottom:7px">'+source+' · '+escNews(newsTime(item.published_at))+'</div>'+
-          '<div style="font-size:13px;line-height:1.5">'+headline+'</div></article>';
+          '<div style="font:600 10px var(--m);color:var(--cyan);margin-bottom:7px">'+source+' · '+escNews(when)+'</div>'+
+          (subject ? '<div style="display:inline-block;font:600 10px var(--m);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-bottom:7px">'+subject+'</div>' : '')+
+          '<div style="font-size:13px;line-height:1.5">'+headline+'</div>'+
+          (detail ? '<div style="font-size:12px;line-height:1.45;color:var(--mut);margin-top:6px">'+detail+'</div>' : '')+'</article>';
       }).join("");
     }
     if(status) status.textContent = "CONNECTED · "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"});
