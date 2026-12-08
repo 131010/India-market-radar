@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:46:24.368042+00:00",
+  "generated_at": "2026-12-08T19:53:44.114141+00:00",
   "universe_count": 2436,
   "market": {
     "regime": "calm",
@@ -25,35 +25,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 26,
-      "latency_ms": 95,
+      "latency_ms": 80,
       "detail": "26 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "warn",
       "count": 0,
-      "latency_ms": 70,
+      "latency_ms": 166,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 111,
-      "latency_ms": 336,
+      "latency_ms": 327,
       "detail": "111 headlines"
     },
     {
       "name": "Business Standard",
       "status": "warn",
       "count": 0,
-      "latency_ms": 171,
+      "latency_ms": 167,
       "detail": "0 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 98,
+      "latency_ms": 79,
       "detail": "35 headlines"
     }
   ],
@@ -6305,303 +6305,6 @@
           "source": "Mint",
           "link": "https://www.livemint.com/market/stock-market-news/castrol-india-open-offer-will-sebi-intervene-in-11-50-dividend-deduction-case-all-about-case-and-who-raised-it-11796732764496.html",
           "published": "2026-12-08T13:07:50+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "PCJEWELLER",
-      "name": "PC Jeweller Limited",
-      "sector": "Consumer Cyclical",
-      "event": "Price move",
-      "mode": "silent",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 15.66,
-      "rsi": 60.4,
-      "d50": 4.8,
-      "d200": 42.8,
-      "high_gap": 15.4,
-      "volume_x": 2.1,
-      "vol_persist": true,
-      "close_str": 0.71,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": 10.6,
-      "pre_news_vol_x": 0.87,
-      "leaky": true,
-      "conviction_tag": "Quiet Accumulation",
-      "timing_score": 6.5,
-      "quality_score": 10.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 10.25,
-          "own": 4.65,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.14,
-          "own": 0.93,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": -0.11,
-          "own": -1.1,
-          "own_years": 1,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 19.59,
-          "own": -1.47,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 4,
-        "to": 4,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          10.2,
-          15.0
-        ],
-        "margin": [
-          19.6,
-          14.0
-        ],
-        "debt": [
-          95,
-          75
-        ],
-        "cf": [
-          10,
-          70
-        ],
-        "val": [
-          91,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 15.6,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        97.42,
-        97.42,
-        95.1,
-        93.55,
-        90.65,
-        90.19,
-        90.97,
-        91.35,
-        91.42,
-        91.35,
-        91.35,
-        91.35,
-        90.97,
-        97.81,
-        101.03
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-06",
-          "o": 15.5,
-          "h": 15.94,
-          "l": 15.21,
-          "c": 15.77,
-          "v": 434926249
-        },
-        {
-          "d": "2026-11-09",
-          "o": 15.84,
-          "h": 15.87,
-          "l": 15.05,
-          "c": 15.2,
-          "v": 232544400
-        },
-        {
-          "d": "2026-11-11",
-          "o": 15.38,
-          "h": 16.17,
-          "l": 15.34,
-          "c": 15.78,
-          "v": 413895589
-        },
-        {
-          "d": "2026-11-12",
-          "o": 15.86,
-          "h": 16.39,
-          "l": 15.63,
-          "c": 15.93,
-          "v": 396652319
-        },
-        {
-          "d": "2026-11-13",
-          "o": 15.95,
-          "h": 15.95,
-          "l": 15.42,
-          "c": 15.5,
-          "v": 235929440
-        },
-        {
-          "d": "2026-11-16",
-          "o": 15.58,
-          "h": 15.58,
-          "l": 15.05,
-          "c": 15.1,
-          "v": 205912858
-        },
-        {
-          "d": "2026-11-17",
-          "o": 15.04,
-          "h": 15.38,
-          "l": 14.92,
-          "c": 15.1,
-          "v": 251399537
-        },
-        {
-          "d": "2026-11-18",
-          "o": 15.04,
-          "h": 15.05,
-          "l": 14.63,
-          "c": 14.74,
-          "v": 262522806
-        },
-        {
-          "d": "2026-11-19",
-          "o": 14.67,
-          "h": 14.74,
-          "l": 14.28,
-          "c": 14.5,
-          "v": 297091660
-        },
-        {
-          "d": "2026-11-20",
-          "o": 14.17,
-          "h": 14.2,
-          "l": 13.85,
-          "c": 14.05,
-          "v": 307395260
-        },
-        {
-          "d": "2026-11-23",
-          "o": 14.05,
-          "h": 14.27,
-          "l": 13.91,
-          "c": 13.98,
-          "v": 237715108
-        },
-        {
-          "d": "2026-11-25",
-          "o": 14.05,
-          "h": 14.54,
-          "l": 13.98,
-          "c": 14.1,
-          "v": 293010753
-        },
-        {
-          "d": "2026-11-26",
-          "o": 14.1,
-          "h": 14.44,
-          "l": 13.91,
-          "c": 14.16,
-          "v": 216781004
-        },
-        {
-          "d": "2026-11-27",
-          "o": 14.3,
-          "h": 14.46,
-          "l": 14.11,
-          "c": 14.17,
-          "v": 192491813
-        },
-        {
-          "d": "2026-11-30",
-          "o": 14.29,
-          "h": 14.49,
-          "l": 14.06,
-          "c": 14.16,
-          "v": 253539698
-        },
-        {
-          "d": "2026-12-01",
-          "o": 14.24,
-          "h": 14.43,
-          "l": 14.08,
-          "c": 14.16,
-          "v": 165630567
-        },
-        {
-          "d": "2026-12-02",
-          "o": 14.39,
-          "h": 14.39,
-          "l": 13.82,
-          "c": 14.16,
-          "v": 212840711
-        },
-        {
-          "d": "2026-12-03",
-          "o": 14.26,
-          "h": 14.41,
-          "l": 14.06,
-          "c": 14.1,
-          "v": 199914696
-        },
-        {
-          "d": "2026-12-04",
-          "o": 14.25,
-          "h": 15.39,
-          "l": 14.13,
-          "c": 15.16,
-          "v": 568469808
-        },
-        {
-          "d": "2026-12-07",
-          "o": 15.5,
-          "h": 15.9,
-          "l": 15.07,
-          "c": 15.66,
-          "v": 608229712
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Titan, Kalyan Jewellers, PC Jeweller to Thangamayil: Jewellery stocks rise ahead of US Fed meeting; should you buy?",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/titan-kalyan-jewellers-pc-jeweller-to-thangamayil-jewellery-stocks-rise-ahead-of-us-fed-meeting-should-you-buy-11796721762702.html",
-          "published": "2026-12-08T10:24:42+00:00",
-          "roundup": true
-        },
-        {
-          "title": "PC Jeweller share price rises 77% in 6 months: What's driving the rally? Should you buy, sell or hold - What experts say",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/pc-jeweller-share-price-rises-77-in-6-months-whats-driving-the-rally-should-you-buy-sell-or-hold-what-experts-say-11796710269737.html",
-          "published": "2026-12-08T06:48:31+00:00",
           "roundup": false
         }
       ]
