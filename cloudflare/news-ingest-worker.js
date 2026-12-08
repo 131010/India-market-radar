@@ -17,6 +17,11 @@
  *   RSS_FEEDS (optional Text JSON array)
  */
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+// Generic NSE page used when an announcement has no document link of its own (e.g. mutual fund NAV declarations).
+const NSE_GENERIC_LINK = "https://www.nseindia.com/companies-listing/corporate-filings-announcements";
+// Per-run insert budget: keeps a run well inside Cloudflare's subrequest limit even if a feed returns thousands of items.
+const MAX_ROWS_PER_RUN = 1500;
+const INSERT_BATCH_SIZE = 500;
 const SUPABASE_URL_FALLBACK = "https://frwehaewtfpjzjuhtfit.supabase.co";
 
 function getSupabaseUrl(env) {
@@ -133,13 +138,20 @@ function fallbackLink(node, sourceName) {
   return "";
 }
 
-function parseFeedDetailed(xmlText, sourceName) {
+// Short single-line description for official feeds only (NSE, BSE, PIB, RBI); null when empty or just the title.
+function summaryOf(text, title) {
+  const t = String(text || "").replace(/\s+/g, " ").trim().slice(0, 600);
+  return t && t !== String(title || "").trim() ? t : null;
+}
+
+function parseFeedDetailed(xmlText, sourceName, now = Date.now()) {
   if (!/<(?:[\w.-]+:)?(?:rss|feed|RDF)\b/i.test(xmlText) &&
       !/<(?:[\w.-]+:)?(?:item|entry)\b/i.test(xmlText)) {
     throw new Error("Feed response does not look like RSS or Atom XML");
   }
   const nodes = xmlText.match(/<(?:[\w.-]+:)?(?:item|entry)\b[^>]*>[\s\S]*?<\/(?:[\w.-]+:)?(?:item|entry)\s*>/gi) || [];
-  const skipped = { no_title: 0, no_link: 0, no_date: 0, link_fallback_used: 0 };
+  const skipped = { no_title: 0, no_link: 0, no_date: 0, link_fallback_used: 0, linkless_accepted: 0, date_first_seen: 0 };
+  const official = /^(NSE|BSE|PIB|RBI)/i.test(sourceName);
   let rejectedSample = null;
   const reject = (reason, node) => { skipped[reason]++; if (!rejectedSample) rejectedSample = reason + ": " + snippetOf(node, 420); };
   const items = [];
@@ -159,11 +171,28 @@ function parseFeedDetailed(xmlText, sourceName) {
       const fallback = fallbackLink(node, sourceName);
       if (fallback) { link = fallback; skipped.link_fallback_used++; }
     }
-    const date = published ? parsePubDate(published, sourceName) : null;
+    // NSE publishes real announcements (e.g. NAV declarations) with no document link; keep them under a generic NSE link.
+    let linkless = false;
+    if (!link.trim() && title.trim() && /^NSE/i.test(sourceName)) {
+      link = NSE_GENERIC_LINK;
+      linkless = true;
+      skipped.linkless_accepted++;
+    }
+    let date = published ? parsePubDate(published, sourceName) : null;
+    let dateSource = "feed";
+    // PIB items carry no date at all. Use the time we first see them and label it as such; never invent a publish time.
+    if (!published && /^PIB/i.test(sourceName)) {
+      date = new Date(now);
+      dateSource = "first_seen";
+      skipped.date_first_seen++;
+    }
     if (!title.trim()) { reject("no_title", node); continue; }
     if (!link.trim()) { reject("no_link", node); continue; }
     if (!date || Number.isNaN(date.getTime())) { reject("no_date", node); continue; }
-    items.push({ title, source: sourceName.slice(0, 120), source_url: link.trim().slice(0, 2000), published_at: date.toISOString() });
+    items.push({
+      title, source: sourceName.slice(0, 120), source_url: link.trim().slice(0, 2000), published_at: date.toISOString(),
+      summary: official ? summaryOf(tagText(node, "description"), title) : null, date_source: dateSource, linkless
+    });
   }
   return { items, raw: nodes.length, skipped, rejected_sample: rejectedSample };
 }
@@ -185,7 +214,7 @@ function diagnose(t) {
 }
 
 async function fingerprint(item) {
-  const raw = [item.source, item.source_url].join("|").toLowerCase();
+  const raw = (item.linkless ? [item.source, "nolink", item.title, item.published_at] : [item.source, item.source_url]).join("|").toLowerCase();
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -333,12 +362,17 @@ async function ingest(env) {
     item.fingerprint = await fingerprint(item);
     unique.set(item.fingerprint, item);
   }
-  const rows = [...unique.values()];
+  const allRows = [...unique.values()].sort((x, y) => (x.published_at < y.published_at ? 1 : x.published_at > y.published_at ? -1 : 0));
+  const truncated = Math.max(0, allRows.length - MAX_ROWS_PER_RUN);
+  const rows = allRows.slice(0, MAX_ROWS_PER_RUN).map((i) => ({
+    fingerprint: i.fingerprint, title: i.title, source: i.source, source_url: i.source_url,
+    published_at: i.published_at, summary: i.summary ?? null, date_source: i.date_source || "feed"
+  }));
   let inserted = 0;
 
-  // Keep request bodies comfortably sized for PostgREST.
-  for (let i = 0; i < rows.length; i += 200) {
-    const batch = rows.slice(i, i + 200);
+  // Newest first, in batches of 500: at most 3 requests per run.
+  for (let i = 0; i < rows.length; i += INSERT_BATCH_SIZE) {
+    const batch = rows.slice(i, i + INSERT_BATCH_SIZE);
     const endpoint = supabaseUrl +
       "/rest/v1/live_news_items?on_conflict=fingerprint";
     const response = await fetch(endpoint, {
@@ -364,13 +398,14 @@ async function ingest(env) {
     configured_feeds: feeds.length,
     feeds: telemetry,
     unique_recent_items_sent: inserted,
+    items_truncated_by_cap: truncated,
     completed_at: new Date().toISOString()
   }));
 
   if (telemetry.length && telemetry.every((item) => item.status === "error")) {
     throw new Error("All configured RSS feeds failed");
   }
-  return { feeds: telemetry, items_sent: inserted };
+  return { feeds: telemetry, items_sent: inserted, items_truncated: truncated };
 }
 
 export default {
@@ -436,7 +471,7 @@ export default {
       const limit = Math.max(1, Math.min(250, Number.isFinite(requestedLimit) ? requestedLimit : 100));
       const baseUrl = getSupabaseUrl(env);
       const endpoint = baseUrl +
-        "/rest/v1/live_news_items?select=id,title,source,source_url,published_at,ingested_at&order=published_at.desc&limit=" + limit;
+        "/rest/v1/live_news_items?select=id,title,source,source_url,published_at,ingested_at,summary,date_source&order=published_at.desc&limit=" + limit;
       const response = await fetch(endpoint, {
         headers: {
           "apikey": env.SUPABASE_SERVICE_ROLE_KEY,
