@@ -1,0 +1,48 @@
+name: Collect NSE end-of-day prices
+
+on:
+  schedule:
+    - cron: '30 12 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Calendar days to look back (use 120 or more to backfill history)'
+        default: '7'
+      dry_run:
+        description: 'Fetch and validate only; write nothing'
+        type: boolean
+        default: false
+      load_master:
+        description: 'Refresh the security master first'
+        type: boolean
+        default: true
+
+concurrency:
+  group: market-data-eod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  eod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      DAYS: ${{ inputs.days || '7' }}
+      DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Refresh security master
+        if: ${{ github.event_name == 'schedule' || inputs.load_master }}
+        run: python scripts/load_security_master.py $DRY
+      - name: Collect end-of-day prices
+        run: python scripts/collect_eod_prices.py --days "$DAYS" $DRY
