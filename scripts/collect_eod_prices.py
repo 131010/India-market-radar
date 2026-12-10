@@ -1,0 +1,156 @@
+"""Collect NSE end-of-day bhavcopy prices for every listed equity into public.price_bars."""
+import argparse, io, os, sys, time, zipfile
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+import pandas as pd
+import requests
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mdlib  # noqa: E402
+
+IST = ZoneInfo("Asia/Kolkata")
+PROVIDER = "nse_bhavcopy"
+SOURCES = [
+    ("udiff", "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{ymd}_F_0000.csv.zip"),
+    ("legacy", "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{dmy}.csv"),
+]
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept": "*/*"}
+COLUMNS = {
+    "symbol": ("TCKRSYMB", "SYMBOL"), "series": ("SCTYSRS", "SERIES"),
+    "open": ("OPNPRIC", "OPEN_PRICE"), "high": ("HGHPRIC", "HIGH_PRICE"),
+    "low": ("LWPRIC", "LOW_PRICE"), "close": ("CLSPRIC", "CLOSE_PRICE"),
+    "volume": ("TTLTRADGVOL", "TTL_TRD_QNTY"), "date": ("TRADDT", "DATE1"),
+}
+SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4}
+MIN_ROWS, MAX_BAD_SHARE, EPS = 1200, 0.05, 1e-6
+
+class FormatError(Exception): pass
+class ValidationError(Exception): pass
+class FetchError(Exception): pass
+
+def _parse_date(value):
+    text = str(value).strip()
+    for fmt in ("%Y-%m-%d", "%d-%b-%Y", "%d-%B-%Y", "%d/%m/%Y"):
+        try: return datetime.strptime(text, fmt).date()
+        except ValueError: pass
+    return None
+
+def parse_bhavcopy(text, expected_day):
+    frame = pd.read_csv(io.StringIO(text), dtype=str)
+    frame.columns = [str(c).strip().upper() for c in frame.columns]
+    pick, missing = {}, []
+    for key, names in COLUMNS.items():
+        column = next((n for n in names if n in frame.columns), None)
+        if column: pick[key] = column
+        else: missing.append(key)
+    if missing: raise FormatError(f"unrecognised bhavcopy format; missing {missing}; headers: {list(frame.columns)[:25]}")
+    data = pd.DataFrame({key: frame[col] for key, col in pick.items()})
+    for col in ("symbol", "series"): data[col] = data[col].astype(str).str.strip().str.upper()
+    for col in ("open", "high", "low", "close", "volume"):
+        data[col] = pd.to_numeric(data[col].astype(str).str.strip().replace({"-": None, "": None, "nan": None}), errors="coerce")
+    data["trade_date"] = data["date"].map(_parse_date)
+    stats = {"raw_rows": len(data)}
+    other_date = data["trade_date"].ne(expected_day)
+    stats["wrong_date_rows"] = int(other_date.sum())
+    if other_date.mean() > 0.5:
+        raise FormatError(f"file is not for {expected_day}: dates found {sorted({str(d) for d in data['trade_date'].dropna().unique()})[:3]}")
+    data = data[~other_date & data["series"].isin(SERIES_RANK)]
+    data = data.assign(_rank=data["series"].map(SERIES_RANK)).sort_values(["_rank", "symbol"]).drop_duplicates("symbol")
+    stats["kept_rows"] = len(data)
+    ok = ((data["close"] > 0) & (data["high"] >= data["low"] - EPS)
+          & (data["close"] >= data["low"] - EPS) & (data["close"] <= data["high"] + EPS)
+          & (data["open"] >= data["low"] - EPS) & (data["open"] <= data["high"] + EPS)
+          & (data["volume"] >= 0)).fillna(False)
+    stats["invalid_rows"] = int((~ok).sum())
+    if stats["kept_rows"] < MIN_ROWS: raise ValidationError(f"only {stats['kept_rows']} rows (minimum {MIN_ROWS}); partial file?")
+    if stats["invalid_rows"] / stats["kept_rows"] > MAX_BAD_SHARE:
+        raise ValidationError(f"{stats['invalid_rows']} of {stats['kept_rows']} rows fail price checks")
+    return data[ok].drop(columns=["_rank", "date"]), stats
+
+def fetch_bhavcopy(session, day):
+    errors, saw_404 = [], 0
+    for name, template in SOURCES:
+        url = template.format(ymd=day.strftime("%Y%m%d"), dmy=day.strftime("%d%m%Y"))
+        for attempt in (1, 2):
+            try: response = session.get(url, headers=UA, timeout=45)
+            except requests.RequestException as exc:
+                errors.append(f"{name}: {type(exc).__name__}"); time.sleep(1); continue
+            if response.status_code == 404: saw_404 += 1; break
+            if response.status_code >= 500 and attempt == 1: time.sleep(1); continue
+            if response.status_code != 200:
+                errors.append(f"{name}: HTTP {response.status_code}"); break
+            content = response.content
+            if name == "udiff" or content[:2] == b"PK":
+                try:
+                    archive = zipfile.ZipFile(io.BytesIO(content))
+                    member = next(n for n in archive.namelist() if n.lower().endswith(".csv"))
+                    return name, archive.read(member).decode("utf-8-sig")
+                except Exception: errors.append(f"{name}: not a valid zip"); break
+            text = content.decode("utf-8-sig", errors="replace")
+            if text.lstrip().startswith("<"): errors.append(f"{name}: HTML instead of CSV (blocked?)"); break
+            return name, text
+    if saw_404 == len(SOURCES): return None, None
+    raise FetchError("; ".join(errors) or "no usable response")
+
+def target_days(today, count):
+    return [d for d in (today - timedelta(days=i) for i in range(count)) if d.weekday() < 5]
+
+def to_rows(frame, day, known_symbols, retrieved_iso):
+    rows, unknown = [], []
+    for r in frame.itertuples(index=False):
+        if known_symbols is not None and r.symbol not in known_symbols:
+            unknown.append(r.symbol); continue
+        rows.append({"symbol": r.symbol, "trading_date": day.isoformat(), "provider": PROVIDER,
+                     "open": float(r.open), "high": float(r.high), "low": float(r.low), "close": float(r.close),
+                     "adjusted_close": None, "volume": int(r.volume), "retrieved_at": retrieved_iso})
+    return rows, unknown
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--days", type=int, default=7)
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    today = datetime.now(IST).date()
+    session = requests.Session()
+    client = None if args.dry_run else mdlib.supabase_client()
+    run_id = None if args.dry_run else mdlib.start_run(client, "nse_bhavcopy_eod")
+    known = None if args.dry_run else set(mdlib.fetch_column(client, "stocks", "symbol"))
+    lines, failed, loaded_days, total_rows, last_day = [], [], 0, 0, None
+    try:
+        for day in target_days(today, args.days):
+            label = day.isoformat()
+            if client and not args.force:
+                have = client.table("price_bars").select("id", count="exact").eq("provider", PROVIDER).eq("trading_date", label).limit(1).execute().count or 0
+                if have >= MIN_ROWS:
+                    lines.append(f"| {label} | already loaded | {have} | | |"); last_day = last_day or day; continue
+            try:
+                fmt, csv_text = fetch_bhavcopy(session, day)
+                if csv_text is None:
+                    lines.append(f"| {label} | no file (holiday or not yet published) | | | |"); continue
+                frame, stats = parse_bhavcopy(csv_text, day)
+                rows, unknown = to_rows(frame, day, known, mdlib.utc_now().isoformat())
+                if client: mdlib.upsert_in_chunks(client, "price_bars", rows, "symbol,trading_date,provider")
+                lines.append(f"| {label} | {'checked (dry run)' if args.dry_run else 'loaded'} ({fmt}) | {len(rows) if client else len(frame)} | {stats['invalid_rows']} invalid | {len(unknown)} not in stocks |")
+                if args.dry_run:
+                    lines.append(f"|  | sample | {frame.head(3)[['symbol','open','high','low','close','volume']].to_dict('records')} | | |")
+                loaded_days += 1; total_rows += len(rows) if client else len(frame); last_day = last_day or day
+            except (FetchError, FormatError, ValidationError) as exc:
+                failed.append(label); lines.append(f"| {label} | **FAILED** {type(exc).__name__}: {str(exc)[:200]} | | | |")
+            time.sleep(1)
+        header = [f"## NSE end-of-day prices ({'dry run' if args.dry_run else 'live'}): {loaded_days} day(s) processed, {len(failed)} failed", "",
+                  "| Date | Result | Rows | Invalid | Unknown symbols |", "|---|---|---|---|---|"]
+        report = "\n".join(header + lines); print(report); mdlib.write_summary(report)
+        if client:
+            data_at = datetime.combine(last_day, datetime.min.time(), tzinfo=timezone.utc).replace(hour=10) if last_day else None
+            mdlib.record_freshness(client, "eod_prices_nse", PROVIDER, "end_of_day", status="degraded" if failed else "ok",
+                last_data_at=data_at, rows=total_rows, symbols=None,
+                success=bool(loaded_days or last_day) and not failed,
+                notes="NSE end-of-day prices for all listed equities. UNADJUSTED: not corrected for splits or bonus issues.")
+            mdlib.finish_run(client, run_id, "failed" if failed else "success", total_rows, f"failed days: {failed}" if failed else None)
+        if failed: print(f"::error::EOD price collection failed for: {', '.join(failed)}"); sys.exit(1)
+    except SystemExit: raise
+    except Exception as exc:
+        if client: mdlib.finish_run(client, run_id, "failed", 0, exc)
+        raise
+
+if __name__ == "__main__": main()
