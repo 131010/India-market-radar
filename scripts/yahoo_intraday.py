@@ -8,12 +8,15 @@ import json
 import os
 import sys
 import time as _time
-from datetime import datetime, time, timezone
+from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
 from supabase import create_client
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mdlib  # noqa: E402
 
 IST = ZoneInfo("Asia/Kolkata")
 INTERVAL = "15m"
@@ -129,6 +132,31 @@ def prepare_rows(symbol, frame, retrieved_at):
     return rows
 
 
+def intraday_universe(tracked, nifty500_path="nifty500.csv", mode=None):
+    """Radar stocks plus Nifty 500 by default; tracked-only mode is configurable."""
+    mode = (mode or os.environ.get("INTRADAY_UNIVERSE", "nifty500")).strip().lower()
+    symbols = {str(s).strip().upper() for s in tracked if s}
+    if mode == "nifty500":
+        try:
+            frame = pd.read_csv(nifty500_path)
+            symbols |= {str(v).strip().upper() for v in frame["Symbol"] if str(v).strip()}
+        except Exception as exc:
+            print(f"WARNING: could not read {nifty500_path} ({exc}); collecting radar stocks only.")
+    return sorted(symbols)
+
+
+def purge_old_bars(client, days=None):
+    """Delete old intraday bars; a cleanup failure must not fail collection."""
+    days = int(os.environ.get("INTRADAY_RETENTION_DAYS", "30")) if days is None else days
+    if days <= 0:
+        return
+    try:
+        cutoff = (now_utc() - timedelta(days=days)).isoformat()
+        client.table("intraday_price_bars").delete().lt("bar_timestamp", cutoff).execute()
+    except Exception as exc:
+        print(f"WARNING: intraday retention cleanup failed: {exc}")
+
+
 def main():
     url = os.environ.get("SUPABASE_URL", "").strip()
     key = os.environ.get("SUPABASE_SECRET_KEY", "").strip()
@@ -142,9 +170,10 @@ def main():
     with open("data.json", encoding="utf-8") as handle:
         data = json.load(handle)
     records = (data.get("stocks") or []) + (data.get("silent_stocks") or [])
-    symbols = sorted({r.get("symbol") for r in records if r.get("symbol")})
+    tracked = {r.get("symbol") for r in records if r.get("symbol")}
+    symbols = intraday_universe(tracked)
     if not symbols:
-        raise RuntimeError("No tracked symbols found in data.json.")
+        raise RuntimeError("No symbols to collect (data.json had none and the Nifty 500 list was unavailable).")
 
     client = create_client(url, key)
     started = now_utc()
@@ -196,6 +225,13 @@ def main():
             written += len(batch)
 
         status = "success" if frames else "no_data"
+        purge_old_bars(client)
+        latest_bar = max((r["bar_timestamp"] for r in rows), default=None)
+        mdlib.record_freshness(
+            client, "intraday_15m", PROVIDER, "delayed", status="ok" if frames else "no_data",
+            last_data_at=pd.Timestamp(latest_bar).to_pydatetime() if latest_bar else None,
+            rows=written, symbols=len(frames), success=bool(frames),
+            notes="Unofficial Yahoo Finance 15-minute bars. Typically about 15 minutes behind the exchange, but Yahoo gives no verified delay (delay_minutes 0 means unknown). Not real-time.")
         if run_id is not None:
             client.table("ingestion_runs").update({
                 "finished_at": now_utc().isoformat(),
@@ -204,7 +240,7 @@ def main():
                 "error_message": None if frames else "Yahoo returned no intraday frames.",
             }).eq("id", run_id).execute()
         print(
-            f"Yahoo intraday run: {len(symbols)} tracked stocks, "
+            f"Yahoo intraday run: {len(symbols)} symbols in the universe ({len(tracked)} radar stocks), "
             f"{len(frames)} symbols returned, {written} bars upserted."
         )
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
