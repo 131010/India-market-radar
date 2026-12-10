@@ -55,3 +55,14 @@ with the same token, headers and body (`{"ref":"main"}`) as above.
 - Schedule (UTC): every 15 minutes, 03:45 to 10:30, Monday to Friday (09:15 to 16:00 IST).
 - Each run fetches the whole day's 15-minute bars and upserts them, so a missed run is repaired by the next one.
 - The job itself checks NSE hours and does nothing outside them, so extra triggers are harmless.
+
+
+## 6. End-of-day price job (Collect NSE end-of-day prices)
+
+Add a fourth cron-job.org job that POSTs to
+`https://api.github.com/repos/131010/India-market-radar/actions/workflows/market-data-eod.yml/dispatches`
+with the same token and headers, and body `{"ref":"main"}`.
+
+- Schedule (UTC): 12:45 Monday to Friday (18:15 IST), plus a catch-up at 04:00 Tuesday to Saturday.
+- Every run looks back 7 days and skips days already loaded, so repeated or late triggers are harmless.
+- To backfill history once: Actions, Collect NSE end-of-day prices, Run workflow, `days` = 120. Start with a dry run.
