@@ -203,6 +203,12 @@ def main():
             "active": True,
         }], on_conflict="symbol").execute()
 
+        # Prices reference stocks(symbol); only collect symbols the security master already knows.
+        known = set(mdlib.fetch_column(client, "stocks", "symbol"))
+        unknown = [s for s in symbols if s not in known]
+        if unknown:
+            print(f"WARNING: {len(unknown)} symbols are not in the stocks table and are skipped (run the security master loader): {unknown[:5]}")
+        symbols = [s for s in symbols if s in known]
         all_symbols = symbols + ["NIFTY50"]
         frames = {}
         # Keep request batches modest to reduce Yahoo throttling.
