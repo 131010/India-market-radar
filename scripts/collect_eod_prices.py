@@ -142,19 +142,24 @@ def main():
     parser.add_argument("--days", type=int, default=7)
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--check-universe", action="store_true", help="read the stocks table during dry-run and report symbols missing from it")
     args = parser.parse_args()
+    if args.check_universe and not args.dry_run:
+        parser.error("--check-universe is only valid together with --dry-run")
     today = datetime.now(IST).date()
     session = requests.Session()
     if not prime_nse_session(session):
         print("Warning: NSE landing page did not establish a session; archive requests will still be attempted.")
-    client = None if args.dry_run else mdlib.supabase_client()
+    client = mdlib.supabase_client() if (not args.dry_run or args.check_universe) else None
     run_id = None if args.dry_run else mdlib.start_run(client, "nse_bhavcopy_eod")
-    known = None if args.dry_run else set(mdlib.fetch_column(client, "stocks", "symbol"))
+    known = set(mdlib.fetch_column(client, "stocks", "symbol")) if client else None
+    if args.check_universe:
+        print(f"Read-only universe check: {len(known)} symbols found in public.stocks.")
     lines, failed, loaded_days, total_rows, last_day = [], [], 0, 0, None
     try:
         for day in target_days(today, args.days):
             label = day.isoformat()
-            if client and not args.force:
+            if client and not args.dry_run and not args.force:
                 have = client.table("price_bars").select("id", count="exact").eq("provider", PROVIDER).eq("trading_date", label).limit(1).execute().count or 0
                 if have >= MIN_ROWS:
                     lines.append(f"| {label} | already loaded | {have} | | |"); last_day = last_day or day; continue
@@ -164,7 +169,7 @@ def main():
                     lines.append(f"| {label} | no file (holiday or not yet published) | | | |"); continue
                 frame, stats = parse_bhavcopy(csv_text, day)
                 rows, unknown = to_rows(frame, day, known, mdlib.utc_now().isoformat())
-                if client: mdlib.upsert_in_chunks(client, "price_bars", rows, "symbol,trading_date,provider")
+                if client and not args.dry_run: mdlib.upsert_in_chunks(client, "price_bars", rows, "symbol,trading_date,provider")
                 lines.append(f"| {label} | {'checked (dry run)' if args.dry_run else 'loaded'} ({fmt}) | {len(rows) if client else len(frame)} | {stats['invalid_rows']} invalid | {len(unknown)} not in stocks |")
                 if args.dry_run:
                     lines.append(f"|  | sample | {frame.head(3)[['symbol','open','high','low','close','volume']].to_dict('records')} | | |")
@@ -175,7 +180,7 @@ def main():
         header = [f"## NSE end-of-day prices ({'dry run' if args.dry_run else 'live'}): {loaded_days} day(s) processed, {len(failed)} failed", "",
                   "| Date | Result | Rows | Invalid | Unknown symbols |", "|---|---|---|---|---|"]
         report = "\n".join(header + lines); print(report); mdlib.write_summary(report)
-        if client:
+        if client and not args.dry_run:
             data_at = datetime.combine(last_day, datetime.min.time(), tzinfo=timezone.utc).replace(hour=10) if last_day else None
             mdlib.record_freshness(client, "eod_prices_nse", PROVIDER, "end_of_day", status="degraded" if failed else "ok",
                 last_data_at=data_at, rows=total_rows, symbols=None,
