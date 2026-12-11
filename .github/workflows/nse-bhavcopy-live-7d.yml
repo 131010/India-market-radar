@@ -1,0 +1,35 @@
+name: Initial NSE EOD live collection (7 days)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/nse-bhavcopy-live-7d.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: market-data-eod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  live-eod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Refresh NSE main-board, SME and ETF security master
+        run: python scripts/load_security_master.py
+      - name: Collect seven calendar days of EOD prices (strict universe)
+        run: python scripts/collect_eod_prices.py --days 7 --strict-universe
