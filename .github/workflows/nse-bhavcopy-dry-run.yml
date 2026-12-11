@@ -1,0 +1,32 @@
+name: NSE bhavcopy connectivity and parser dry run
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/nse-bhavcopy-dry-run.yml"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Calendar days to validate"
+        default: "7"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install parser dependencies
+        run: pip install "pandas>=2.0" "requests>=2.31"
+      - name: Fetch and validate NSE files without database writes
+        env:
+          DAYS: ${{ inputs.days || '7' }}
+        run: python scripts/collect_eod_prices.py --days "$DAYS" --dry-run
