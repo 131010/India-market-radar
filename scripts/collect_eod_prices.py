@@ -30,7 +30,7 @@ COLUMNS = {
     "low": ("LWPRIC", "LOW_PRICE"), "close": ("CLSPRIC", "CLOSE_PRICE"),
     "volume": ("TTLTRADGVOL", "TTL_TRD_QNTY"), "date": ("TRADDT", "DATE1"),
 }
-SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4}
+SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4, "SZ": 5}
 MIN_ROWS, MAX_BAD_SHARE, EPS = 1200, 0.05, 1e-6
 
 class FormatError(Exception): pass

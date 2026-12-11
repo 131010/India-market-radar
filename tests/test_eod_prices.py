@@ -23,6 +23,7 @@ ok=[]
 def check(name,cond): ok.append(bool(cond)); print(("PASS " if cond else "FAIL "),name)
 for fmt in ("udiff","legacy"):
     f,st=c.parse_bhavcopy(syn(fmt=fmt),D); check(f"{fmt}: 1500 rows parsed",len(f)==1500 and st["invalid_rows"]==0)
+f,st=c.parse_bhavcopy(syn(series="SZ"),D); check("SME SZ series retained",len(f)==1500 and set(f["series"])=={"SZ"})
 f,st=c.parse_bhavcopy(syn(bad=30),D); check("2% invalid rows dropped",len(f)==1470 and st["invalid_rows"]==30)
 try: c.parse_bhavcopy(syn(bad=200),D); check("13% invalid rows rejected",False)
 except c.ValidationError: check("13% invalid rows rejected",True)
