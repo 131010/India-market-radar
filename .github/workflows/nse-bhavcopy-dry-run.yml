@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install parser dependencies
-        run: pip install "pandas>=2.0" "requests>=2.31"
+        run: pip install "pandas>=2.0" "requests>=2.31" "supabase>=2.15.0,<3.0.0"
       - name: Validate NSE security master without database writes
         run: python scripts/load_security_master.py --dry-run
       - name: Fetch and validate NSE files and database universe without writes
