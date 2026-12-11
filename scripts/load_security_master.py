@@ -87,7 +87,7 @@ def load_equity_list(fallback_path):
         print(f"Could not download all NSE security masters ({type(exc).__name__}: {exc}); using {fallback_path}")
         frame, source, live = pd.read_csv(fallback_path), "repo_universe_csv", False
     frame.columns = [
-        "_MASTER_SOURCE" if str(column).strip().replace("_", " ").upper() == "MASTER SOURCE"
+        "_MASTER_SOURCE" if str(column).strip().upper() == "_MASTER_SOURCE"
         else str(column).strip().replace("_", " ").upper()
         for column in frame.columns
     ]
