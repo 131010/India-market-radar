@@ -59,4 +59,22 @@ for label,resp in (("403",R(403)),("HTML",R(200,text="<html>Access Denied</html>
 c.time.sleep=lambda s:None
 s5=S(lambda u,n:R(500) if n==1 else R(200,content=zipped(syn())))
 fmt,_=c.fetch_bhavcopy(s5,D); check("500 retried",fmt=="udiff" and len(s5.calls)==2)
+
+class CookieS:
+    def __init__(self): self.headers={}; self.warmed=False; self.calls=[]
+    def get(self,url,**kwargs):
+        self.calls.append((url,kwargs.get("headers",{})))
+        if url == c.NSE_HOME:
+            self.warmed=True
+            return R(200,text="NSE home")
+        if "nsearchives.nseindia.com" in url and self.warmed:
+            return R(200,content=zipped(syn()))
+        if "nsearchives.nseindia.com" in url:
+            return R(403)
+        return R(404)
+cs=CookieS()
+fmt,_=c.fetch_bhavcopy(cs,D)
+check("403 triggers NSE session refresh and retry",fmt=="udiff" and any(url==c.NSE_HOME for url,_ in cs.calls))
+check("archive request uses NSE referer",any("nsearchives.nseindia.com" in url and headers.get("Referer")==c.NSE_REPORTS for url,headers in cs.calls))
+
 print("ALL EOD PARSER TESTS PASSED" if all(ok) else f"FAILED: {ok.count(False)} checks")

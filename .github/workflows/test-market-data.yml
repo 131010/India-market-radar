@@ -1,0 +1,39 @@
+name: Test market data collectors
+
+on:
+  pull_request:
+    paths:
+      - "scripts/collect_eod_prices.py"
+      - "scripts/mdlib.py"
+      - "scripts/yahoo_intraday.py"
+      - "tests/test_eod_prices.py"
+      - "tests/test_intraday.py"
+      - ".github/workflows/test-market-data.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect_eod_prices.py"
+      - "scripts/mdlib.py"
+      - "scripts/yahoo_intraday.py"
+      - "tests/test_eod_prices.py"
+      - "tests/test_intraday.py"
+      - ".github/workflows/test-market-data.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: pip install "pandas>=2.0" "requests>=2.31"
+      - name: Test NSE EOD parser and downloader
+        run: python tests/test_eod_prices.py
+      - name: Test Yahoo intraday collector
+        run: python tests/test_intraday.py
