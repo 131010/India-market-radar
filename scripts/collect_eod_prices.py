@@ -137,6 +137,11 @@ def to_rows(frame, day, known_symbols, retrieved_iso):
                      "adjusted_close": None, "volume": int(r.volume), "retrieved_at": retrieved_iso})
     return rows, unknown
 
+def validate_universe(unknown, strict=False):
+    if strict and unknown:
+        raise ValidationError(f"{len(unknown)} symbols are missing from public.stocks; examples: {unknown[:20]}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=7)
@@ -144,6 +149,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check-universe", action="store_true", help="read the stocks table during dry-run and report symbols missing from it")
     parser.add_argument("--check-universe-file", help="additional proposed symbol universe CSV for read-only matching")
+    parser.add_argument("--strict-universe", action="store_true", help="fail a live collection day if any bhavcopy symbols are absent from stocks")
     args = parser.parse_args()
     if args.check_universe and not args.dry_run:
         parser.error("--check-universe is only valid together with --dry-run")
@@ -176,6 +182,7 @@ def main():
                     lines.append(f"| {label} | no file (holiday or not yet published) | | | |"); continue
                 frame, stats = parse_bhavcopy(csv_text, day)
                 rows, unknown = to_rows(frame, day, known, mdlib.utc_now().isoformat())
+                validate_universe(unknown, strict=args.strict_universe)
                 if client and not args.dry_run: mdlib.upsert_in_chunks(client, "price_bars", rows, "symbol,trading_date,provider")
                 lines.append(f"| {label} | {'checked (dry run)' if args.dry_run else 'loaded'} ({fmt}) | {len(rows) if client else len(frame)} | {stats['invalid_rows']} invalid | {len(unknown)} not in stocks |")
                 if args.dry_run:
