@@ -86,7 +86,11 @@ def load_equity_list(fallback_path):
     except Exception as exc:
         print(f"Could not download all NSE security masters ({type(exc).__name__}: {exc}); using {fallback_path}")
         frame, source, live = pd.read_csv(fallback_path), "repo_universe_csv", False
-    frame.columns = [str(column).strip().replace("_", " ").upper() for column in frame.columns]
+    frame.columns = [
+        "_MASTER_SOURCE" if str(column).strip().replace("_", " ").upper() == "MASTER SOURCE"
+        else str(column).strip().replace("_", " ").upper()
+        for column in frame.columns
+    ]
     frame = frame.loc[:, ~frame.columns.duplicated()]
     return frame, source, live
 
