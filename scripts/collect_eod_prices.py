@@ -13,7 +13,17 @@ SOURCES = [
     ("udiff", "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{ymd}_F_0000.csv.zip"),
     ("legacy", "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{dmy}.csv"),
 ]
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept": "*/*"}
+UA = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept": "text/csv,application/zip,application/octet-stream,*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Connection": "keep-alive",
+}
+NSE_HOME = "https://www.nseindia.com/"
+NSE_REPORTS = "https://www.nseindia.com/market-data/market-data-reports"
+ARCHIVE_HEADERS = {**UA, "Origin": "https://www.nseindia.com", "Referer": NSE_REPORTS}
+SESSION_HEADERS = {**UA, "Referer": NSE_HOME}
 COLUMNS = {
     "symbol": ("TCKRSYMB", "SYMBOL"), "series": ("SCTYSRS", "SERIES"),
     "open": ("OPNPRIC", "OPEN_PRICE"), "high": ("HGHPRIC", "HIGH_PRICE"),
@@ -66,18 +76,41 @@ def parse_bhavcopy(text, expected_day):
         raise ValidationError(f"{stats['invalid_rows']} of {stats['kept_rows']} rows fail price checks")
     return data[ok].drop(columns=["_rank", "date"]), stats
 
+def prime_nse_session(session):
+    """Establish NSE website cookies before requesting files from nsearchives."""
+    headers = getattr(session, "headers", None)
+    if headers is not None:
+        headers.update(SESSION_HEADERS)
+    established = False
+    for url in (NSE_HOME, NSE_REPORTS):
+        try:
+            response = session.get(url, headers=SESSION_HEADERS, timeout=20)
+            if response.status_code == 200:
+                established = True
+                break
+        except requests.RequestException:
+            continue
+    return established
+
+
 def fetch_bhavcopy(session, day):
     errors, saw_404 = [], 0
     for name, template in SOURCES:
         url = template.format(ymd=day.strftime("%Y%m%d"), dmy=day.strftime("%d%m%Y"))
         for attempt in (1, 2):
-            try: response = session.get(url, headers=UA, timeout=45)
+            try:
+                response = session.get(url, headers=ARCHIVE_HEADERS, timeout=45)
             except requests.RequestException as exc:
                 errors.append(f"{name}: {type(exc).__name__}"); time.sleep(1); continue
+            if response.status_code == 403 and attempt == 1:
+                # NSE's archive host may require a fresh website session/cookie.
+                prime_nse_session(session)
+                continue
             if response.status_code == 404: saw_404 += 1; break
             if response.status_code >= 500 and attempt == 1: time.sleep(1); continue
             if response.status_code != 200:
-                errors.append(f"{name}: HTTP {response.status_code}"); break
+                suffix = " after NSE session refresh" if response.status_code == 403 else ""
+                errors.append(f"{name}: HTTP {response.status_code}{suffix}"); break
             content = response.content
             if name == "udiff" or content[:2] == b"PK":
                 try:
@@ -112,6 +145,8 @@ def main():
     args = parser.parse_args()
     today = datetime.now(IST).date()
     session = requests.Session()
+    if not prime_nse_session(session):
+        print("Warning: NSE landing page did not establish a session; archive requests will still be attempted.")
     client = None if args.dry_run else mdlib.supabase_client()
     run_id = None if args.dry_run else mdlib.start_run(client, "nse_bhavcopy_eod")
     known = None if args.dry_run else set(mdlib.fetch_column(client, "stocks", "symbol"))
