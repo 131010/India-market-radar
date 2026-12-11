@@ -173,6 +173,7 @@ def main():
                 lines.append(f"| {label} | {'checked (dry run)' if args.dry_run else 'loaded'} ({fmt}) | {len(rows) if client else len(frame)} | {stats['invalid_rows']} invalid | {len(unknown)} not in stocks |")
                 if args.dry_run:
                     lines.append(f"|  | sample | {frame.head(3)[['symbol','open','high','low','close','volume']].to_dict('records')} | | |")
+                    if unknown: lines.append(f"|  | unknown sample | {unknown[:30]} | | |")
                 loaded_days += 1; total_rows += len(rows) if client else len(frame); last_day = last_day or day
             except (FetchError, FormatError, ValidationError) as exc:
                 failed.append(label); lines.append(f"| {label} | **FAILED** {type(exc).__name__}: {str(exc)[:200]} | | | |")

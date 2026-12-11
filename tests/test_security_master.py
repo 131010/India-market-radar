@@ -21,7 +21,7 @@ class Session:
         if url == m.EQUITY_URL:
             return next(self.equity_codes)
         if url == m.SME_EQUITY_URL:
-            return Response(200, "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\nSMECO,SME COMPANY,SM,INE000B01000\n")
+            return Response(200, "Symbol,Name of Company,Series,ISIN Number\nSMECO,SME COMPANY,SM,INE000B01000\n")
         return Response(404)
 
 main_csv = "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\nABC,ABC LIMITED,EQ,INE000A01000\n"
