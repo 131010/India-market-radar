@@ -143,6 +143,7 @@ def main():
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check-universe", action="store_true", help="read the stocks table during dry-run and report symbols missing from it")
+    parser.add_argument("--check-universe-file", help="additional proposed symbol universe CSV for read-only matching")
     args = parser.parse_args()
     if args.check_universe and not args.dry_run:
         parser.error("--check-universe is only valid together with --dry-run")
@@ -153,8 +154,14 @@ def main():
     client = mdlib.supabase_client() if (not args.dry_run or args.check_universe) else None
     run_id = None if args.dry_run else mdlib.start_run(client, "nse_bhavcopy_eod")
     known = set(mdlib.fetch_column(client, "stocks", "symbol")) if client else None
+    if args.check_universe_file:
+        proposed = pd.read_csv(args.check_universe_file, dtype=str)
+        if "symbol" not in proposed.columns: parser.error("--check-universe-file must contain a symbol column")
+        proposed_symbols = set(proposed["symbol"].dropna().astype(str).str.strip().str.upper())
+        known = (known or set()) | proposed_symbols
+        print(f"Read-only proposed master check: {len(proposed_symbols)} symbols; combined with existing stocks: {len(known)}.")
     if args.check_universe:
-        print(f"Read-only universe check: {len(known)} symbols found in public.stocks.")
+        print(f"Read-only universe check: {len(known)} symbols available for matching.")
     lines, failed, loaded_days, total_rows, last_day = [], [], 0, 0, None
     try:
         for day in target_days(today, args.days):

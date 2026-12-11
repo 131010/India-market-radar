@@ -143,9 +143,11 @@ def load_industries(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--export-universe", help="write parsed master to a local CSV (only with --dry-run)")
     parser.add_argument("--universe-file", default="universe.csv")
     parser.add_argument("--nifty500-file", default="nifty500.csv")
     args = parser.parse_args()
+    if args.export_universe and not args.dry_run: parser.error("--export-universe is only allowed with --dry-run")
     frame, source, live = load_equity_list(args.universe_file)
     rows = build_rows(frame, load_industries(args.nifty500_file), mdlib.utc_now().isoformat(), source)
     if "_MASTER_SOURCE" in frame.columns:
@@ -157,6 +159,10 @@ def main():
     if len(rows) < MIN_ROWS: raise RuntimeError(f"Only {len(rows)} symbols parsed (minimum {MIN_ROWS}); refusing to load.")
     if args.dry_run:
         report.append("- dry run: nothing written")
+        if args.export_universe:
+            pd.DataFrame(rows).to_csv(args.export_universe, index=False)
+            report.append(f"- exported read-only symbol universe: **{len(rows)}** rows")
+            print(f"Exported read-only universe to {args.export_universe}: {len(rows)} symbols.")
         print("\n".join(report)); mdlib.write_summary("\n".join(report)); return
     client = mdlib.supabase_client()
     run_id = mdlib.start_run(client, "security_master")

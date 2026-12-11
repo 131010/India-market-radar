@@ -28,7 +28,7 @@ jobs:
       - name: Install parser dependencies
         run: pip install "pandas>=2.0" "requests>=2.31" "supabase>=2.15.0,<3.0.0"
       - name: Validate NSE security master without database writes
-        run: python scripts/load_security_master.py --dry-run
+        run: python scripts/load_security_master.py --dry-run --export-universe /tmp/nse-universe.csv
       - name: Inspect NSE ETF register schema (read only)
         run: |
           python - <<'PY'
@@ -56,4 +56,4 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           DAYS: ${{ inputs.days || '7' }}
-        run: python scripts/collect_eod_prices.py --days "$DAYS" --dry-run --check-universe
+        run: python scripts/collect_eod_prices.py --days "$DAYS" --dry-run --check-universe --check-universe-file /tmp/nse-universe.csv
