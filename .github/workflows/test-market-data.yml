@@ -4,18 +4,22 @@ on:
   pull_request:
     paths:
       - "scripts/collect_eod_prices.py"
+      - "scripts/load_security_master.py"
       - "scripts/mdlib.py"
       - "scripts/yahoo_intraday.py"
       - "tests/test_eod_prices.py"
+      - "tests/test_security_master.py"
       - "tests/test_intraday.py"
       - ".github/workflows/test-market-data.yml"
   push:
     branches: [main]
     paths:
       - "scripts/collect_eod_prices.py"
+      - "scripts/load_security_master.py"
       - "scripts/mdlib.py"
       - "scripts/yahoo_intraday.py"
       - "tests/test_eod_prices.py"
+      - "tests/test_security_master.py"
       - "tests/test_intraday.py"
       - ".github/workflows/test-market-data.yml"
 
@@ -35,5 +39,7 @@ jobs:
         run: pip install "pandas>=2.0" "requests>=2.31"
       - name: Test NSE EOD parser and downloader
         run: python tests/test_eod_prices.py
+      - name: Test NSE security master downloader
+        run: python tests/test_security_master.py
       - name: Test Yahoo intraday collector
         run: python tests/test_intraday.py
