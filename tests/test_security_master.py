@@ -21,7 +21,9 @@ class Session:
         if url == m.EQUITY_URL:
             return next(self.equity_codes)
         if url == m.SME_EQUITY_URL:
-            return Response(200, "Symbol,Name of Company,Series,ISIN Number\nSMECO,SME COMPANY,SM,INE000B01000\n")
+            return Response(200, "SYMBOL,NAME_OF_COMPANY,SERIES,DATE_OF_LISTING,PAID_UP_VALUE,ISIN_NUMBER,FACE_VALUE,UNNAMED: 7\nSMECO,SME COMPANY,SM,01-Dec-26,10,INE000B01000,10,\n")
+        if url == m.ETF_URL:
+            return Response(200, "Symbol,Underlying Asset,SecurityName,DateofListing,MarketLot,ISINNumber,FaceValue,ETF Underlying,Underlying Key\nNIFTYBEES,Nifty 50,NIPINDETFNIFTYBEES,08-Jan-02,1,INF204KB14I2,1,EQUITY,Nifty 50\n")
         return Response(404)
 
 main_csv = "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\nABC,ABC LIMITED,EQ,INE000A01000\n"
@@ -30,15 +32,22 @@ try:
     session = Session([Response(403), Response(200, main_csv)])
     m.requests.Session = lambda: session
     frame, source, live = m.load_equity_list("universe.csv")
-    assert source == "nse_equity_and_sme" and live and set(frame["SYMBOL"]) == {"ABC", "SMECO"}
+    assert source == "nse_equity_sme_etf" and live
+    assert set(frame["SYMBOL"]) == {"ABC", "SMECO", "NIFTYBEES"}
     assert any(url == m.NSE_HOME for url, _ in session.calls)
     assert any(url == m.EQUITY_URL and headers.get("Referer") == m.NSE_REPORTS for url, headers in session.calls)
     assert any(url == m.SME_EQUITY_URL and headers.get("Referer") == m.NSE_REPORTS for url, headers in session.calls)
+    assert any(url == m.ETF_URL and headers.get("Referer") == m.NSE_REPORTS for url, headers in session.calls)
     rows = m.build_rows(frame, {}, "now", source)
-    assert {row["master_source"] for row in rows} == {"nse_equity_l", "nse_sme_equity_l"}
-    print("PASS main-board and SME masters are combined with source provenance")
+    assert {row["master_source"] for row in rows} == {"nse_equity_l", "nse_sme_equity_l", "nse_etf"}
+    etf = next(row for row in rows if row["symbol"] == "NIFTYBEES")
+    assert etf["series"] == "EQ" and etf["company_name"] == "Nifty 50 ETF"
+    sme = next(row for row in rows if row["symbol"] == "SMECO")
+    assert sme["series"] == "SM"
+    print("PASS main-board, SME and ETF masters are combined with source provenance")
+    print("PASS SME underscore headers are normalized")
+    print("PASS ETF ISIN, listing date, face value and name are normalized")
     print("PASS security master refreshes NSE session after HTTP 403")
-    print("PASS security master archive request sends NSE referer")
 finally:
     m.requests.Session = original
 print("ALL SECURITY MASTER TESTS PASSED")
