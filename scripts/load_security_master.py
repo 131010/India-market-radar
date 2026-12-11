@@ -7,6 +7,7 @@ import mdlib  # noqa: E402
 
 EQUITY_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 SME_EQUITY_URL = "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv"
+ETF_URL = "https://nsearchives.nseindia.com/content/equities/eq_etfseclist.csv"
 NSE_HOME = "https://www.nseindia.com/"
 NSE_REPORTS = "https://www.nseindia.com/market-data/market-data-reports"
 UA = {
@@ -31,7 +32,7 @@ def prime_nse_session(session):
     return False
 MIN_ROWS = 1500
 SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4}
-MASTER_SOURCES = ("nse_equity_l", "nse_sme_equity_l", "repo_universe_csv")
+MASTER_SOURCES = ("nse_equity_l", "nse_sme_equity_l", "nse_etf", "repo_universe_csv")
 
 def _download_master(session, url, source):
     for attempt in (1, 2):
@@ -42,11 +43,31 @@ def _download_master(session, url, source):
             continue
         response.raise_for_status()
         frame = pd.read_csv(io.StringIO(response.text))
-        frame.columns = [str(column).strip().upper() for column in frame.columns]
+        frame.columns = [str(column).strip().replace("_", " ").upper() for column in frame.columns]
         frame = frame.loc[:, ~frame.columns.duplicated()]
         frame["_MASTER_SOURCE"] = source
         return frame
     raise RuntimeError(f"{source} download failed after session refresh")
+
+
+def normalize_etf_master(frame):
+    frame = frame.copy()
+    frame.columns = [str(column).strip().replace("_", " ").upper() for column in frame.columns]
+    required = ("SYMBOL", "UNDERLYING ASSET", "ISINNUMBER")
+    missing = [column for column in required if column not in frame.columns]
+    if missing:
+        raise ValueError(f"ETF master missing columns {missing}; found {list(frame.columns)}")
+    frame["NAME OF COMPANY"] = frame["UNDERLYING ASSET"].fillna(frame["SYMBOL"]).astype(str).str.strip() + " ETF"
+    frame["ISIN NUMBER"] = frame["ISINNUMBER"]
+    frame["SERIES"] = "EQ"
+    if "DATEOFLISTING" in frame.columns:
+        frame["DATE OF LISTING"] = frame["DATEOFLISTING"]
+    if "MARKETLOT" in frame.columns:
+        frame["MARKET LOT"] = frame["MARKETLOT"]
+    if "FACEVALUE" in frame.columns:
+        frame["FACE VALUE"] = frame["FACEVALUE"]
+    frame["_MASTER_SOURCE"] = "nse_etf"
+    return frame
 
 
 def load_equity_list(fallback_path):
@@ -57,16 +78,15 @@ def load_equity_list(fallback_path):
             print("Warning: NSE landing page did not establish a session; security-master downloads will still be attempted.")
         main = _download_master(session, EQUITY_URL, "nse_equity_l")
         sme = _download_master(session, SME_EQUITY_URL, "nse_sme_equity_l")
-        frame = pd.concat([main, sme], ignore_index=True, sort=False)
-        source, live = "nse_equity_and_sme", True
-        print(f"Downloaded main-board rows: {len(main)}; SME rows: {len(sme)}.")
-        print(f"Main-board headers: {list(main.columns)}")
-        print(f"SME headers: {list(sme.columns)}")
-        print(f"SME sample: {sme.head(3).to_dict(orient='records')}")
+        etf_raw = _download_master(session, ETF_URL, "nse_etf")
+        etf = normalize_etf_master(etf_raw)
+        frame = pd.concat([main, sme, etf], ignore_index=True, sort=False)
+        source, live = "nse_equity_sme_etf", True
+        print(f"Downloaded main-board rows: {len(main)}; SME rows: {len(sme)}; ETF rows: {len(etf)}.")
     except Exception as exc:
-        print(f"Could not download both NSE security masters ({type(exc).__name__}: {exc}); using {fallback_path}")
+        print(f"Could not download all NSE security masters ({type(exc).__name__}: {exc}); using {fallback_path}")
         frame, source, live = pd.read_csv(fallback_path), "repo_universe_csv", False
-    frame.columns = [str(c).strip().upper() for c in frame.columns]
+    frame.columns = [str(column).strip().replace("_", " ").upper() for column in frame.columns]
     frame = frame.loc[:, ~frame.columns.duplicated()]
     return frame, source, live
 
