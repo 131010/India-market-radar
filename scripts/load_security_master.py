@@ -31,7 +31,7 @@ def prime_nse_session(session):
             continue
     return False
 MIN_ROWS = 1500
-SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4}
+SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4, "SZ": 5}
 MASTER_SOURCES = ("nse_equity_l", "nse_sme_equity_l", "nse_etf", "repo_universe_csv")
 
 def _download_master(session, url, source):
