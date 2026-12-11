@@ -1,4 +1,4 @@
-import io, os, sys, tempfile
+import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import load_security_master as m
 
@@ -21,13 +21,13 @@ class Session:
         if url == m.EQUITY_URL:
             return next(self.equity_codes)
         if url == m.SME_EQUITY_URL:
-            return Response(200, "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\\nSMECO,SME COMPANY,SM,INE000B01000\\n")
+            return Response(200, "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\nSMECO,SME COMPANY,SM,INE000B01000\n")
         return Response(404)
 
-csv = "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\nABC,ABC LIMITED,EQ,INE000A01000\n"
+main_csv = "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\nABC,ABC LIMITED,EQ,INE000A01000\n"
 original = m.requests.Session
 try:
-    session = Session([Response(403), Response(200, csv)])
+    session = Session([Response(403), Response(200, main_csv)])
     m.requests.Session = lambda: session
     frame, source, live = m.load_equity_list("universe.csv")
     assert source == "nse_equity_and_sme" and live and set(frame["SYMBOL"]) == {"ABC", "SMECO"}
