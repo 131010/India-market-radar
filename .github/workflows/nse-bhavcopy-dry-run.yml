@@ -29,6 +29,28 @@ jobs:
         run: pip install "pandas>=2.0" "requests>=2.31" "supabase>=2.15.0,<3.0.0"
       - name: Validate NSE security master without database writes
         run: python scripts/load_security_master.py --dry-run
+      - name: Inspect NSE ETF register schema (read only)
+        run: |
+          python - <<'PY'
+          import io, os, sys
+          import pandas as pd
+          import requests
+          sys.path.insert(0, "scripts")
+          import load_security_master as master
+          session = requests.Session()
+          master.prime_nse_session(session)
+          url = "https://nsearchives.nseindia.com/content/equities/eq_etfseclist.csv"
+          try:
+              response = session.get(url, headers=master.ARCHIVE_HEADERS, timeout=30)
+              print(f"ETF master HTTP status: {response.status_code}")
+              response.raise_for_status()
+              frame = pd.read_csv(io.StringIO(response.text))
+              print(f"ETF master columns: {list(frame.columns)}")
+              print(f"ETF master rows: {len(frame)}")
+              print(f"ETF master sample: {frame.head(3).to_dict(orient='records')}")
+          except Exception as exc:
+              print(f"ETF master probe warning: {type(exc).__name__}: {exc}")
+          PY
       - name: Fetch and validate NSE files and database universe without writes
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
