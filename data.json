@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:53:43.939571+00:00",
+  "generated_at": "2026-12-11T00:23:49.883221+00:00",
   "universe_count": 2428,
   "market": {
     "regime": "calm",
@@ -25,41 +25,41 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 50,
-      "latency_ms": 155,
+      "latency_ms": 266,
       "detail": "50 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "warn",
       "count": 0,
-      "latency_ms": 193,
+      "latency_ms": 77,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 109,
-      "latency_ms": 348,
+      "latency_ms": 386,
       "detail": "109 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 33,
-      "latency_ms": 140,
+      "latency_ms": 482,
       "detail": "33 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 121,
+      "latency_ms": 103,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 383,
+    "total_tracked": 384,
     "matured_count": 219,
     "early_avg_5d": 1.78,
     "early_avg_15d": 1.78,
@@ -6434,6 +6434,301 @@
           "l": 29.0,
           "c": 29.9,
           "v": 940
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "TVS Motor enters Grand Prix racing, buys 50% stake in REDS for €1.2 mn",
+          "source": "Zerodha Pulse",
+          "link": "https://www.business-standard.com/companies/news/tvs-motor-enters-grand-prix-racing-buys-50-stake-in-reds-for-1-2-mn-126121001284_1.html",
+          "published": "2026-12-10T14:38:24+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "name": "TVS Motor Company Limited",
+      "sector": "Automobile and Auto Components",
+      "event": "M&A or stake",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 3.0,
+      "priced_in": 0,
+      "price": 4404.1,
+      "rsi": 50.4,
+      "d50": 3.5,
+      "d200": 13.2,
+      "high_gap": 4.5,
+      "volume_x": 0.8,
+      "vol_persist": false,
+      "close_str": 1.0,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -0.6,
+      "pre_news_vol_x": 0.76,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 10.0,
+      "quality_score": 5.2,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 28.82,
+          "own": 21.59,
+          "own_years": 3,
+          "peer": 9.3,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 3.43,
+          "own": 3.75,
+          "own_years": 3,
+          "peer": 0.24,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 0.62,
+          "own": -0.83,
+          "own_years": 3,
+          "peer": 1.46,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 1.93,
+          "own": -1.42,
+          "own_years": 3,
+          "peer": 8.04,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 4,
+        "to": 4,
+        "bp": 1,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          28.8,
+          9.3
+        ],
+        "margin": [
+          1.9,
+          8.0
+        ],
+        "debt": [
+          10,
+          92
+        ],
+        "cf": [
+          50,
+          100
+        ],
+        "val": [
+          15,
+          68
+        ]
+      },
+      "peers": [
+        "APOLLOTYRE",
+        "ARE&M",
+        "ASAHIINDIA",
+        "ATHERENERG"
+      ],
+      "pe": 57.3,
+      "pe_peer": 16.7,
+      "series": [
+        100.0,
+        97.82,
+        103.03,
+        102.77,
+        101.39,
+        103.22,
+        101.88,
+        101.35,
+        103.31,
+        97.87,
+        99.21,
+        98.29,
+        97.96,
+        97.73,
+        98.02,
+        98.61
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-11",
+          "o": 4565.4,
+          "h": 4636.1,
+          "l": 4501.0,
+          "c": 4560.0,
+          "v": 1377482
+        },
+        {
+          "d": "2026-11-12",
+          "o": 4550.0,
+          "h": 4583.9,
+          "l": 4456.0,
+          "c": 4500.0,
+          "v": 668820
+        },
+        {
+          "d": "2026-11-13",
+          "o": 4481.1,
+          "h": 4502.0,
+          "l": 4431.0,
+          "c": 4495.0,
+          "v": 738162
+        },
+        {
+          "d": "2026-11-16",
+          "o": 4495.0,
+          "h": 4528.0,
+          "l": 4366.1,
+          "c": 4453.0,
+          "v": 590750
+        },
+        {
+          "d": "2026-11-17",
+          "o": 4446.1,
+          "h": 4507.0,
+          "l": 4433.2,
+          "c": 4466.2,
+          "v": 891082
+        },
+        {
+          "d": "2026-11-18",
+          "o": 4466.3,
+          "h": 4480.9,
+          "l": 4360.0,
+          "c": 4369.0,
+          "v": 1175971
+        },
+        {
+          "d": "2026-11-19",
+          "o": 4390.0,
+          "h": 4601.4,
+          "l": 4375.5,
+          "c": 4601.4,
+          "v": 1603786
+        },
+        {
+          "d": "2026-11-20",
+          "o": 4580.0,
+          "h": 4625.0,
+          "l": 4564.4,
+          "c": 4590.0,
+          "v": 1113372
+        },
+        {
+          "d": "2026-11-23",
+          "o": 4624.9,
+          "h": 4624.9,
+          "l": 4520.0,
+          "c": 4528.2,
+          "v": 671218
+        },
+        {
+          "d": "2026-11-25",
+          "o": 4542.5,
+          "h": 4635.4,
+          "l": 4503.8,
+          "c": 4610.0,
+          "v": 538391
+        },
+        {
+          "d": "2026-11-26",
+          "o": 4609.5,
+          "h": 4615.0,
+          "l": 4540.2,
+          "c": 4550.1,
+          "v": 607476
+        },
+        {
+          "d": "2026-11-27",
+          "o": 4551.5,
+          "h": 4605.1,
+          "l": 4517.0,
+          "c": 4526.5,
+          "v": 578588
+        },
+        {
+          "d": "2026-11-30",
+          "o": 4550.0,
+          "h": 4614.0,
+          "l": 4473.4,
+          "c": 4613.9,
+          "v": 1477606
+        },
+        {
+          "d": "2026-12-01",
+          "o": 4567.7,
+          "h": 4569.3,
+          "l": 4302.0,
+          "c": 4371.0,
+          "v": 1555972
+        },
+        {
+          "d": "2026-12-02",
+          "o": 4347.0,
+          "h": 4454.0,
+          "l": 4333.7,
+          "c": 4430.8,
+          "v": 1092268
+        },
+        {
+          "d": "2026-12-03",
+          "o": 4430.0,
+          "h": 4447.6,
+          "l": 4368.6,
+          "c": 4390.0,
+          "v": 502434
+        },
+        {
+          "d": "2026-12-04",
+          "o": 4409.0,
+          "h": 4417.6,
+          "l": 4355.1,
+          "c": 4375.0,
+          "v": 446135
+        },
+        {
+          "d": "2026-12-07",
+          "o": 4390.0,
+          "h": 4404.4,
+          "l": 4307.5,
+          "c": 4365.0,
+          "v": 617921
+        },
+        {
+          "d": "2026-12-08",
+          "o": 4345.0,
+          "h": 4435.9,
+          "l": 4345.0,
+          "c": 4377.6,
+          "v": 682190
+        },
+        {
+          "d": "2026-12-09",
+          "o": 4355.5,
+          "h": 4404.1,
+          "l": 4330.2,
+          "c": 4404.1,
+          "v": 702416
         }
       ],
       "candle_news_index": 19,
