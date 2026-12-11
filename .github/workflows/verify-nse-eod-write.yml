@@ -1,0 +1,55 @@
+name: Verify NSE EOD database write
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/verify-nse-eod-write.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      CHECK_DATE: "2026-12-11"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install database client
+        run: pip install -r requirements.txt
+      - name: Verify EOD rows and freshness (read only)
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, "scripts")
+          import mdlib
+          client = mdlib.supabase_client()
+          day = os.environ["CHECK_DATE"]
+          query = client.table("price_bars").select("id", count="exact").eq("provider", "nse_bhavcopy").eq("trading_date", day).limit(1).execute()
+          rows = int(query.count or 0)
+          symbols, offset = set(), 0
+          while True:
+              batch = client.table("price_bars").select("symbol").eq("provider", "nse_bhavcopy").eq("trading_date", day).range(offset, offset + 999).execute().data or []
+              symbols.update(row["symbol"] for row in batch)
+              if len(batch) < 1000:
+                  break
+              offset += 1000
+          freshness = client.table("data_freshness").select("dataset,provider,status,rows_last_run,symbols_last_run,last_data_at,last_success_at").eq("dataset", "eod_prices_nse").execute().data or []
+          print(f"Verified date: {day}")
+          print(f"price_bars rows: {rows}")
+          print(f"unique symbols: {len(symbols)}")
+          print(f"freshness rows: {freshness}")
+          if rows < 3000 or len(symbols) < 3000:
+              raise SystemExit("EOD verification failed: fewer than 3,000 rows or unique symbols.")
+          if not freshness or freshness[0].get("status") != "ok":
+              raise SystemExit("EOD verification failed: freshness status is not ok.")
+          print("PASS: EOD database rows and freshness verified.")
+          PY
