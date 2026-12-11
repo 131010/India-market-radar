@@ -20,6 +20,8 @@ class Session:
             return Response(200, "NSE")
         if url == m.EQUITY_URL:
             return next(self.equity_codes)
+        if url == m.SME_EQUITY_URL:
+            return Response(200, "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\\nSMECO,SME COMPANY,SM,INE000B01000\\n")
         return Response(404)
 
 csv = "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\nABC,ABC LIMITED,EQ,INE000A01000\n"
@@ -28,9 +30,13 @@ try:
     session = Session([Response(403), Response(200, csv)])
     m.requests.Session = lambda: session
     frame, source, live = m.load_equity_list("universe.csv")
-    assert source == "nse_equity_l" and live and frame.iloc[0]["SYMBOL"] == "ABC"
+    assert source == "nse_equity_and_sme" and live and set(frame["SYMBOL"]) == {"ABC", "SMECO"}
     assert any(url == m.NSE_HOME for url, _ in session.calls)
     assert any(url == m.EQUITY_URL and headers.get("Referer") == m.NSE_REPORTS for url, headers in session.calls)
+    assert any(url == m.SME_EQUITY_URL and headers.get("Referer") == m.NSE_REPORTS for url, headers in session.calls)
+    rows = m.build_rows(frame, {}, "now", source)
+    assert {row["master_source"] for row in rows} == {"nse_equity_l", "nse_sme_equity_l"}
+    print("PASS main-board and SME masters are combined with source provenance")
     print("PASS security master refreshes NSE session after HTTP 403")
     print("PASS security master archive request sends NSE referer")
 finally:
