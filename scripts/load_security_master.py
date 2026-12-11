@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdlib  # noqa: E402
 
 EQUITY_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+SME_EQUITY_URL = "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv"
 NSE_HOME = "https://www.nseindia.com/"
 NSE_REPORTS = "https://www.nseindia.com/market-data/market-data-reports"
 UA = {
@@ -30,26 +31,35 @@ def prime_nse_session(session):
     return False
 MIN_ROWS = 1500
 SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4}
-MASTER_SOURCES = ("nse_equity_l", "repo_universe_csv")
+MASTER_SOURCES = ("nse_equity_l", "nse_sme_equity_l", "repo_universe_csv")
+
+def _download_master(session, url, source):
+    for attempt in (1, 2):
+        response = session.get(url, headers=ARCHIVE_HEADERS, timeout=30)
+        if response.status_code == 403 and attempt == 1:
+            print(f"{source} returned HTTP 403; refreshing NSE session and retrying once.")
+            prime_nse_session(session)
+            continue
+        response.raise_for_status()
+        frame = pd.read_csv(io.StringIO(response.text))
+        frame["_MASTER_SOURCE"] = source
+        return frame
+    raise RuntimeError(f"{source} download failed after session refresh")
+
 
 def load_equity_list(fallback_path):
     try:
         session = requests.Session()
         session.headers.update(UA)
         if not prime_nse_session(session):
-            print("Warning: NSE landing page did not establish a session; security-master download will still be attempted.")
-        response = None
-        for attempt in (1, 2):
-            response = session.get(EQUITY_URL, headers=ARCHIVE_HEADERS, timeout=30)
-            if response.status_code == 403 and attempt == 1:
-                print("NSE security-master request returned HTTP 403; refreshing session and retrying once.")
-                prime_nse_session(session)
-                continue
-            response.raise_for_status()
-            break
-        frame, source, live = pd.read_csv(io.StringIO(response.text)), "nse_equity_l", True
+            print("Warning: NSE landing page did not establish a session; security-master downloads will still be attempted.")
+        main = _download_master(session, EQUITY_URL, "nse_equity_l")
+        sme = _download_master(session, SME_EQUITY_URL, "nse_sme_equity_l")
+        frame = pd.concat([main, sme], ignore_index=True, sort=False)
+        source, live = "nse_equity_and_sme", True
+        print(f"Downloaded main-board rows: {len(main)}; SME rows: {len(sme)}.")
     except Exception as exc:
-        print(f"Could not download NSE equity list ({type(exc).__name__}: {exc}); using {fallback_path}")
+        print(f"Could not download both NSE security masters ({type(exc).__name__}: {exc}); using {fallback_path}")
         frame, source, live = pd.read_csv(fallback_path), "repo_universe_csv", False
     frame.columns = [str(c).strip().upper() for c in frame.columns]
     return frame, source, live
@@ -88,7 +98,7 @@ def build_rows(frame, industries, now_iso, source):
             "isin": _clean(record.get("ISIN NUMBER")), "series": record["SERIES"],
             "industry": industries.get(symbol), "listing_date": _listing_date(record.get("DATE OF LISTING")),
             "face_value": _number(record.get("FACE VALUE")), "market_lot": int(lot) if lot is not None else None,
-            "yahoo_symbol": symbol + ".NS", "master_source": source, "master_updated_at": now_iso,
+            "yahoo_symbol": symbol + ".NS", "master_source": _clean(record.get("_MASTER_SOURCE")) or source, "master_updated_at": now_iso,
         })
     return rows
 
