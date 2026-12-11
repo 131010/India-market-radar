@@ -60,6 +60,9 @@ def load_equity_list(fallback_path):
         frame = pd.concat([main, sme], ignore_index=True, sort=False)
         source, live = "nse_equity_and_sme", True
         print(f"Downloaded main-board rows: {len(main)}; SME rows: {len(sme)}.")
+        print(f"Main-board headers: {list(main.columns)}")
+        print(f"SME headers: {list(sme.columns)}")
+        print(f"SME sample: {sme.head(3).to_dict(orient='records')}")
     except Exception as exc:
         print(f"Could not download both NSE security masters ({type(exc).__name__}: {exc}); using {fallback_path}")
         frame, source, live = pd.read_csv(fallback_path), "repo_universe_csv", False
@@ -121,6 +124,9 @@ def main():
     args = parser.parse_args()
     frame, source, live = load_equity_list(args.universe_file)
     rows = build_rows(frame, load_industries(args.nifty500_file), mdlib.utc_now().isoformat(), source)
+    if "_MASTER_SOURCE" in frame.columns:
+        print(f"Raw symbols by source: {frame.groupby('_MASTER_SOURCE')['SYMBOL'].nunique().to_dict()}")
+        print(f"Loaded rows by source: {pd.DataFrame(rows).groupby('master_source').size().to_dict() if rows else {}}")
     with_isin = sum(1 for r in rows if r["isin"])
     report = [f"## Security master ({source}, {'live download' if live else 'repo fallback'})", "",
               f"- symbols: **{len(rows)}**, with ISIN: **{with_isin}**, with industry: **{sum(1 for r in rows if r['industry'])}**"]
