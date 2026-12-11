@@ -38,6 +38,9 @@ f,st=c.parse_bhavcopy(mixed,D); row=f[f.symbol=="S0001"].iloc[0]
 check("EQ duplicate retained, non-equity series excluded",row["series"]=="EQ" and "GSEC" not in set(f.symbol) and "BOND" not in set(f.symbol))
 rows,unk=c.to_rows(f.head(3),D,{"S0000","S0001"},"t")
 check("unknown symbols skipped; adjusted_close null",len(rows)==2 and len(unk)==1 and isinstance(rows[0]["volume"],int) and rows[0]["adjusted_close"] is None)
+try: c.validate_universe(["UNKNOWN"],strict=True); check("strict universe rejects unknown symbols",False)
+except c.ValidationError: check("strict universe rejects unknown symbols",True)
+c.validate_universe(["UNKNOWN"],strict=False); check("non-strict universe keeps backward compatibility",True)
 check("target_days skips weekends",[d.isoformat() for d in c.target_days(date(2026,12,9),7)]==["2026-12-09","2026-12-08","2026-12-07","2026-12-04","2026-12-03"])
 class R:
     def __init__(s,code=200,content=b"",text=""): s.status_code,s.content=code,content or text.encode()
