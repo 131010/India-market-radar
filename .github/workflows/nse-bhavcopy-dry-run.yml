@@ -1,5 +1,5 @@
 name: NSE bhavcopy connectivity and parser dry run
-# This read-only probe validates main-board, SME and ETF masters, database symbol coverage, and parser output.
+# This read-only probe validates the combined proposed NSE master against all five EOD sessions before any live writes.
 
 on:
   push:
