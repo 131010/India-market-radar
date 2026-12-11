@@ -4,7 +4,7 @@ on:
   # GitHub Actions schedules are best-effort. The collector itself checks
   # NSE weekday market hours in Asia/Kolkata before requesting any data.
   schedule:
-    - cron: '*/15 3-10 * * 1-5'
+    - cron: '*/15 4-10 * * 1-5'
   workflow_dispatch:
 
 concurrency:
