@@ -42,6 +42,8 @@ def _download_master(session, url, source):
             continue
         response.raise_for_status()
         frame = pd.read_csv(io.StringIO(response.text))
+        frame.columns = [str(column).strip().upper() for column in frame.columns]
+        frame = frame.loc[:, ~frame.columns.duplicated()]
         frame["_MASTER_SOURCE"] = source
         return frame
     raise RuntimeError(f"{source} download failed after session refresh")
@@ -62,6 +64,7 @@ def load_equity_list(fallback_path):
         print(f"Could not download both NSE security masters ({type(exc).__name__}: {exc}); using {fallback_path}")
         frame, source, live = pd.read_csv(fallback_path), "repo_universe_csv", False
     frame.columns = [str(c).strip().upper() for c in frame.columns]
+    frame = frame.loc[:, ~frame.columns.duplicated()]
     return frame, source, live
 
 def _clean(value):
