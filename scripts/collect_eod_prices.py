@@ -57,7 +57,8 @@ def parse_bhavcopy(text, expected_day):
     data = pd.DataFrame({key: frame[col] for key, col in pick.items()})
     for col in ("symbol", "series"): data[col] = data[col].astype(str).str.strip().str.upper()
     for col in ("open", "high", "low", "close", "volume", "previous_close"):
-        data[col] = pd.to_numeric(data[col].astype(str).str.strip().replace({"-": None, "": None, "nan": None}), errors="coerce")
+        if col in data.columns:
+            data[col] = pd.to_numeric(data[col].astype(str).str.strip().replace({"-": None, "": None, "nan": None}), errors="coerce")
     data["trade_date"] = data["date"].map(_parse_date)
     stats = {"raw_rows": len(data)}
     other_date = data["trade_date"].ne(expected_day)
