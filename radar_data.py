@@ -1063,13 +1063,14 @@ def get_market_breadth(universe, peer_table):
             print(f"  NSE breadth {day} unavailable/invalid: {exc}")
         time.sleep(0.25)
 
-    if not sessions:
-        print("  market breadth unavailable: no validated official NSE bhavcopy")
+    if len(sessions) < 2:
+        print("  market breadth unavailable: fewer than two validated official NSE sessions")
         return {
-            "as_of": None, "previous_as_of": None, "price_source": "NSE official bhavcopy",
+            "as_of": sessions[0][0].isoformat() if sessions else None,
+            "previous_as_of": None, "price_source": "NSE official bhavcopy",
             "universe_count": len(symbols), "valid_count": 0, "coverage_pct": 0,
             "advances": 0, "declines": 0, "unchanged": 0, "stocks": [],
-            "error": "No validated NSE bhavcopy available; breadth is intentionally withheld.",
+            "error": "Two validated NSE sessions are required; breadth is intentionally withheld.",
         }
 
     latest_day, latest_frame = sessions[0]
