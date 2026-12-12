@@ -2464,6 +2464,8 @@ el.innerHTML=`<b>In plain English</b><p>${esc(s.name)} is in the news for: <b>${
     '<section class="spot-card" style="padding:14px"><b>Pre-news risk check</b><p class="sub" style="font-size:13px;margin:6px 0 0">' + (s.leaky ? 'Price had already moved ' + sg(s.pre_mv) + '% in the five days before the first headline, on ' + s.pre_vol + '× normal volume.' : 'No significant pre-news move is flagged by the current model inputs.') + '</p></section>' +
     '<section class="spot-card" style="padding:14px"><b>Research checklist</b><p class="sub" style="font-size:13px;margin:6px 0 0">Verify the original headlines and exchange filings, inspect the price chart around the news date, and compare the business with the industry-rival view. The screen is not a full fundamental valuation.</p></section>' +
     '</div>';
+  const existingExtra = el.querySelector(".plain-extra");
+  if (existingExtra) existingExtra.remove();
   el.insertAdjacentHTML("beforeend", extra);
 }
 
