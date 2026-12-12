@@ -683,7 +683,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <section class="dash-section">
     <div class="dash-grid-main">
       <div class="dash-panel"><div class="dash-section-head"><h3>Top gainers &amp; losers</h3><button class="dash-link" onclick="go('screener')">View all →</button></div><p class="dash-panel-sub">Ranked by daily close-to-close percentage change across the scanned NSE EQ universe.</p><div class="dash-movers" id="dashMovers"></div></div>
-      <div class="dash-panel"><div class="dash-section-head"><h3>Sector performance</h3><button class="dash-link" onclick="go('sectors')">Sector analysis →</button></div><p class="dash-panel-sub">Average daily percentage change across priced NSE stocks with sector classification.</p><div class="dash-sector-list" id="dashSectors"></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Sector performance</h3><button class="dash-link" onclick="go('sectors')">Sector analysis →</button></div><p class="dash-panel-sub">Average daily percentage change across priced NSE stocks; unclassified companies are grouped under Other.</p><div class="dash-sector-list" id="dashSectors"></div></div>
     </div>
   </section>
   <section class="dash-section">
@@ -1755,7 +1755,7 @@ function renderDashboard(){
   const rows=list=>list.map(x=>'<div class="dash-mover-row"><span><b>'+escNews(x.symbol)+'</b><small>'+escNews(x.name)+'</small></span><strong style="color:'+(Number(x.change_pct)>=0?"#25c281":"#f06469")+'">'+(Number(x.change_pct)>=0?"+":"")+dashFmt(x.change_pct)+'%</strong></div>').join("");
   $("dashMovers").innerHTML='<div class="dash-mover-col"><h3 style="color:#25c281">TOP GAINERS · TODAY</h3>'+rows(winners)+'</div><div class="dash-mover-col"><h3 style="color:#f06469">TOP LOSERS · TODAY</h3>'+rows(losers)+'</div>';
   const sectors={};allStocks.forEach(x=>{const k=x.sector||"Other / unclassified";(sectors[k]||(sectors[k]=[])).push(Number(x.change_pct)||0);});
-  const sec=Object.entries(sectors).filter(([name])=>name!=="Other / unclassified").map(([name,vals])=>({name,avg:vals.reduce((a,b)=>a+b,0)/vals.length,count:vals.length})).sort((a,b)=>b.avg-a.avg).slice(0,8);
+  const sec=Object.entries(sectors).map(([name,vals])=>({name,avg:vals.reduce((a,b)=>a+b,0)/vals.length,count:vals.length})).sort((a,b)=>b.avg-a.avg).slice(0,8);
   const max=Math.max(1,...sec.map(x=>Math.abs(x.avg)));
   $("dashSectors").innerHTML=sec.map(x=>'<div class="dash-sector-row"><span>'+escNews(x.name)+' <small style="color:var(--mut)">('+x.count+')</small></span><div class="dash-sector-track"><i style="width:'+Math.max(3,Math.abs(x.avg)/max*100)+'%;background:'+(x.avg>=0?"#168b5a":"#8d263b")+'"></i></div><strong style="color:'+(x.avg>=0?"#25c281":"#f06469")+'">'+(x.avg>=0?"+":"")+dashFmt(x.avg)+'%</strong></div>').join("")||'<div class="dash-empty">Sector classification is not available for the priced universe.</div>';
  }
