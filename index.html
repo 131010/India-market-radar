@@ -315,6 +315,7 @@ table.data tbody tr:last-child td{border-bottom:0}
   padding:22px 0 20px;border-bottom:1px solid var(--line);margin-bottom:22px;
 }
 .dossier-grid{display:grid;grid-template-columns:1.45fr .85fr;gap:18px}
+.plain-extra section{min-width:0}
 @media(max-width:980px){.dossier-grid{grid-template-columns:1fr}}
 #candleCanvas{width:100%;height:360px;display:block;border-radius:14px}
 .meter{height:6px;border-radius:99px;background:#1a1c2b;overflow:hidden;margin-top:6px}
@@ -534,7 +535,7 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
     <div class="more" id="moreWrap"><button class="nav-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleMore(event)">More ▾</button>
       <div class="more-menu" role="menu">
         <button role="menuitem" onclick="go('home')">Market Overview<small>Market overview and live radar</small></button>
-        <button role="menuitem" onclick="go('screener')">Today’s Stocks<small>News-linked stock analysis</small></button>
+        <button role="menuitem" onclick="go('simple')">Today’s Stocks<small>News-linked stock analysis</small></button>
         <button role="menuitem" onclick="go('dossier')">Stock Research<small>Detailed company view</small></button>
         <button role="menuitem" onclick="go('sectors')">Sector Analysis<small>Sector performance and heatmap</small></button>
         <button role="menuitem" onclick="go('silent')">Hidden Gems<small>Quietly interesting stocks</small></button>
@@ -604,7 +605,7 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
   </div>
   <div class="fin-card"><h2 id="fin-chart-title">Net profit, 5 years</h2><div class="fin-table-wrap"><svg id="fin-chart" class="fin-chart" viewBox="0 0 640 230" role="img" aria-label="Illustrative sample net profit chart"></svg></div></div>
 </main>
-<main id="page-simple" class="page active">
+<main id="page-simple" class="page">
 <section class="sv"><h1>Today’s Stocks</h1><p class="sv-sub" id="svSub"></p>
 <div class="sv-how"><b>How to read this:</b> “Still early” means most of the move has not happened yet. “Mostly priced in” means you may be arriving late. Tap Details for reasons.</div>
 <div class="sv-tools"><input id="svQ" type="search" placeholder="Search a stock, e.g. TATASTEEL" oninput="svQ=this.value;renderSimple()" aria-label="Search a stock">
@@ -709,7 +710,10 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
 <!-- PAGE 02: SCREENER                                                      -->
 <!-- ====================================================================== -->
 <main id="page-screener" class="page">
-  <div class="wrap">
+  <div class="wrap" style="padding-top:112px">
+    <div class="eyebrow">Live stock moves · news reaction · relative performance</div>
+    <h1>Market Movers</h1>
+    <p class="lead">One combined view of stocks moving higher and lower after their latest tracked news. Gainers and losers are classified by price move since the headline, not by an intraday exchange snapshot.</p>
     <div class="term-top">
       <div class="spot-card" style="padding:18px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
@@ -736,6 +740,11 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
           <option value="Expansion">Expansion</option>
           <option value="M&A or stake">M&A or stake</option>
         </select>
+        <select id="tMove" onchange="renderTerminal()" aria-label="Filter by price move since news">
+          <option value="all">Gainers &amp; losers · all</option>
+          <option value="gainers">Gainers since news</option>
+          <option value="losers">Losers since news</option>
+        </select>
         <select id="tConv" onchange="renderTerminal()">
           <option value="All">All trading signals</option>
           <option value="Quiet Accumulation">Quiet accumulation only</option>
@@ -750,6 +759,7 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
       </div>
     </div>
 
+    <div id="moverSummary" class="spot-card" style="padding:12px 16px;margin:0 0 12px;font-size:12.5px;color:var(--mut)"></div>
     <div class="table-wrap">
       <table class="data">
         <thead>
@@ -775,7 +785,10 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
 <!-- PAGE 03: STOCK REPORT                                                  -->
 <!-- ====================================================================== -->
 <main id="page-dossier" class="page">
-  <div class="wrap">
+  <div class="wrap" style="padding-top:112px">
+    <div class="eyebrow">Company-level research · price action · news · peer context</div>
+    <h1>Stock Research</h1>
+    <p class="lead">A structured research view combining the tracked news event, market reaction, technical context, business-quality signals and industry comparison. Figures depend on available source data.</p>
     <div class="dossier-head">
       <div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
@@ -839,6 +852,8 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
     <div class="eyebrow">Market breadth · sector performance</div>
     <h1>Sector Analysis</h1>
     <p class="lead">Compare sector-level performance and drill into the stocks behind each move.</p>
+    <h2 style="font-size:clamp(22px,3vw,32px);margin:8px 0 14px">Sector heatmap</h2>
+    <p class="sub">Select a sector to inspect the stocks driving its news activity and relative performance.</p>
     <div class="sector-grid" id="sectorGrid"></div>
     <div id="sectorDetail" style="display:none"></div>
   </div>
@@ -1588,16 +1603,22 @@ function renderTerminal(){
   const q = ($("tSearch").value || "").toLowerCase();
   const ev = $("tEvent").value;
   const cv = $("tConv").value;
+  const move = $("tMove") ? $("tMove").value : "all";
   const qMin = +$("tQMin").value;
 
   let rows = STOCKS.filter(s =>
     (s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)) &&
     (ev === "All" || s.event === ev) &&
+    (move === "all" || (move === "gainers" ? s.mv > 0 : s.mv < 0)) &&
     s.quality >= qMin &&
     (cv === "All" || (cv === "Leaky" ? s.leaky : cv === "Clean" ? !s.leaky : s.conv === cv))
   );
 
   lastMatchedCount = rows.length;
+  const totalGainers = STOCKS.filter(s => s.mv > 0).length;
+  const totalLosers = STOCKS.filter(s => s.mv < 0).length;
+  const summary = $("moverSummary");
+  if(summary) summary.textContent = "Showing " + rows.length + " of " + STOCKS.length + " tracked stocks · " + totalGainers + " gainers · " + totalLosers + " losers since their tracked headline.";
 
   rows.sort((a,b) => {
     const av = a[sortCol], bv = b[sortCol];
@@ -2437,7 +2458,14 @@ if(typeof renderWatchlist==="function"){const _rw=renderWatchlist;renderWatchlis
 const _od=openDossier;openDossier=function(sym){_od(sym);plainDossier();if(curPage==="dossier")updateStrip("dossier")};
 function plainDossier(){const s=getStock(curDossier),pg=document.querySelector("#page-dossier .dossier-grid");let el=$("dosPlain");if(!el){el=document.createElement("section");el.id="dosPlain";el.className="plain";pg.parentNode.insertBefore(el,pg)}
 const lag=s.alpha>=0?"beat":"lagged",st=s.priced_in<40?"still early":s.priced_in<85?"partly priced in":"mostly priced in, so you may be late";
-el.innerHTML=`<b>In plain English</b><p>${esc(s.name)} is in the news for: <b>${esc(s.event.toLowerCase())}</b>. Since the news broke, its price is ${Math.abs(s.mv).toFixed(1)}% ${s.mv>=0?"higher":"lower"}. Nifty 50 moved ${sg(s.nifty)}%, so the stock ${lag} the market by ${Math.abs(s.alpha).toFixed(1)} points. About ${s.priced_in}% of the usual reaction to this kind of news has happened: <b>${st}</b>.${s.leaky?` <span class="warnTxt">Caution: the price had already moved ${sg(s.pre_mv)}% in the 5 days before the first headline.</span>`:""} The business scores ${s.quality}/10 and the timing scores ${s.timing}/10.</p>`}
+el.innerHTML=`<b>In plain English</b><p>${esc(s.name)} is in the news for: <b>${esc(s.event.toLowerCase())}</b>. Since the news broke, its price is ${Math.abs(s.mv).toFixed(1)}% ${s.mv>=0?"higher":"lower"}. Nifty 50 moved ${sg(s.nifty)}%, so the stock ${lag} the market by ${Math.abs(s.alpha).toFixed(1)} points. About ${s.priced_in}% of the usual reaction to this kind of news has happened: <b>${st}</b>.${s.leaky?` <span class="warnTxt">Caution: the price had already moved ${sg(s.pre_mv)}% in the 5 days before the first headline.</span>`:""} The business scores ${s.quality}/10 and the timing scores ${s.timing}/10.</p>`
+  const extra = '<div class="plain-extra" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px">' +
+    '<section class="spot-card" style="padding:14px"><b>Momentum &amp; activity</b><p class="sub" style="font-size:13px;margin:6px 0 0">RSI (14): <b>' + s.rsi + '</b> · 50-day average: <b>' + sg(s.d50) + '%</b> · 200-day average: <b>' + sg(s.d200) + '%</b> · Volume: <b>' + s.vol_x + '×</b> reference average.</p></section>' +
+    '<section class="spot-card" style="padding:14px"><b>Pre-news risk check</b><p class="sub" style="font-size:13px;margin:6px 0 0">' + (s.leaky ? 'Price had already moved ' + sg(s.pre_mv) + '% in the five days before the first headline, on ' + s.pre_vol + '× normal volume.' : 'No significant pre-news move is flagged by the current model inputs.') + '</p></section>' +
+    '<section class="spot-card" style="padding:14px"><b>Research checklist</b><p class="sub" style="font-size:13px;margin:6px 0 0">Verify the original headlines and exchange filings, inspect the price chart around the news date, and compare the business with the industry-rival view. The screen is not a full fundamental valuation.</p></section>' +
+    '</div>';
+  el.insertAdjacentHTML("beforeend", extra);
+}
 
 function openSector(name){selectedSector=name;if(curPage==="sectors")renderSectors();
 const it=STOCKS.filter(s=>s.sector===name),heat=it.reduce((a,s)=>a+s.heat,0),avg=it.reduce((a,s)=>a+s.alpha,0)/it.length,strong=it.filter(s=>s.alpha>=1).length;
