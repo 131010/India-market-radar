@@ -349,6 +349,40 @@ def get_history(symbol, period="1y"):
     return res
 
 
+def get_index_snapshots(nifty_hist):
+    """Return verified latest index values, daily changes and recent closes."""
+    index_tickers = {
+        "nifty_50": ("NIFTY 50", "^NSEI"),
+        "sensex": ("SENSEX", "^BSESN"),
+        "nifty_bank": ("NIFTY BANK", "^NSEBANK"),
+        "nifty_it": ("NIFTY IT", "^CNXIT"),
+    }
+    snapshots = {}
+    for key, (label, ticker) in index_tickers.items():
+        try:
+            hist = nifty_hist if ticker == "^NSEI" else get_history(ticker, period="1y")
+            if hist is None or len(hist) < 2:
+                snapshots[key] = {"name": label, "value": None, "change_pct": None, "as_of": None, "series": []}
+                continue
+            close = pd.to_numeric(hist["Close"], errors="coerce").dropna()
+            if len(close) < 2:
+                snapshots[key] = {"name": label, "value": None, "change_pct": None, "as_of": None, "series": []}
+                continue
+            latest, previous = float(close.iloc[-1]), float(close.iloc[-2])
+            change = ((latest / previous) - 1) * 100 if previous else None
+            snapshots[key] = {
+                "name": label,
+                "value": _clean_num(latest, 2),
+                "change_pct": _clean_num(change, 2),
+                "as_of": pd.Timestamp(close.index[-1]).strftime("%Y-%m-%d"),
+                "series": [_clean_num(v, 2) for v in close.tail(30).tolist()],
+            }
+        except Exception as exc:
+            print(f"  warning: index data unavailable for {label} ({ticker}) - {exc}")
+            snapshots[key] = {"name": label, "value": None, "change_pct": None, "as_of": None, "series": []}
+    return snapshots
+
+
 def get_market_regime(nifty_hist):
     """Compute live Nifty 50 5-day move and India VIX for UI regime context."""
     nifty_5d = None
@@ -996,6 +1030,7 @@ def main():
 
     nifty_hist = get_history("^NSEI", period="1y")
     market = get_market_regime(nifty_hist)
+    market["indices"] = get_index_snapshots(nifty_hist)
 
     # Load, grade & calibrate history before scoring today's stocks
     history_rows = load_history_rows()
