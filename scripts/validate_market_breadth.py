@@ -64,15 +64,15 @@ def main():
     try:
         import os
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
-            handle.write("## Full NSE market breadth validation: PASS\\n\\n")
-            handle.write(f"- NSE EQ universe: **{total:,}** symbols\\n")
-            handle.write(f"- Valid daily quotes: **{valid:,}** ({breadth['coverage_pct']}%)\\n")
+            handle.write("## Full NSE market breadth validation: PASS\n\n")
+            handle.write(f"- NSE EQ universe: **{total:,}** symbols\n")
+            handle.write(f"- Valid daily quotes: **{valid:,}** ({breadth['coverage_pct']}%)\n")
             handle.write(
                 f"- Advances / declines / unchanged: **{breadth['advances']:,} / "
-                f"{breadth['declines']:,} / {breadth['unchanged']:,}**\\n"
+                f"{breadth['declines']:,} / {breadth['unchanged']:,}**\n"
             )
-            handle.write(f"- Latest quote date: **{breadth['as_of']}**\\n")
-            handle.write("- No production files, database, Git refs, or Pages deployment touched.\\n")
+            handle.write(f"- Latest quote date: **{breadth['as_of']}**\n")
+            handle.write("- No production files, database, Git refs, or Pages deployment touched.\n")
     except (KeyError, OSError):
         pass
 
