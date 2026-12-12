@@ -2,6 +2,9 @@ name: Update Market Radar
 
 on:
   push:
+    # Production data refresh and GitHub Pages deployment must only run from main.
+    branches:
+      - main
     paths:
       - '.github/workflows/update.yml'
       - 'index.html'
@@ -25,6 +28,8 @@ permissions:
 
 jobs:
   update-and-deploy:
+    # Also protect manual dispatches: never deploy a feature branch to production.
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

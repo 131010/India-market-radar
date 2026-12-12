@@ -13,6 +13,12 @@ crons = ["*/5 * * * *"]
 RSS_FEEDS = '[]'
 SUPABASE_URL = "https://frwehaewtfpjzjuhtfit.supabase.co"
 
+# Isolated values used only by `wrangler preview` / Cloudflare preview builds.
+# Never point preview builds at the production Supabase project.
+[previews.vars]
+RSS_FEEDS = "[]"
+SUPABASE_URL = "https://preview.invalid"
+
 [observability]
 enabled = true
 
