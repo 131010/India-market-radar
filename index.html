@@ -1721,15 +1721,15 @@ function renderDashboard(){
  const live=!!LIVE_MODE,stocks=live?STOCKS.filter(s=>s.mode==="heat"):[],market=DASH_MARKET||{};
  const n5=market.nifty_5d;
  const indexCards=[
-  ["NIFTY 50",n5!=null?((n5>=0?"+":"")+dashFmt(n5)+"%"):"—",n5!=null?"5-day move · spot level unavailable":"Awaiting live index feed",n5!=null?(n5>=0?"#25c281":"#f06469"):"#71849d",[0,1,0.7,1.2,1.1,1.5,1.3]],
-  ["SENSEX","—","Awaiting live index feed","#71849d",[1,1,1,1,1,1]],
-  ["NIFTY BANK","—","Awaiting live index feed","#71849d",[1,1,1,1,1,1]],
-  ["NIFTY IT","—","Awaiting live index feed","#71849d",[1,1,1,1,1,1]]
+  ["NIFTY 50",n5!=null?((n5>=0?"+":"")+dashFmt(n5)+"%"):"—",n5!=null?"5-day move · spot level unavailable":"Awaiting live index feed",n5!=null?(n5>=0?"#25c281":"#f06469"):"#71849d"],
+  ["SENSEX","—","Awaiting live index feed","#71849d"],
+  ["NIFTY BANK","—","Awaiting live index feed","#71849d"],
+  ["NIFTY IT","—","Awaiting live index feed","#71849d"]
  ];
  const positive=stocks.filter(s=>Number(s.alpha)>=0).length,negative=stocks.filter(s=>Number(s.alpha)<0).length;
- indexCards.push(["ADVANCES",live?positive.toLocaleString("en-IN"):"—",live?"Tracked news stocks beating Nifty · not exchange breadth":"Waiting for production stock data","#25c281",[1,1.2,1.3,1.4,1.7,1.8,2]]);
- indexCards.push(["DECLINES",live?negative.toLocaleString("en-IN"):"—",live?"Tracked news stocks lagging Nifty · not exchange breadth":"Waiting for production stock data","#f06469",[2,1.8,1.7,1.4,1.3,1.2,1]]);
- idx.innerHTML=indexCards.map(c=>'<div class="dash-index"><small>'+c[0]+'</small><strong>'+c[1]+'</strong><div class="dash-change" style="color:'+c[3]+'">'+c[2]+'</div>'+dashSpark(c[4],c[3])+'</div>').join("");
+ indexCards.push(["ADVANCES",live?positive.toLocaleString("en-IN"):"—",live?"Tracked news stocks beating Nifty · not exchange breadth":"Waiting for production stock data","#25c281"]);
+ indexCards.push(["DECLINES",live?negative.toLocaleString("en-IN"):"—",live?"Tracked news stocks lagging Nifty · not exchange breadth":"Waiting for production stock data","#f06469"]);
+ idx.innerHTML=indexCards.map(c=>'<div class="dash-index"><small>'+c[0]+'</small><strong>'+c[1]+'</strong><div class="dash-change" style="color:'+c[3]+'">'+c[2]+'</div><div class="dash-feed-note">Historical index series not available in current feed</div></div>').join("");
  $("dashUpdated").textContent=live&&LIVE_META&&LIVE_META.scan_ist?"PRODUCTION DATA · "+LIVE_META.scan_ist+" IST · "+(LIVE_META.universe_count||stocks.length).toLocaleString("en-IN")+" NSE companies scanned":"Waiting for production data feed";
  if(!live||!stocks.length){heat.innerHTML='<div class="dash-empty">The production stock list will populate this section when data.json loads. No prototype stock values are shown.</div>';$("dashPulse").innerHTML='<div class="dash-empty">Market pulse will appear after live data loads.</div>';$("dashMovers").innerHTML='<div class="dash-empty">Stock movers will appear after live data loads.</div>';$("dashSectors").innerHTML='<div class="dash-empty">Sector data will appear after live data loads.</div>';return;}
  const sorted=[...stocks].sort((a,b)=>Number(b.alpha)-Number(a.alpha));
