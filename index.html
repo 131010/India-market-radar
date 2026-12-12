@@ -521,18 +521,22 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
     <div class="brand-mark"></div><span class="logo">📡 India Market Radar</span>
   </div>
   <div class="nav-center" role="navigation" aria-label="Main pages">
-    <button class="nav-btn active" data-page="homehub" onclick="go('homehub')">Home</button>
-    <button class="nav-btn" data-page="simple" onclick="go('simple')">Today's Stocks</button>
+    <button class="nav-btn active" data-page="homehub" onclick="go('homehub')">Dashboard</button>
+    <button class="nav-btn" data-page="home" onclick="go('home')">Market Overview</button>
+    <button class="nav-btn" data-page="dossier" onclick="go('dossier')">Stock Research</button>
+    <button class="nav-btn" data-page="screener" onclick="go('screener')">Market Movers</button>
+    <button class="nav-btn" data-page="sectors" onclick="go('sectors')">Sector Analysis</button>
+    <button class="nav-btn" data-page="news" onclick="go('news')">News Intelligence</button>
     <button class="nav-btn" data-page="financials" onclick="go('financials')">Financials</button>
-    <button class="nav-btn" data-page="fno" onclick="go('fno')">F&amp;O Strategies</button>
+    <button class="nav-btn" data-page="fno" onclick="go('fno')">F&amp;O</button>
   </div>
   <div class="nav-right">
     <div class="more" id="moreWrap"><button class="nav-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleMore(event)">More ▾</button>
       <div class="more-menu" role="menu">
-        <button role="menuitem" onclick="go('home')">3D Radar<small>Market overview and live radar</small></button>
-        <button role="menuitem" onclick="go('screener')">Screener<small>Browse and sort stocks</small></button>
-        <button role="menuitem" onclick="go('dossier')">Stock Report<small>Detailed company view</small></button>
-        <button role="menuitem" onclick="go('sectors')">Sectors<small>Sector performance</small></button>
+        <button role="menuitem" onclick="go('home')">Market Overview<small>Market overview and live radar</small></button>
+        <button role="menuitem" onclick="go('screener')">Today’s Stocks<small>News-linked stock analysis</small></button>
+        <button role="menuitem" onclick="go('dossier')">Stock Research<small>Detailed company view</small></button>
+        <button role="menuitem" onclick="go('sectors')">Sector Analysis<small>Sector performance and heatmap</small></button>
         <button role="menuitem" onclick="go('silent')">Hidden Gems<small>Quietly interesting stocks</small></button>
         <button role="menuitem" onclick="go('leakage')">Early Movers<small>Price moves before news</small></button>
         <button role="menuitem" onclick="go('events')">Event Guide<small>What usually happens after each kind of news</small></button>
@@ -563,8 +567,8 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
 <!-- PAGE 01: HOME                                                          -->
 <!-- ====================================================================== -->
 <main id="page-homehub" class="page active">
-  <h1>Everything about Indian markets, in one place</h1>
-  <p class="hub-lead">Each tool has its own page. Price-vs-news is one part of the bigger picture.</p>
+  <h1>India’s markets, all in one place</h1>
+  <p class="hub-lead">Your starting point for market overview, stock research, market movers, sector analysis and live news.</p>
   <div class="hub-grid">
     <a class="hub-tile" href="#stocks" onclick="event.preventDefault();go('simple')"><span class="tile-icon">📰</span><h2>Today's Stocks</h2><p>Your live price-vs-news analysis, explained in plain English.</p></a>
     <a class="hub-tile" href="#financials" onclick="event.preventDefault();go('financials')"><span class="tile-icon">📊</span><h2>Financial Statements <span class="hub-tag new">NEW</span></h2><p>Profit &amp; loss, balance sheet and cash flow. Yearly or quarterly, compare peers and growth.</p></a>
@@ -601,7 +605,7 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
   <div class="fin-card"><h2 id="fin-chart-title">Net profit, 5 years</h2><div class="fin-table-wrap"><svg id="fin-chart" class="fin-chart" viewBox="0 0 640 230" role="img" aria-label="Illustrative sample net profit chart"></svg></div></div>
 </main>
 <main id="page-simple" class="page active">
-<section class="sv"><h1>Today’s stocks, in plain English</h1><p class="sv-sub" id="svSub"></p>
+<section class="sv"><h1>Today’s Stocks</h1><p class="sv-sub" id="svSub"></p>
 <div class="sv-how"><b>How to read this:</b> “Still early” means most of the move has not happened yet. “Mostly priced in” means you may be arriving late. Tap Details for reasons.</div>
 <div class="sv-tools"><input id="svQ" type="search" placeholder="Search a stock, e.g. TATASTEEL" oninput="svQ=this.value;renderSimple()" aria-label="Search a stock">
 <div class="sv-chips" role="group" aria-label="Filter"><button data-f="all" class="on" onclick="svSet('all')">All</button><button data-f="early" onclick="svSet('early')">🟢 Still early</button><button data-f="part" onclick="svSet('part')">🟡 Partly priced in</button><button data-f="late" onclick="svSet('late')">🔴 Mostly priced in</button><button data-f="leak" onclick="svSet('leak')">⚠ Moved before the news</button></div></div>
@@ -653,17 +657,6 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
     <!-- Live KPI Strip -->
     <div class="kpi-row" id="homeKpis"></div>
 
-    <div class="spot-card" id="liveNewsPanel" style="padding:22px;margin:0 0 30px;border-color:rgba(0,229,255,.24)">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-        <div><div class="eyebrow">Incoming market updates</div><h2 style="margin:0">Latest market news</h2></div>
-        <span id="liveNewsStatus" class="mono" style="font-size:11px;color:var(--mut)">NEWS STREAM · SETUP PENDING</span>
-      </div>
-      <div id="liveNewsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
-        <div style="padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:13px">The headline stream will appear here after the news ingestion service is deployed and connected.</div>
-      </div>
-      <div style="margin-top:12px;color:var(--mut);font-size:11px">Headlines link to their original publishers. Feed timing depends on the source and its refresh interval.</div>
-    </div>
-
     <!-- Top 3 Asymmetric Setups -->
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px">
       <div>
@@ -688,6 +681,27 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
         <p class="sub" style="margin-bottom:16px">In the live version, every pick is saved and compared with what the stock did over the next days, so the rules can be tested honestly.</p>
         <button class="btn ghost sm" onclick="go('track')">Try the what-if simulator →</button></div>
     </div>
+  </div>
+</main>
+
+
+<!-- NEWS INTELLIGENCE: existing live Worker-powered stream, moved intact -->
+<main id="page-news" class="page">
+  <div class="wrap" style="padding-top:112px;padding-bottom:40px">
+    <div class="eyebrow">Live headlines · original publishers · exchange updates</div>
+    <h1>News Intelligence</h1>
+    <p class="lead">Follow incoming market news and exchange filings. Headlines continue to load from the existing live news service.</p>
+    <div class="spot-card" id="liveNewsPanel" style="padding:22px;margin:0 0 30px;border-color:rgba(0,229,255,.24)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div><div class="eyebrow">Incoming market updates</div><h2 style="margin:0">Latest market news</h2></div>
+        <span id="liveNewsStatus" class="mono" style="font-size:11px;color:var(--mut)">NEWS STREAM · SETUP PENDING</span>
+      </div>
+      <div id="liveNewsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+        <div style="padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:13px">The headline stream will appear here after the news ingestion service is deployed and connected.</div>
+      </div>
+      <div style="margin-top:12px;color:var(--mut);font-size:11px">Headlines link to their original publishers. Feed timing depends on the source and its refresh interval.</div>
+    </div>
+    <div class="spot-card" style="margin-top:18px"><h3>How to use this page</h3><p class="sub" style="margin-bottom:0">Open the original source for verification. News timing depends on the publisher and the existing ingestion schedule; a headline is not a trading recommendation.</p></div>
   </div>
 </main>
 
@@ -821,7 +835,10 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
 <!-- PAGE 04: SECTOR HEAT MAP                                               -->
 <!-- ====================================================================== -->
 <main id="page-sectors" class="page">
-  <div class="wrap">
+  <div class="wrap" style="padding-top:112px">
+    <div class="eyebrow">Market breadth · sector performance</div>
+    <h1>Sector Analysis</h1>
+    <p class="lead">Compare sector-level performance and drill into the stocks behind each move.</p>
     <div class="sector-grid" id="sectorGrid"></div>
     <div id="sectorDetail" style="display:none"></div>
   </div>
