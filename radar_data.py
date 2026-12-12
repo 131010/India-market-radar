@@ -1018,6 +1018,116 @@ def build_stock_record(sym, r, names, nifty_hist, usual_map, cache, peer_table, 
     }
 
 
+
+def get_market_breadth(universe, peer_table):
+    """Fetch daily closes for the full NSE EQ universe and calculate market breadth."""
+    import yfinance as yf
+
+    symbols = [str(x).strip() for x in universe["SYMBOL"].dropna().tolist() if str(x).strip()]
+    names = dict(zip(universe["SYMBOL"].astype(str), universe["NAME OF COMPANY"].astype(str)))
+    sectors = {}
+    if peer_table is not None and "Symbol" in peer_table.columns and "Industry" in peer_table.columns:
+        sectors = dict(zip(peer_table["Symbol"].astype(str), peer_table["Industry"].astype(str)))
+
+    rows = []
+    batch_size = 100
+    for start in range(0, len(symbols), batch_size):
+        batch = symbols[start:start + batch_size]
+        tickers = [f"{symbol}.NS" for symbol in batch]
+        try:
+            frame = yf.download(
+                tickers=tickers, period="5d", interval="1d",
+                group_by="ticker", auto_adjust=False, threads=True,
+                progress=False, prepost=False,
+            )
+            if frame is None or frame.empty:
+                print(f"  breadth batch {start // batch_size + 1}: no Yahoo data")
+                continue
+            for symbol, ticker in zip(batch, tickers):
+                try:
+                    if isinstance(frame.columns, pd.MultiIndex):
+                        if ticker in frame.columns.get_level_values(0):
+                            close = frame[ticker]["Close"]
+                        elif ticker in frame.columns.get_level_values(1):
+                            close = frame.xs(ticker, axis=1, level=1)["Close"]
+                        else:
+                            continue
+                    else:
+                        close = frame["Close"] if len(batch) == 1 else None
+                    if close is None:
+                        continue
+                    close = pd.to_numeric(close, errors="coerce").dropna()
+                    if len(close) < 2:
+                        continue
+                    latest, previous = float(close.iloc[-1]), float(close.iloc[-2])
+                    if not previous or not math.isfinite(latest) or not math.isfinite(previous):
+                        continue
+                    change = (latest / previous - 1) * 100
+                    rows.append({
+                        "symbol": symbol,
+                        "name": names.get(symbol, symbol),
+                        "sector": sectors.get(symbol, "Other / unclassified"),
+                        "price": _clean_num(latest, 2),
+                        "change_pct": _clean_num(change, 2),
+                        "as_of": pd.Timestamp(close.index[-1]).strftime("%Y-%m-%d"),
+                    })
+                except Exception:
+                    continue
+        except Exception as exc:
+            print(f"  breadth batch {start // batch_size + 1} failed: {exc}")
+        time.sleep(0.25)
+
+    rows.sort(key=lambda x: x["change_pct"], reverse=True)
+    advances = sum(1 for x in rows if x["change_pct"] > 0.05)
+    declines = sum(1 for x in rows if x["change_pct"] < -0.05)
+    unchanged = len(rows) - advances - declines
+    print(f"  market breadth: {len(rows)}/{len(symbols)} symbols with valid daily prices")
+    return {
+        "as_of": max((x["as_of"] for x in rows), default=None),
+        "universe_count": len(symbols),
+        "valid_count": len(rows),
+        "coverage_pct": _clean_num(len(rows) / len(symbols) * 100, 1) if symbols else 0,
+        "advances": advances,
+        "declines": declines,
+        "unchanged": unchanged,
+        "stocks": rows,
+    }
+
+
+def get_upcoming_market_events():
+    """Verified dated events from official RBI and NSE notices; expired dates are omitted."""
+    events = [
+        {
+            "date": "2026-12-18",
+            "title": "RBI MPC meeting minutes",
+            "category": "RBI · Monetary policy",
+            "detail": "Minutes from the December 2–4, 2026 Monetary Policy Committee meeting.",
+            "source": "Reserve Bank of India",
+            "url": "https://www.rbi.org.in/scripts/bs_pressreleasedisplay.aspx?prid=64116",
+        },
+        {
+            "date": "2026-12-25",
+            "title": "NSE trading holiday · Christmas",
+            "category": "NSE · Trading calendar",
+            "detail": "Equity and equity-derivatives markets closed.",
+            "source": "National Stock Exchange of India",
+            "url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+        },
+        {
+            "date": "2027-02-03",
+            "end_date": "2027-02-05",
+            "title": "RBI Monetary Policy Committee",
+            "category": "RBI · Monetary policy",
+            "detail": "Scheduled three-day MPC meeting; policy decision expected on the final day.",
+            "source": "Reserve Bank of India",
+            "url": "https://www.rbi.org.in/Scripts/FS_Overview.aspx?fn=2752",
+        },
+    ]
+    today = datetime.now(timezone.utc).date().isoformat()
+    return [event for event in events if event.get("end_date", event["date"]) >= today]
+
+
+
 def main():
     universe = load_universe()
     print(f"{len(universe)} companies in the universe")
@@ -1045,6 +1155,11 @@ def main():
             cache = {}
 
     peer_table = load_peers_table()
+
+    # Full-universe daily returns are separate from news-ranked stock research.
+    breadth = get_market_breadth(universe, peer_table)
+    market["breadth"] = breadth
+    market["events"] = get_upcoming_market_events()
 
     # Determine top-quartile heat cutoff for "Retail Spike" classification
     top_ranked = ranked_all[:TOP_N]
