@@ -1020,70 +1020,106 @@ def build_stock_record(sym, r, names, nifty_hist, usual_map, cache, peer_table, 
 
 
 def get_market_breadth(universe, peer_table):
-    """Fetch daily closes for the full NSE EQ universe and calculate market breadth."""
-    import yfinance as yf
+    """Calculate breadth only from official NSE bhavcopy closes on a common session."""
+    from zoneinfo import ZoneInfo
+    from scripts.collect_eod_prices import fetch_bhavcopy, parse_bhavcopy, prime_nse_session
 
-    symbols = [str(x).strip() for x in universe["SYMBOL"].dropna().tolist() if str(x).strip()]
-    names = dict(zip(universe["SYMBOL"].astype(str), universe["NAME OF COMPANY"].astype(str)))
+    symbols = {
+        str(value).strip().upper()
+        for value in universe["SYMBOL"].dropna().tolist()
+        if str(value).strip()
+    }
+    names = dict(zip(universe["SYMBOL"].astype(str).str.upper(), universe["NAME OF COMPANY"].astype(str)))
     sectors = {}
     if peer_table is not None and "Symbol" in peer_table.columns and "Industry" in peer_table.columns:
-        sectors = dict(zip(peer_table["Symbol"].astype(str), peer_table["Industry"].astype(str)))
+        sectors = dict(zip(peer_table["Symbol"].astype(str).str.upper(), peer_table["Industry"].astype(str)))
 
-    rows = []
-    batch_size = 100
-    for start in range(0, len(symbols), batch_size):
-        batch = symbols[start:start + batch_size]
-        tickers = [f"{symbol}.NS" for symbol in batch]
+    # Do not mix Yahoo's per-symbol latest dates. Every percentage below is
+    # based on the same official NSE trading session and its official previous close.
+    session = requests.Session()
+    prime_nse_session(session)
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    candidate_days = [
+        today - timedelta(days=offset)
+        for offset in range(15)
+        if (today - timedelta(days=offset)).weekday() < 5
+    ]
+    sessions = []
+    for day in candidate_days:
         try:
-            frame = yf.download(
-                tickers=tickers, period="5d", interval="1d",
-                group_by="ticker", auto_adjust=False, threads=True,
-                progress=False, prepost=False,
-            )
-            if frame is None or frame.empty:
-                print(f"  breadth batch {start // batch_size + 1}: no Yahoo data")
+            fmt, csv_text = fetch_bhavcopy(session, day)
+            if csv_text is None:
                 continue
-            for symbol, ticker in zip(batch, tickers):
-                try:
-                    if isinstance(frame.columns, pd.MultiIndex):
-                        if ticker in frame.columns.get_level_values(0):
-                            close = frame[ticker]["Close"]
-                        elif ticker in frame.columns.get_level_values(1):
-                            close = frame.xs(ticker, axis=1, level=1)["Close"]
-                        else:
-                            continue
-                    else:
-                        close = frame["Close"] if len(batch) == 1 else None
-                    if close is None:
-                        continue
-                    close = pd.to_numeric(close, errors="coerce").dropna()
-                    if len(close) < 2:
-                        continue
-                    latest, previous = float(close.iloc[-1]), float(close.iloc[-2])
-                    if not previous or not math.isfinite(latest) or not math.isfinite(previous):
-                        continue
-                    change = (latest / previous - 1) * 100
-                    rows.append({
-                        "symbol": symbol,
-                        "name": names.get(symbol, symbol),
-                        "sector": sectors.get(symbol, "Other / unclassified"),
-                        "price": _clean_num(latest, 2),
-                        "change_pct": _clean_num(change, 2),
-                        "as_of": pd.Timestamp(close.index[-1]).strftime("%Y-%m-%d"),
-                    })
-                except Exception:
-                    continue
+            frame, stats = parse_bhavcopy(csv_text, day)
+            frame = frame[frame["series"].astype(str).str.upper() == "EQ"].copy()
+            if frame.empty:
+                print(f"  NSE breadth {day}: no EQ rows after validation")
+                continue
+            sessions.append((day, frame))
+            print(f"  NSE breadth {day}: {len(frame)} validated EQ rows ({fmt})")
+            if len(sessions) >= 2:
+                break
         except Exception as exc:
-            print(f"  breadth batch {start // batch_size + 1} failed: {exc}")
+            print(f"  NSE breadth {day} unavailable/invalid: {exc}")
         time.sleep(0.25)
 
-    rows.sort(key=lambda x: x["change_pct"], reverse=True)
-    advances = sum(1 for x in rows if x["change_pct"] > 0.05)
-    declines = sum(1 for x in rows if x["change_pct"] < -0.05)
+    if len(sessions) < 2:
+        print("  market breadth unavailable: fewer than two validated official NSE sessions")
+        return {
+            "as_of": sessions[0][0].isoformat() if sessions else None,
+            "previous_as_of": None, "price_source": "NSE official bhavcopy",
+            "universe_count": len(symbols), "valid_count": 0, "coverage_pct": 0,
+            "advances": 0, "declines": 0, "unchanged": 0, "stocks": [],
+            "error": "Two validated NSE sessions are required; breadth is intentionally withheld.",
+        }
+
+    latest_day, latest_frame = sessions[0]
+    prior_closes = {}
+    previous_day = sessions[1][0].isoformat() if len(sessions) > 1 else None
+    if len(sessions) > 1:
+        prior_frame = sessions[1][1]
+        prior_closes = dict(zip(
+            prior_frame["symbol"].astype(str).str.upper(),
+            pd.to_numeric(prior_frame["close"], errors="coerce"),
+        ))
+
+    rows = []
+    for record in latest_frame.itertuples(index=False):
+        symbol = str(record.symbol).strip().upper()
+        if symbol not in symbols:
+            continue
+        latest = pd.to_numeric(record.close, errors="coerce")
+        official_previous = getattr(record, "previous_close", None)
+        previous = pd.to_numeric(official_previous, errors="coerce")
+        if pd.isna(previous) or float(previous) <= 0:
+            previous = prior_closes.get(symbol)
+        if pd.isna(latest) or pd.isna(previous) or float(latest) <= 0 or float(previous) <= 0:
+            continue
+        latest, previous = float(latest), float(previous)
+        change = (latest / previous - 1) * 100
+        if not math.isfinite(change):
+            continue
+        rows.append({
+            "symbol": symbol,
+            "name": names.get(symbol, symbol),
+            "sector": sectors.get(symbol, "Other / unclassified"),
+            "price": _clean_num(latest, 2),
+            "previous_close": _clean_num(previous, 2),
+            "change_pct": _clean_num(change, 2),
+            "as_of": latest_day.isoformat(),
+            "previous_as_of": previous_day,
+        })
+
+    rows.sort(key=lambda item: item["change_pct"], reverse=True)
+    advances = sum(1 for item in rows if item["change_pct"] > 0.05)
+    declines = sum(1 for item in rows if item["change_pct"] < -0.05)
     unchanged = len(rows) - advances - declines
-    print(f"  market breadth: {len(rows)}/{len(symbols)} symbols with valid daily prices")
+    print(f"  official NSE market breadth: {len(rows)}/{len(symbols)} symbols; session {latest_day}")
     return {
-        "as_of": max((x["as_of"] for x in rows), default=None),
+        "as_of": latest_day.isoformat(),
+        "previous_as_of": previous_day,
+        "price_source": "NSE official bhavcopy",
+        "change_method": "NSE close versus official previous close; common trading session",
         "universe_count": len(symbols),
         "valid_count": len(rows),
         "coverage_pct": _clean_num(len(rows) / len(symbols) * 100, 1) if symbols else 0,
