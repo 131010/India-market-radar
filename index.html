@@ -1764,7 +1764,7 @@ function renderDashboard(){
   if(heatMeta)heatMeta.textContent=heatStocks.length+" stocks · "+allocations[0].slots+" advances · "+allocations[1].slots+" declines · "+allocations[2].slots+" unchanged · proportional to market breadth.";
   heat.innerHTML=heatStocks.map(x=>{
    const change=Number(x.change_pct)||0,ratio=Math.min(1,Math.abs(change)/heatMax),alpha=(.46+ratio*.38).toFixed(2);
-   const bg=change>=0?"linear-gradient(135deg,rgba(7,83,52,"+alpha+"),rgba(5,42,31,.98))":change<-.05?"linear-gradient(135deg,rgba(112,19,36,"+alpha+"),rgba(55,12,25,.98))":"linear-gradient(135deg,rgba(73,83,99,.7),rgba(39,48,62,.98))";
+   const bg=change>.05?"linear-gradient(135deg,rgba(7,83,52,"+alpha+"),rgba(5,42,31,.98))":change<-.05?"linear-gradient(135deg,rgba(112,19,36,"+alpha+"),rgba(55,12,25,.98))":"linear-gradient(135deg,rgba(73,83,99,.7),rgba(39,48,62,.98))";
    return '<div class="dash-heat-tile" style="background:'+bg+';border-color:'+(change>.05?"rgba(45,220,142,.28)":change<-.05?"rgba(255,82,105,.3)":"rgba(173,184,199,.28)")+'" title="'+escNews(x.name)+' · '+(change>=0?"+":"")+dashFmt(change)+'% · '+x.as_of+' · NSE bhavcopy"><b>'+escNews(x.symbol)+'</b><span>'+(change>=0?"+":"")+dashFmt(change)+'%</span></div>';
   }).join("");
   const total=positive+negative+unchanged,pct=total?positive/total*100:50,declinePct=total?(positive+negative)/total*100:100;
