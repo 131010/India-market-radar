@@ -509,6 +509,60 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
 @media(max-width:900px){nav{overflow-x:auto}.nav-center{flex:0 0 auto}.nav-right{display:none}}
 @media(max-width:600px){main.page{padding:20px 12px 48px}.hub-grid{grid-template-columns:1fr}}
 
+/* India Market Radar · redesigned dark research workspace */
+:root{--bg:#080e18;--surf:rgba(16,27,43,.96);--surf-solid:#101b2b;--surf2:#142236;--line:#223248;--line-hi:#30445e;--ink:#e9f0f8;--mut:#8fa1b8;--blue:#2879e8;--grn:#25c281;--red:#f06469;--amb:#e8b65b;--h:Inter,ui-sans-serif,system-ui,sans-serif;--b:Inter,ui-sans-serif,system-ui,sans-serif;--m:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--b);padding-left:238px;overflow-x:hidden}
+.bg-mesh{opacity:.2;background:radial-gradient(circle at 82% 10%,rgba(40,121,232,.14),transparent 42%),radial-gradient(circle at 10% 85%,rgba(37,194,129,.06),transparent 45%)}
+.bg-grid{opacity:.16;background-size:54px 54px}
+#pg{position:fixed;top:0;left:238px;right:0;height:2px;transform-origin:left;background:var(--blue);z-index:60}
+nav.sidebar{position:fixed;z-index:50;inset:0 auto 0 0;width:238px;height:100vh;overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:21px 13px 15px;border:0;border-right:1px solid var(--line);border-radius:0;background:#091321;box-shadow:none;backdrop-filter:none;transform:none}
+.sidebar .brand{display:flex;align-items:center;gap:11px;margin:0;padding:2px 10px 25px;cursor:pointer}
+.sidebar .brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:linear-gradient(145deg,#2879e8,#25c281);position:relative}
+.sidebar .brand-mark:before{content:"";position:absolute;left:8px;bottom:7px;width:5px;height:12px;border-radius:2px;background:white;box-shadow:8px -6px 0 white,16px -13px 0 white}
+.sidebar .logo{font:800 12px/1.3 var(--b);letter-spacing:.07em;color:var(--ink);white-space:normal}
+.sidebar .logo small{display:block;font:500 10px/1.5 var(--b);letter-spacing:.02em;color:var(--mut);margin-top:3px}
+.side-label{font:700 10px var(--b);color:#657a94;text-transform:uppercase;letter-spacing:.13em;padding:11px 12px 7px}.side-label-personal{margin-top:10px}
+.sidebar .nav-center{display:grid;grid-template-columns:1fr;align-items:stretch;gap:4px;overflow:visible;min-width:0;flex:none}
+.sidebar .nav-btn{width:100%;min-height:38px;display:flex;align-items:center;gap:11px;text-align:left;border:0;border-radius:8px;padding:9px 11px;background:transparent;color:#aebdd0;font:500 12px/1.25 var(--b);white-space:normal;box-shadow:none;transition:background .15s,color .15s}
+.sidebar .nav-btn i{width:18px;flex:0 0 18px;text-align:center;color:#9bb0c9;font-size:16px;font-style:normal}
+.sidebar .nav-btn:hover{background:#14243a;color:#fff;transform:none}.sidebar .nav-btn.active{background:#173e70;color:#fff;font-weight:650;box-shadow:inset 3px 0 #3e95ff}
+.sidebar .more{position:relative;width:100%;margin:0}.sidebar .more-toggle{justify-content:flex-start}.more-chevron{margin-left:auto;color:var(--mut)}
+.sidebar .more-menu{position:static;display:none;width:100%;margin:4px 0 0;padding:5px;background:#0d1929;border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.sidebar .more.open .more-menu,.sidebar .more-menu.open{display:block}
+.sidebar .more-menu button{display:block;width:100%;padding:8px 9px;text-align:left;background:transparent;border:0;border-radius:6px;color:#d8e4f2;font:500 11px var(--b)}
+.sidebar .more-menu button:hover{background:#172a42}.sidebar .more-menu small{display:block;color:var(--mut);font-size:9px;margin-top:2px}
+.sidebar .sidebottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 10px 0;color:var(--mut);font-size:10px}
+.sidebar .sidebottom b{color:#d9e7f5;font-weight:600}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--grn);margin-right:7px}
+.side-updated{margin:7px 0 0 14px;color:#a9bad0}.side-legal{margin:8px 0 0 14px;color:#71859d;font-size:9px}
+.subnav{position:sticky;top:0;z-index:35;margin:0;padding:0 28px;min-height:68px;display:flex;align-items:center;background:#0b1422;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;backdrop-filter:blur(16px)}
+.subnav-inner{width:100%;max-width:1700px;margin:0 auto;padding:9px 0;display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:8px 18px;align-items:center}
+.crumb{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px}.crumb b{color:var(--ink);font-weight:650}.crumb span:first-of-type{color:#52647b}
+.top-actions{display:flex;align-items:center;gap:10px}.cmd-btn{border:1px solid #2a3b52;background:#111f31;border-radius:8px;padding:8px 12px;color:#c6d4e4;font:500 11px var(--b);box-shadow:none}.cmd-btn:hover{border-color:#438fe9;background:#14243a}
+.cmd-btn kbd{margin-left:12px;color:#8fa1b8;background:#0b1422;border:1px solid #30445e;border-radius:4px;padding:2px 5px;font:10px var(--m)}
+.live-pill{font-size:10px;color:#7fe0b6;background:#123126;border:1px solid #205a43;border-radius:20px;padding:5px 9px;white-space:nowrap}.live-pill .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--grn);margin-right:5px}
+.demo-pill{font-size:9px;color:#e3bd72;border:1px solid #594a2e;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.regime-bar{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:6px;color:#7489a2;font-size:9px}
+.reg-btn{border:1px solid #293a50;background:#101b2b;color:#9eafc4;border-radius:6px;padding:4px 8px;font:10px var(--b)}.reg-btn.on{background:#173e70;color:#fff;border-color:#347ed3}
+main.page{max-width:1700px;margin:0 auto;padding:27px 28px 55px;min-height:60vh}.page{z-index:2}
+h1{font:750 clamp(25px,3vw,38px)/1.13 var(--b);letter-spacing:-.04em;margin:0 0 10px}h2{font:700 clamp(17px,2vw,23px)/1.2 var(--b);letter-spacing:-.025em;margin:0 0 9px}h3{font:650 16px/1.3 var(--b);letter-spacing:-.02em}
+.eyebrow{font:700 10px var(--m);letter-spacing:.13em;color:#69aaf3}.hub-lead,.lead,.sub{font-size:12px;color:var(--mut);max-width:72ch}
+.hub-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:22px}
+.hub-tile,.fin-card,.sv-card,.fno .card,.fno .note,.sv-how{background:var(--surf-solid);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.hub-tile{padding:18px;min-height:148px;transition:border-color .16s,background .16s,transform .16s}.hub-tile:hover{background:#142236;border-color:#3a5b80;transform:translateY(-2px)}
+.hub-tile h2{font-size:14px;margin:9px 0 6px}.hub-tile p{font-size:11px;color:var(--mut);line-height:1.55}
+.tile-icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#172f4c;color:#9bcaff;font-size:15px}
+.hub-tag{font-size:9px;border-radius:5px;padding:3px 6px}.btn{border-radius:8px;font-size:12px}.btn.ghost{background:#142237;border:1px solid #2c4059}
+.tag,.pill{border-radius:5px}.card,.panel,.fin-card,.sv-card{background:var(--surf-solid);border-color:var(--line);border-radius:12px;box-shadow:none}
+input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a50;border-radius:7px}input:focus,select:focus,textarea:focus{outline:none;border-color:#438fe9}
+.sv,.fno{max-width:1240px;margin:0 auto;padding:28px 28px 45px}.sv h1,.fno h1{font:750 clamp(25px,3vw,38px)/1.13 var(--b);margin:0 0 10px}
+.sv-sub,.fno .sub{font-size:12px;color:var(--mut);margin:0 0 16px}.sv-how,.fno .note,.sv-card,.fno .card{border-radius:10px;background:var(--surf-solid);border:1px solid var(--line);padding:14px;margin-bottom:12px}
+.sv-tools input,.fno input{background:#0c1726;border-color:#293a50;border-radius:7px}.sv-chips button,.fno .chips button{border-radius:7px;border-color:#293a50;background:#142237;color:#b8c9dd;padding:8px 11px;min-height:36px}
+.sv-chips button.on,.fno .chips button.on{background:#173e70;color:#fff;border-color:#347ed3}.fin-note,.note{border-radius:9px}.page .wrap{max-width:100%;padding-left:0;padding-right:0}
+.mobile-menu{display:none;border:1px solid #30445e;background:#142237;border-radius:6px;padding:5px 8px;color:#dce8f5}
+@media(max-width:1050px){body{padding-left:205px}nav.sidebar{width:205px;padding-left:10px;padding-right:10px}#pg{left:205px}main.page{padding-left:20px;padding-right:20px}.subnav{padding-left:20px;padding-right:20px}}
+@media(max-width:760px){body{padding-left:0}nav.sidebar{width:238px;transform:translateX(-100%);transition:transform .2s ease;box-shadow:18px 0 40px #0008}nav.sidebar.mobile-open{transform:translateX(0)}#pg{left:0}.subnav{padding:0 13px;min-height:62px}.subnav-inner{grid-template-columns:1fr auto;gap:7px}.top-actions{gap:6px}.cmd-btn{font-size:0;padding:8px 10px}.cmd-btn kbd{font-size:9px;margin:0}.demo-pill{display:none}.regime-bar{justify-content:flex-start;overflow-x:auto}main.page{padding:20px 13px 45px}.sv,.fno{padding:20px 13px 45px}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-menu{display:inline-flex;align-items:center;justify-content:center}}
+@media(max-width:430px){.hub-grid{grid-template-columns:1fr}.crumb{font-size:10px}.live-pill{font-size:0;padding:7px}.live-pill .dot{margin:0}.regime-bar{font-size:8px}}
+
 </style>
 </head>
 <body data-regime="calm">
@@ -516,54 +570,40 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
 <div class="bg-grid"></div>
 <div id="pg"></div>
 
-<!-- FLOATING GLASSMORPHIC NAVBAR -->
-<nav>
-  <div class="brand" onclick="go('homehub')" aria-label="India Market Radar home">
-    <div class="brand-mark"></div><span class="logo">📡 India Market Radar</span>
+<!-- Redesigned navigation shell; all production page modules and data logic remain unchanged -->
+<nav class="sidebar" aria-label="Primary navigation">
+ <div class="brand" onclick="go('homehub')" aria-label="India Market Radar home"><div class="brand-mark"></div><span class="logo">INDIA MARKET RADAR<small>Market intelligence</small></span></div>
+ <div class="side-label">Workspace</div>
+ <div class="nav-center" role="navigation" aria-label="Main pages">
+  <button class="nav-btn active" data-page="homehub" onclick="go('homehub')"><i>▦</i>Dashboard</button>
+  <button class="nav-btn" data-page="simple" onclick="go('simple')"><i>◫</i>Today's Stocks</button>
+  <button class="nav-btn" data-page="home" onclick="go('home')"><i>▥</i>Market Overview</button>
+  <button class="nav-btn" data-page="sectors" onclick="go('sectors')"><i>▦</i>Sector Analysis</button>
+  <button class="nav-btn" data-page="screener" onclick="go('screener')"><i>⌕</i>Market Movers</button>
+  <button class="nav-btn" data-page="financials" onclick="go('financials')"><i>▤</i>Financial Statements</button>
+  <button class="nav-btn" data-page="news" onclick="go('news')"><i>◷</i>News Intelligence</button>
+  <button class="nav-btn" data-page="methodology" onclick="go('methodology')"><i>⌁</i>Insights &amp; Methodology</button>
+  <button class="nav-btn" data-page="fno" onclick="go('fno')"><i>⌁</i>F&amp;O Intelligence</button>
+ </div>
+ <div class="side-label side-label-personal">Personal</div>
+ <div class="nav-center"><button class="nav-btn" data-page="watchlist" onclick="go('watchlist')"><i>♡</i>Watchlist</button><button class="nav-btn" data-page="dossier" onclick="go('dossier')"><i>◉</i>Stock Research</button></div>
+ <div class="side-label side-label-personal">More tools</div>
+ <div class="more" id="moreWrap"><button class="nav-btn more-toggle" id="moreBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleMore(event)"><i>⋯</i>More workspace tools <span class="more-chevron">⌄</span></button>
+  <div class="more-menu" role="menu">
+   <button role="menuitem" onclick="go('silent')">Hidden Gems<small>Quietly interesting stocks</small></button>
+   <button role="menuitem" onclick="go('leakage')">Early Movers<small>Price moves before news</small></button>
+   <button role="menuitem" onclick="go('events')">Event Guide<small>News event research</small></button>
+   <button role="menuitem" onclick="go('track')">Track Record &amp; Simulator<small>Historical signal research</small></button>
+   <button role="menuitem" onclick="go('about')">Data &amp; Disclaimer<small>Sources, updates and notes</small></button>
   </div>
-  <div class="nav-center" role="navigation" aria-label="Main pages">
-    <button class="nav-btn active" data-page="homehub" onclick="go('homehub')">Dashboard</button>
-    <button class="nav-btn" data-page="home" onclick="go('home')">Market Overview</button>
-    <button class="nav-btn" data-page="dossier" onclick="go('dossier')">Stock Research</button>
-    <button class="nav-btn" data-page="screener" onclick="go('screener')">Market Movers</button>
-    <button class="nav-btn" data-page="sectors" onclick="go('sectors')">Sector Analysis</button>
-    <button class="nav-btn" data-page="news" onclick="go('news')">News Intelligence</button>
-    <button class="nav-btn" data-page="financials" onclick="go('financials')">Financials</button>
-    <button class="nav-btn" data-page="fno" onclick="go('fno')">F&amp;O</button>
-  </div>
-  <div class="nav-right">
-    <div class="more" id="moreWrap"><button class="nav-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleMore(event)">More ▾</button>
-      <div class="more-menu" role="menu">
-        <button role="menuitem" onclick="go('home')">Market Overview<small>Market overview and live radar</small></button>
-        <button role="menuitem" onclick="go('simple')">Today’s Stocks<small>News-linked stock analysis</small></button>
-        <button role="menuitem" onclick="go('dossier')">Stock Research<small>Detailed company view</small></button>
-        <button role="menuitem" onclick="go('sectors')">Sector Analysis<small>Sector performance and heatmap</small></button>
-        <button role="menuitem" onclick="go('silent')">Hidden Gems<small>Quietly interesting stocks</small></button>
-        <button role="menuitem" onclick="go('leakage')">Early Movers<small>Price moves before news</small></button>
-        <button role="menuitem" onclick="go('events')">Event Guide<small>What usually happens after each kind of news</small></button>
-        <button role="menuitem" onclick="go('track')">Track Record &amp; Simulator<small>Test rules on sample examples</small></button>
-        <button role="menuitem" onclick="go('watchlist')">My Watchlist<small>Follow your own stocks</small></button>
-        <button role="menuitem" onclick="go('methodology')">Formula Sandbox<small>See how the scores are calculated</small></button>
-        <button role="menuitem" onclick="go('about')">About &amp; Disclaimer<small>Data, updates and important notes</small></button>
-      </div></div>
-    <span class="live-pill" id="livePill"><span class="dot"></span> <span id="pillTxt">NSE · IST</span></span>
-    <span class="demo-pill" data-tip="Some pages use sample examples; live market data is separately labelled.">DATA STATUS</span>
-    <button class="cmd-btn" onclick="openCmd()"><span>Search</span> <kbd>⌘K</kbd></button>
-  </div>
+ </div>
+ <div class="sidebottom"><div><span class="statusdot"></span><b>Data pipeline connected</b></div><div class="side-updated">Production data refreshes automatically</div><div class="side-legal">Market information for research and education.</div></div>
 </nav>
-
-<!-- MARKET MOOD (DEMO) -->
-<div class="subnav">
-  <div class="wrap subnav-inner">
-    <div class="regime-bar">
-      <span data-tip="Demo control: shifts the page’s ambient glow to preview how the tool adapts to market volatility.">MARKET MOOD (DEMO):</span>
-      <button class="reg-btn on" onclick="setRegime('calm', this)">Calm</button>
-      <button class="reg-btn" onclick="setRegime('rally', this)">Rising market</button>
-      <button class="reg-btn" onclick="setRegime('volatile', this)">Jittery market</button>
-    </div>
-  </div>
-</div>
-
+<header class="subnav" role="banner"><div class="wrap subnav-inner">
+ <div class="crumb"><button class="mobile-menu" aria-label="Open navigation" onclick="document.querySelector('nav.sidebar').classList.toggle('mobile-open')">☰</button><b>India Market Radar</b><span>/</span><span id="currentPageLabel">Dashboard</span></div>
+ <div class="top-actions"><button class="cmd-btn" onclick="openCmd()"><span>Search stocks, sectors &amp; pages</span> <kbd>⌘K</kbd></button><span class="live-pill" id="livePill"><span class="dot"></span> <span id="pillTxt">NSE · IST</span></span><span class="demo-pill" data-tip="Live and illustrative modules are labelled within their respective pages.">DATA STATUS</span></div>
+ <div class="regime-bar"><span data-tip="Visual mood preview only; does not change market data.">MARKET MOOD:</span><button class="reg-btn on" onclick="setRegime('calm', this)">Calm</button><button class="reg-btn" onclick="setRegime('rally', this)">Rising</button><button class="reg-btn" onclick="setRegime('volatile', this)">Volatile</button></div>
+</div></header>
 <!-- ====================================================================== -->
 <!-- PAGE 01: HOME                                                          -->
 <!-- ====================================================================== -->
@@ -1321,6 +1361,9 @@ function go(page, param){
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".nav-btn, .s-tab").forEach(b => b.classList.toggle("active", b.dataset.page === page));
   $("page-" + page).classList.add("active");
+  const pageLabel = $("currentPageLabel");
+  const navLabel = document.querySelector('.nav-btn[data-page="' + page + '"]');
+  if(pageLabel) pageLabel.textContent = navLabel ? navLabel.textContent.trim() : page;
   window.scrollTo({top:0, behavior:"smooth"});
   if(param && page === "dossier") curDossier = param;
 
