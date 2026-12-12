@@ -1738,7 +1738,7 @@ function renderDashboard(){
  idx.innerHTML=indexCards.map(c=>'<div class="dash-index"><small>'+c.label+'</small><strong>'+c.value+'</strong><div class="dash-change" style="color:'+c.color+'">'+c.change+'</div>'+(c.series.length>1?dashSpark(c.series,c.color):'')+'<div class="dash-feed-note">'+c.note+'</div></div>').join("");
  $("dashUpdated").textContent=live&&LIVE_META&&LIVE_META.scan_ist?"PRODUCTION DATA · "+LIVE_META.scan_ist+" IST · "+(LIVE_META.universe_count||totalUniverse).toLocaleString("en-IN")+" NSE companies scanned":"Waiting for production data feed";
  if(!live||!breadthReady){
-  heat.innerHTML='<div class="dash-empty">Full-universe daily prices are loading. Market breadth and movers will appear once the 2,428-stock scan has valid price coverage.</div>';
+  heat.innerHTML='<div class="dash-empty">'+(breadth.error?escNews(breadth.error):'Official NSE daily prices are loading. No estimated or mixed-date returns are displayed.')+'</div>';
   $("dashPulse").innerHTML='<div class="dash-empty">Full-market pulse will appear after the breadth feed loads.</div>';
   $("dashMovers").innerHTML='<div class="dash-empty">Full-market gainers and losers will appear after the breadth feed loads.</div>';
   $("dashSectors").innerHTML='<div class="dash-empty">Full-market sector performance will appear after the breadth feed loads.</div>';
