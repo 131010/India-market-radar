@@ -563,6 +563,64 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 @media(max-width:760px){body{padding-left:0}nav.sidebar{width:238px;transform:translateX(-100%);transition:transform .2s ease;box-shadow:18px 0 40px #0008}nav.sidebar.mobile-open{transform:translateX(0)}#pg{left:0}.subnav{padding:0 13px;min-height:62px}.subnav-inner{grid-template-columns:1fr auto;gap:7px}.top-actions{gap:6px}.cmd-btn{font-size:0;padding:8px 10px}.cmd-btn kbd{font-size:9px;margin:0}.demo-pill{display:none}.regime-bar{justify-content:flex-start;overflow-x:auto}main.page{padding:20px 13px 45px}.sv,.fno{padding:20px 13px 45px}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-menu{display:inline-flex;align-items:center;justify-content:center}}
 @media(max-width:430px){.hub-grid{grid-template-columns:1fr}.crumb{font-size:10px}.live-pill{font-size:0;padding:7px}.live-pill .dot{margin:0}.regime-bar{font-size:8px}}
 
+
+/* Market terminal dashboard */
+#page-homehub{padding-top:30px}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.dash-head h1{font-size:clamp(25px,3vw,36px);margin:4px 0 6px}
+.dash-head .hub-lead{margin:0;max-width:680px}
+.dash-meta{font:10px var(--m);color:var(--mut);text-align:right}
+.dash-section{margin-top:22px}
+.dash-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
+.dash-section-head h2{font-size:16px;margin:0}
+.dash-link{border:0;background:none;color:#79b5ff;font:600 11px var(--b);padding:5px 0;cursor:pointer}
+.dash-index-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.dash-index{min-width:0;padding:14px;background:#101b2b;border:1px solid var(--line);border-radius:11px}
+.dash-index small{display:block;color:var(--mut);font-size:10px;font-weight:650;letter-spacing:.06em}
+.dash-index strong{display:block;font:700 clamp(17px,1.8vw,23px) var(--m);margin:10px 0 4px;white-space:nowrap}
+.dash-index .dash-change{font:600 10px var(--m);color:var(--mut)}
+.dash-index .dash-spark{width:100%;height:27px;display:block;margin-top:8px}
+.dash-index .dash-feed-note{font-size:9px;color:#71849d;line-height:1.4;min-height:26px}
+.dash-grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:12px}
+.dash-panel{min-width:0;background:#101b2b;border:1px solid var(--line);border-radius:12px;padding:16px}
+.dash-panel h3{font-size:13px;margin:0}
+.dash-panel-sub{font-size:10px;color:var(--mut);margin:4px 0 13px}
+.dash-heatmap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dash-heat-tile{border:1px solid #ffffff12;border-radius:6px;min-height:58px;padding:7px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;min-width:0;text-align:left;color:#f3f7fc}
+.dash-heat-tile b{font:700 10px var(--m);overflow:hidden;text-overflow:ellipsis}
+.dash-heat-tile span{font:600 10px var(--m)}
+.dash-pulse-wrap{display:flex;align-items:center;gap:18px;min-height:150px}
+.dash-donut{width:116px;height:116px;flex:0 0 116px;border-radius:50%;position:relative;display:grid;place-items:center}
+.dash-donut:after{content:"";position:absolute;inset:13px;background:#101b2b;border-radius:50%}
+.dash-donut-label{position:relative;z-index:1;text-align:center;font:700 18px var(--m)}
+.dash-donut-label small{display:block;font:9px var(--b);color:var(--mut);font-weight:500}
+.dash-pulse-legend{display:grid;gap:12px;font-size:11px;color:var(--mut)}
+.dash-pulse-legend b{display:block;color:var(--ink);font:700 18px var(--m)}
+.dash-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.dash-movers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dash-mover-col h3{font-size:12px;margin:0 0 8px}
+.dash-mover-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px;cursor:pointer}
+.dash-mover-row:last-child{border-bottom:0}
+.dash-mover-row b{display:block;color:var(--ink);font:700 10px var(--m)}
+.dash-mover-row small{display:block;color:var(--mut);font-size:9px;margin-top:2px}
+.dash-mover-row strong{font:700 11px var(--m);white-space:nowrap}
+.dash-sector-list{display:grid;gap:10px}
+.dash-sector-row{display:grid;grid-template-columns:minmax(75px,1fr) 2fr 52px;gap:9px;align-items:center;font-size:10px}
+.dash-sector-track{height:7px;background:#1b2a3d;border-radius:20px;overflow:hidden}
+.dash-sector-track i{height:100%;display:block;border-radius:20px}
+.dash-sector-row strong{text-align:right;font:600 10px var(--m)}
+.dash-news-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dash-news-list article{padding:11px!important;background:#0d1726;border-radius:9px!important}
+.dash-news-list article div:nth-child(2){font-size:11px!important}
+.dash-events-grid,.dash-explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dash-event,.dash-explore{padding:14px;background:#101b2b;border:1px solid var(--line);border-radius:10px}
+.dash-event b,.dash-explore b{font-size:12px;display:block;margin-bottom:5px}
+.dash-event p,.dash-explore p{font-size:10px;color:var(--mut);margin:0;line-height:1.5}
+.dash-empty{padding:16px;border:1px dashed var(--line-hi);border-radius:9px;color:var(--mut);font-size:11px}
+@media(max-width:1200px){.dash-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-heatmap{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.dash-grid-main{grid-template-columns:1fr}.dash-news-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#page-homehub{padding-top:20px}.dash-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-heatmap{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-news-list,.dash-events-grid,.dash-explore-grid{grid-template-columns:1fr}.dash-movers{grid-template-columns:1fr}.dash-meta{text-align:left}.dash-pulse-wrap{gap:12px}.dash-donut{width:100px;height:100px;flex-basis:100px}}
+
 </style>
 </head>
 <body data-regime="calm">
@@ -608,18 +666,38 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <!-- PAGE 01: HOME                                                          -->
 <!-- ====================================================================== -->
 <main id="page-homehub" class="page active">
-  <h1>India’s markets, all in one place</h1>
-  <p class="hub-lead">Your starting point for market overview, stock research, market movers, sector analysis and live news.</p>
-  <div class="hub-grid">
-    <a class="hub-tile" href="#stocks" onclick="event.preventDefault();go('simple')"><span class="tile-icon">📰</span><h2>Today's Stocks</h2><p>Your live price-vs-news analysis, explained in plain English.</p></a>
-    <a class="hub-tile" href="#financials" onclick="event.preventDefault();go('financials')"><span class="tile-icon">📊</span><h2>Financial Statements <span class="hub-tag new">NEW</span></h2><p>Profit &amp; loss, balance sheet and cash flow. Yearly or quarterly, compare peers and growth.</p></a>
-    <a class="hub-tile" href="#fno" onclick="event.preventDefault();go('fno')"><span class="tile-icon">🎯</span><h2>F&amp;O Strategies <span class="hub-tag new">NEW</span></h2><p>Pick a strategy, edit the legs and inspect the expiry payoff graph.</p></a>
-    <div class="hub-tile" onclick="toast('Results Calendar is planned for a future release.')"><span class="tile-icon">📅</span><h2>Results Calendar <span class="hub-tag soon">SOON</span></h2><p>Who reports when, with last quarter's numbers.</p></div>
-    <div class="hub-tile" onclick="toast('Valuation is planned for a future release.')"><span class="tile-icon">⚖️</span><h2>Valuation <span class="hub-tag soon">SOON</span></h2><p>P/E vs own 5-year average and vs peers.</p></div>
-    <div class="hub-tile" onclick="toast('Shareholding is planned for a future release.')"><span class="tile-icon">🏛️</span><h2>Shareholding <span class="hub-tag soon">SOON</span></h2><p>Promoter, FII and DII holding over time.</p></div>
-    <div class="hub-tile" onclick="toast('Structured Products is planned for a future release.')"><span class="tile-icon">🧾</span><h2>Structured Products <span class="hub-tag soon">SOON</span></h2><p>Payoff simulator: Phoenix Autocall, Reverse Convertible, Digital.</p></div>
-    <div class="hub-tile" onclick="toast('Macro & Flows is planned for a future release.')"><span class="tile-icon">🌐</span><h2>Macro &amp; Flows <span class="hub-tag soon">SOON</span></h2><p>RBI rates, CPI, FII/DII flows and sector heatmap.</p></div>
+  <div class="dash-head">
+    <div><div class="eyebrow">INDIA MARKET RADAR · MARKET INTELLIGENCE</div><h1>Market dashboard</h1><p class="hub-lead">A live view of market context, stock reactions, sector activity and the latest market headlines.</p></div>
+    <div class="dash-meta" id="dashUpdated">Waiting for production data…</div>
   </div>
+  <section class="dash-section" style="margin-top:0">
+    <div class="dash-section-head"><h2>Market overview</h2><span class="dash-meta">Index levels require a dedicated index feed</span></div>
+    <div class="dash-index-grid" id="dashIndices"></div>
+  </section>
+  <section class="dash-section">
+    <div class="dash-grid-main">
+      <div class="dash-panel"><div class="dash-section-head"><h3>Market heatmap</h3><button class="dash-link" onclick="go('screener')">Explore stocks →</button></div><p class="dash-panel-sub">Tracked stocks · relative move since their news event, not intraday exchange returns.</p><div class="dash-heatmap" id="dashHeatmap"><div class="dash-empty">Loading the production stock universe…</div></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Market pulse</h3><button class="dash-link" onclick="go('screener')">Full market movers →</button></div><p class="dash-panel-sub">Tracked news stocks beating or lagging Nifty 50 since their latest event.</p><div id="dashPulse"></div></div>
+    </div>
+  </section>
+  <section class="dash-section">
+    <div class="dash-grid-main">
+      <div class="dash-panel"><div class="dash-section-head"><h3>Top gainers &amp; losers</h3><button class="dash-link" onclick="go('screener')">View all →</button></div><p class="dash-panel-sub">Ranked by relative move versus Nifty 50 since the tracked news event.</p><div class="dash-movers" id="dashMovers"></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Sector performance</h3><button class="dash-link" onclick="go('sectors')">Sector analysis →</button></div><p class="dash-panel-sub">Average relative move for tracked stocks in each sector.</p><div class="dash-sector-list" id="dashSectors"></div></div>
+    </div>
+  </section>
+  <section class="dash-section">
+    <div class="dash-section-head"><h2>Market news intelligence</h2><button class="dash-link" onclick="go('news')">All headlines →</button></div>
+    <div class="dash-panel"><div id="dashNews" class="dash-news-list"><div class="dash-empty">Connecting to the existing live news stream…</div></div></div>
+  </section>
+  <section class="dash-section">
+    <div class="dash-section-head"><h2>Upcoming market events</h2><button class="dash-link" onclick="go('events')">Open event guide →</button></div>
+    <div class="dash-events-grid"><div class="dash-event"><b>Corporate results &amp; filings</b><p>Use the Event Guide to inspect tracked company announcements. A verified forward results calendar is not currently part of the live data feed.</p></div><div class="dash-event"><b>Policy &amp; macro events</b><p>Macro event dates are not currently supplied by the production data pipeline; no unverified dates are displayed here.</p></div><div class="dash-event"><b>Company-specific catalysts</b><p>Review live headlines and exchange disclosures in News Intelligence and the Stock Research pages.</p></div></div>
+  </section>
+  <section class="dash-section">
+    <div class="dash-section-head"><h2>Explore India Market Radar</h2><span class="dash-meta">Research tools</span></div>
+    <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')" style="text-align:left;color:inherit;cursor:pointer"><b>Today’s Stocks</b><p>Review the full tracked stock list and price-versus-news signals.</p></button><button class="dash-explore" onclick="go('dossier')" style="text-align:left;color:inherit;cursor:pointer"><b>Stock Research</b><p>Open company-level charts, headlines, scores and peer context.</p></button><button class="dash-explore" onclick="go('fno')" style="text-align:left;color:inherit;cursor:pointer"><b>F&amp;O Intelligence</b><p>Explore option strategies and expiry payoff profiles.</p></button><button class="dash-explore" onclick="go('watchlist')" style="text-align:left;color:inherit;cursor:pointer"><b>Watchlist</b><p>Keep track of selected companies in this browser.</p></button><button class="dash-explore" onclick="go('silent')" style="text-align:left;color:inherit;cursor:pointer"><b>Hidden Gems</b><p>Find quieter companies with limited news coverage.</p></button><button class="dash-explore" onclick="go('methodology')" style="text-align:left;color:inherit;cursor:pointer"><b>Insights &amp; Methodology</b><p>Understand the scoring approach, assumptions and limitations.</p></button></div>
+  </section>
 </main>
 <main id="page-financials" class="page">
   <h1>Financial Statements</h1>
@@ -1633,6 +1711,41 @@ function renderHome(){
   `).join("");
 }
 
+
+/* ==================== DASHBOARD: PRODUCTION-DATA VIEW ==================== */
+let DASH_MARKET = null;
+function dashFmt(n,d=2){return Number.isFinite(Number(n))?Number(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";}
+function dashSpark(seed,color){const vals=(seed&&seed.length>1?seed:[1,1.3,1.1,1.5,1.4,1.8,1.6]);const lo=Math.min(...vals),hi=Math.max(...vals),span=hi-lo||1;const pts=vals.map((v,i)=>((i/(vals.length-1))*100).toFixed(1)+","+(24-(v-lo)/span*19).toFixed(1)).join(" ");return '<svg class="dash-spark" viewBox="0 0 100 27" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';}
+function renderDashboard(){
+ const idx=$("dashIndices"),heat=$("dashHeatmap");if(!idx||!heat)return;
+ const live=!!LIVE_MODE,stocks=live?STOCKS.filter(s=>s.mode==="heat"):[],market=DASH_MARKET||{};
+ const n5=market.nifty_5d;
+ const indexCards=[
+  ["NIFTY 50",n5!=null?((n5>=0?"+":"")+dashFmt(n5)+"%"):"—",n5!=null?"5-day move · spot level unavailable":"Awaiting live index feed",n5!=null?(n5>=0?"#25c281":"#f06469"):"#71849d",[0,1,0.7,1.2,1.1,1.5,1.3]],
+  ["SENSEX","—","Awaiting live index feed","#71849d",[1,1,1,1,1,1]],
+  ["NIFTY BANK","—","Awaiting live index feed","#71849d",[1,1,1,1,1,1]],
+  ["NIFTY IT","—","Awaiting live index feed","#71849d",[1,1,1,1,1,1]]
+ ];
+ const positive=stocks.filter(s=>Number(s.alpha)>=0).length,negative=stocks.filter(s=>Number(s.alpha)<0).length;
+ indexCards.push(["ADVANCES",live?positive.toLocaleString("en-IN"):"—",live?"Tracked news stocks beating Nifty · not exchange breadth":"Waiting for production stock data","#25c281",[1,1.2,1.3,1.4,1.7,1.8,2]]);
+ indexCards.push(["DECLINES",live?negative.toLocaleString("en-IN"):"—",live?"Tracked news stocks lagging Nifty · not exchange breadth":"Waiting for production stock data","#f06469",[2,1.8,1.7,1.4,1.3,1.2,1]]);
+ idx.innerHTML=indexCards.map(c=>'<div class="dash-index"><small>'+c[0]+'</small><strong>'+c[1]+'</strong><div class="dash-change" style="color:'+c[3]+'">'+c[2]+'</div>'+dashSpark(c[4],c[3])+'</div>').join("");
+ $("dashUpdated").textContent=live&&LIVE_META&&LIVE_META.scan_ist?"PRODUCTION DATA · "+LIVE_META.scan_ist+" IST · "+(LIVE_META.universe_count||stocks.length).toLocaleString("en-IN")+" NSE companies scanned":"Waiting for production data feed";
+ if(!live||!stocks.length){heat.innerHTML='<div class="dash-empty">The production stock list will populate this section when data.json loads. No prototype stock values are shown.</div>';$("dashPulse").innerHTML='<div class="dash-empty">Market pulse will appear after live data loads.</div>';$("dashMovers").innerHTML='<div class="dash-empty">Stock movers will appear after live data loads.</div>';$("dashSectors").innerHTML='<div class="dash-empty">Sector data will appear after live data loads.</div>';return;}
+ const sorted=[...stocks].sort((a,b)=>Number(b.alpha)-Number(a.alpha));
+ const tiles=sorted.slice(0,30);
+ heat.innerHTML=tiles.map(s=>{const a=Number(s.alpha)||0;const bg=a>=0?"rgba(37,194,129,"+Math.min(.48,.14+Math.abs(a)*.035)+")":"rgba(240,100,105,"+Math.min(.48,.14+Math.abs(a)*.035)+")";return '<button class="dash-heat-tile" style="background:'+bg+'" onclick="go(\'dossier\',\''+escNews(s.symbol)+'\')" title="'+escNews(s.name)+' · '+(a>=0?"+":"")+dashFmt(a)+'% vs Nifty since news"><b>'+escNews(s.symbol)+'</b><span>'+(a>=0?"+":"")+dashFmt(a)+'%</span></button>';}).join("");
+ const total=positive+negative,pct=total?positive/total*100:50;
+ $("dashPulse").innerHTML='<div class="dash-pulse-wrap"><div class="dash-donut" style="background:conic-gradient(#25c281 0 '+pct+'%,#f06469 '+pct+'% 100%)"><div class="dash-donut-label">'+Math.round(pct)+'%<small>positive</small></div></div><div class="dash-pulse-legend"><div><span class="dash-dot" style="background:#25c281"></span>Beating Nifty<b>'+positive.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#f06469"></span>Lagging Nifty<b>'+negative.toLocaleString("en-IN")+'</b></div></div></div><div class="dash-panel-sub" style="margin:4px 0 0">Based on '+total.toLocaleString("en-IN")+' news-tracked stocks with a valid relative move.</div>';
+ const winners=sorted.slice(0,5),losers=[...stocks].sort((a,b)=>Number(a.alpha)-Number(b.alpha)).slice(0,5);
+ const rows=list=>list.map(s=>'<div class="dash-mover-row" onclick="go(\'dossier\',\''+escNews(s.symbol)+'\')"><span><b>'+escNews(s.symbol)+'</b><small>'+escNews(s.name)+'</small></span><strong style="color:'+(s.alpha>=0?"#25c281":"#f06469")+'">'+(s.alpha>=0?"+":"")+dashFmt(s.alpha)+'%</strong></div>').join("");
+ $("dashMovers").innerHTML='<div class="dash-mover-col"><h3 style="color:#25c281">TOP GAINERS</h3>'+rows(winners)+'</div><div class="dash-mover-col"><h3 style="color:#f06469">TOP LOSERS</h3>'+rows(losers)+'</div>';
+ const sectors={};stocks.forEach(s=>{const k=s.sector||"Other";(sectors[k]||(sectors[k]=[])).push(Number(s.alpha)||0);});
+ const sec=Object.entries(sectors).map(([name,vals])=>({name,avg:vals.reduce((a,b)=>a+b,0)/vals.length,count:vals.length})).sort((a,b)=>b.avg-a.avg).slice(0,8);
+ const max=Math.max(1,...sec.map(x=>Math.abs(x.avg)));
+ $("dashSectors").innerHTML=sec.map(x=>'<div class="dash-sector-row"><span>'+escNews(x.name)+'</span><div class="dash-sector-track"><i style="width:'+Math.max(3,Math.abs(x.avg)/max*100)+'%;background:'+(x.avg>=0?"#25c281":"#f06469")+'"></i></div><strong style="color:'+(x.avg>=0?"#25c281":"#f06469")+'">'+(x.avg>=0?"+":"")+dashFmt(x.avg)+'%</strong></div>').join("");
+}
+
 /* ==================== PAGE 02: SCREENER ==================== */
 let scatterSelected = STOCKS[0];
 let lastMatchedCount = STOCKS.length;
@@ -2619,6 +2732,7 @@ function mapLiveStock(s, defaultMode){
 function applyLiveData(j){
   if(!j || !Array.isArray(j.stocks) || !j.stocks.length) return;
   LIVE_MODE = true;
+  DASH_MARKET = j.market || null;
   const heatMapped = j.stocks.map(s => mapLiveStock(s, "heat"));
   const silentMapped = (j.silent_stocks || []).map(s => mapLiveStock(s, "silent"));
   STOCKS = [...heatMapped, ...silentMapped];
@@ -2664,6 +2778,7 @@ function applyLiveData(j){
   curDossier = STOCKS[0].symbol;
   selectedSector = STOCKS[0].sector;
   renderHome();
+  renderDashboard();
   updateStrip(curPage);
   reveal(curPage);
   if(curPage === "screener") renderTerminal();
@@ -2753,6 +2868,7 @@ async function pollLiveNews(){
       }).join("");
     }
     if(status) status.textContent = "CONNECTED · "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"});
+    const dashNews=$("dashNews");if(dashNews)dashNews.innerHTML=list.innerHTML;
   }catch(error){
     console.warn("Live news stream unavailable:",error);
     if(status) status.textContent = "NEWS STREAM · RECONNECTING";
@@ -2764,6 +2880,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollLiveNe
 
 /* ==================== BOOT IN PROPER ORDER ==================== */
 renderHome();
+renderDashboard();
 renderSimple();
 buildGuides();
 updateStrip("home");
