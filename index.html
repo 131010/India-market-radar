@@ -621,6 +621,8 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 @media(max-width:850px){.dash-grid-main{grid-template-columns:1fr}.dash-news-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#page-homehub{padding-top:20px}.dash-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-heatmap{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-news-list,.dash-events-grid,.dash-explore-grid{grid-template-columns:1fr}.dash-movers{grid-template-columns:1fr}.dash-meta{text-align:left}.dash-pulse-wrap{gap:12px}.dash-donut{width:100px;height:100px;flex-basis:100px}}
 
+
+.dash-heat-tile{background:#10251e;cursor:default;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:transform .18s,border-color .18s,filter .18s}.dash-heat-tile:hover{filter:brightness(1.18);transform:translateY(-2px)}.dash-event{display:block;color:inherit;text-decoration:none}.dash-event:hover{border-color:rgba(255,255,255,.28);transform:translateY(-2px)}.dash-event-date{font:700 13px var(--m);color:var(--cyan);margin:7px 0}.dash-event small{color:var(--mut);font:600 10px var(--m)}
 </style>
 </head>
 <body data-regime="calm">
@@ -676,14 +678,14 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   </section>
   <section class="dash-section">
     <div class="dash-grid-main">
-      <div class="dash-panel"><div class="dash-section-head"><h3>Market heatmap</h3><button class="dash-link" onclick="go('screener')">Explore stocks →</button></div><p class="dash-panel-sub">Tracked stocks · relative move since their news event, not intraday exchange returns.</p><div class="dash-heatmap" id="dashHeatmap"><div class="dash-empty">Loading the production stock universe…</div></div></div>
-      <div class="dash-panel"><div class="dash-section-head"><h3>Market pulse</h3><button class="dash-link" onclick="go('screener')">Full market movers →</button></div><p class="dash-panel-sub">Tracked news stocks beating or lagging Nifty 50 since their latest event.</p><div id="dashPulse"></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Market heatmap</h3><button class="dash-link" onclick="go('screener')">Explore stocks →</button></div><p class="dash-panel-sub">All scanned NSE EQ stocks · daily close-to-close percentage change.</p><div class="dash-heatmap" id="dashHeatmap"><div class="dash-empty">Loading the production stock universe…</div></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Market pulse</h3><button class="dash-link" onclick="go('screener')">Full market movers →</button></div><p class="dash-panel-sub">Advances, declines and unchanged stocks across the scanned NSE EQ universe.</p><div id="dashPulse"></div></div>
     </div>
   </section>
   <section class="dash-section">
     <div class="dash-grid-main">
-      <div class="dash-panel"><div class="dash-section-head"><h3>Top gainers &amp; losers</h3><button class="dash-link" onclick="go('screener')">View all →</button></div><p class="dash-panel-sub">Ranked by relative move versus Nifty 50 since the tracked news event.</p><div class="dash-movers" id="dashMovers"></div></div>
-      <div class="dash-panel"><div class="dash-section-head"><h3>Sector performance</h3><button class="dash-link" onclick="go('sectors')">Sector analysis →</button></div><p class="dash-panel-sub">Average relative move for tracked stocks in each sector.</p><div class="dash-sector-list" id="dashSectors"></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Top gainers &amp; losers</h3><button class="dash-link" onclick="go('screener')">View all →</button></div><p class="dash-panel-sub">Ranked by daily close-to-close percentage change across the scanned NSE EQ universe.</p><div class="dash-movers" id="dashMovers"></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Sector performance</h3><button class="dash-link" onclick="go('sectors')">Sector analysis →</button></div><p class="dash-panel-sub">Average daily percentage change across priced NSE stocks; unclassified companies are grouped under Other.</p><div class="dash-sector-list" id="dashSectors"></div></div>
     </div>
   </section>
   <section class="dash-section">
@@ -1718,35 +1720,53 @@ function dashFmt(n,d=2){return Number.isFinite(Number(n))?Number(n).toLocaleStri
 function dashSpark(seed,color){const vals=(seed&&seed.length>1?seed:[1,1.3,1.1,1.5,1.4,1.8,1.6]);const lo=Math.min(...vals),hi=Math.max(...vals),span=hi-lo||1;const pts=vals.map((v,i)=>((i/(vals.length-1))*100).toFixed(1)+","+(24-(v-lo)/span*19).toFixed(1)).join(" ");return '<svg class="dash-spark" viewBox="0 0 100 27" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';}
 function renderDashboard(){
  const idx=$("dashIndices"),heat=$("dashHeatmap");if(!idx||!heat)return;
- const live=!!LIVE_MODE,stocks=live?STOCKS.filter(s=>s.mode==="heat"):[],market=DASH_MARKET||{};
+ const live=!!LIVE_MODE,market=DASH_MARKET||{},breadth=market.breadth||{};
+ const allStocks=Array.isArray(breadth.stocks)?breadth.stocks:[];
  const indices=market.indices||{};
- const indexDefs=[
-  ["NIFTY 50","nifty_50"],["SENSEX","sensex"],["NIFTY BANK","nifty_bank"],["NIFTY IT","nifty_it"]
- ];
+ const indexDefs=[["NIFTY 50","nifty_50"],["SENSEX","sensex"],["NIFTY BANK","nifty_bank"],["NIFTY IT","nifty_it"]];
  const indexCards=indexDefs.map(([label,key])=>{
   const d=indices[key]||{},valid=Number.isFinite(Number(d.value))&&d.value!=null;
   const change=Number.isFinite(Number(d.change_pct))&&d.change_pct!=null?Number(d.change_pct):null;
   const color=change==null?"#71849d":change>=0?"#25c281":"#f06469";
   return {label,value:valid?dashFmt(d.value):"—",change:change==null?"Index data unavailable":((change>=0?"+":"")+dashFmt(change)+"% today"),color,series:Array.isArray(d.series)?d.series:[],note:valid?"Yahoo Finance · daily bar as of "+(d.as_of||"latest available"):"Feed unavailable for this index"};
  });
- const positive=stocks.filter(s=>Number(s.alpha)>=0).length,negative=stocks.filter(s=>Number(s.alpha)<0).length;
- indexCards.push({label:"ADVANCES",value:live?positive.toLocaleString("en-IN"):"—",change:live?"Tracked news stocks beating Nifty · not exchange breadth":"Waiting for production stock data",color:"#25c281",series:[],note:"News-tracked universe only"});
- indexCards.push({label:"DECLINES",value:live?negative.toLocaleString("en-IN"):"—",change:live?"Tracked news stocks lagging Nifty · not exchange breadth":"Waiting for production stock data",color:"#f06469",series:[],note:"News-tracked universe only"});
+ const breadthReady=live&&allStocks.length>0;
+ const positive=Number(breadth.advances)||0,negative=Number(breadth.declines)||0,unchanged=Number(breadth.unchanged)||0;
+ const coverage=breadth.valid_count||allStocks.length,totalUniverse=breadth.universe_count||LIVE_META?.universe_count||2428;
+ indexCards.push({label:"ADVANCES",value:breadthReady?positive.toLocaleString("en-IN"):"—",change:breadthReady?"NSE stocks up more than 0.05% today":"Waiting for full-universe price data",color:"#25c281",series:[],note:breadthReady?coverage.toLocaleString("en-IN")+" of "+totalUniverse.toLocaleString("en-IN")+" stocks priced · "+unchanged.toLocaleString("en-IN")+" unchanged":"All scanned NSE companies"});
+ indexCards.push({label:"DECLINES",value:breadthReady?negative.toLocaleString("en-IN"):"—",change:breadthReady?"NSE stocks down more than 0.05% today":"Waiting for full-universe price data",color:"#f06469",series:[],note:breadthReady?"Full scanned NSE universe · "+(breadth.as_of||"latest available"):"All scanned NSE companies"});
  idx.innerHTML=indexCards.map(c=>'<div class="dash-index"><small>'+c.label+'</small><strong>'+c.value+'</strong><div class="dash-change" style="color:'+c.color+'">'+c.change+'</div>'+(c.series.length>1?dashSpark(c.series,c.color):'')+'<div class="dash-feed-note">'+c.note+'</div></div>').join("");
- $("dashUpdated").textContent=live&&LIVE_META&&LIVE_META.scan_ist?"PRODUCTION DATA · "+LIVE_META.scan_ist+" IST · "+(LIVE_META.universe_count||stocks.length).toLocaleString("en-IN")+" NSE companies scanned":"Waiting for production data feed";
- if(!live||!stocks.length){heat.innerHTML='<div class="dash-empty">The production stock list will populate this section when data.json loads. No prototype stock values are shown.</div>';$("dashPulse").innerHTML='<div class="dash-empty">Market pulse will appear after live data loads.</div>';$("dashMovers").innerHTML='<div class="dash-empty">Stock movers will appear after live data loads.</div>';$("dashSectors").innerHTML='<div class="dash-empty">Sector data will appear after live data loads.</div>';return;}
- const sorted=[...stocks].sort((a,b)=>Number(b.alpha)-Number(a.alpha));
- const tiles=sorted.slice(0,30);
- heat.innerHTML=tiles.map(s=>{const a=Number(s.alpha)||0;const bg=a>=0?"rgba(37,194,129,"+Math.min(.48,.14+Math.abs(a)*.035)+")":"rgba(240,100,105,"+Math.min(.48,.14+Math.abs(a)*.035)+")";return '<button class="dash-heat-tile" style="background:'+bg+'" onclick="go(\'dossier\',\''+escNews(s.symbol)+'\')" title="'+escNews(s.name)+' · '+(a>=0?"+":"")+dashFmt(a)+'% vs Nifty since news"><b>'+escNews(s.symbol)+'</b><span>'+(a>=0?"+":"")+dashFmt(a)+'%</span></button>';}).join("");
- const total=positive+negative,pct=total?positive/total*100:50;
- $("dashPulse").innerHTML='<div class="dash-pulse-wrap"><div class="dash-donut" style="background:conic-gradient(#25c281 0 '+pct+'%,#f06469 '+pct+'% 100%)"><div class="dash-donut-label">'+Math.round(pct)+'%<small>positive</small></div></div><div class="dash-pulse-legend"><div><span class="dash-dot" style="background:#25c281"></span>Beating Nifty<b>'+positive.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#f06469"></span>Lagging Nifty<b>'+negative.toLocaleString("en-IN")+'</b></div></div></div><div class="dash-panel-sub" style="margin:4px 0 0">Based on '+total.toLocaleString("en-IN")+' news-tracked stocks with a valid relative move.</div>';
- const winners=sorted.slice(0,5),losers=[...stocks].sort((a,b)=>Number(a.alpha)-Number(b.alpha)).slice(0,5);
- const rows=list=>list.map(s=>'<div class="dash-mover-row" onclick="go(\'dossier\',\''+escNews(s.symbol)+'\')"><span><b>'+escNews(s.symbol)+'</b><small>'+escNews(s.name)+'</small></span><strong style="color:'+(s.alpha>=0?"#25c281":"#f06469")+'">'+(s.alpha>=0?"+":"")+dashFmt(s.alpha)+'%</strong></div>').join("");
- $("dashMovers").innerHTML='<div class="dash-mover-col"><h3 style="color:#25c281">TOP GAINERS</h3>'+rows(winners)+'</div><div class="dash-mover-col"><h3 style="color:#f06469">TOP LOSERS</h3>'+rows(losers)+'</div>';
- const sectors={};stocks.forEach(s=>{const k=s.sector||"Other";(sectors[k]||(sectors[k]=[])).push(Number(s.alpha)||0);});
- const sec=Object.entries(sectors).map(([name,vals])=>({name,avg:vals.reduce((a,b)=>a+b,0)/vals.length,count:vals.length})).sort((a,b)=>b.avg-a.avg).slice(0,8);
- const max=Math.max(1,...sec.map(x=>Math.abs(x.avg)));
- $("dashSectors").innerHTML=sec.map(x=>'<div class="dash-sector-row"><span>'+escNews(x.name)+'</span><div class="dash-sector-track"><i style="width:'+Math.max(3,Math.abs(x.avg)/max*100)+'%;background:'+(x.avg>=0?"#25c281":"#f06469")+'"></i></div><strong style="color:'+(x.avg>=0?"#25c281":"#f06469")+'">'+(x.avg>=0?"+":"")+dashFmt(x.avg)+'%</strong></div>').join("");
+ $("dashUpdated").textContent=live&&LIVE_META&&LIVE_META.scan_ist?"PRODUCTION DATA · "+LIVE_META.scan_ist+" IST · "+(LIVE_META.universe_count||totalUniverse).toLocaleString("en-IN")+" NSE companies scanned":"Waiting for production data feed";
+ if(!live||!breadthReady){
+  heat.innerHTML='<div class="dash-empty">Full-universe daily prices are loading. Market breadth and movers will appear once the 2,428-stock scan has valid price coverage.</div>';
+  $("dashPulse").innerHTML='<div class="dash-empty">Full-market pulse will appear after the breadth feed loads.</div>';
+  $("dashMovers").innerHTML='<div class="dash-empty">Full-market gainers and losers will appear after the breadth feed loads.</div>';
+  $("dashSectors").innerHTML='<div class="dash-empty">Full-market sector performance will appear after the breadth feed loads.</div>';
+ }else{
+  const sorted=[...allStocks].sort((a,b)=>Number(b.change_pct)-Number(a.change_pct));
+  const heatStocks=[...allStocks].sort((a,b)=>Math.abs(Number(b.change_pct))-Math.abs(Number(a.change_pct))).slice(0,72);
+  const heatMax=Math.max(2,...heatStocks.map(x=>Math.abs(Number(x.change_pct)||0)));
+  heat.innerHTML=heatStocks.map(x=>{
+   const change=Number(x.change_pct)||0,ratio=Math.min(1,Math.abs(change)/heatMax),alpha=(.46+ratio*.38).toFixed(2);
+   const bg=change>=0?"linear-gradient(135deg,rgba(7,83,52,"+alpha+"),rgba(5,42,31,.98))":"linear-gradient(135deg,rgba(112,19,36,"+alpha+"),rgba(55,12,25,.98))";
+   return '<div class="dash-heat-tile" style="background:'+bg+';border-color:'+(change>=0?"rgba(45,220,142,.28)":"rgba(255,82,105,.3)")+'" title="'+escNews(x.name)+' · '+(change>=0?"+":"")+dashFmt(change)+'% today"><b>'+escNews(x.symbol)+'</b><span>'+(change>=0?"+":"")+dashFmt(change)+'%</span></div>';
+  }).join("");
+  const total=positive+negative+unchanged,pct=total?positive/total*100:50,declinePct=total?(positive+negative)/total*100:100;
+  $("dashPulse").innerHTML='<div class="dash-pulse-wrap"><div class="dash-donut" style="background:conic-gradient(#168b5a 0 '+pct+'%,#8d263b '+pct+'% '+(pct+(negative/Math.max(1,total)*100))+'%,#596273 '+(pct+(negative/Math.max(1,total)*100))+'% 100%)"><div class="dash-donut-label">'+Math.round(pct)+'%<small>advancing</small></div></div><div class="dash-pulse-legend"><div><span class="dash-dot" style="background:#168b5a"></span>Advances<b>'+positive.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#8d263b"></span>Declines<b>'+negative.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#596273"></span>Unchanged<b>'+unchanged.toLocaleString("en-IN")+'</b></div></div></div><div class="dash-panel-sub" style="margin:4px 0 0">Based on '+coverage.toLocaleString("en-IN")+' stocks with valid daily prices out of '+totalUniverse.toLocaleString("en-IN")+' scanned NSE companies. Daily close-to-close change; ±0.05% is treated as unchanged.</div>';
+  const winners=sorted.slice(0,5),losers=[...allStocks].sort((a,b)=>Number(a.change_pct)-Number(b.change_pct)).slice(0,5);
+  const rows=list=>list.map(x=>'<div class="dash-mover-row"><span><b>'+escNews(x.symbol)+'</b><small>'+escNews(x.name)+'</small></span><strong style="color:'+(Number(x.change_pct)>=0?"#25c281":"#f06469")+'">'+(Number(x.change_pct)>=0?"+":"")+dashFmt(x.change_pct)+'%</strong></div>').join("");
+  $("dashMovers").innerHTML='<div class="dash-mover-col"><h3 style="color:#25c281">TOP GAINERS · TODAY</h3>'+rows(winners)+'</div><div class="dash-mover-col"><h3 style="color:#f06469">TOP LOSERS · TODAY</h3>'+rows(losers)+'</div>';
+  const sectors={};allStocks.forEach(x=>{const k=x.sector||"Other / unclassified";(sectors[k]||(sectors[k]=[])).push(Number(x.change_pct)||0);});
+  const sec=Object.entries(sectors).map(([name,vals])=>({name,avg:vals.reduce((a,b)=>a+b,0)/vals.length,count:vals.length})).sort((a,b)=>b.avg-a.avg).slice(0,8);
+  const max=Math.max(1,...sec.map(x=>Math.abs(x.avg)));
+  $("dashSectors").innerHTML=sec.map(x=>'<div class="dash-sector-row"><span>'+escNews(x.name)+' <small style="color:var(--mut)">('+x.count+')</small></span><div class="dash-sector-track"><i style="width:'+Math.max(3,Math.abs(x.avg)/max*100)+'%;background:'+(x.avg>=0?"#168b5a":"#8d263b")+'"></i></div><strong style="color:'+(x.avg>=0?"#25c281":"#f06469")+'">'+(x.avg>=0?"+":"")+dashFmt(x.avg)+'%</strong></div>').join("")||'<div class="dash-empty">Sector classification is not available for the priced universe.</div>';
+ }
+ const events=Array.isArray(market.events)?market.events:[];
+ const eventBox=document.querySelector(".dash-events-grid");
+ if(eventBox){
+  const fmtDate=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  eventBox.innerHTML=events.length?events.slice(0,5).map(e=>'<a class="dash-event" href="'+escNews(e.url||"#")+'" target="_blank" rel="noopener noreferrer"><b>'+escNews(e.title)+'</b><div class="dash-event-date">'+fmtDate(e.date)+(e.end_date?" – "+fmtDate(e.end_date):"")+'</div><small>'+escNews(e.category||"Market event")+' · '+escNews(e.source||"Official source")+'</small><p>'+escNews(e.detail||"See the official source for details.")+'</p></a>').join(""):'<div class="dash-event"><b>No confirmed future events</b><p>The calendar will show upcoming events when official dates are available.</p></div>';
+ }
 }
 
 /* ==================== PAGE 02: SCREENER ==================== */
@@ -2871,7 +2891,7 @@ async function pollLiveNews(){
       }).join("");
     }
     if(status) status.textContent = "CONNECTED · "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"});
-    const dashNews=$("dashNews");if(dashNews)dashNews.innerHTML=list.innerHTML;
+    const dashNews=$("dashNews");if(dashNews)dashNews.innerHTML=Array.from(list.children).slice(0,5).map(node=>node.outerHTML).join("")||'<div class="dash-empty">No headlines have been ingested yet.</div>';
   }catch(error){
     console.warn("Live news stream unavailable:",error);
     if(status) status.textContent = "NEWS STREAM · RECONNECTING";
