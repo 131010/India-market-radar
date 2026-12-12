@@ -61,8 +61,10 @@ def validate(new_dir, prev_dir, now=None):
     check("market breadth uses official NSE bhavcopy", breadth.get("price_source") == "NSE official bhavcopy",
           str(breadth.get("price_source")))
     check("market breadth has a single dated NSE session",
-          bool(breadth.get("as_of")) and all(row.get("as_of") == breadth.get("as_of") for row in breadth_rows),
-          f"{breadth.get('as_of')} across {len(breadth_rows)} rows")
+          bool(breadth.get("as_of")) and bool(breadth.get("previous_as_of"))
+          and all(row.get("as_of") == breadth.get("as_of")
+                  and row.get("previous_as_of") == breadth.get("previous_as_of") for row in breadth_rows),
+          f"{breadth.get('as_of')} vs {breadth.get('previous_as_of')} across {len(breadth_rows)} rows")
     coverage_ok = (isinstance(breadth_total, int) and breadth_total > 0
                    and isinstance(breadth_valid, int) and breadth_valid >= math.ceil(breadth_total * 0.80)
                    and breadth_valid == len(breadth_rows))
