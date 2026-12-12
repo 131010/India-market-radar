@@ -45,9 +45,9 @@ def make_fixture(root):
     write_json(os.path.join(new_dir, "fundamentals_cache.json"), {})
     for filename in ("history.csv", "universe.csv", "nifty500.csv"):
         with open(os.path.join(new_dir, filename), "w", encoding="utf-8") as handle:
-            handle.write("symbol\\nTEST\\n")
+            handle.write("symbol\nTEST\n")
         with open(os.path.join(prev_dir, filename), "w", encoding="utf-8") as handle:
-            handle.write("symbol\\n")
+            handle.write("symbol\n")
     write_json(os.path.join(prev_dir, "fundamentals_cache.json"), {})
     return new_dir, prev_dir, data
 
