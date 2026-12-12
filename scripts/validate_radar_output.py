@@ -49,6 +49,38 @@ def validate(new_dir, prev_dir, now=None):
     check("no non-finite numbers anywhere", not bad, ", ".join(bad[:3]))
     missing = [k for k in ("generated_at", "universe_count", "market", "stocks") if k not in data]
     check("required keys present", not missing, ", ".join(missing))
+
+    # The dashboard's full-market returns must be exchange-verified, same-session
+    # data. Fail the production publish if this contract is not met.
+    market = data.get("market") if isinstance(data.get("market"), dict) else {}
+    breadth = market.get("breadth") if isinstance(market.get("breadth"), dict) else {}
+    breadth_rows = breadth.get("stocks") if isinstance(breadth.get("stocks"), list) else []
+    breadth_total = breadth.get("universe_count", 0)
+    breadth_valid = breadth.get("valid_count", 0)
+    breadth_counts = sum(breadth.get(key, 0) or 0 for key in ("advances", "declines", "unchanged"))
+    check("market breadth uses official NSE bhavcopy", breadth.get("price_source") == "NSE official bhavcopy",
+          str(breadth.get("price_source")))
+    check("market breadth has a single dated NSE session",
+          bool(breadth.get("as_of")) and all(row.get("as_of") == breadth.get("as_of") for row in breadth_rows),
+          f"{breadth.get('as_of')} across {len(breadth_rows)} rows")
+    coverage_ok = (isinstance(breadth_total, int) and breadth_total > 0
+                   and isinstance(breadth_valid, int) and breadth_valid >= math.ceil(breadth_total * 0.80)
+                   and breadth_valid == len(breadth_rows))
+    check("official NSE breadth coverage >= 80%", coverage_ok,
+          f"{breadth_valid}/{breadth_total}; rows={len(breadth_rows)}")
+    check("advance/decline counts reconcile",
+          breadth_counts == breadth_valid and breadth_valid > 0,
+          f"{breadth_counts} classified / {breadth_valid} valid")
+    bad_breadth = []
+    for row in breadth_rows:
+        price, previous, change = row.get("price"), row.get("previous_close"), row.get("change_pct")
+        if (not isinstance(price, (int, float)) or not isinstance(previous, (int, float))
+                or not isinstance(change, (int, float)) or price <= 0 or previous <= 0
+                or not math.isfinite(price) or not math.isfinite(previous) or not math.isfinite(change)
+                or abs(round((price / previous - 1) * 100, 2) - change) > 0.011):
+            bad_breadth.append(row.get("symbol"))
+    check("all breadth returns match official close / previous close",
+          not bad_breadth, ", ".join(map(str, bad_breadth[:8])))
     try:
         gen = datetime.fromisoformat(str(data.get("generated_at")).replace("Z", "+00:00"))
         age = (now - gen).total_seconds() / 60
