@@ -585,7 +585,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .dash-panel{min-width:0;background:#101b2b;border:1px solid var(--line);border-radius:12px;padding:16px}
 .dash-panel h3{font-size:13px;margin:0}
 .dash-panel-sub{font-size:10px;color:var(--mut);margin:4px 0 13px}
-.dash-heatmap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dash-heatmap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(58px,auto));gap:6px}
 .dash-heat-tile{border:1px solid #ffffff12;border-radius:6px;min-height:58px;padding:7px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;min-width:0;text-align:left;color:#f3f7fc}
 .dash-heat-tile b{font:700 10px var(--m);overflow:hidden;text-overflow:ellipsis}
 .dash-heat-tile span{font:600 10px var(--m)}
@@ -617,7 +617,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .dash-event b,.dash-explore b{font-size:12px;display:block;margin-bottom:5px}
 .dash-event p,.dash-explore p{font-size:10px;color:var(--mut);margin:0;line-height:1.5}
 .dash-empty{padding:16px;border:1px dashed var(--line-hi);border-radius:9px;color:var(--mut);font-size:11px}
-@media(max-width:1200px){.dash-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-heatmap{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1200px){.dash-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.dash-grid-main{grid-template-columns:1fr}.dash-news-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#page-homehub{padding-top:20px}.dash-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-heatmap{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-news-list,.dash-events-grid,.dash-explore-grid{grid-template-columns:1fr}.dash-movers{grid-template-columns:1fr}.dash-meta{text-align:left}.dash-pulse-wrap{gap:12px}.dash-donut{width:100px;height:100px;flex-basis:100px}}
 
@@ -678,7 +678,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   </section>
   <section class="dash-section">
     <div class="dash-grid-main">
-      <div class="dash-panel"><div class="dash-section-head"><h3>Market heatmap</h3><button class="dash-link" onclick="go('screener')">Explore stocks →</button></div><p class="dash-panel-sub">All scanned NSE EQ stocks · daily close-to-close percentage change.</p><div class="dash-heatmap" id="dashHeatmap"><div class="dash-empty">Loading the production stock universe…</div></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Market heatmap</h3><button class="dash-link" onclick="go('screener')">Explore stocks →</button></div><p class="dash-panel-sub" id="dashHeatmapMeta">24 stocks · proportional to full-market advances, declines and unchanged.</p><div class="dash-heatmap" id="dashHeatmap"><div class="dash-empty">Loading the production stock universe…</div></div></div>
       <div class="dash-panel"><div class="dash-section-head"><h3>Market pulse</h3><button class="dash-link" onclick="go('screener')">Full market movers →</button></div><p class="dash-panel-sub">Advances, declines and unchanged stocks across the scanned NSE EQ universe.</p><div id="dashPulse"></div></div>
     </div>
   </section>
@@ -1744,12 +1744,28 @@ function renderDashboard(){
   $("dashSectors").innerHTML='<div class="dash-empty">Full-market sector performance will appear after the breadth feed loads.</div>';
  }else{
   const sorted=[...allStocks].sort((a,b)=>Number(b.change_pct)-Number(a.change_pct));
-  const heatStocks=[...allStocks].sort((a,b)=>Math.abs(Number(b.change_pct))-Math.abs(Number(a.change_pct))).slice(0,72);
+  const buckets=[
+   {label:"advances",rows:allStocks.filter(x=>Number(x.change_pct)>.05).sort((a,b)=>Number(b.change_pct)-Number(a.change_pct))},
+   {label:"declines",rows:allStocks.filter(x=>Number(x.change_pct)<-.05).sort((a,b)=>Number(a.change_pct)-Number(b.change_pct))},
+   {label:"unchanged",rows:allStocks.filter(x=>Math.abs(Number(x.change_pct))<=.05).sort((a,b)=>Math.abs(Number(a.change_pct))-Math.abs(Number(b.change_pct)))}
+  ];
+  const breadthTotal=buckets.reduce((sum,b)=>sum+b.rows.length,0),heatSlots=Math.min(24,breadthTotal);
+  const allocations=buckets.map((bucket,index)=>{
+   const exact=breadthTotal?bucket.rows.length/breadthTotal*heatSlots:0;
+   return {index,slots:Math.floor(exact),remainder:exact-Math.floor(exact)};
+  });
+  let slotsLeft=heatSlots-allocations.reduce((sum,item)=>sum+item.slots,0);
+  allocations.slice().sort((a,b)=>b.remainder-a.remainder).forEach(item=>{
+   if(slotsLeft>0&&allocations[item.index].slots<buckets[item.index].rows.length){allocations[item.index].slots++;slotsLeft--;}
+  });
+  const heatStocks=buckets.flatMap((bucket,index)=>bucket.rows.slice(0,allocations[index].slots).map(x=>({...x,breadth_bucket:bucket.label})));
   const heatMax=Math.max(2,...heatStocks.map(x=>Math.abs(Number(x.change_pct)||0)));
+  const heatMeta=$("dashHeatmapMeta");
+  if(heatMeta)heatMeta.textContent=heatStocks.length+" stocks · "+allocations[0].slots+" advances · "+allocations[1].slots+" declines · "+allocations[2].slots+" unchanged · proportional to market breadth.";
   heat.innerHTML=heatStocks.map(x=>{
    const change=Number(x.change_pct)||0,ratio=Math.min(1,Math.abs(change)/heatMax),alpha=(.46+ratio*.38).toFixed(2);
-   const bg=change>=0?"linear-gradient(135deg,rgba(7,83,52,"+alpha+"),rgba(5,42,31,.98))":"linear-gradient(135deg,rgba(112,19,36,"+alpha+"),rgba(55,12,25,.98))";
-   return '<div class="dash-heat-tile" style="background:'+bg+';border-color:'+(change>=0?"rgba(45,220,142,.28)":"rgba(255,82,105,.3)")+'" title="'+escNews(x.name)+' · '+(change>=0?"+":"")+dashFmt(change)+'% today"><b>'+escNews(x.symbol)+'</b><span>'+(change>=0?"+":"")+dashFmt(change)+'%</span></div>';
+   const bg=change>=0?"linear-gradient(135deg,rgba(7,83,52,"+alpha+"),rgba(5,42,31,.98))":change<-.05?"linear-gradient(135deg,rgba(112,19,36,"+alpha+"),rgba(55,12,25,.98))":"linear-gradient(135deg,rgba(73,83,99,.7),rgba(39,48,62,.98))";
+   return '<div class="dash-heat-tile" style="background:'+bg+';border-color:'+(change>.05?"rgba(45,220,142,.28)":change<-.05?"rgba(255,82,105,.3)":"rgba(173,184,199,.28)")+'" title="'+escNews(x.name)+' · '+(change>=0?"+":"")+dashFmt(change)+'% · '+x.as_of+' · NSE bhavcopy"><b>'+escNews(x.symbol)+'</b><span>'+(change>=0?"+":"")+dashFmt(change)+'%</span></div>';
   }).join("");
   const total=positive+negative+unchanged,pct=total?positive/total*100:50,declinePct=total?(positive+negative)/total*100:100;
   $("dashPulse").innerHTML='<div class="dash-pulse-wrap"><div class="dash-donut" style="background:conic-gradient(#168b5a 0 '+pct+'%,#8d263b '+pct+'% '+(pct+(negative/Math.max(1,total)*100))+'%,#596273 '+(pct+(negative/Math.max(1,total)*100))+'% 100%)"><div class="dash-donut-label">'+Math.round(pct)+'%<small>advancing</small></div></div><div class="dash-pulse-legend"><div><span class="dash-dot" style="background:#168b5a"></span>Advances<b>'+positive.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#8d263b"></span>Declines<b>'+negative.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#596273"></span>Unchanged<b>'+unchanged.toLocaleString("en-IN")+'</b></div></div></div><div class="dash-panel-sub" style="margin:4px 0 0">Based on '+coverage.toLocaleString("en-IN")+' stocks with valid daily prices out of '+totalUniverse.toLocaleString("en-IN")+' scanned NSE companies. Daily close-to-close change; ±0.05% is treated as unchanged.</div>';
