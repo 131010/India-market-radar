@@ -29,6 +29,7 @@ COLUMNS = {
     "open": ("OPNPRIC", "OPEN_PRICE"), "high": ("HGHPRIC", "HIGH_PRICE"),
     "low": ("LWPRIC", "LOW_PRICE"), "close": ("CLSPRIC", "CLOSE_PRICE"),
     "volume": ("TTLTRADGVOL", "TTL_TRD_QNTY"), "date": ("TRADDT", "DATE1"),
+    "previous_close": ("PRVSCLSGPRIC", "PREVCLOSE", "PREV_CLOSE"),
 }
 SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4, "SZ": 5}
 MIN_ROWS, MAX_BAD_SHARE, EPS = 1200, 0.05, 1e-6
@@ -51,11 +52,11 @@ def parse_bhavcopy(text, expected_day):
     for key, names in COLUMNS.items():
         column = next((n for n in names if n in frame.columns), None)
         if column: pick[key] = column
-        else: missing.append(key)
+        elif key != "previous_close": missing.append(key)
     if missing: raise FormatError(f"unrecognised bhavcopy format; missing {missing}; headers: {list(frame.columns)[:25]}")
     data = pd.DataFrame({key: frame[col] for key, col in pick.items()})
     for col in ("symbol", "series"): data[col] = data[col].astype(str).str.strip().str.upper()
-    for col in ("open", "high", "low", "close", "volume"):
+    for col in ("open", "high", "low", "close", "volume", "previous_close"):
         data[col] = pd.to_numeric(data[col].astype(str).str.strip().replace({"-": None, "": None, "nan": None}), errors="coerce")
     data["trade_date"] = data["date"].map(_parse_date)
     stats = {"raw_rows": len(data)}
