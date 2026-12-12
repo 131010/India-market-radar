@@ -671,7 +671,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
     <div class="dash-meta" id="dashUpdated">Waiting for production data…</div>
   </div>
   <section class="dash-section" style="margin-top:0">
-    <div class="dash-section-head"><h2>Market overview</h2><span class="dash-meta">Index levels require a dedicated index feed</span></div>
+    <div class="dash-section-head"><h2>Market overview</h2><span class="dash-meta">Latest available index quote · daily change · 30-session trend</span></div>
     <div class="dash-index-grid" id="dashIndices"></div>
   </section>
   <section class="dash-section">
@@ -1719,17 +1719,20 @@ function dashSpark(seed,color){const vals=(seed&&seed.length>1?seed:[1,1.3,1.1,1
 function renderDashboard(){
  const idx=$("dashIndices"),heat=$("dashHeatmap");if(!idx||!heat)return;
  const live=!!LIVE_MODE,stocks=live?STOCKS.filter(s=>s.mode==="heat"):[],market=DASH_MARKET||{};
- const n5=market.nifty_5d;
- const indexCards=[
-  ["NIFTY 50",n5!=null?((n5>=0?"+":"")+dashFmt(n5)+"%"):"—",n5!=null?"5-day move · spot level unavailable":"Awaiting live index feed",n5!=null?(n5>=0?"#25c281":"#f06469"):"#71849d"],
-  ["SENSEX","—","Awaiting live index feed","#71849d"],
-  ["NIFTY BANK","—","Awaiting live index feed","#71849d"],
-  ["NIFTY IT","—","Awaiting live index feed","#71849d"]
+ const indices=market.indices||{};
+ const indexDefs=[
+  ["NIFTY 50","nifty_50"],["SENSEX","sensex"],["NIFTY BANK","nifty_bank"],["NIFTY IT","nifty_it"]
  ];
+ const indexCards=indexDefs.map(([label,key])=>{
+  const d=indices[key]||{},valid=Number.isFinite(Number(d.value))&&d.value!=null;
+  const change=Number.isFinite(Number(d.change_pct))&&d.change_pct!=null?Number(d.change_pct):null;
+  const color=change==null?"#71849d":change>=0?"#25c281":"#f06469";
+  return {label,value:valid?dashFmt(d.value):"—",change:change==null?"Index data unavailable":((change>=0?"+":"")+dashFmt(change)+"% today"),color,series:Array.isArray(d.series)?d.series:[],note:valid?"Yahoo Finance · daily bar as of "+(d.as_of||"latest available"):"Feed unavailable for this index"};
+ });
  const positive=stocks.filter(s=>Number(s.alpha)>=0).length,negative=stocks.filter(s=>Number(s.alpha)<0).length;
- indexCards.push(["ADVANCES",live?positive.toLocaleString("en-IN"):"—",live?"Tracked news stocks beating Nifty · not exchange breadth":"Waiting for production stock data","#25c281"]);
- indexCards.push(["DECLINES",live?negative.toLocaleString("en-IN"):"—",live?"Tracked news stocks lagging Nifty · not exchange breadth":"Waiting for production stock data","#f06469"]);
- idx.innerHTML=indexCards.map(c=>'<div class="dash-index"><small>'+c[0]+'</small><strong>'+c[1]+'</strong><div class="dash-change" style="color:'+c[3]+'">'+c[2]+'</div><div class="dash-feed-note">Historical index series not available in current feed</div></div>').join("");
+ indexCards.push({label:"ADVANCES",value:live?positive.toLocaleString("en-IN"):"—",change:live?"Tracked news stocks beating Nifty · not exchange breadth":"Waiting for production stock data",color:"#25c281",series:[],note:"News-tracked universe only"});
+ indexCards.push({label:"DECLINES",value:live?negative.toLocaleString("en-IN"):"—",change:live?"Tracked news stocks lagging Nifty · not exchange breadth":"Waiting for production stock data",color:"#f06469",series:[],note:"News-tracked universe only"});
+ idx.innerHTML=indexCards.map(c=>'<div class="dash-index"><small>'+c.label+'</small><strong>'+c.value+'</strong><div class="dash-change" style="color:'+c.color+'">'+c.change+'</div>'+(c.series.length>1?dashSpark(c.series,c.color):'')+'<div class="dash-feed-note">'+c.note+'</div></div>').join("");
  $("dashUpdated").textContent=live&&LIVE_META&&LIVE_META.scan_ist?"PRODUCTION DATA · "+LIVE_META.scan_ist+" IST · "+(LIVE_META.universe_count||stocks.length).toLocaleString("en-IN")+" NSE companies scanned":"Waiting for production data feed";
  if(!live||!stocks.length){heat.innerHTML='<div class="dash-empty">The production stock list will populate this section when data.json loads. No prototype stock values are shown.</div>';$("dashPulse").innerHTML='<div class="dash-empty">Market pulse will appear after live data loads.</div>';$("dashMovers").innerHTML='<div class="dash-empty">Stock movers will appear after live data loads.</div>';$("dashSectors").innerHTML='<div class="dash-empty">Sector data will appear after live data loads.</div>';return;}
  const sorted=[...stocks].sort((a,b)=>Number(b.alpha)-Number(a.alpha));
