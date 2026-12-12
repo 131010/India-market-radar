@@ -9,6 +9,7 @@ on:
       - "radar_data.py"
       - "scripts/collect_eod_prices.py"
       - "scripts/validate_market_breadth.py"
+      - "scripts/validate_radar_output.py"
       - "index.html"
       - ".github/workflows/validate-market-breadth.yml"
 
@@ -30,6 +31,8 @@ jobs:
           python-version: "3.11"
       - name: Install only the validation dependencies
         run: python -m pip install feedparser pandas requests yfinance
+      - name: Compile Python data and validation scripts
+        run: python -m compileall -q radar_data.py scripts/collect_eod_prices.py scripts/validate_market_breadth.py scripts/validate_radar_output.py
       - name: Fetch NSE universe and validate official NSE bhavcopy coverage
         run: python scripts/validate_market_breadth.py
       - name: Upload validation summary
