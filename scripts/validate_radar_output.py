@@ -60,6 +60,9 @@ def validate(new_dir, prev_dir, now=None):
     breadth_counts = sum(breadth.get(key, 0) or 0 for key in ("advances", "declines", "unchanged"))
     check("market breadth uses official NSE bhavcopy", breadth.get("price_source") == "NSE official bhavcopy",
           str(breadth.get("price_source")))
+    check("market breadth freshness is explicitly labelled",
+          breadth.get("data_status") in ("current", "stale_cached"),
+          str(breadth.get("data_status")))
     check("market breadth has a single dated NSE session",
           bool(breadth.get("as_of")) and bool(breadth.get("previous_as_of"))
           and all(row.get("as_of") == breadth.get("as_of")
