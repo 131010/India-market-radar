@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T08:03:46.401245+00:00",
+  "generated_at": "2026-12-13T09:23:54.097136+00:00",
   "universe_count": 2428,
   "market": {
     "regime": "calm",
@@ -24381,36 +24381,36 @@
     {
       "name": "Economic Times",
       "status": "ok",
-      "count": 34,
-      "latency_ms": 199,
-      "detail": "34 headlines"
+      "count": 33,
+      "latency_ms": 151,
+      "detail": "33 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 366,
+      "latency_ms": 64,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 116,
-      "latency_ms": 378,
-      "detail": "116 headlines"
+      "count": 115,
+      "latency_ms": 447,
+      "detail": "115 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 33,
-      "latency_ms": 174,
+      "latency_ms": 184,
       "detail": "33 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 34,
-      "latency_ms": 293,
+      "latency_ms": 82,
       "detail": "34 headlines"
     }
   ],
@@ -28690,7 +28690,7 @@
       "mentions": 1,
       "sources": 2,
       "heat": 10,
-      "news_age_days": 0,
+      "news_age_days": 1,
       "usual_move": null,
       "priced_in": null,
       "price": 1141.0,
@@ -29280,7 +29280,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 0,
+      "news_age_days": 1,
       "usual_move": 3.0,
       "priced_in": 0,
       "price": 408.0,
@@ -29870,7 +29870,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 1,
+      "news_age_days": 2,
       "usual_move": null,
       "priced_in": null,
       "price": 1204.0,
@@ -30165,7 +30165,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 1,
+      "news_age_days": 2,
       "usual_move": null,
       "priced_in": null,
       "price": 867.65,
@@ -31028,39 +31028,39 @@
       ]
     },
     {
-      "symbol": "ASTRAZEN",
-      "name": "AstraZeneca Pharma India Limited",
-      "sector": "Healthcare",
-      "event": "Other",
+      "symbol": "SHALPAINTS",
+      "name": "Shalimar Paints Limited",
+      "sector": "Basic Materials",
+      "event": "Price move",
       "mode": "heat",
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 0,
+      "news_age_days": 1,
       "usual_move": null,
       "priced_in": null,
-      "price": 6098.5,
-      "rsi": 46.7,
-      "d50": -0.4,
-      "d200": -19.7,
-      "high_gap": 33.5,
-      "volume_x": 0.1,
-      "vol_persist": false,
-      "close_str": 0.2,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -0.4,
-      "pre_news_vol_x": 2.56,
-      "leaky": false,
+      "price": 134.92,
+      "rsi": 91.2,
+      "d50": 45.2,
+      "d200": 96.9,
+      "high_gap": 0.0,
+      "volume_x": 2.2,
+      "vol_persist": true,
+      "close_str": 0.06,
+      "move_since_news": 1.2,
+      "nifty_move": 0.8,
+      "alpha_since_news": 0.4,
+      "pre_news_move": 13.3,
+      "pre_news_vol_x": 8.86,
+      "leaky": true,
       "conviction_tag": "Neutral",
-      "timing_score": 4.0,
-      "quality_score": 2.5,
+      "timing_score": 2.5,
+      "quality_score": 3.0,
       "quality": [
         {
           "label": "ROCE",
-          "now": 25.48,
-          "own": 24.13,
+          "now": -17.84,
+          "own": -13.62,
           "own_years": 3,
           "peer": null,
           "hi": true,
@@ -31068,26 +31068,17 @@
         },
         {
           "label": "Debt to equity",
-          "now": 0.13,
-          "own": 0.02,
+          "now": 0.66,
+          "own": 0.4,
           "own_years": 3,
           "peer": null,
           "hi": false,
           "unit": "×"
         },
         {
-          "label": "Cash flow ÷ profit",
-          "now": -0.08,
-          "own": 0.44,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
           "label": "Operating margin",
-          "now": 10.32,
-          "own": 13.54,
+          "now": -7.33,
+          "own": -10.3,
           "own_years": 3,
           "peer": null,
           "hi": true,
@@ -31096,223 +31087,223 @@
       ],
       "quality_summary": {
         "bo": 1,
-        "to": 4,
+        "to": 3,
         "bp": 0,
         "tp": 0
       },
       "metrics": {
         "roce": [
-          25.5,
+          -17.8,
           15.0
         ],
         "margin": [
-          10.3,
+          -7.3,
           14.0
         ],
         "debt": [
-          95,
+          77,
           75
         ],
         "cf": [
-          10,
+          70,
           70
         ],
         "val": [
-          49,
-          65
+          60,
+          60
         ]
       },
       "peers": [],
-      "pe": 85.7,
+      "pe": null,
       "pe_peer": null,
       "series": [
         100.0,
-        100.89,
-        100.52,
-        101.47,
-        100.38,
-        100.47,
-        101.15,
-        100.5,
-        98.95,
-        99.08,
-        100.11,
-        99.38,
-        101.55,
-        99.48,
-        101.06,
-        99.76
+        98.36,
+        104.98,
+        108.65,
+        109.16,
+        109.62,
+        114.19,
+        115.7,
+        117.1,
+        118.82,
+        120.3,
+        124.13,
+        128.03,
+        131.67,
+        134.67,
+        136.23
       ],
       "news_index": 15,
       "candles": [
         {
           "d": "2026-11-13",
-          "o": 6438.5,
-          "h": 6438.5,
-          "l": 5998.5,
-          "c": 6031.5,
-          "v": 33306
+          "o": 84.03,
+          "h": 97.48,
+          "l": 84.03,
+          "c": 95.93,
+          "v": 2097519
         },
         {
           "d": "2026-11-16",
-          "o": 6031.5,
-          "h": 6075.0,
-          "l": 5900.5,
-          "c": 6033.0,
-          "v": 34487
+          "o": 99.6,
+          "h": 104.79,
+          "l": 92.25,
+          "c": 100.58,
+          "v": 1863243
         },
         {
           "d": "2026-11-17",
-          "o": 6033.0,
-          "h": 6212.5,
-          "l": 5950.0,
-          "c": 6168.0,
-          "v": 17433
+          "o": 100.5,
+          "h": 102.75,
+          "l": 97.5,
+          "c": 98.53,
+          "v": 451084
         },
         {
           "d": "2026-11-18",
-          "o": 6170.0,
-          "h": 6400.0,
-          "l": 5981.5,
-          "c": 6043.5,
-          "v": 28729
+          "o": 98.53,
+          "h": 101.4,
+          "l": 97.31,
+          "c": 98.41,
+          "v": 262501
         },
         {
           "d": "2026-11-19",
-          "o": 6023.5,
-          "h": 6148.5,
-          "l": 5994.5,
-          "c": 6113.0,
-          "v": 11322
+          "o": 96.5,
+          "h": 99.5,
+          "l": 93.7,
+          "c": 99.04,
+          "v": 411035
         },
         {
           "d": "2026-11-20",
-          "o": 6110.0,
-          "h": 6214.0,
-          "l": 6064.0,
-          "c": 6167.5,
-          "v": 10450
+          "o": 98.0,
+          "h": 99.59,
+          "l": 95.41,
+          "c": 97.42,
+          "v": 121054
         },
         {
           "d": "2026-11-23",
-          "o": 6167.5,
-          "h": 6265.5,
-          "l": 6100.0,
-          "c": 6145.0,
-          "v": 12780
+          "o": 107.0,
+          "h": 116.8,
+          "l": 102.94,
+          "c": 103.97,
+          "v": 8956197
         },
         {
           "d": "2026-11-25",
-          "o": 6145.5,
-          "h": 6232.0,
-          "l": 6100.5,
-          "c": 6203.0,
-          "v": 6674
+          "o": 108.0,
+          "h": 114.32,
+          "l": 106.33,
+          "c": 107.61,
+          "v": 7082909
         },
         {
           "d": "2026-11-26",
-          "o": 6185.5,
-          "h": 6234.0,
-          "l": 6113.5,
-          "c": 6136.5,
-          "v": 2563
+          "o": 113.8,
+          "h": 113.8,
+          "l": 108.0,
+          "c": 108.11,
+          "v": 6632179
         },
         {
           "d": "2026-11-27",
-          "o": 6160.0,
-          "h": 6185.0,
-          "l": 6121.0,
-          "c": 6141.5,
-          "v": 1223
+          "o": 108.99,
+          "h": 113.1,
+          "l": 108.01,
+          "c": 108.57,
+          "v": 7355734
         },
         {
           "d": "2026-11-30",
-          "o": 6141.5,
-          "h": 6280.0,
-          "l": 6064.0,
-          "c": 6183.5,
-          "v": 17744
+          "o": 112.0,
+          "h": 117.66,
+          "l": 111.2,
+          "c": 113.09,
+          "v": 11111374
         },
         {
           "d": "2026-12-01",
-          "o": 6200.0,
-          "h": 6239.5,
-          "l": 6126.0,
-          "c": 6143.5,
-          "v": 1896
+          "o": 116.0,
+          "h": 118.02,
+          "l": 114.5,
+          "c": 114.59,
+          "v": 11712893
         },
         {
           "d": "2026-12-02",
-          "o": 6164.0,
-          "h": 6164.0,
-          "l": 5995.0,
-          "c": 6049.0,
-          "v": 24814
+          "o": 117.75,
+          "h": 124.4,
+          "l": 115.0,
+          "c": 115.98,
+          "v": 18020308
         },
         {
           "d": "2026-12-03",
-          "o": 6087.5,
-          "h": 6102.0,
-          "l": 6026.5,
-          "c": 6057.0,
-          "v": 2673
+          "o": 124.0,
+          "h": 124.11,
+          "l": 117.51,
+          "c": 117.68,
+          "v": 17923920
         },
         {
           "d": "2026-12-04",
-          "o": 6064.0,
-          "h": 6210.0,
-          "l": 6035.0,
-          "c": 6120.0,
-          "v": 27351
+          "o": 120.01,
+          "h": 121.69,
+          "l": 119.01,
+          "c": 119.15,
+          "v": 11466999
         },
         {
           "d": "2026-12-07",
-          "o": 6100.0,
-          "h": 6340.5,
-          "l": 5999.0,
-          "c": 6075.0,
-          "v": 48651
+          "o": 122.07,
+          "h": 127.29,
+          "l": 122.07,
+          "c": 122.94,
+          "v": 14553140
         },
         {
           "d": "2026-12-08",
-          "o": 6105.0,
-          "h": 6269.5,
-          "l": 6006.5,
-          "c": 6208.0,
-          "v": 42144
+          "o": 127.72,
+          "h": 130.78,
+          "l": 125.08,
+          "c": 126.8,
+          "v": 17963448
         },
         {
           "d": "2026-12-09",
-          "o": 6229.0,
-          "h": 6284.0,
-          "l": 6007.0,
-          "c": 6081.0,
-          "v": 40078
+          "o": 130.04,
+          "h": 131.4,
+          "l": 129.02,
+          "c": 130.41,
+          "v": 14035604
         },
         {
           "d": "2026-12-10",
-          "o": 6081.0,
-          "h": 6237.0,
-          "l": 6060.5,
-          "c": 6178.0,
-          "v": 15246
+          "o": 133.05,
+          "h": 136.68,
+          "l": 133.04,
+          "c": 133.38,
+          "v": 15466433
         },
         {
           "d": "2026-12-11",
-          "o": 6156.5,
-          "h": 6172.0,
-          "l": 6080.0,
-          "c": 6098.5,
-          "v": 2294
+          "o": 137.0,
+          "h": 139.55,
+          "l": 134.62,
+          "c": 134.92,
+          "v": 18289053
         }
       ],
       "candle_news_index": 19,
       "headlines": [
         {
-          "title": "AstraZeneca nears deal to buy obesity drugmaker Rhythm Pharma for $10 bn",
-          "source": "Zerodha Pulse",
-          "link": "https://www.business-standard.com/companies/news/astrazeneca-nears-deal-to-buy-obesity-drugmaker-rhythm-pharma-for-10-bn-126121300277_1.html",
-          "published": "2026-12-13T06:32:09+00:00",
+          "title": "Shalimar Paints extends rally, zooms 65% in 1 month; hits 52-week high",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/shalimar-paints-extends-rally-zooms-65-in-1-month-hits-52-week-high-126121100632_1.html",
+          "published": "2026-12-11T09:49:46+00:00",
           "roundup": false
         }
       ]
