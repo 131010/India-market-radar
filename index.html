@@ -631,7 +631,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <div id="pg"></div>
 
 <!-- Redesigned navigation shell; all production page modules and data logic remain unchanged -->
-<nav class="sidebar" aria-label="Primary navigation">
+<nav class="sidebar" id="siteSidebar" aria-label="Primary navigation">
  <div class="brand" onclick="go('homehub')" aria-label="India Market Radar home"><div class="brand-mark"></div><span class="logo">INDIA MARKET RADAR<small>Market intelligence</small></span></div>
  <div class="side-label">Workspace</div>
  <div class="nav-center" role="navigation" aria-label="Main pages">
@@ -660,7 +660,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
  <div class="sidebottom"><div><span class="statusdot"></span><b>Data pipeline connected</b></div><div class="side-updated">Production data refreshes automatically</div><div class="side-legal">Market information for research and education.</div></div>
 </nav>
 <header class="subnav" role="banner"><div class="wrap subnav-inner">
- <div class="crumb"><button class="mobile-menu" aria-label="Open navigation" onclick="document.querySelector('nav.sidebar').classList.toggle('mobile-open')">☰</button><b>India Market Radar</b><span>/</span><span id="currentPageLabel">Dashboard</span></div>
+ <div class="crumb"><button class="mobile-menu" id="mobileMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteSidebar" onclick="toggleMobileMenu()">☰</button><b>India Market Radar</b><span>/</span><span id="currentPageLabel">Dashboard</span></div>
  <div class="top-actions"><button class="cmd-btn" onclick="openCmd()"><span>Search stocks, sectors &amp; pages</span> <kbd>⌘K</kbd></button><span class="live-pill" id="livePill"><span class="dot"></span> <span id="pillTxt">NSE · IST</span></span><span class="demo-pill" data-tip="Live and illustrative modules are labelled within their respective pages.">DATA STATUS</span></div>
  <div class="regime-bar"><span data-tip="Visual mood preview only; does not change market data.">MARKET MOOD:</span><button class="reg-btn on" onclick="setRegime('calm', this)">Calm</button><button class="reg-btn" onclick="setRegime('rally', this)">Rising</button><button class="reg-btn" onclick="setRegime('volatile', this)">Volatile</button></div>
 </div></header>
@@ -1436,7 +1436,22 @@ let watchlist = lsJSON("imr_watchlist_v2",'["BEL","TRENT","KPITTECH","ICICIBANK"
 const getStock = sym => STOCKS.find(s => s.symbol === sym) || STOCKS[0];
 
 /* ==================== NAVIGATION & REGIME ==================== */
+function toggleMobileMenu(force){
+  const sidebar = document.getElementById("siteSidebar");
+  const button = document.getElementById("mobileMenuToggle");
+  if(!sidebar || !button) return;
+  const isOpen = typeof force === "boolean" ? force : !sidebar.classList.contains("mobile-open");
+  sidebar.classList.toggle("mobile-open", isOpen);
+  button.setAttribute("aria-expanded", String(isOpen));
+  button.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  button.textContent = isOpen ? "×" : "☰";
+}
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape") toggleMobileMenu(false);
+});
+
 function go(page, param){
+  toggleMobileMenu(false);
   curPage = page;
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".nav-btn, .s-tab").forEach(b => b.classList.toggle("active", b.dataset.page === page));
