@@ -2,6 +2,7 @@
 import math
 import os
 import sys
+from datetime import date
 import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdlib  # noqa: E402
@@ -10,6 +11,7 @@ PROVIDER = "nse_bhavcopy"
 MIN_COVERAGE = 0.80
 PAGE_SIZE = 1000
 MAX_CANDIDATE_SESSIONS = 12
+MAX_EOD_AGE_DAYS = 7
 
 class BreadthUnavailable(RuntimeError):
     """Raised when Supabase does not contain two sufficiently complete sessions."""
@@ -71,6 +73,11 @@ def build_market_breadth(universe, peer_table, client=None):
         previous = _rows_for_date(client, previous_date)
         common = sorted(symbols.intersection(current).intersection(previous))
         if len(common) >= min_rows:
+            age_days = (date.today() - date.fromisoformat(candidate)).days
+            if age_days > MAX_EOD_AGE_DAYS:
+                raise BreadthUnavailable(
+                    f"Latest complete NSE bhavcopy session is stale: {candidate} ({age_days} calendar days old)."
+                )
             rows = []
             for symbol in common:
                 price, previous_close = current[symbol], previous[symbol]
