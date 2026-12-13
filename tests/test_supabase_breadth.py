@@ -64,6 +64,10 @@ class SupabaseBreadthTests(unittest.TestCase):
         result=build_market_breadth(make_universe(),None,FakeClient(rows))
         self.assertEqual(result["as_of"],"2026-12-10")
         self.assertEqual(result["valid_count"],10)
+    def test_rejects_stale_database_sessions(self):
+        rows=make_bars(latest="2026-11-20",previous="2026-11-19")
+        with self.assertRaises(BreadthUnavailable):
+            build_market_breadth(make_universe(),None,FakeClient(rows))
     def test_fails_closed_without_two_sessions(self):
         rows=[{"symbol":"S0","trading_date":"2026-12-11","provider":"nse_bhavcopy","close":100}]
         with self.assertRaises(BreadthUnavailable):
