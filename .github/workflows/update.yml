@@ -52,6 +52,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
+      - name: Test Supabase-backed breadth fallback and validation
+        run: python tests/test_supabase_breadth.py
       - name: Snapshot previous data for validation
         run: |
           mkdir -p /tmp/prev
