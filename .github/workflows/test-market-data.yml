@@ -6,6 +6,8 @@ on:
       - "scripts/collect_eod_prices.py"
       - "scripts/load_security_master.py"
       - "scripts/mdlib.py"
+      - "scripts/supabase_breadth.py"
+      - "tests/test_supabase_breadth.py"
       - "scripts/yahoo_intraday.py"
       - "tests/test_eod_prices.py"
       - "tests/test_security_master.py"
@@ -37,6 +39,8 @@ jobs:
           python-version: "3.11"
       - name: Install test dependencies
         run: pip install "pandas>=2.0" "requests>=2.31"
+      - name: Test Supabase-backed breadth reader
+        run: python tests/test_supabase_breadth.py
       - name: Test NSE EOD parser and downloader
         run: python tests/test_eod_prices.py
       - name: Test NSE security master downloader
