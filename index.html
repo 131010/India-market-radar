@@ -517,6 +517,8 @@ body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--b);padding-left:2
 #pg{position:fixed;top:0;left:238px;right:0;height:2px;transform-origin:left;background:var(--blue);z-index:60}
 nav.sidebar{position:fixed;z-index:50;inset:0 auto 0 0;width:238px;height:100vh;overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:21px 13px 15px;border:0;border-right:1px solid var(--line);border-radius:0;background:#091321;box-shadow:none;backdrop-filter:none;transform:none}
 .sidebar .brand{display:flex;align-items:center;gap:11px;margin:0;padding:2px 10px 25px;cursor:pointer}
+.sidebar-close{display:none;margin-left:auto;flex:0 0 38px;width:38px;height:38px;border:1px solid #30445e;border-radius:9px;background:#142237;color:#e5eef9;font:400 27px/1 var(--b);align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:760px){.sidebar-close{display:inline-flex}}
 .sidebar .brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:linear-gradient(145deg,#2879e8,#25c281);position:relative}
 .sidebar .brand-mark:before{content:"";position:absolute;left:8px;bottom:7px;width:5px;height:12px;border-radius:2px;background:white;box-shadow:8px -6px 0 white,16px -13px 0 white}
 .sidebar .logo{font:800 12px/1.3 var(--b);letter-spacing:.07em;color:var(--ink);white-space:normal}
@@ -632,7 +634,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 
 <!-- Redesigned navigation shell; all production page modules and data logic remain unchanged -->
 <nav class="sidebar" id="siteSidebar" aria-label="Primary navigation">
- <div class="brand" onclick="go('homehub')" aria-label="India Market Radar home"><div class="brand-mark"></div><span class="logo">INDIA MARKET RADAR<small>Market intelligence</small></span></div>
+ <div class="brand" onclick="go('homehub')" aria-label="India Market Radar home"><div class="brand-mark"></div><span class="logo">INDIA MARKET RADAR<small>Market intelligence</small></span><button class="sidebar-close" type="button" aria-label="Close navigation" onclick="event.stopPropagation();toggleMobileMenu(false)">×</button></div>
  <div class="side-label">Workspace</div>
  <div class="nav-center" role="navigation" aria-label="Main pages">
   <button class="nav-btn active" data-page="homehub" onclick="go('homehub')"><i>▦</i>Dashboard</button>
