@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T15:23:52.761382+00:00",
+  "generated_at": "2026-12-14T16:53:51.452643+00:00",
   "universe_count": 2446,
   "market": {
     "regime": "calm",
@@ -24530,7 +24530,7 @@
     "Block deal": 3.0,
     "Capital action": 5.1,
     "Fundraise": 3.0,
-    "M&A or stake": 3.0,
+    "M&A or stake": 3.1,
     "Analyst view": 2.6,
     "Policy or tariff": 3.5,
     "Management": 4.0,
@@ -24542,46 +24542,46 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 27,
-      "latency_ms": 169,
+      "latency_ms": 88,
       "detail": "27 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "ok",
+      "status": "warn",
       "count": 0,
-      "latency_ms": 290,
+      "latency_ms": 877,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 99,
-      "latency_ms": 357,
+      "latency_ms": 394,
       "detail": "99 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 235,
+      "latency_ms": 182,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 270,
+      "latency_ms": 112,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
     "total_tracked": 464,
-    "matured_count": 286,
+    "matured_count": 287,
     "early_avg_5d": 0.64,
     "early_avg_15d": 0.64,
-    "late_avg_5d": 1.21,
-    "late_avg_15d": 1.21,
+    "late_avg_5d": 1.83,
+    "late_avg_15d": 1.83,
     "early_hit_rate_5d": 53.3,
     "calibrated_events": {
       "Order win": {
@@ -24601,8 +24601,8 @@
         "obs": 21
       },
       "M&A or stake": {
-        "median_5d": 3.0,
-        "obs": 13
+        "median_5d": 3.1,
+        "obs": 14
       }
     },
     "history_log": [
@@ -27465,6 +27465,16 @@
         "quiet": true,
         "ret5": -1.5,
         "ret15": -1.5
+      },
+      {
+        "symbol": "CHEMPLASTS",
+        "event": "M&A or stake",
+        "q": 0.0,
+        "pi": 222.0,
+        "leaky": true,
+        "quiet": true,
+        "ret5": 16.23,
+        "ret15": 16.23
       }
     ]
   },
@@ -28354,7 +28364,7 @@
           "title": "Black Box bags $500 million Data Centre order",
           "source": "Zerodha Pulse",
           "link": "https://www.thehindu.com/business/Industry/black-box-bags-500-million-data-centre-order/article71813023.ece",
-          "published": "2026-12-14T06:47:29+00:00",
+          "published": "2026-12-14T15:47:18+00:00",
           "roundup": false
         },
         {
@@ -28383,8 +28393,8 @@
       "sources": 2,
       "heat": 10,
       "news_age_days": 2,
-      "usual_move": 3.0,
-      "priced_in": 100,
+      "usual_move": 3.1,
+      "priced_in": 97,
       "price": 1991.0,
       "rsi": 65.7,
       "d50": 8.5,
