@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:53:56.422286+00:00",
+  "generated_at": "2026-12-17T11:18:17.738804+00:00",
   "universe_count": 2445,
   "market": {
     "regime": "calm",
@@ -24511,43 +24511,43 @@
     {
       "name": "Economic Times",
       "status": "ok",
-      "count": 47,
-      "latency_ms": 69,
-      "detail": "47 headlines"
+      "count": 46,
+      "latency_ms": 166,
+      "detail": "46 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 45,
+      "latency_ms": 363,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 117,
-      "latency_ms": 337,
+      "latency_ms": 418,
       "detail": "117 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 33,
-      "latency_ms": 104,
+      "latency_ms": 181,
       "detail": "33 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 83,
+      "latency_ms": 107,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 548,
-    "matured_count": 374,
+    "total_tracked": 549,
+    "matured_count": 375,
     "early_avg_5d": 0.67,
     "early_avg_15d": 0.67,
     "late_avg_5d": 0.68,
@@ -28331,6 +28331,16 @@
         "quiet": true,
         "ret5": -5.79,
         "ret15": -5.79
+      },
+      {
+        "symbol": "JSWSTEEL",
+        "event": "Price move",
+        "q": 7.5,
+        "pi": 50.0,
+        "leaky": false,
+        "quiet": false,
+        "ret5": 0.03,
+        "ret15": 0.03
       }
     ]
   },
@@ -30485,6 +30495,320 @@
       ]
     },
     {
+      "symbol": "MOTILALOFS",
+      "name": "Motilal Oswal Financial Services Limited",
+      "sector": "Financial Services",
+      "event": "Other",
+      "mode": "heat",
+      "mentions": 2,
+      "sources": 2,
+      "heat": 10,
+      "news_age_days": 2,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 1286.7,
+      "rsi": 63.4,
+      "d50": 13.4,
+      "d200": 37.0,
+      "high_gap": 1.7,
+      "volume_x": 2.1,
+      "vol_persist": false,
+      "close_str": 0.57,
+      "move_since_news": -1.7,
+      "nifty_move": -1.0,
+      "alpha_since_news": -0.7,
+      "pre_news_move": 7.0,
+      "pre_news_vol_x": 1.45,
+      "leaky": true,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.0,
+      "quality_score": 3.3,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 14.5,
+          "own": 21.81,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 4.3,
+          "own": 6.36,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 22.77,
+          "own": 36.83,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 0,
+        "to": 3,
+        "bp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          14.5,
+          12.7
+        ],
+        "margin": [
+          22.8,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          56,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 28.1,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        100.57,
+        100.33,
+        100.79,
+        100.29,
+        102.69,
+        102.09,
+        100.71,
+        100.79,
+        105.29,
+        105.57,
+        106.6,
+        107.76,
+        107.37,
+        103.44,
+        105.88
+      ],
+      "news_index": 13,
+      "candles": [
+        {
+          "d": "2026-11-19",
+          "o": 1226.0,
+          "h": 1226.0,
+          "l": 1188.25,
+          "c": 1210.4,
+          "v": 1665869
+        },
+        {
+          "d": "2026-11-20",
+          "o": 1205.0,
+          "h": 1215.15,
+          "l": 1186.8,
+          "c": 1205.65,
+          "v": 1028760
+        },
+        {
+          "d": "2026-11-23",
+          "o": 1204.8,
+          "h": 1244.55,
+          "l": 1195.7,
+          "c": 1235.0,
+          "v": 1710891
+        },
+        {
+          "d": "2026-11-25",
+          "o": 1243.0,
+          "h": 1248.95,
+          "l": 1222.45,
+          "c": 1230.1,
+          "v": 1136753
+        },
+        {
+          "d": "2026-11-26",
+          "o": 1239.8,
+          "h": 1258.95,
+          "l": 1215.25,
+          "c": 1215.25,
+          "v": 1009140
+        },
+        {
+          "d": "2026-11-27",
+          "o": 1217.0,
+          "h": 1256.95,
+          "l": 1217.0,
+          "c": 1222.15,
+          "v": 1846338
+        },
+        {
+          "d": "2026-11-30",
+          "o": 1226.0,
+          "h": 1252.5,
+          "l": 1217.5,
+          "c": 1219.2,
+          "v": 1398773
+        },
+        {
+          "d": "2026-12-01",
+          "o": 1225.0,
+          "h": 1253.0,
+          "l": 1210.7,
+          "c": 1224.9,
+          "v": 887154
+        },
+        {
+          "d": "2026-12-02",
+          "o": 1226.0,
+          "h": 1229.7,
+          "l": 1207.0,
+          "c": 1218.8,
+          "v": 457698
+        },
+        {
+          "d": "2026-12-03",
+          "o": 1220.0,
+          "h": 1252.9,
+          "l": 1217.1,
+          "c": 1248.0,
+          "v": 1139559
+        },
+        {
+          "d": "2026-12-04",
+          "o": 1252.2,
+          "h": 1264.1,
+          "l": 1215.4,
+          "c": 1240.7,
+          "v": 1470610
+        },
+        {
+          "d": "2026-12-07",
+          "o": 1245.0,
+          "h": 1245.8,
+          "l": 1200.7,
+          "c": 1223.9,
+          "v": 996715
+        },
+        {
+          "d": "2026-12-08",
+          "o": 1223.0,
+          "h": 1248.9,
+          "l": 1213.0,
+          "c": 1224.9,
+          "v": 840102
+        },
+        {
+          "d": "2026-12-09",
+          "o": 1226.6,
+          "h": 1290.9,
+          "l": 1220.6,
+          "c": 1279.5,
+          "v": 3625202
+        },
+        {
+          "d": "2026-12-10",
+          "o": 1279.5,
+          "h": 1284.2,
+          "l": 1260.8,
+          "c": 1283.0,
+          "v": 1175583
+        },
+        {
+          "d": "2026-12-11",
+          "o": 1273.0,
+          "h": 1301.0,
+          "l": 1252.1,
+          "c": 1295.4,
+          "v": 1220248
+        },
+        {
+          "d": "2026-12-14",
+          "o": 1297.5,
+          "h": 1317.5,
+          "l": 1282.6,
+          "c": 1309.5,
+          "v": 1732152
+        },
+        {
+          "d": "2026-12-15",
+          "o": 1311.0,
+          "h": 1330.0,
+          "l": 1288.9,
+          "c": 1304.8,
+          "v": 1451090
+        },
+        {
+          "d": "2026-12-16",
+          "o": 1300.0,
+          "h": 1300.0,
+          "l": 1252.4,
+          "c": 1257.1,
+          "v": 917504
+        },
+        {
+          "d": "2026-12-17",
+          "o": 1258.0,
+          "h": 1323.8,
+          "l": 1236.9,
+          "c": 1286.7,
+          "v": 2806709
+        }
+      ],
+      "candle_news_index": 17,
+      "headlines": [
+        {
+          "title": "Groww, Motilal Oswal and Angel One shares: 360 ONE Capital sees up to 23% returns in broking stocks. Right time to buy?",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/groww-motilal-oswal-and-angel-one-shares-360-one-capital-sees-up-to-23-returns-in-broking-stocks-right-time-to-buy-11797503829195.html",
+          "published": "2026-12-17T10:52:52+00:00",
+          "roundup": false
+        },
+        {
+          "title": "Welspun, Avalon among 7 stocks with highest US exposure. Motilal Oswal sees trade deal opportunity",
+          "source": "Economic Times",
+          "link": "https://economictimes.indiatimes.com/markets/stocks/news/welspun-avalon-among-7-stocks-with-highest-us-exposure-motilal-oswal-sees-trade-deal-opportunity/slideshow/136785725.cms",
+          "published": "2026-12-16T09:52:53+00:00",
+          "roundup": true
+        },
+        {
+          "title": "Rentomojo, UltraTech Cement among 5 stocks on Motilal Oswal's radar. Check target price",
+          "source": "Economic Times",
+          "link": "https://economictimes.indiatimes.com/markets/stocks/news/rentomojo-ultratech-cement-among-5-stocks-on-motilal-oswals-radar-check-target-price/slideshow/136780803.cms",
+          "published": "2026-12-16T06:37:46+00:00",
+          "roundup": true
+        },
+        {
+          "title": "HDFC Bank, TCS, among 10 most attractive stocks to bet on, Motilal Oswal study shows. See full list",
+          "source": "Economic Times",
+          "link": "https://economictimes.indiatimes.com/markets/stocks/news/hdfc-bank-tcs-among-10-most-attractive-stocks-to-bet-on-motilal-oswal-study-shows-see-full-list/slideshow/136748749.cms",
+          "published": "2026-12-15T06:19:22+00:00",
+          "roundup": true
+        },
+        {
+          "title": "Adani Ports, BEL among Motilal Oswal’s top 10 least attractive stocks. Do you own any?",
+          "source": "Economic Times",
+          "link": "https://economictimes.indiatimes.com/markets/stocks/news/adani-ports-bel-among-motilal-oswals-top-10-least-attractive-stocks-do-you-own-any/slideshow/136748517.cms",
+          "published": "2026-12-15T06:08:21+00:00",
+          "roundup": true
+        }
+      ]
+    },
+    {
       "symbol": "BHARATFORG",
       "name": "Bharat Forge Limited",
       "sector": "Automobile and Auto Components",
@@ -31980,308 +32304,6 @@
           "source": "Business Standard",
           "link": "https://www.business-standard.com/markets/news/unimech-aerospace-shares-jump-9-on-320-crore-semiconductor-facility-126121700278_1.html",
           "published": "2026-12-17T05:46:54+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "HONASA",
-      "name": "Honasa Consumer Limited",
-      "sector": "Fast Moving Consumer Goods",
-      "event": "Block deal",
-      "mode": "heat",
-      "mentions": 2,
-      "sources": 2,
-      "heat": 10,
-      "news_age_days": 0,
-      "usual_move": 1.8,
-      "priced_in": 328,
-      "price": 558.85,
-      "rsi": 63.3,
-      "d50": 13.0,
-      "d200": 31.5,
-      "high_gap": 0.0,
-      "volume_x": 14.2,
-      "vol_persist": true,
-      "close_str": 0.69,
-      "move_since_news": 5.9,
-      "nifty_move": -0.0,
-      "alpha_since_news": 5.9,
-      "pre_news_move": -4.4,
-      "pre_news_vol_x": 0.5,
-      "leaky": false,
-      "conviction_tag": "Quiet Accumulation",
-      "timing_score": 5.0,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 17.69,
-          "own": 0.32,
-          "own_years": 3,
-          "peer": 19.39,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.1,
-          "own": 0.13,
-          "own_years": 3,
-          "peer": 0.73,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 0.71,
-          "own": 1.76,
-          "own_years": 2,
-          "peer": 1.58,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 8.02,
-          "own": 2.23,
-          "own_years": 3,
-          "peer": 10.43,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 4,
-        "bp": 1,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          17.7,
-          19.4
-        ],
-        "margin": [
-          8.0,
-          10.4
-        ],
-        "debt": [
-          96,
-          74
-        ],
-        "cf": [
-          57,
-          100
-        ],
-        "val": [
-          15,
-          68
-        ]
-      },
-      "peers": [
-        "ABDL",
-        "AVANTIFEED",
-        "AWL",
-        "BALRAMCHIN"
-      ],
-      "pe": 63.8,
-      "pe_peer": 26.1,
-      "series": [
-        100.0,
-        96.12,
-        99.75,
-        98.27,
-        101.06,
-        102.77,
-        104.02,
-        101.72,
-        101.26,
-        103.58,
-        102.29,
-        98.71,
-        99.32,
-        98.46,
-        98.99,
-        104.8
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-19",
-          "o": 525.0,
-          "h": 531.0,
-          "l": 518.4,
-          "c": 529.65,
-          "v": 991046
-        },
-        {
-          "d": "2026-11-20",
-          "o": 524.0,
-          "h": 532.3,
-          "l": 516.95,
-          "c": 525.4,
-          "v": 1229790
-        },
-        {
-          "d": "2026-11-23",
-          "o": 527.0,
-          "h": 543.0,
-          "l": 524.95,
-          "c": 539.75,
-          "v": 2954674
-        },
-        {
-          "d": "2026-11-25",
-          "o": 550.0,
-          "h": 554.95,
-          "l": 531.1,
-          "c": 536.45,
-          "v": 1612565
-        },
-        {
-          "d": "2026-11-26",
-          "o": 540.65,
-          "h": 541.0,
-          "l": 523.8,
-          "c": 533.25,
-          "v": 654272
-        },
-        {
-          "d": "2026-11-27",
-          "o": 534.9,
-          "h": 534.9,
-          "l": 507.75,
-          "c": 512.55,
-          "v": 1014729
-        },
-        {
-          "d": "2026-11-30",
-          "o": 516.7,
-          "h": 538.3,
-          "l": 515.1,
-          "c": 531.9,
-          "v": 2644699
-        },
-        {
-          "d": "2026-12-01",
-          "o": 533.9,
-          "h": 533.9,
-          "l": 521.0,
-          "c": 524.05,
-          "v": 755464
-        },
-        {
-          "d": "2026-12-02",
-          "o": 526.0,
-          "h": 543.0,
-          "l": 523.7,
-          "c": 538.9,
-          "v": 1813454
-        },
-        {
-          "d": "2026-12-03",
-          "o": 539.0,
-          "h": 551.95,
-          "l": 537.0,
-          "c": 548.0,
-          "v": 1429701
-        },
-        {
-          "d": "2026-12-04",
-          "o": 550.0,
-          "h": 561.0,
-          "l": 545.05,
-          "c": 554.7,
-          "v": 1672435
-        },
-        {
-          "d": "2026-12-07",
-          "o": 555.9,
-          "h": 557.95,
-          "l": 540.0,
-          "c": 542.4,
-          "v": 765855
-        },
-        {
-          "d": "2026-12-08",
-          "o": 542.1,
-          "h": 548.8,
-          "l": 532.45,
-          "c": 539.95,
-          "v": 686419
-        },
-        {
-          "d": "2026-12-09",
-          "o": 539.95,
-          "h": 557.9,
-          "l": 536.75,
-          "c": 552.35,
-          "v": 1067537
-        },
-        {
-          "d": "2026-12-10",
-          "o": 552.3,
-          "h": 554.65,
-          "l": 537.55,
-          "c": 545.45,
-          "v": 566779
-        },
-        {
-          "d": "2026-12-11",
-          "o": 537.8,
-          "h": 543.7,
-          "l": 522.6,
-          "c": 526.35,
-          "v": 612385
-        },
-        {
-          "d": "2026-12-14",
-          "o": 529.0,
-          "h": 544.65,
-          "l": 526.35,
-          "c": 529.65,
-          "v": 679931
-        },
-        {
-          "d": "2026-12-15",
-          "o": 530.0,
-          "h": 535.8,
-          "l": 522.6,
-          "c": 525.05,
-          "v": 1059966
-        },
-        {
-          "d": "2026-12-16",
-          "o": 526.7,
-          "h": 541.8,
-          "l": 523.1,
-          "c": 527.85,
-          "v": 1898102
-        },
-        {
-          "d": "2026-12-17",
-          "o": 530.0,
-          "h": 572.0,
-          "l": 530.0,
-          "c": 558.85,
-          "v": 19935670
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Honasa Consumer soars 8% on block deal buzz; hits new high, up 100% YTD",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/honasa-consumer-soars-8-on-block-deal-buzz-hits-new-high-up-100-ytd-126121700219_1.html",
-          "published": "2026-12-17T04:57:10+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Record high! Mamaearth shares 117% in 1 year: Ghazal Alagh-led Honasa Consumer up 8% -  ₹1,636 cr block deal details",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/record-high-mamaearth-shares-117-in-1-year-ghazal-alagh-led-honasa-consumer-up-8-rs-1-636-cr-block-deal-details-11797481619040.html",
-          "published": "2026-12-17T04:43:57+00:00",
           "roundup": false
         }
       ]
