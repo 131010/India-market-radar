@@ -3020,15 +3020,25 @@ function finSearchCompanies(){
  },220);
 }
 async function finLoad(){
- const input=$("fin-company"),raw=input.value.trim().toUpperCase();
- const match=finCompanyCache.find(c=>c.symbol===raw)||finCompanyCache.find(c=>c.company_name.toUpperCase()===raw);
- const symbol=match?match.symbol:raw.replace(/[^A-Z0-9&.-]/g,"");
- if(!symbol){$("fin-message").textContent="Enter an NSE company name or symbol.";return;}
- FIN_STATE.symbol=symbol;
- $("fin-message").textContent="Loading "+symbol+"…";
+ const input=$("fin-company"),raw=input.value.trim(),upper=raw.toUpperCase();
+ if(!raw){$("fin-message").textContent="Enter an NSE company name or symbol.";return;}
+ $("fin-message").textContent="Finding "+raw+" in the NSE universe…";
  $("fin-table").innerHTML="";
- const params=new URLSearchParams({symbol,statement:FIN_STATE.statement,period_type:FIN_STATE.view});
  try{
+  let match=finCompanyCache.find(c=>c.symbol===upper)||finCompanyCache.find(c=>(c.company_name||"").toUpperCase()===upper);
+  if(!match){
+   const searchResponse=await fetch(FIN_API+"/companies?q="+encodeURIComponent(raw)+"&limit=100");
+   if(!searchResponse.ok)throw new Error("Company search returned HTTP "+searchResponse.status);
+   const searchPayload=await searchResponse.json();
+   finCompanyCache=searchPayload.companies||[];
+   match=finCompanyCache.find(c=>c.symbol===upper)||finCompanyCache.find(c=>(c.company_name||"").toUpperCase()===upper);
+   if(!match && finCompanyCache.length===1)match=finCompanyCache[0];
+  }
+  const symbol=match?match.symbol:upper.replace(/[^A-Z0-9&.-]/g,"");
+  if(!symbol){$("fin-message").textContent="No matching NSE company found. Try its exact symbol.";return;}
+  FIN_STATE.symbol=symbol;
+  $("fin-message").textContent="Loading "+symbol+"…";
+  const params=new URLSearchParams({symbol,statement:FIN_STATE.statement,period_type:FIN_STATE.view});
   const response=await fetch(FIN_API+"/company-financials?"+params.toString());
   if(!response.ok)throw new Error("Financial data service returned HTTP "+response.status);
   const payload=await response.json();
