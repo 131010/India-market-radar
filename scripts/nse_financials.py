@@ -68,7 +68,7 @@ def annual_rows_from_filings(symbol, filings, fetched_at=None):
 
 
 def fetch_nse_annual_statements(symbol, company_name, cookie):
-    """Fetch up to 50 latest filings; returns (rows, error)."""
+    """Fetch up to 16 latest filings; returns (rows, error)."""
     if not cookie:
         return [], "NSE_COOKIE is not configured; NSE fallback skipped"
     try:
