@@ -66,5 +66,84 @@ class NSEFinancialMappingTests(unittest.TestCase):
         self.assertNotIn("pat", next(r for r in rows if r["statement"] == "income")["data"])
 
 
+    def test_fetch_uses_current_in_host_and_parses_official_xbrl(self):
+        from datetime import date
+        from unittest.mock import patch
+        import requests
+        import scripts.nse_financials as nse_module
+        import nse_xbrl
+
+        class Response:
+            def __init__(self, url, payload=None, content=b"", content_type="application/json"):
+                self.url = url
+                self.status_code = 200
+                self.headers = {"Content-Type": content_type}
+                self._payload = payload
+                self.content = content
+                self.text = content.decode("utf-8", errors="replace") if content else ""
+
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return self._payload
+
+        class Session:
+            def __init__(self):
+                self.headers = {}
+                self.calls = []
+
+            def request(self, method, url, params=None, timeout=None, allow_redirects=True):
+                self.calls.append((method, url, params, timeout))
+                if url.endswith("/api/integrated-filing-results"):
+                    return Response(url, {"data": [{
+                        "xbrl": "https://nsearchives.nseindia.com/test.xml",
+                        "companyName": "Test Company Limited",
+                        "seq_Id": "123",
+                        "audited": "Audited",
+                        "consolidated": "Consolidated",
+                    }]})
+                if url.endswith("test.xml"):
+                    return Response(url, content=b"<xbrl/>", content_type="application/xml")
+                return Response(url, content=b"<html/>", content_type="text/html")
+
+            def close(self):
+                pass
+
+        session = Session()
+        fake_filing = filing(
+            period_start=date(2026, 10, 1),
+            period_end=date(2026, 12, 31),
+            ytd_start=date(2026, 4, 1),
+            ytd_end=date(2026, 12, 31),
+            bs_date=date(2026, 12, 31),
+            is_consolidated=True,
+            q_revenue=1234.0,
+        )
+        with patch.object(requests, "Session", return_value=session), \\
+             patch.object(nse_xbrl.FilingResult, "from_xbrl", return_value=fake_filing):
+            rows, error = nse_module.fetch_nse_annual_statements(
+                "TESTCO", "Test Company Limited", "session-cookie=secret"
+            )
+
+        self.assertIsNone(error)
+        self.assertTrue(rows)
+        self.assertEqual(session.headers["Cookie"], "session-cookie=secret")
+        api_calls = [call for call in session.calls if call[1].endswith("/api/integrated-filing-results")]
+        self.assertEqual(len(api_calls), 1)
+        self.assertEqual(api_calls[0][1], "https://www.nseindia.in/api/integrated-filing-results")
+        self.assertEqual(api_calls[0][2]["type"], "Integrated Filing- Financials")
+        self.assertEqual(api_calls[0][2]["symbol"], "TESTCO")
+        self.assertEqual(api_calls[0][2]["index"], "equities")
+        self.assertEqual(api_calls[0][2]["period_ended"], "all")
+        self.assertEqual(next(r for r in rows if r["statement"] == "income")["data"]["revenue"], 1234.0)
+
+    def test_nse_missing_cookie_is_reported_without_network(self):
+        import scripts.nse_financials as nse_module
+        rows, error = nse_module.fetch_nse_annual_statements("TESTCO", "Test Company", "")
+        self.assertEqual(rows, [])
+        self.assertIn("NSE_COOKIE is not configured", error)
+
+
 if __name__ == "__main__":
     unittest.main()
