@@ -457,6 +457,52 @@ export default {
       }, { headers: cors });
     }
 
+    if (url.pathname === "/companies" && request.method === "GET") {
+      if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Company search is not configured" }, { status: 503, headers: cors });
+      const requestedLimit = Number(url.searchParams.get("limit") || 40);
+      const limit = Math.max(1, Math.min(100, Number.isFinite(requestedLimit) ? requestedLimit : 40));
+      const query = (url.searchParams.get("q") || "").trim().toUpperCase().replace(/[^A-Z0-9 .&'()-]/g, "").slice(0, 60);
+      const params = new URLSearchParams({ select: "symbol,company_name,series,industry,isin", exchange: "eq.NSE", active: "eq.true", order: "company_name.asc", limit: String(limit) });
+      if (query) params.set("or", "(symbol.ilike.*" + query + "*,company_name.ilike.*" + query + "*)");
+      const response = await fetch(getSupabaseUrl(env) + "/rest/v1/stocks?" + params.toString(), {
+        headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY }
+      });
+      if (!response.ok) return Response.json({ ok: false, error: "Company search unavailable" }, { status: 502, headers: cors });
+      const companies = await response.json();
+      return Response.json({ ok: true, count: companies.length, companies }, {
+        headers: { ...cors, "Cache-Control": "public, max-age=60, s-maxage=60" }
+      });
+    }
+
+    if (url.pathname === "/company-financials" && request.method === "GET") {
+      if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Financial data is not configured" }, { status: 503, headers: cors });
+      const symbol = (url.searchParams.get("symbol") || "").trim().toUpperCase().replace(/[^A-Z0-9&.-]/g, "").slice(0, 30);
+      if (!symbol) return Response.json({ ok: false, error: "A valid NSE symbol is required" }, { status: 400, headers: cors });
+      const statement = url.searchParams.get("statement") || "income";
+      const periodType = url.searchParams.get("period_type") || "annual";
+      if (!["income", "balance_sheet", "cash_flow"].includes(statement) || !["annual", "quarterly"].includes(periodType)) {
+        return Response.json({ ok: false, error: "Invalid statement or period type" }, { status: 400, headers: cors });
+      }
+      const params = new URLSearchParams({
+        select: "id,symbol,statement,period_type,basis,period_end,currency,unit,data,provider,source_url,fetched_at",
+        symbol: "eq." + symbol, statement: "eq." + statement, period_type: "eq." + periodType,
+        order: "period_end.desc", limit: "20"
+      });
+      const response = await fetch(getSupabaseUrl(env) + "/rest/v1/company_financial_statements?" + params.toString(), {
+        headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY }
+      });
+      if (!response.ok) return Response.json({ ok: false, error: "Financial statements unavailable" }, { status: 502, headers: cors });
+      const statements = await response.json();
+      const stockParams = new URLSearchParams({ select: "symbol,company_name,series,industry,isin", symbol: "eq." + symbol, exchange: "eq.NSE", limit: "1" });
+      const stockResponse = await fetch(getSupabaseUrl(env) + "/rest/v1/stocks?" + stockParams.toString(), {
+        headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY }
+      });
+      const companies = stockResponse.ok ? await stockResponse.json() : [];
+      return Response.json({ ok: true, company: companies[0] || null, statements }, {
+        headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=300" }
+      });
+    }
+
     if (url.pathname === "/news" && request.method === "GET") {
       const missingBindings = [];
       if (!env.SUPABASE_SERVICE_ROLE_KEY) missingBindings.push("SUPABASE_SERVICE_ROLE_KEY");
