@@ -151,10 +151,10 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
     # GitHub secrets can contain copied header line breaks. HTTP header values
     # cannot; normalize whitespace before constructing the request. Never log
     # the raw cookie or exception text because requests may echo header values.
-    cookie = str(cookie).replace("\\r", "").replace("\\n", "").strip()
+    cookie = str(cookie).replace("\r", "").replace("\n", "").strip()
     if cookie.lower().startswith("cookie:"):
         cookie = cookie.split(":", 1)[1].strip()
-    if not cookie or any(ch in cookie for ch in ("\\r", "\\n")):
+    if not cookie or any(ch in cookie for ch in ("\r", "\n")):
         return [], "NSE_COOKIE is empty or contains invalid header characters"
     session = requests.Session()
     session.headers.update({
@@ -225,7 +225,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
         try:
             payload = listing_response.json()
         except (ValueError, json.JSONDecodeError) as exc:
-            preview = listing_response.text[:120].replace("\\n", " ")
+            preview = listing_response.text[:120].replace("\n", " ")
             return [], f"NSE listing was not JSON (HTTP {listing_response.status_code}): {preview}"
 
         filings_meta = payload.get("data") if isinstance(payload, dict) else None
