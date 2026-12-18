@@ -109,13 +109,20 @@ def main():
                 break
             start += PAGE_SIZE
 
-    state_rows = client.table("company_financial_refresh_state").select("symbol,last_success_at").execute().data or []
-    last_success = {r["symbol"]: r.get("last_success_at") for r in state_rows}
+    state_rows = []
+    state_start = 0
+    while True:
+        page = client.table("company_financial_refresh_state").select("symbol,last_attempt_at").range(state_start, state_start + PAGE_SIZE - 1).execute().data or []
+        state_rows.extend(page)
+        if len(page) < PAGE_SIZE:
+            break
+        state_start += PAGE_SIZE
+    last_attempt = {r["symbol"]: r.get("last_attempt_at") for r in state_rows}
     cutoff = datetime.now(timezone.utc) - timedelta(hours=max(0, args.refresh_hours))
     selected = []
     for stock in stocks:
         symbol = stock["symbol"]
-        stamp = last_success.get(symbol)
+        stamp = last_attempt.get(symbol)
         fresh = False
         if stamp and not args.force:
             try:
@@ -150,7 +157,7 @@ def main():
                 client.table("company_financial_refresh_state").upsert({
                     "symbol": symbol,
                     "last_attempt_at": attempted,
-                    "last_success_at": datetime.now(timezone.utc).isoformat() if written else last_success.get(symbol),
+                    "last_success_at": datetime.now(timezone.utc).isoformat() if written else None,
                     "provider": PROVIDER,
                     "status": status,
                     "statements_written": written,
