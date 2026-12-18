@@ -148,6 +148,14 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
         return [], "NSE_COOKIE is not configured; NSE source skipped"
 
     logger = logging.getLogger(__name__)
+    # GitHub secrets can contain copied header line breaks. HTTP header values
+    # cannot; normalize whitespace before constructing the request. Never log
+    # the raw cookie or exception text because requests may echo header values.
+    cookie = str(cookie).replace("\\r", "").replace("\\n", "").strip()
+    if cookie.lower().startswith("cookie:"):
+        cookie = cookie.split(":", 1)[1].strip()
+    if not cookie or any(ch in cookie for ch in ("\\r", "\\n")):
+        return [], "NSE_COOKIE is empty or contains invalid header characters"
     session = requests.Session()
     session.headers.update({
         "User-Agent": (
@@ -185,9 +193,11 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                         "refresh the NSE_COOKIE secret from a browser session on www.nseindia.in"
                     ) from exc
                 last_error = exc
+                # Do not include str(exc): InvalidHeader exceptions can embed
+                # the complete Cookie header and leak the secret into Actions logs.
                 logger.warning(
-                    "NSE %s: request attempt %d/2 failed: %s: %s",
-                    symbol, attempt, type(exc).__name__, str(exc)[:180]
+                    "NSE %s: request attempt %d/2 failed (%s; HTTP %s)",
+                    symbol, attempt, type(exc).__name__, status or "no response"
                 )
                 if attempt < 2:
                     import time
@@ -280,6 +290,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
             return [], "NSE .in XBRL documents parsed but contained no mapped statement rows"
         return rows, None
     except Exception as exc:
-        return [], f"NSE .in Integrated Filing failed: {type(exc).__name__}: {str(exc)[:220]}"
+        # Exception messages from requests can contain request headers.
+        return [], f"NSE .in Integrated Filing failed: {type(exc).__name__} (details suppressed to protect credentials)"
     finally:
         session.close()
