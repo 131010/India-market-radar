@@ -131,6 +131,12 @@ def main():
                 pass
         if not fresh:
             selected.append(stock)
+    # Resume with companies never attempted and then the oldest attempts first.
+    selected.sort(key=lambda stock: (
+        last_attempt.get(stock["symbol"]) is not None,
+        last_attempt.get(stock["symbol"]) or "",
+        stock["symbol"],
+    ))
     if args.limit > 0:
         selected = selected[:args.limit]
 
