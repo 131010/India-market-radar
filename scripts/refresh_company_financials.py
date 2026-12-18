@@ -29,7 +29,7 @@ STATEMENTS = (
 PROVIDER = "Yahoo Finance via yfinance"
 PAGE_SIZE = 500
 YAHOO_REQUEST_TIMEOUT_SECONDS = 25
-NSE_REQUEST_TIMEOUT_SECONDS = 110
+NSE_REQUEST_TIMEOUT_SECONDS = 150
 
 
 @contextmanager
@@ -110,6 +110,8 @@ def fetch_symbol(symbol):
 
 
 def main():
+    import logging
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0, help="maximum active NSE symbols; 0 means all")
     parser.add_argument("--refresh-hours", type=float, default=20, help="skip symbols successfully refreshed more recently")
