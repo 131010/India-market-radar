@@ -704,28 +704,24 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   </section>
 </main>
 <main id="page-financials" class="page">
-  <h1>Financial Statements</h1>
-  <p class="hub-lead">Search a company, pick yearly or quarterly, add a competitor and inspect growth.</p>
-  <div class="fin-note">⚠ This is a layout preview with clearly labelled synthetic sample figures. It is not actual company financial data. Live NSE/BSE filing integration is not connected yet.</div>
+  <h1>Company Financials</h1>
+  <p class="hub-lead">Search the NSE main-board and SME universe. Statements appear when a data provider has them; unavailable data is never replaced with sample figures.</p>
   <div class="fin-card">
     <div class="fin-row">
-      <div><label for="fin-company">Company</label><input id="fin-company" list="fin-companies" value="SAMPLETECH" oninput="finRender()"><datalist id="fin-companies"><option value="SAMPLETECH"><option value="SAMPLEAUTO"><option value="SAMPLEBANK"></datalist></div>
-      <div><label for="fin-peer">Compare with competitor</label><select id="fin-peer" onchange="finRender()"><option value="">None</option><option value="SAMPLETECH">SAMPLETECH</option><option value="SAMPLEAUTO">SAMPLEAUTO</option><option value="SAMPLEBANK">SAMPLEBANK</option></select></div>
-      <div><label for="fin-basis">Basis</label><select id="fin-basis"><option>Consolidated</option><option>Standalone</option></select></div>
+      <div style="flex:2"><label for="fin-company">Company name or NSE symbol</label><input id="fin-company" list="fin-companies" placeholder="Search any NSE company…" autocomplete="off" oninput="finSearchCompanies()" onchange="finLoad()"><datalist id="fin-companies"></datalist></div>
+      <div style="align-self:end"><button class="btn" type="button" onclick="finLoad()">Load company</button></div>
     </div>
     <div class="fin-chips" id="fin-controls">
-      <button class="on" data-group="view" data-value="Y" onclick="finSet('view','Y')">Yearly</button>
-      <button data-group="view" data-value="Q" onclick="finSet('view','Q')">Quarterly</button>
+      <button class="on" data-group="view" data-value="annual" onclick="finSet('view','annual')">Annual</button>
+      <button data-group="view" data-value="quarterly" onclick="finSet('view','quarterly')">Quarterly</button>
       <span style="width:8px"></span>
-      <button class="on" data-group="statement" data-value="pl" onclick="finSet('statement','pl')">Profit &amp; Loss</button>
-      <button data-group="statement" data-value="bs" onclick="finSet('statement','bs')">Balance Sheet</button>
-      <button data-group="statement" data-value="cf" onclick="finSet('statement','cf')">Cash Flow</button>
-      <button id="fin-growth" onclick="finSet('growth')">📈 Show growth vs 5 years ago</button>
+      <button class="on" data-group="statement" data-value="income" onclick="finSet('statement','income')">Profit &amp; Loss</button>
+      <button data-group="statement" data-value="balance_sheet" onclick="finSet('statement','balance_sheet')">Balance Sheet</button>
+      <button data-group="statement" data-value="cash_flow" onclick="finSet('statement','cash_flow')">Cash Flow</button>
     </div>
-    <div id="fin-message" class="hub-lead"></div>
+    <div id="fin-message" class="hub-lead">Search a company to load its available financial statements.</div>
     <div class="fin-table-wrap" id="fin-table"></div>
   </div>
-  <div class="fin-card"><h2 id="fin-chart-title">Net profit, 5 years</h2><div class="fin-table-wrap"><svg id="fin-chart" class="fin-chart" viewBox="0 0 640 230" role="img" aria-label="Illustrative sample net profit chart"></svg></div></div>
 </main>
 <main id="page-simple" class="page">
 <section class="sv"><h1>Today’s Stocks</h1><p class="sv-sub" id="svSub"></p>
@@ -3003,40 +2999,60 @@ load(false);
 </script>
 
 <script>
-/* ===== Financial Statements layout preview (synthetic figures only) ===== */
-const FIN_YEARS=[2021,2022,2023,2024,2025],FIN_QUARTERS=["Mar 25","Dec 24","Sep 24","Jun 24","Mar 24"];
-const FIN_COMPANIES={
- SAMPLETECH:{name:"Sample Tech Ltd",base:60000,growth:.11,op:.24,net:.18},
- SAMPLEAUTO:{name:"Sample Auto Ltd",base:90000,growth:.07,op:.13,net:.07},
- SAMPLEBANK:{name:"Sample Bank Ltd",base:45000,growth:.14,op:.35,net:.22}
-};
-let FIN_STATE={view:"Y",statement:"pl",growth:false};
-function finData(code){
- const c=FIN_COMPANIES[code];if(!c)return null;
- const revenue=FIN_YEARS.map((_,i)=>c.base*Math.pow(1+c.growth,i)*(1+(i%2?.01:-.01)));
- const op=revenue.map(x=>x*c.op),net=revenue.map(x=>x*c.net);
- return {pl:{Revenue:revenue,"Operating profit":op,"Net profit":net,"EPS (₹)":net.map(x=>x/400)},
- bs:{Equity:revenue.map(x=>x*.55),Borrowings:revenue.map(x=>x*.12),"Total assets":revenue.map(x=>x*.95)},
- cf:{"Operating cash flow":net.map(x=>x*1.15),"Investing":revenue.map(x=>-x*.07),"Financing":net.map(x=>-x*.6)}};
+/* ===== Live NSE company financial statements ===== */
+const FIN_API="https://india-market-radar.hanshulrao789.workers.dev";
+let FIN_STATE={view:"annual",statement:"income",symbol:""};
+let finSearchTimer=null,finCompanyCache=[];
+function finEsc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function finFmt(value){if(value===null||value===undefined||value==="")return "—";const n=Number(value);return Number.isFinite(n)?n.toLocaleString("en-IN",{maximumFractionDigits:2}):finEsc(value);}
+function finSet(group,value){FIN_STATE[group]=value;document.querySelectorAll("#fin-controls [data-group]").forEach(b=>b.classList.toggle("on",b.dataset.value===FIN_STATE[b.dataset.group]));if(FIN_STATE.symbol)finLoad();}
+function finSearchCompanies(){
+ const input=$("fin-company"),q=input.value.trim();
+ clearTimeout(finSearchTimer);
+ if(q.length<2)return;
+ finSearchTimer=setTimeout(async()=>{
+  try{
+   const response=await fetch(FIN_API+"/companies?q="+encodeURIComponent(q)+"&limit=30");
+   if(!response.ok)throw new Error("Company search returned HTTP "+response.status);
+   const payload=await response.json();finCompanyCache=payload.companies||[];
+   $("fin-companies").innerHTML=finCompanyCache.map(c=>'<option value="'+finEsc(c.symbol)+'">'+finEsc(c.company_name)+' · '+finEsc(c.series||"")+'</option>').join("");
+  }catch(error){$("fin-message").textContent="Company search is temporarily unavailable: "+error.message;}
+ },220);
 }
-function finQuarterData(code){const d=finData(code).pl,season=[1.04,1.02,.98,.96,1];return{Revenue:season.map(x=>d.Revenue[4]/4*x),"Operating profit":season.map(x=>d["Operating profit"][4]/4*x),"Net profit":season.map(x=>d["Net profit"][4]/4*x)};}
-function finSet(group,value){if(group==="growth")FIN_STATE.growth=!FIN_STATE.growth;else FIN_STATE[group]=value;document.querySelectorAll("#fin-controls [data-group]").forEach(b=>b.classList.toggle("on",b.dataset.value===FIN_STATE[b.dataset.group]));$("fin-growth").classList.toggle("on",FIN_STATE.growth);finRender();}
-function finRender(){
- const code=$("fin-company").value.trim().toUpperCase(),peer=$("fin-peer").value;
- const company=FIN_COMPANIES[code];if(!company){$("fin-table").innerHTML="";$("fin-message").textContent="No sample company found. Live company search will be enabled when the financial-data source is integrated.";return;}
- $("fin-message").textContent=company.name+" · ₹ crore · "+(FIN_STATE.view==="Y"?"yearly":"quarterly")+" · illustrative sample only";
- let rows,cols=FIN_STATE.view==="Y"?FIN_YEARS.map(y=>"Mar "+y):FIN_QUARTERS,note="";
- if(FIN_STATE.view==="Q"&&FIN_STATE.statement==="pl")rows=finQuarterData(code);
- else {rows=finData(code)[FIN_STATE.statement];if(FIN_STATE.view==="Q"){note="For this preview, balance sheet and cash flow are shown yearly; quarterly filing integration is not yet connected.";cols=FIN_YEARS.map(y=>"Mar "+y);}}
- const showGrowth=FIN_STATE.growth&&FIN_STATE.view==="Y",fmt=(n,eps)=>eps?n.toFixed(2):Math.round(n).toLocaleString("en-IN");
- let html="<tr><th>Particulars</th>"+cols.map(x=>"<th>"+x+"</th>").join("")+(showGrowth?"<th>5-year CAGR</th>":"")+"</tr>";
- for(const key of Object.keys(rows)){const vals=rows[key],eps=key.startsWith("EPS");const cagr=vals[0]>0?((Math.pow(vals[vals.length-1]/vals[0],1/(vals.length-1))-1)*100):null;html+="<tr><td>"+key+"</td>"+vals.map(v=>"<td class='"+(v<0?"r":"")+"'>"+fmt(v,eps)+"</td>").join("")+(showGrowth?"<td class='g'>"+(cagr===null?"—":cagr.toFixed(1)+"%")+"</td>":"")+"</tr>";}
- $("fin-table").innerHTML=(note?'<p class="fin-note">'+note+'</p>':"")+'<table class="fin-table">'+html+"</table>";
- const current=finData(code).pl["Net profit"],competitor=peer&&FIN_COMPANIES[peer]?finData(peer).pl["Net profit"]:null,max=Math.max(...current,...(competitor||[1]));
- $("fin-chart-title").textContent="Net profit, 5 years"+(competitor?" · "+code+" vs "+peer:"");
- let svg="";FIN_YEARS.forEach((year,i)=>{const x=42+i*118,w=competitor?34:60,h=current[i]/max*170;svg+='<rect x="'+x+'" y="'+(200-h)+'" width="'+w+'" height="'+h+'" fill="#6ea8ff" rx="3"/>';if(competitor){const ph=competitor[i]/max*170;svg+='<rect x="'+(x+40)+'" y="'+(200-ph)+'" width="'+w+'" height="'+ph+'" fill="#ff9f5c" rx="3"/>';}svg+='<text x="'+(x+(competitor?38:30))+'" y="220" text-anchor="middle">'+year+"</text>";});
- svg+='<text x="42" y="14" style="fill:#6ea8ff">'+code+"</text>"+(competitor?'<text x="150" y="14" style="fill:#ff9f5c">'+peer+"</text>":"");
- $("fin-chart").innerHTML=svg;
+async function finLoad(){
+ const input=$("fin-company"),raw=input.value.trim().toUpperCase();
+ const match=finCompanyCache.find(c=>c.symbol===raw)||finCompanyCache.find(c=>c.company_name.toUpperCase()===raw);
+ const symbol=match?match.symbol:raw.replace(/[^A-Z0-9&.-]/g,"");
+ if(!symbol){$("fin-message").textContent="Enter an NSE company name or symbol.";return;}
+ FIN_STATE.symbol=symbol;
+ $("fin-message").textContent="Loading "+symbol+"…";
+ $("fin-table").innerHTML="";
+ const params=new URLSearchParams({symbol,statement:FIN_STATE.statement,period_type:FIN_STATE.view});
+ try{
+  const response=await fetch(FIN_API+"/company-financials?"+params.toString());
+  if(!response.ok)throw new Error("Financial data service returned HTTP "+response.status);
+  const payload=await response.json();
+  const company=payload.company;
+  if(!company){$("fin-message").textContent=symbol+" was not found in the active NSE company master. Check the symbol or search by company name.";return;}
+  const name=company.company_name||company.symbol;
+  const statements=payload.statements||[];
+  if(!statements.length){
+   $("fin-message").textContent=name+" ("+symbol+") is in the NSE universe, but no "+FIN_STATE.view+" "+FIN_STATE.statement.replace("_"," ")+" statement is currently available from the connected provider. This is a data-coverage gap, not a zero result.";
+   return;
+  }
+  $("fin-message").textContent=name+" · "+symbol+" · "+(company.series||"NSE")+" · "+FIN_STATE.view+" · Source: "+statements[0].provider+" · provider-native values; basis is provider default.";
+  const metricSet=new Set();statements.forEach(r=>Object.keys(r.data||{}).forEach(k=>metricSet.add(k)));
+  const metrics=[...metricSet].sort((a,b)=>a.localeCompare(b));
+  const cols=statements.map(r=>r.period_end);
+  let table="<table class='fin-table'><thead><tr><th>Particulars</th>"+cols.map(d=>"<th>"+finEsc(d)+"</th>").join("")+"</tr></thead><tbody>";
+  for(const metric of metrics){
+   table+="<tr><td>"+finEsc(metric)+"</td>";
+   for(const record of statements){const value=(record.data||{})[metric];table+="<td>"+finFmt(value)+"</td>";}
+   table+="</tr>";
+  }
+  table+="</tbody></table>";
+  $("fin-table").innerHTML=table;
+ }catch(error){$("fin-message").textContent="Could not load "+symbol+": "+error.message;}
 }
 </script>
 
