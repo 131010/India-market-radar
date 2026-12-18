@@ -2,12 +2,6 @@ name: Deploy India Market Radar Cloudflare Worker
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'cloudflare/news-ingest-worker.js'
-      - 'wrangler.toml'
-      - '.github/workflows/deploy-cloudflare-worker.yml'
 
 permissions:
   contents: read
