@@ -9,12 +9,12 @@ from datetime import date, datetime, timezone
 
 
 PROVIDER = "NSE Integrated Filing XBRL"
-MAX_FILINGS_PER_SYMBOL = 8
+MAX_FILINGS_PER_SYMBOL = 4
 # NSE's listing endpoint can be slower than the 12s limit previously used.
 # Keep the connect timeout bounded while allowing a realistic response window.
-REQUEST_TIMEOUT = (10, 30)
+REQUEST_TIMEOUT = (8, 18)
 LISTING_RETRIES = 1
-NSE_BASE = "https://www.nseindia.com"
+NSE_BASE = "https://www.nseindia.in"
 INTEGRATED_FILING_URL = (
     "https://www.nseindia.com/companies-listing/corporate-integrated-filing"
 )
