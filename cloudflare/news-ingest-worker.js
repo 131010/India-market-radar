@@ -461,7 +461,7 @@ export default {
       if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Company search is not configured" }, { status: 503, headers: cors });
       const requestedLimit = Number(url.searchParams.get("limit") || 40);
       const limit = Math.max(1, Math.min(100, Number.isFinite(requestedLimit) ? requestedLimit : 40));
-      const query = (url.searchParams.get("q") || "").trim().toUpperCase().replace(/[^A-Z0-9 .&'()-]/g, "").slice(0, 60);
+      const query = (url.searchParams.get("q") || "").trim().toUpperCase().replace(/[^A-Z0-9 .&-]/g, "").slice(0, 60);
       const params = new URLSearchParams({ select: "symbol,company_name,series,industry,isin", exchange: "eq.NSE", active: "eq.true", order: "company_name.asc", limit: String(limit) });
       if (query) params.set("or", "(symbol.ilike.*" + query + "*,company_name.ilike.*" + query + "*)");
       const response = await fetch(getSupabaseUrl(env) + "/rest/v1/stocks?" + params.toString(), {
