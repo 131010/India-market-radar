@@ -2,7 +2,7 @@ name: Validate NSE company financials changes
 
 on:
   push:
-    branches: [feature/nse-company-financials]
+    branches: [feature/nse-company-financials, 'fix/**']
     paths:
       - 'index.html'
       - 'cloudflare/news-ingest-worker.js'
