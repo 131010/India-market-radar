@@ -74,7 +74,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
     try:
         from nse_xbrl import NSEClient
         client = NSEClient(cookie_string=cookie)
-        filings = client.fetch_financials(symbol, company_name, max_filings=50)
+        filings = client.fetch_financials(symbol, company_name, max_filings=16)
         return annual_rows_from_filings(symbol, filings), None
     except Exception as exc:
         return [], f"NSE XBRL fallback failed: {type(exc).__name__}: {str(exc)[:220]}"
