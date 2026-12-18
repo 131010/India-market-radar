@@ -3006,13 +3006,18 @@ let finSearchTimer=null,finCompanyCache=[];
 function finEsc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function finFmt(value){if(value===null||value===undefined||value==="")return "—";const n=Number(value);return Number.isFinite(n)?n.toLocaleString("en-IN",{maximumFractionDigits:2}):finEsc(value);}
 function finSet(group,value){FIN_STATE[group]=value;document.querySelectorAll("#fin-controls [data-group]").forEach(b=>b.classList.toggle("on",b.dataset.value===FIN_STATE[b.dataset.group]));if(FIN_STATE.symbol)finLoad();}
+function finFetch(url,options={}){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+ return fetch(url,{...options,signal:controller.signal}).finally(()=>clearTimeout(timeout));
+}
 function finSearchCompanies(){
  const input=$("fin-company"),q=input.value.trim();
  clearTimeout(finSearchTimer);
  if(q.length<2)return;
  finSearchTimer=setTimeout(async()=>{
   try{
-   const response=await fetch(FIN_API+"/companies?q="+encodeURIComponent(q)+"&limit=30");
+   const response=await finFetch(FIN_API+"/companies?q="+encodeURIComponent(q)+"&limit=30");
    if(!response.ok)throw new Error("Company search returned HTTP "+response.status);
    const payload=await response.json();finCompanyCache=payload.companies||[];
    $("fin-companies").innerHTML=finCompanyCache.map(c=>'<option value="'+finEsc(c.symbol)+'">'+finEsc(c.company_name)+' · '+finEsc(c.series||"")+'</option>').join("");
@@ -3021,25 +3026,26 @@ function finSearchCompanies(){
 }
 async function finLoad(){
  const input=$("fin-company"),raw=input.value.trim(),upper=raw.toUpperCase();
+ let symbol=upper.replace(/[^A-Z0-9&.-]/g,"");
  if(!raw){$("fin-message").textContent="Enter an NSE company name or symbol.";return;}
  $("fin-message").textContent="Finding "+raw+" in the NSE universe…";
  $("fin-table").innerHTML="";
  try{
   let match=finCompanyCache.find(c=>c.symbol===upper)||finCompanyCache.find(c=>(c.company_name||"").toUpperCase()===upper);
   if(!match){
-   const searchResponse=await fetch(FIN_API+"/companies?q="+encodeURIComponent(raw)+"&limit=100");
+   const searchResponse=await finFetch(FIN_API+"/companies?q="+encodeURIComponent(raw)+"&limit=100");
    if(!searchResponse.ok)throw new Error("Company search returned HTTP "+searchResponse.status);
    const searchPayload=await searchResponse.json();
    finCompanyCache=searchPayload.companies||[];
    match=finCompanyCache.find(c=>c.symbol===upper)||finCompanyCache.find(c=>(c.company_name||"").toUpperCase()===upper);
    if(!match && finCompanyCache.length===1)match=finCompanyCache[0];
   }
-  const symbol=match?match.symbol:upper.replace(/[^A-Z0-9&.-]/g,"");
+  symbol=match?match.symbol:symbol;
   if(!symbol){$("fin-message").textContent="No matching NSE company found. Try its exact symbol.";return;}
   FIN_STATE.symbol=symbol;
   $("fin-message").textContent="Loading "+symbol+"…";
   const params=new URLSearchParams({symbol,statement:FIN_STATE.statement,period_type:FIN_STATE.view});
-  const response=await fetch(FIN_API+"/company-financials?"+params.toString());
+  const response=await finFetch(FIN_API+"/company-financials?"+params.toString());
   if(!response.ok)throw new Error("Financial data service returned HTTP "+response.status);
   const payload=await response.json();
   const company=payload.company;
@@ -3062,7 +3068,10 @@ async function finLoad(){
   }
   table+="</tbody></table>";
   $("fin-table").innerHTML=table;
- }catch(error){$("fin-message").textContent="Could not load "+symbol+": "+error.message;}
+ }catch(error){
+  const reason=error&&error.name==="AbortError"?"The request timed out after 15 seconds. Please try again.":(error&&error.message?error.message:"Unknown error");
+  $("fin-message").textContent="Could not load "+(symbol||raw)+": "+reason;
+ }
 }
 </script>
 
