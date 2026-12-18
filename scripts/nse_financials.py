@@ -1,15 +1,23 @@
 """NSE Integrated Filing XBRL ingestion.
 
 The NSE listing endpoint is undocumented and browser-cookie protected. This
-module bounds requests, parses the official exchange XBRL attachments through
-nse-xbrl, and maps reported values into the existing Supabase statement schema.
+module establishes a browser-like session, bounds/retries HTTP requests,
+parses official exchange XBRL attachments, and maps reported values into the
+existing Supabase statement schema.
 """
 from datetime import date, datetime, timezone
 
 
 PROVIDER = "NSE Integrated Filing XBRL"
 MAX_FILINGS_PER_SYMBOL = 8
-REQUEST_TIMEOUT = (6, 12)
+# NSE's listing endpoint can be slower than the 12s limit previously used.
+# Keep the connect timeout bounded while allowing a realistic response window.
+REQUEST_TIMEOUT = (10, 30)
+LISTING_RETRIES = 1
+NSE_BASE = "https://www.nseindia.com"
+INTEGRATED_FILING_URL = (
+    "https://www.nseindia.com/companies-listing/corporate-integrated-filing"
+)
 
 
 def _iso_date(value):
@@ -75,20 +83,17 @@ def filing_rows_from_filings(symbol, filings, fetched_at=None):
         annual = bool(ytd_end and ytd_end[5:] == "03-31")
         basis = "nse_consolidated" if getattr(filing, "is_consolidated", False) else "nse_standalone"
 
-        # Quarter-only income statement facts.
         q_income = _values(filing, "q_")
         row = _row(symbol, filing, "income", "quarterly", period_end, q_income, fetched_at)
         if row:
             output.append(row)
 
-        # Full-year income statement is the YTD context at 31 March.
         if annual:
             annual_income = _values(filing, "ytd_")
             row = _row(symbol, filing, "income", "annual", ytd_end, annual_income, fetched_at)
             if row:
                 output.append(row)
 
-        # Balance sheet facts are point-in-time; retain quarterly and annual dates.
         bs_date = _iso_date(getattr(filing, "bs_date", None))
         bs_values = _values(filing, "bs_")
         if bs_date:
@@ -100,15 +105,14 @@ def filing_rows_from_filings(symbol, filings, fetched_at=None):
                 if row:
                     output.append(row)
 
-        # Cash-flow facts are cumulative YTD. Difference successive filings
-        # within the same fiscal year to obtain the quarter's movement.
         cf_ytd = _values(filing, "cf_")
         if cf_ytd and ytd_end:
             fy_key = (basis, ytd_start or ytd_end[:4])
             prior = previous_cashflow.get(fy_key, {})
-            q_cf = {}
-            for key, value in cf_ytd.items():
-                q_cf[key] = value - prior[key] if key in prior else value
+            q_cf = {
+                key: value - prior[key] if key in prior else value
+                for key, value in cf_ytd.items()
+            }
             row = _row(symbol, filing, "cash_flow", "quarterly", period_end or ytd_end, q_cf, fetched_at)
             if row:
                 output.append(row)
@@ -126,18 +130,21 @@ annual_rows_from_filings = filing_rows_from_filings
 
 
 def fetch_nse_annual_statements(symbol, company_name, cookie):
-    """Fetch a bounded set of recent NSE Integrated Filing XBRL documents.
+    """Fetch recent NSE Integrated Filing XBRL documents with a seeded session.
 
-    The third-party client defaults to 25s listing retries and 60s archive
-    downloads. Clamp all HTTP calls and disable its multi-retry listing loop so
-    a single company cannot stall a batch for several minutes.
+    NSE's public listing endpoint is undocumented and Akamai-protected. Seed a
+    session using the public site and the Integrated Filing page before calling
+    the listing endpoint. Retry one transient listing failure, but keep every
+    HTTP operation bounded so a company cannot stall a batch indefinitely.
     """
     if not cookie:
         return [], "NSE_COOKIE is not configured; NSE source skipped"
 
     try:
+        import logging
         from nse_xbrl import NSEClient
 
+        logger = logging.getLogger(__name__)
         client = NSEClient(cookie_string=cookie)
         original_get = client.session.get
 
@@ -146,15 +153,41 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
             return original_get(url, *args, **kwargs)
 
         client.session.get = bounded_get
+        client.session.headers.update({
+            "accept": "application/json, text/javascript, */*; q=0.01",
+            "origin": NSE_BASE,
+            "referer": INTEGRATED_FILING_URL,
+            "x-requested-with": "XMLHttpRequest",
+        })
+
+        # Seed non-Akamai cookies and establish the same page context used by
+        # the NSE website before requesting its JSON endpoint.
+        logger.info("NSE %s: seeding browser-like session (%d cookie names)", symbol, len(client.session.cookies))
+        client._seed_session()
+        client.session.headers["referer"] = f"{NSE_BASE}/"
+        page_response = client.session.get(INTEGRATED_FILING_URL)
+        page_response.raise_for_status()
+        client.session.headers["referer"] = INTEGRATED_FILING_URL
+        logger.info("NSE %s: Integrated Filing page session established (HTTP %s)", symbol, page_response.status_code)
+
         original_low_get = client._get
 
-        def one_attempt(endpoint, params=None, referer_path="/", retries=0):
-            return original_low_get(endpoint, params=params, referer_path=referer_path, retries=0)
+        def bounded_listing_get(endpoint, params=None, referer_path="/", retries=LISTING_RETRIES):
+            return original_low_get(
+                endpoint, params=params, referer_path=referer_path,
+                retries=LISTING_RETRIES,
+            )
 
-        client._get = one_attempt
+        client._get = bounded_listing_get
         filings = client.fetch_financials(
             symbol, company_name, max_filings=MAX_FILINGS_PER_SYMBOL
         )
-        return filing_rows_from_filings(symbol, filings), None if filings else "NSE returned no parseable Integrated Filing XBRL documents"
+        rows = filing_rows_from_filings(symbol, filings)
+        logger.info("NSE %s: parsed %d filings into %d statement-period rows", symbol, len(filings), len(rows))
+        if not filings:
+            return [], "NSE returned no parseable Integrated Filing XBRL documents; check session/API response logs"
+        if not rows:
+            return [], "NSE filings were retrieved but contained no mapped statement rows"
+        return rows, None
     except Exception as exc:
         return [], f"NSE XBRL failed: {type(exc).__name__}: {str(exc)[:220]}"
