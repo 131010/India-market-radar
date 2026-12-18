@@ -29,9 +29,9 @@ jobs:
     timeout-minutes: 350
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}\n      NSE_COOKIE: ${{ secrets.NSE_COOKIE }}
       LIMIT: ${{ inputs.limit || '0' }}
-      FORCE: ${{ inputs.force && '--force' || '' }}
+      FORCE: ${{ inputs.force && '--force' || '' }}\n      SYMBOLS: ${{ inputs.symbols }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,4 +41,4 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Refresh annual and quarterly statements for active NSE companies
-        run: python scripts/refresh_company_financials.py --limit "$LIMIT" $FORCE
+        run: python scripts/refresh_company_financials.py --limit "$LIMIT" --symbols "$SYMBOLS" $FORCE
