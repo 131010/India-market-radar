@@ -1,0 +1,44 @@
+name: Refresh NSE company financial statements
+
+on:
+  schedule:
+    # Run after the Indian market close; statements are provider-delayed, not tick data.
+    - cron: '30 14 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Maximum companies to refresh (0 = entire active NSE universe)'
+        required: false
+        default: '0'
+      force:
+        description: 'Ignore refresh age and refetch selected companies'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: company-financial-statements
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      LIMIT: ${{ inputs.limit || '0' }}
+      FORCE: ${{ inputs.force && '--force' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Refresh annual and quarterly statements for active NSE companies
+        run: python scripts/refresh_company_financials.py --limit "$LIMIT" $FORCE
