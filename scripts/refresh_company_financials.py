@@ -15,6 +15,7 @@ import yfinance as yf
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdlib  # noqa: E402
+from nse_financials import fetch_nse_annual_statements  # noqa: E402
 
 STATEMENTS = (
     ("income", "annual", "income_stmt"),
@@ -151,6 +152,14 @@ def main():
             attempted = datetime.now(timezone.utc).isoformat()
             try:
                 rows, errors = fetch_symbol(symbol)
+                # NSE XBRL is the fallback for annual periods Yahoo does not cover.
+                if not any(r["statement"] == "income" and r["period_type"] == "annual" for r in rows):
+                    nse_rows, nse_error = fetch_nse_annual_statements(
+                        symbol, stock.get("company_name") or symbol, os.environ.get("NSE_COOKIE", "")
+                    )
+                    rows.extend(nse_rows)
+                    if nse_error:
+                        errors.append(nse_error)
                 written = 0
                 for offset in range(0, len(rows), 100):
                     batch = rows[offset:offset + 100]
