@@ -1,0 +1,43 @@
+name: Validate NSE company financials changes
+
+on:
+  push:
+    branches: [feature/nse-company-financials]
+    paths:
+      - 'index.html'
+      - 'cloudflare/news-ingest-worker.js'
+      - 'scripts/refresh_company_financials.py'
+      - '.github/workflows/validate-company-financials.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Compile financial ingestion script
+        run: python -m py_compile scripts/refresh_company_financials.py
+      - name: Validate Cloudflare Worker JavaScript syntax
+        run: node --check cloudflare/news-ingest-worker.js
+      - name: Validate financial page JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          marker = "/* ===== Live NSE company financial statements ===== */"
+          start = html.index(marker)
+          end = html.index("</script>", start)
+          Path("/tmp/financial-page.js").write_text(html[start:end], encoding="utf-8")
+          PY
+          node --check /tmp/financial-page.js
