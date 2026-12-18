@@ -2,7 +2,7 @@ import unittest
 from datetime import date
 from types import SimpleNamespace
 
-from nse_financials import annual_rows_from_filings
+from scripts.nse_financials import annual_rows_from_filings
 
 
 class AnnualRowsTests(unittest.TestCase):
