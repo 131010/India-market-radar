@@ -6,8 +6,10 @@ never written as zeroes and never replace previously stored statements.
 """
 import argparse
 import os
+import signal
 import sys
 import time
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 
 import pandas as pd
@@ -27,6 +29,23 @@ STATEMENTS = (
 )
 PROVIDER = "Yahoo Finance via yfinance"
 PAGE_SIZE = 500
+YAHOO_REQUEST_TIMEOUT_SECONDS = 25
+NSE_REQUEST_TIMEOUT_SECONDS = 35
+
+
+@contextmanager
+def request_deadline(seconds):
+    """Interrupt a blocked provider request on the GitHub Actions Linux runner."""
+    previous = signal.getsignal(signal.SIGALRM)
+    def timeout_handler(_signum, _frame):
+        raise TimeoutError(f"provider request exceeded {seconds}s timeout")
+    signal.signal(signal.SIGALRM, timeout_handler)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
 
 
 def clean_value(value):
@@ -78,12 +97,16 @@ def fetch_symbol(symbol):
     output = []
     errors = []
     for statement, period_type, attribute in STATEMENTS:
+        print(f"  {symbol}: fetching {attribute} (timeout {YAHOO_REQUEST_TIMEOUT_SECONDS}s)", flush=True)
         try:
-            frame = getattr(ticker, attribute)
+            with request_deadline(YAHOO_REQUEST_TIMEOUT_SECONDS):
+                frame = getattr(ticker, attribute)
             rows = statement_rows(symbol, frame, statement, period_type, fetched_at)
             output.extend(rows)
-        except Exception as exc:  # provider failures are isolated per statement
+            print(f"  {symbol}: {attribute} returned {len(rows)} periods", flush=True)
+        except Exception as exc:  # provider failures/timeouts are isolated per statement
             errors.append(f"{attribute}: {type(exc).__name__}: {str(exc)[:180]}")
+            print(f"  {symbol}: {attribute} skipped: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
     return output, errors
 
 
@@ -113,17 +136,17 @@ def main():
     state_rows = []
     state_start = 0
     while True:
-        page = client.table("company_financial_refresh_state").select("symbol,last_attempt_at").range(state_start, state_start + PAGE_SIZE - 1).execute().data or []
+        page = client.table("company_financial_refresh_state").select("symbol,last_success_at").range(state_start, state_start + PAGE_SIZE - 1).execute().data or []
         state_rows.extend(page)
         if len(page) < PAGE_SIZE:
             break
         state_start += PAGE_SIZE
-    last_attempt = {r["symbol"]: r.get("last_attempt_at") for r in state_rows}
+    last_success = {r["symbol"]: r.get("last_success_at") for r in state_rows}
     cutoff = datetime.now(timezone.utc) - timedelta(hours=max(0, args.refresh_hours))
     selected = []
     for stock in stocks:
         symbol = stock["symbol"]
-        stamp = last_attempt.get(symbol)
+        stamp = last_success.get(symbol)
         fresh = False
         if stamp and not args.force:
             try:
@@ -134,8 +157,8 @@ def main():
             selected.append(stock)
     # Resume with companies never attempted and then the oldest attempts first.
     selected.sort(key=lambda stock: (
-        last_attempt.get(stock["symbol"]) is not None,
-        last_attempt.get(stock["symbol"]) or "",
+        last_success.get(stock["symbol"]) is not None,
+        last_success.get(stock["symbol"]) or "",
         stock["symbol"],
     ))
     if args.limit > 0:
@@ -151,15 +174,22 @@ def main():
             symbol = stock["symbol"]
             attempted = datetime.now(timezone.utc).isoformat()
             try:
+                print(f"[{index}/{len(selected)}] Starting {symbol}", flush=True)
                 rows, errors = fetch_symbol(symbol)
                 # NSE XBRL is the fallback for annual periods Yahoo does not cover.
                 if not any(r["statement"] == "income" and r["period_type"] == "annual" for r in rows):
-                    nse_rows, nse_error = fetch_nse_annual_statements(
-                        symbol, stock.get("company_name") or symbol, os.environ.get("NSE_COOKIE", "")
-                    )
-                    rows.extend(nse_rows)
-                    if nse_error:
-                        errors.append(nse_error)
+                    print(f"  {symbol}: trying NSE XBRL fallback (timeout {NSE_REQUEST_TIMEOUT_SECONDS}s)", flush=True)
+                    try:
+                        with request_deadline(NSE_REQUEST_TIMEOUT_SECONDS):
+                            nse_rows, nse_error = fetch_nse_annual_statements(
+                                symbol, stock.get("company_name") or symbol, os.environ.get("NSE_COOKIE", "")
+                            )
+                        rows.extend(nse_rows)
+                        if nse_error:
+                            errors.append(nse_error)
+                    except Exception as exc:
+                        errors.append(f"NSE XBRL: {type(exc).__name__}: {str(exc)[:180]}")
+                        print(f"  {symbol}: NSE fallback skipped: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
                 written = 0
                 for offset in range(0, len(rows), 100):
                     batch = rows[offset:offset + 100]
@@ -182,7 +212,7 @@ def main():
                 total_written += written
                 successes += 1 if written else 0
                 failures += 1 if errors and not written else 0
-                print(f"[{index}/{len(selected)}] {symbol}: {written} periods; {status}")
+                print(f"[{index}/{len(selected)}] {symbol}: {written} periods; {status}", flush=True)
             except Exception as exc:
                 failures += 1
                 client.table("company_financial_refresh_state").upsert({
@@ -190,7 +220,7 @@ def main():
                     "status": "error", "error": f"{type(exc).__name__}: {str(exc)[:900]}",
                     "updated_at": datetime.now(timezone.utc).isoformat(),
                 }, on_conflict="symbol").execute()
-                print(f"[{index}/{len(selected)}] {symbol}: ERROR {type(exc).__name__}: {exc}")
+                print(f"[{index}/{len(selected)}] {symbol}: ERROR {type(exc).__name__}: {exc}", flush=True)
             if args.sleep > 0:
                 time.sleep(args.sleep)
 
