@@ -1,0 +1,47 @@
+name: Deploy India Market Radar Cloudflare Worker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: india-market-radar-cloudflare-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate Worker JavaScript
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node --check cloudflare/news-ingest-worker.js
+
+      - name: Deploy Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Smoke-test deployed Worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_URL="https://india-market-radar.hanshulrao789.workers.dev"
+
+          health="$(curl --fail --silent --show-error --max-time 20 "$BASE_URL/health")"
+          echo "$health" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; print("Health check: OK")'
+
+          companies="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/companies?q=RELIANCE&limit=10")"
+          echo "$companies" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; rows=d.get("companies") or []; assert any(str(x.get("symbol","")).upper()=="RELIANCE" for x in rows), "RELIANCE not found in NSE company search"; print("Company search: OK")'
+
+          financials="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/company-financials?symbol=RELIANCE&statement=income&period_type=annual")"
+          echo "$financials" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert d.get("company"), "Financial API responded but company metadata is missing"; print("Financial API: OK; statement rows:", len(d.get("statements") or []))'
