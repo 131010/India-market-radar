@@ -177,11 +177,21 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 response.raise_for_status()
                 return response
             except requests.RequestException as exc:
+                response = getattr(exc, "response", None)
+                status = getattr(response, "status_code", None)
+                if status in (401, 403):
+                    raise RuntimeError(
+                        f"NSE .in rejected the session with HTTP {status}; "
+                        "refresh the NSE_COOKIE secret from a browser session on www.nseindia.in"
+                    ) from exc
                 last_error = exc
                 logger.warning(
                     "NSE %s: request attempt %d/2 failed: %s: %s",
                     symbol, attempt, type(exc).__name__, str(exc)[:180]
                 )
+                if attempt < 2:
+                    import time
+                    time.sleep(1)
         raise last_error
 
     try:
