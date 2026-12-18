@@ -2,13 +2,13 @@ name: Validate NSE company financials changes
 
 on:
   push:
-    branches: [feature/nse-company-financials, 'fix/**']
+    branches: [feature/nse-company-financials, 'fix/**', 'feat/**']
     paths:
       - 'index.html'
       - 'cloudflare/news-ingest-worker.js'
       - 'scripts/refresh_company_financials.py'
       - 'scripts/nse_financials.py'
-      - 'scripts/test_nse_financials.py'
+      - 'tests/test_nse_financials.py'
       - 'requirements.txt'
       - '.github/workflows/company-financials.yml'
       - '.github/workflows/validate-company-financials.yml'
@@ -31,7 +31,7 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Compile financial ingestion scripts
-        run: python -m py_compile scripts/refresh_company_financials.py scripts/nse_financials.py scripts/test_nse_financials.py
+        run: python -m py_compile scripts/refresh_company_financials.py scripts/nse_financials.py tests/test_nse_financials.py
       - name: Test NSE XBRL annual mapping
         run: python -m unittest scripts/test_nse_financials.py
       - name: Validate Cloudflare Worker JavaScript syntax

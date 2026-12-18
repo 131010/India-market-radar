@@ -1,8 +1,7 @@
-"""Refresh real annual and quarterly company statements from Yahoo Finance.
+"""Refresh company statements, prioritising NSE Integrated Filing XBRL.
 
-This is a breadth-first personal research feed, not an audited data service.
-It preserves provider-native line items and periods. Empty provider responses are
-never written as zeroes and never replace previously stored statements.
+Exchange-reported XBRL is the primary source. Yahoo Finance is a fallback only
+when NSE provides no parseable statements. Empty responses never become zeroes.
 """
 import argparse
 import os
@@ -30,7 +29,7 @@ STATEMENTS = (
 PROVIDER = "Yahoo Finance via yfinance"
 PAGE_SIZE = 500
 YAHOO_REQUEST_TIMEOUT_SECONDS = 25
-NSE_REQUEST_TIMEOUT_SECONDS = 35
+NSE_REQUEST_TIMEOUT_SECONDS = 110
 
 
 @contextmanager
@@ -175,21 +174,28 @@ def main():
             attempted = datetime.now(timezone.utc).isoformat()
             try:
                 print(f"[{index}/{len(selected)}] Starting {symbol}", flush=True)
-                rows, errors = fetch_symbol(symbol)
-                # NSE XBRL is the fallback for annual periods Yahoo does not cover.
-                if not any(r["statement"] == "income" and r["period_type"] == "annual" for r in rows):
-                    print(f"  {symbol}: trying NSE XBRL fallback (timeout {NSE_REQUEST_TIMEOUT_SECONDS}s)", flush=True)
-                    try:
-                        with request_deadline(NSE_REQUEST_TIMEOUT_SECONDS):
-                            nse_rows, nse_error = fetch_nse_annual_statements(
-                                symbol, stock.get("company_name") or symbol, os.environ.get("NSE_COOKIE", "")
-                            )
-                        rows.extend(nse_rows)
-                        if nse_error:
-                            errors.append(nse_error)
-                    except Exception as exc:
-                        errors.append(f"NSE XBRL: {type(exc).__name__}: {str(exc)[:180]}")
-                        print(f"  {symbol}: NSE fallback skipped: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
+                rows = []
+                errors = []
+                print(f"  {symbol}: fetching NSE Integrated Filing XBRL first (up to {NSE_REQUEST_TIMEOUT_SECONDS}s)", flush=True)
+                try:
+                    with request_deadline(NSE_REQUEST_TIMEOUT_SECONDS):
+                        nse_rows, nse_error = fetch_nse_annual_statements(
+                            symbol, stock.get("company_name") or symbol, os.environ.get("NSE_COOKIE", "")
+                        )
+                    rows.extend(nse_rows)
+                    if nse_error:
+                        errors.append(nse_error)
+                    print(f"  {symbol}: NSE XBRL returned {len(nse_rows)} statement-period rows", flush=True)
+                except Exception as exc:
+                    errors.append(f"NSE XBRL: {type(exc).__name__}: {str(exc)[:180]}")
+                    print(f"  {symbol}: NSE XBRL skipped: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
+
+                # Yahoo remains a fallback, not the primary financial source.
+                if not rows:
+                    print(f"  {symbol}: no NSE data; trying Yahoo Finance fallback", flush=True)
+                    yahoo_rows, yahoo_errors = fetch_symbol(symbol)
+                    rows.extend(yahoo_rows)
+                    errors.extend(yahoo_errors)
                 written = 0
                 for offset in range(0, len(rows), 100):
                     batch = rows[offset:offset + 100]
@@ -227,7 +233,7 @@ def main():
         mdlib.record_freshness(
             client, "company_financial_statements", PROVIDER, "delayed",
             rows=total_written, symbols=successes,
-            notes=f"Attempted {len(selected)} active NSE symbols; failures/no-data are tracked separately. Provider-native values."
+            notes=f"Attempted {len(selected)} active NSE symbols; failures/no-data are tracked separately. NSE Integrated Filing XBRL primary; Yahoo Finance fallback."
         )
         mdlib.finish_run(client, run_id, "success", total_written)
     except Exception as exc:
