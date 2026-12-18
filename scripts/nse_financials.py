@@ -232,7 +232,12 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 continue
             xbrl_url = urljoin(f"{NSE_BASE}/", xbrl_url)
             host = (urlparse(xbrl_url).hostname or "").lower()
-            if not (host.endswith("nseindia.com") or host.endswith("nseindia.in")):
+            parsed_url = urlparse(xbrl_url)
+            trusted_host = (
+                host == "nseindia.com" or host.endswith(".nseindia.com")
+                or host == "nseindia.in" or host.endswith(".nseindia.in")
+            )
+            if parsed_url.scheme != "https" or not trusted_host:
                 logger.warning("NSE %s: rejected unexpected XBRL host %s", symbol, host)
                 continue
 
