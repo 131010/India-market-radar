@@ -1,0 +1,30 @@
+name: Diagnose NSE Integrated Filing connectivity
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: 'NSE symbol to test (default RELIANCE)'
+        required: false
+        default: 'RELIANCE'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      NSE_COOKIE: ${{ secrets.NSE_COOKIE }}
+      SYMBOL: ${{ inputs.symbol || 'RELIANCE' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install NSE parser dependencies
+        run: pip install requests nse-xbrl==0.1.1
+      - name: Test NSE .in session, API listing and XBRL parsing (read-only)
+        run: python scripts/diagnose_nse_connectivity.py --symbol "$SYMBOL"
