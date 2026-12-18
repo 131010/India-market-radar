@@ -1,0 +1,29 @@
+name: Validate company financial ingestion
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/nse_financials.py'
+      - 'scripts/refresh_company_financials.py'
+      - 'scripts/diagnose_nse_connectivity.py'
+      - 'tests/test_nse_financials.py'
+      - '.github/workflows/company-financials-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install requests nse-xbrl==0.1.1
+      - name: Run NSE financial mapping and transport tests
+        run: python -m unittest discover -s tests -p 'test_nse_financials.py' -v

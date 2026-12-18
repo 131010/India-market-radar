@@ -9,12 +9,12 @@ from datetime import date, datetime, timezone
 
 
 PROVIDER = "NSE Integrated Filing XBRL"
-MAX_FILINGS_PER_SYMBOL = 8
+MAX_FILINGS_PER_SYMBOL = 4
 # NSE's listing endpoint can be slower than the 12s limit previously used.
 # Keep the connect timeout bounded while allowing a realistic response window.
-REQUEST_TIMEOUT = (10, 30)
+REQUEST_TIMEOUT = (8, 18)
 LISTING_RETRIES = 1
-NSE_BASE = "https://www.nseindia.com"
+NSE_BASE = "https://www.nseindia.in"
 INTEGRATED_FILING_URL = (
     "https://www.nseindia.com/companies-listing/corporate-integrated-filing"
 )
@@ -130,64 +130,156 @@ annual_rows_from_filings = filing_rows_from_filings
 
 
 def fetch_nse_annual_statements(symbol, company_name, cookie):
-    """Fetch recent NSE Integrated Filing XBRL documents with a seeded session.
+    """Fetch NSE Integrated Filing XBRL through the current nseindia.in host.
 
-    NSE's public listing endpoint is undocumented and Akamai-protected. Seed a
-    session using the public site and the Integrated Filing page before calling
-    the listing endpoint. Retry one transient listing failure, but keep every
-    HTTP operation bounded so a company cannot stall a batch indefinitely.
+    The pinned nse-xbrl 0.1.1 client hardcodes the legacy nseindia.com host.
+    Use its stable FilingResult parser, but own the HTTP transport and current
+    Integrated Filing endpoint here so host, headers, timeouts and diagnostics
+    are explicit and testable.
     """
+    import json
+    import logging
+    from urllib.parse import urljoin, urlparse
+
+    import requests
+    from nse_xbrl import FilingResult
+
     if not cookie:
         return [], "NSE_COOKIE is not configured; NSE source skipped"
 
+    logger = logging.getLogger(__name__)
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Origin": NSE_BASE,
+        "Referer": INTEGRATED_FILING_URL,
+        "X-Requested-With": "XMLHttpRequest",
+        "Cookie": cookie,
+    })
+
+    def request(method, url, *, params=None, timeout=(8, 18)):
+        last_error = None
+        for attempt in range(1, 3):
+            try:
+                response = session.request(
+                    method, url, params=params, timeout=timeout, allow_redirects=True
+                )
+                logger.info(
+                    "NSE %s: %s %s -> HTTP %s (%s)",
+                    symbol, method, response.url.split("?")[0],
+                    response.status_code, response.headers.get("Content-Type", "unknown")
+                )
+                response.raise_for_status()
+                return response
+            except requests.RequestException as exc:
+                response = getattr(exc, "response", None)
+                status = getattr(response, "status_code", None)
+                if status in (401, 403):
+                    raise RuntimeError(
+                        f"NSE .in rejected the session with HTTP {status}; "
+                        "refresh the NSE_COOKIE secret from a browser session on www.nseindia.in"
+                    ) from exc
+                last_error = exc
+                logger.warning(
+                    "NSE %s: request attempt %d/2 failed: %s: %s",
+                    symbol, attempt, type(exc).__name__, str(exc)[:180]
+                )
+                if attempt < 2:
+                    import time
+                    time.sleep(1)
+        raise last_error
+
     try:
-        import logging
-        from nse_xbrl import NSEClient
+        logger.info("NSE %s: starting .in session bootstrap", symbol)
+        home = request("GET", f"{NSE_BASE}/", timeout=(8, 15))
+        logger.info("NSE %s: NSE .in homepage established (HTTP %s)", symbol, home.status_code)
 
-        logger = logging.getLogger(__name__)
-        client = NSEClient(cookie_string=cookie)
-        original_get = client.session.get
+        page = request("GET", INTEGRATED_FILING_URL, timeout=(8, 18))
+        logger.info("NSE %s: Integrated Filing page established (HTTP %s)", symbol, page.status_code)
 
-        def bounded_get(url, *args, **kwargs):
-            kwargs["timeout"] = REQUEST_TIMEOUT
-            return original_get(url, *args, **kwargs)
+        params = {
+            "type": "Integrated Filing- Financials",
+            "symbol": symbol,
+            "index": "equities",
+            "period_ended": "all",
+            "page": 1,
+            "size": 20,
+        }
+        listing_url = f"{NSE_BASE}/api/integrated-filing-results"
+        listing_response = request("GET", listing_url, params=params, timeout=(8, 20))
+        try:
+            payload = listing_response.json()
+        except (ValueError, json.JSONDecodeError) as exc:
+            preview = listing_response.text[:120].replace("\\n", " ")
+            return [], f"NSE listing was not JSON (HTTP {listing_response.status_code}): {preview}"
 
-        client.session.get = bounded_get
-        client.session.headers.update({
-            "accept": "application/json, text/javascript, */*; q=0.01",
-            "origin": NSE_BASE,
-            "referer": INTEGRATED_FILING_URL,
-            "x-requested-with": "XMLHttpRequest",
-        })
+        filings_meta = payload.get("data") if isinstance(payload, dict) else None
+        if not isinstance(filings_meta, list):
+            keys = sorted(payload.keys()) if isinstance(payload, dict) else [type(payload).__name__]
+            return [], f"NSE listing response has no data array; response keys/types: {keys[:12]}"
+        logger.info("NSE %s: listing returned %d filing records", symbol, len(filings_meta))
 
-        # Seed non-Akamai cookies and establish the same page context used by
-        # the NSE website before requesting its JSON endpoint.
-        logger.info("NSE %s: seeding browser-like session (%d cookie names)", symbol, len(client.session.cookies))
-        client._seed_session()
-        client.session.headers["referer"] = f"{NSE_BASE}/"
-        page_response = client.session.get(INTEGRATED_FILING_URL)
-        page_response.raise_for_status()
-        client.session.headers["referer"] = INTEGRATED_FILING_URL
-        logger.info("NSE %s: Integrated Filing page session established (HTTP %s)", symbol, page_response.status_code)
-
-        original_low_get = client._get
-
-        def bounded_listing_get(endpoint, params=None, referer_path="/", retries=LISTING_RETRIES):
-            return original_low_get(
-                endpoint, params=params, referer_path=referer_path,
-                retries=LISTING_RETRIES,
+        parsed = []
+        for number, item in enumerate(filings_meta[:MAX_FILINGS_PER_SYMBOL], 1):
+            xbrl_url = item.get("xbrl") or item.get("xbrlFile") or item.get("attachmentFile")
+            if not xbrl_url:
+                logger.warning("NSE %s: filing %d has no XBRL URL; skipping", symbol, number)
+                continue
+            xbrl_url = urljoin(f"{NSE_BASE}/", xbrl_url)
+            host = (urlparse(xbrl_url).hostname or "").lower()
+            parsed_url = urlparse(xbrl_url)
+            trusted_host = (
+                host == "nseindia.com" or host.endswith(".nseindia.com")
+                or host == "nseindia.in" or host.endswith(".nseindia.in")
             )
+            if parsed_url.scheme != "https" or not trusted_host:
+                logger.warning("NSE %s: rejected unexpected XBRL host %s", symbol, host)
+                continue
 
-        client._get = bounded_listing_get
-        filings = client.fetch_financials(
-            symbol, company_name, max_filings=MAX_FILINGS_PER_SYMBOL
-        )
-        rows = filing_rows_from_filings(symbol, filings)
-        logger.info("NSE %s: parsed %d filings into %d statement-period rows", symbol, len(filings), len(rows))
-        if not filings:
-            return [], "NSE returned no parseable Integrated Filing XBRL documents; check session/API response logs"
+            logger.info("NSE %s: downloading XBRL filing %d/%d from %s",
+                        symbol, number, min(len(filings_meta), MAX_FILINGS_PER_SYMBOL), host)
+            try:
+                document = request("GET", xbrl_url, timeout=(8, 22))
+                content_type = document.headers.get("Content-Type", "").lower()
+                if "html" in content_type and "<html" in document.text[:500].lower():
+                    logger.warning("NSE %s: filing %d returned an HTML challenge, not XBRL", symbol, number)
+                    continue
+                result = FilingResult.from_xbrl(
+                    document.content.decode("utf-8-sig", errors="replace"),
+                    symbol=symbol,
+                    company_name=item.get("companyName") or company_name,
+                    seq_id=str(item.get("seq_Id") or ""),
+                    is_audited=str(item.get("audited") or "").lower() == "audited",
+                    is_consolidated=str(item.get("consolidated") or "").lower() == "consolidated",
+                    xbrl_url=xbrl_url,
+                )
+                parsed.append(result)
+                logger.info(
+                    "NSE %s: parsed filing %d; period_end=%s; consolidated=%s",
+                    symbol, number, _iso_date(result.period_end), result.is_consolidated
+                )
+            except Exception as exc:
+                logger.warning(
+                    "NSE %s: filing %d download/parse failed: %s: %s",
+                    symbol, number, type(exc).__name__, str(exc)[:180]
+                )
+
+        rows = filing_rows_from_filings(symbol, parsed)
+        logger.info("NSE %s: parsed %d/%d filings into %d statement-period rows",
+                    symbol, len(parsed), min(len(filings_meta), MAX_FILINGS_PER_SYMBOL), len(rows))
+        if not filings_meta:
+            return [], "NSE .in Integrated Filing API returned no financial filings for this symbol"
+        if not parsed:
+            return [], "NSE .in listing succeeded but no XBRL attachments could be downloaded and parsed"
         if not rows:
-            return [], "NSE filings were retrieved but contained no mapped statement rows"
+            return [], "NSE .in XBRL documents parsed but contained no mapped statement rows"
         return rows, None
     except Exception as exc:
-        return [], f"NSE XBRL failed: {type(exc).__name__}: {str(exc)[:220]}"
+        return [], f"NSE .in Integrated Filing failed: {type(exc).__name__}: {str(exc)[:220]}"
+    finally:
+        session.close()
