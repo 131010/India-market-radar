@@ -1,6 +1,7 @@
 """Unit tests for Supabase-backed market breadth (no network/database required)."""
 import sys
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -40,7 +41,9 @@ class FakeClient:
 def make_universe(n=10):
     return pd.DataFrame({"SYMBOL":[f"S{i}" for i in range(n)],"NAME OF COMPANY":[f"Company {i}" for i in range(n)]})
 
-def make_bars(n=10, latest="2026-12-11", previous="2026-12-10"):
+def make_bars(n=10, latest=None, previous=None):
+    latest = latest or date.today().isoformat()
+    previous = previous or (date.today() - timedelta(days=1)).isoformat()
     rows=[]
     for i in range(n):
         rows += [
@@ -52,24 +55,26 @@ def make_bars(n=10, latest="2026-12-11", previous="2026-12-10"):
 class SupabaseBreadthTests(unittest.TestCase):
     def test_builds_same_session_breadth(self):
         result=build_market_breadth(make_universe(),None,FakeClient(make_bars()))
-        self.assertEqual(result["as_of"],"2026-12-11")
-        self.assertEqual(result["previous_as_of"],"2026-12-10")
+        self.assertEqual(result["as_of"],date.today().isoformat())
+        self.assertEqual(result["previous_as_of"],(date.today() - timedelta(days=1)).isoformat())
         self.assertEqual(result["price_source"],"NSE official bhavcopy")
         self.assertEqual(result["data_status"],"current")
         self.assertEqual(result["valid_count"],10)
         self.assertEqual(result["advances"]+result["declines"]+result["unchanged"],10)
     def test_skips_incomplete_latest_session(self):
-        rows=[r for r in make_bars() if r["trading_date"]!="2026-12-11" or r["symbol"] in {"S0","S1"}]
-        rows += make_bars(latest="2026-12-10",previous="2026-12-09")
+        today = date.today()
+        latest, previous, prior = today.isoformat(), (today - timedelta(days=1)).isoformat(), (today - timedelta(days=2)).isoformat()
+        rows=[r for r in make_bars() if r["trading_date"]!=latest or r["symbol"] in {"S0","S1"}]
+        rows += make_bars(latest=previous,previous=prior)
         result=build_market_breadth(make_universe(),None,FakeClient(rows))
-        self.assertEqual(result["as_of"],"2026-12-10")
+        self.assertEqual(result["as_of"],previous)
         self.assertEqual(result["valid_count"],10)
     def test_rejects_stale_database_sessions(self):
         rows=make_bars(latest="2026-11-20",previous="2026-11-19")
         with self.assertRaises(BreadthUnavailable):
             build_market_breadth(make_universe(),None,FakeClient(rows))
     def test_fails_closed_without_two_sessions(self):
-        rows=[{"symbol":"S0","trading_date":"2026-12-11","provider":"nse_bhavcopy","close":100}]
+        rows=[{"symbol":"S0","trading_date":date.today().isoformat(),"provider":"nse_bhavcopy","close":100}]
         with self.assertRaises(BreadthUnavailable):
             build_market_breadth(make_universe(),None,FakeClient(rows))
 
