@@ -1,0 +1,38 @@
+name: Diagnose BSE financial-results feed
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: 'Optional company name or BSE scrip code (blank checks latest feed items)'
+        required: false
+        default: ''
+      limit:
+        description: 'Number of matching feed entries to display'
+        required: false
+        default: '5'
+  pull_request:
+    paths:
+      - 'scripts/diagnose_bse_financials.py'
+      - 'tests/test_bse_financials.py'
+      - '.github/workflows/bse-financials-diagnostic.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic-and-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install requests
+        run: pip install requests
+      - name: Run offline diagnostic unit tests
+        run: python -m unittest discover -s tests -p 'test_bse_financials.py' -v
+      - name: Probe live BSE feed (manual dispatch only)
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/diagnose_bse_financials.py --symbol "${{ inputs.symbol }}" --limit "${{ inputs.limit }}"
