@@ -13,7 +13,11 @@ import xml.etree.ElementTree as ET
 
 import requests
 from pypdf import PdfReader
-from scripts.bse_xbrl_mapping import parse_xbrl_rows
+try:
+    from scripts.bse_xbrl_mapping import parse_xbrl_rows
+except ModuleNotFoundError:
+    from bse_xbrl_mapping import parse_xbrl_rows
+
 try:
     # Package import when loaded by tests or as a module.
     from scripts.bse_pdf_statements import extract_statement_pages
