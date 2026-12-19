@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - 'cloudflare/**'
+      - 'index.html'
       - '.github/workflows/validate-news-worker.yml'
   workflow_dispatch:
 
