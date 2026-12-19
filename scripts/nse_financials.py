@@ -16,7 +16,7 @@ REQUEST_TIMEOUT = (8, 18)
 LISTING_RETRIES = 1
 NSE_BASE = "https://www.nseindia.in"
 INTEGRATED_FILING_URL = (
-    "https://www.nseindia.com/companies-listing/corporate-integrated-filing"
+    "https://www.nseindia.in/companies-listing/corporate-integrated-filing"
 )
 
 
