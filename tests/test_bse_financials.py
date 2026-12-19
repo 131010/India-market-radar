@@ -84,3 +84,53 @@ class BSEIntegratedFilingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from datetime import date
+from unittest.mock import Mock, patch
+from scripts.bse_financials import (
+    discover_announcements, inspect_pdf_attachment, _safe_attachment_url,
+)
+
+
+class BSEAnnouncementFallbackTests(unittest.TestCase):
+    def test_discovers_result_rows_with_pagination_metadata(self):
+        response = Mock(status_code=200)
+        response.json.return_value = {
+            "Table": [{
+                "SCRIP_CD": 500325, "SLONGNAME": "RELIANCE INDUSTRIES LTD",
+                "HEADLINE": "Unaudited financial results for quarter",
+                "DissemDT": "2026-12-18", "NEWSID": 123,
+                "ATTACHMENTNAME": "reliance-result.pdf",
+            }],
+            "Table1": [{"ROWCNT": 1}],
+        }
+        session = Mock()
+        session.get.return_value = response
+        result = discover_announcements(session, limit=5, days=7, today=date(2026, 12, 19))
+        self.assertEqual(result["rows_checked"], 1)
+        self.assertEqual(result["reported_total_rows"], 1)
+        self.assertEqual(result["records"][0]["scrip_code"], "500325")
+        self.assertTrue(result["records"][0]["attachment_url"].endswith("reliance-result.pdf"))
+        self.assertEqual(session.get.call_args.kwargs["params"]["strCat"], "Result")
+        self.assertEqual(session.get.call_args.kwargs["params"]["strToDate"], "20261219")
+
+    def test_rejects_unsafe_pdf_names(self):
+        self.assertIsNone(_safe_attachment_url("../secret.pdf"))
+        self.assertIsNone(_safe_attachment_url("https://evil.example/file.pdf"))
+        self.assertTrue(_safe_attachment_url("result.pdf").startswith("https://www.bseindia.com/"))
+
+    def test_pdf_probe_extracts_and_classifies_financial_text(self):
+        response = Mock(status_code=200, content=b"%PDF-test")
+        session = Mock()
+        session.get.return_value = response
+        reader = Mock()
+        reader.pages = [Mock(extract_text=Mock(return_value="Statement of Financial Results Revenue from Operations Net Profit"))]
+        with patch("scripts.bse_financials.PdfReader", return_value=reader):
+            result = inspect_pdf_attachment(session, {
+                "company": "Example Ltd", "subject": "Financial Results",
+                "attachment_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/result.pdf",
+            })
+        self.assertEqual(result["result"], "pdf_text_extracted")
+        self.assertTrue(result["likely_financial_results"])
+        self.assertIn("revenue from operations", result["financial_result_indicators"])
