@@ -625,6 +625,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 
 
 .dash-heat-tile{background:#10251e;cursor:default;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:transform .18s,border-color .18s,filter .18s}.dash-heat-tile:hover{filter:brightness(1.18);transform:translateY(-2px)}.dash-event{display:block;color:inherit;text-decoration:none}.dash-event:hover{border-color:rgba(255,255,255,.28);transform:translateY(-2px)}.dash-event-date{font:700 13px var(--m);color:var(--cyan);margin:7px 0}.dash-event small{color:var(--mut);font:600 10px var(--m)}
+.nse-universe{max-width:1500px;margin:0 auto;padding:24px 28px 50px}.nse-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px}.nse-head h1{margin:4px 0 8px}.nse-meta{font:10px var(--m);color:var(--mut);text-align:right}.nse-toolbar{display:flex;gap:10px;align-items:center;margin:18px 0 12px}.nse-toolbar input{flex:1;min-width:160px;padding:11px 13px}.nse-filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.nse-filters button{border:1px solid #293a50;background:#101b2b;color:#aebdd0;border-radius:7px;padding:8px 12px;font:600 11px var(--b)}.nse-filters button.on{background:#173e70;color:#fff;border-color:#347ed3}.nse-summary{font:10px var(--m);color:var(--mut);margin:14px 0}.nse-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#0d1726}.nse-table{width:100%;border-collapse:collapse;min-width:900px;font-size:11px}.nse-table th{position:sticky;top:0;background:#142237;color:#9fb2c9;text-align:left;font:700 9px var(--m);letter-spacing:.06em;text-transform:uppercase;padding:12px 10px}.nse-table td{padding:11px 10px;border-top:1px solid var(--line);color:#c8d5e5}.nse-table td:first-child{font-weight:650;color:#f2f6fc;min-width:220px}.nse-table .mono{font:10px var(--m)}.nse-table a{color:#82baff;font-weight:650}.nse-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:13px 0;font:10px var(--m);color:var(--mut)}.nse-pager>div{display:flex;gap:7px}.nse-foot{font-size:10px;color:var(--mut);line-height:1.6;margin-top:16px}@media(max-width:650px){.nse-universe{padding:18px 13px 40px}.nse-toolbar{align-items:stretch;flex-direction:column}.nse-head .nse-meta{text-align:left}.nse-pager{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body data-regime="calm">
@@ -643,6 +644,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <button class="nav-btn" data-page="sectors" onclick="go('sectors')"><i>▦</i>Sector Analysis</button>
   <button class="nav-btn" data-page="screener" onclick="go('screener')"><i>⌕</i>Market Movers</button>
   <button class="nav-btn" data-page="financials" onclick="go('financials')"><i>▤</i>Financial Statements</button>
+  <button class="nav-btn" data-page="nse-universe" onclick="go(\'nse-universe\')"><i>☷</i>NSE Universe</button>
   <button class="nav-btn" data-page="news" onclick="go('news')"><i>◷</i>News Intelligence</button>
   <button class="nav-btn" data-page="methodology" onclick="go('methodology')"><i>⌁</i>Insights &amp; Methodology</button>
   <button class="nav-btn" data-page="fno" onclick="go('fno')"><i>⌁</i>F&amp;O Intelligence</button>
@@ -723,6 +725,13 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
     <div class="fin-table-wrap" id="fin-table"></div>
   </div>
 </main>
+<main id="page-nse-universe" class="page"><section class="nse-universe">
+<div class="nse-head"><div><div class="eyebrow">REFERENCE DATA · NSE</div><h1>Complete NSE universe</h1><p class="hub-lead">Browse the active NSE security master loaded from official main-board, SME and ETF lists. This is the full reference universe, not only stocks currently appearing in the news radar.</p></div><div class="nse-meta" id="nse-meta">Connecting to the NSE company directory…</div></div>
+<div class="nse-toolbar"><input id="nse-q" type="search" placeholder="Search company name, symbol or ISIN…" oninput="nseSearchChanged()" aria-label="Search NSE universe"><button class="btn ghost" onclick="nseReload()">Refresh directory</button></div>
+<div class="nse-filters"><button class="on" data-nse-filter="all" onclick="nseSetFilter('all')">All securities</button><button data-nse-filter="main" onclick="nseSetFilter('main')">Main board</button><button data-nse-filter="sme" onclick="nseSetFilter('sme')">SME</button><button data-nse-filter="etf" onclick="nseSetFilter('etf')">ETFs</button></div>
+<div class="nse-summary" id="nse-summary"></div><div class="nse-table-wrap"><table class="nse-table"><thead><tr><th>Company / security</th><th>Symbol</th><th>Segment</th><th>Series</th><th>ISIN</th><th>Industry</th><th>Research</th></tr></thead><tbody id="nse-rows"><tr><td colspan="7">Loading the complete NSE universe…</td></tr></tbody></table></div>
+<div class="nse-pager"><span id="nse-page-info">—</span><div><button class="btn ghost sm" id="nse-prev" onclick="nsePage(-1)" disabled>Previous</button><button class="btn ghost sm" id="nse-next" onclick="nsePage(1)" disabled>Next</button></div></div>
+<p class="nse-foot">Directory fields: company name, NSE symbol, listing series, ISIN and industry where available. Prices and financial statements are shown only in their respective live-data modules; inclusion here does not imply those datasets are available.</p></section></main>
 <main id="page-simple" class="page">
 <section class="sv"><h1>Today’s Stocks</h1><p class="sv-sub" id="svSub"></p>
 <div class="sv-how"><b>How to read this:</b> “Still early” means most of the move has not happened yet. “Mostly priced in” means you may be arriving late. Tap Details for reasons.</div>
@@ -1462,6 +1471,7 @@ function go(page, param){
 
   requestAnimationFrame(() => {
     if(page === "simple"){ renderSimple(); }
+    if(page === "nse-universe" && !NSE_LOADED && !NSE_LOADING){ nseReload(); }
     if(page === "fno" && window.fnoLoad){ fnoLoad(true); }
     if(page === "home"){ resizeRadar(); }
     if(page === "screener"){ renderTerminal(); }
@@ -3075,6 +3085,15 @@ async function finLoad(){
 }
 </script>
 
+<script>
+const NSE_DIRECTORY_API="https://india-market-radar.hanshulrao789.workers.dev";const NSE_PAGE_SIZE=100;let NSE_DIRECTORY=[],NSE_FILTER="all",NSE_QUERY="",NSE_PAGE=0,NSE_LOADED=false,NSE_LOADING=false;
+function nseEsc(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function nseSegment(r){const s=String(r.master_source||"").toLowerCase();if(s.includes("sme"))return "SME";if(s.includes("etf"))return "ETF";if(s.includes("equity_l"))return "Main board";return "Other";}
+async function nseReload(){if(NSE_LOADING)return;NSE_LOADING=true;$("nse-meta").textContent="Loading all active NSE securities…";$("nse-rows").innerHTML='<tr><td colspan="7">Loading directory pages…</td></tr>';try{const all=[],limit=1000;let offset=0,total=null;while(total===null||offset<total){const r=await fetch(NSE_DIRECTORY_API+"/companies?limit="+limit+"&offset="+offset+"&all=true",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const p=await r.json(),batch=p.companies||[];all.push(...batch);total=p.total!==null&&p.total!==undefined&&Number.isFinite(Number(p.total))?Number(p.total):null;offset+=batch.length;if(!batch.length||batch.length<limit||total===null)break;}const seen=new Set();NSE_DIRECTORY=all.filter(c=>c.symbol&&!seen.has(c.symbol)&&(seen.add(c.symbol),true));if(total!==null&&all.length!==total)throw new Error('Loaded '+all.length+' of '+total+' active records');if(all.length<3000)throw new Error('Only '+all.length+' active records returned; expected the complete NSE universe');NSE_LOADED=true;NSE_PAGE=0;nseRender();$("nse-meta").textContent="Supabase active NSE master · "+NSE_DIRECTORY.length+" records · refreshed "+new Date().toLocaleTimeString("en-IN");}catch(e){$("nse-meta").textContent="Directory unavailable";$("nse-rows").innerHTML='<tr><td colspan="7">Could not load complete directory: '+nseEsc(e.message)+'. Please retry.</td></tr>';$("nse-summary").textContent="No partial directory is being presented as complete.";}finally{NSE_LOADING=false;}}
+function nseFiltered(){const q=NSE_QUERY.toLowerCase();return NSE_DIRECTORY.filter(c=>{const s=nseSegment(c),ok=NSE_FILTER==="all"||(NSE_FILTER==="main"&&s==="Main board")||(NSE_FILTER==="sme"&&s==="SME")||(NSE_FILTER==="etf"&&s==="ETF");return ok&&(!q||[c.symbol,c.company_name,c.isin,c.industry].some(v=>String(v||"").toLowerCase().includes(q)));}).sort((a,b)=>(a.company_name||a.symbol).localeCompare(b.company_name||b.symbol));}
+function nseRender(){const a=nseFiltered(),pages=Math.max(1,Math.ceil(a.length/NSE_PAGE_SIZE));NSE_PAGE=Math.min(NSE_PAGE,pages-1);const start=NSE_PAGE*NSE_PAGE_SIZE,shown=a.slice(start,start+NSE_PAGE_SIZE);$("nse-summary").textContent=a.length.toLocaleString("en-IN")+" matching securities · "+NSE_DIRECTORY.length.toLocaleString("en-IN")+" active NSE records loaded";$("nse-rows").innerHTML=shown.length?shown.map(c=>'<tr><td>'+nseEsc(c.company_name||c.symbol)+'</td><td class="mono">'+nseEsc(c.symbol)+'</td><td>'+nseEsc(nseSegment(c))+'</td><td class="mono">'+nseEsc(c.series||"—")+'</td><td class="mono">'+nseEsc(c.isin||"—")+'</td><td>'+nseEsc(c.industry||"—")+'</td><td><a href="#" data-symbol="'+encodeURIComponent(c.symbol)+'" onclick="event.preventDefault();nseOpenFinancials(this.dataset.symbol)">Financials</a></td></tr>').join(""):'<tr><td colspan="7">No securities match.</td></tr>';$("nse-page-info").textContent="Showing "+(a.length?start+1:0)+"–"+Math.min(start+NSE_PAGE_SIZE,a.length)+" of "+a.length+" · Page "+(NSE_PAGE+1)+" / "+pages;$("nse-prev").disabled=NSE_PAGE===0;$("nse-next").disabled=NSE_PAGE>=pages-1;}
+function nseOpenFinancials(s){go("financials");setTimeout(()=>{$("fin-company").value=decodeURIComponent(s);finLoad();},100);}function nseSetFilter(f){NSE_FILTER=f;NSE_PAGE=0;document.querySelectorAll("[data-nse-filter]").forEach(b=>b.classList.toggle("on",b.dataset.nseFilter===f));nseRender();}function nseSearchChanged(){NSE_QUERY=$("nse-q").value;NSE_PAGE=0;nseRender();}function nsePage(d){NSE_PAGE+=d;nseRender();$("page-nse-universe").scrollIntoView({behavior:"smooth",block:"start"});}
+</script>
 <script>go('homehub');</script>
 <script src="feed-health.js" defer></script>
 </body>

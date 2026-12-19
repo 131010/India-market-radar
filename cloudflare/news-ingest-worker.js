@@ -460,17 +460,27 @@ export default {
     if (url.pathname === "/companies" && request.method === "GET") {
       if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Company search is not configured" }, { status: 503, headers: cors });
       const requestedLimit = Number(url.searchParams.get("limit") || 40);
-      const limit = Math.max(1, Math.min(100, Number.isFinite(requestedLimit) ? requestedLimit : 40));
+      const limit = Math.max(1, Math.min(1000, Number.isFinite(requestedLimit) ? requestedLimit : 40));
+      const requestedOffset = Number(url.searchParams.get("offset") || 0);
+      const offset = Math.max(0, Math.min(100000, Number.isFinite(requestedOffset) ? Math.floor(requestedOffset) : 0));
       const query = (url.searchParams.get("q") || "").trim().toUpperCase().replace(/[^A-Z0-9 .&-]/g, "").slice(0, 60);
-      const params = new URLSearchParams({ select: "symbol,company_name,series,industry,isin", exchange: "eq.NSE", active: "eq.true", order: "company_name.asc", limit: String(limit) });
+      const all = url.searchParams.get("all") === "true";
+      const params = new URLSearchParams({ select: "symbol,company_name,series,industry,isin,master_source", exchange: "eq.NSE", active: "eq.true", order: "company_name.asc", limit: String(limit), offset: String(offset) });
       if (query) params.set("or", "(symbol.ilike.*" + query + "*,company_name.ilike.*" + query + "*)");
       const response = await fetch(getSupabaseUrl(env) + "/rest/v1/stocks?" + params.toString(), {
-        headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY }
+        headers: {
+          "apikey": env.SUPABASE_SERVICE_ROLE_KEY,
+          "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
+          "Prefer": "count=exact"
+        }
       });
       if (!response.ok) return Response.json({ ok: false, error: "Company search unavailable" }, { status: 502, headers: cors });
       const companies = await response.json();
-      return Response.json({ ok: true, count: companies.length, companies }, {
-        headers: { ...cors, "Cache-Control": "public, max-age=60, s-maxage=60" }
+      const contentRange = response.headers.get("Content-Range") || "";
+      const totalPart = contentRange.split("/").pop();
+      const total = totalPart && totalPart !== "*" ? Number(totalPart) : null;
+      return Response.json({ ok: true, count: companies.length, total: Number.isFinite(total) ? total : null, offset, companies }, {
+        headers: { ...cors, "Cache-Control": all ? "public, max-age=300, s-maxage=300" : "public, max-age=60, s-maxage=60" }
       });
     }
 

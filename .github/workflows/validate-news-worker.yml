@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - 'cloudflare/**'
+      - 'index.html'
       - '.github/workflows/validate-news-worker.yml'
   pull_request:
     paths:
       - 'cloudflare/**'
+      - 'index.html'
       - '.github/workflows/validate-news-worker.yml'
   workflow_dispatch:
 
@@ -24,3 +26,20 @@ jobs:
           node-version: '22'
       - name: Check Worker JavaScript syntax
         run: node --check cloudflare/news-ingest-worker.js
+      - name: Check inline website JavaScript syntax
+        run: |
+          python - <<'PY'
+          import pathlib, re, subprocess, tempfile
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, re.I)
+          checked = 0
+          for script in scripts:
+              if not script.strip():
+                  continue
+              with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
+                  handle.write(script)
+                  path = handle.name
+              subprocess.run(["node", "--check", path], check=True)
+              checked += 1
+          print(f"Website inline JavaScript syntax: OK ({checked} scripts)")
+          PY
