@@ -15,7 +15,7 @@ Do not put any of these values in GitHub, source files, chat, or browser JavaScr
 
 ## Deploy
 
-Create a new Worker named `market-radar-groww-portfolio`, deploy `worker.js`, then add the four secrets above. Configure a Cloudflare rate-limit rule for `POST /session` (for example, 5 requests per minute per IP) before enabling browser access. The Worker must remain separate from the existing news Worker.
+Create a new Worker named `market-radar-groww-portfolio`, deploy `worker.js`, then add the four secrets above. Configure a Cloudflare rate-limit rule before enabling browser access: match URI path `/session` and method `POST`, then limit to 5 requests per 60 seconds per IP (block or managed challenge after the threshold). The Worker must remain separate from the existing news Worker.
 
 Health check: `GET /health`
 
@@ -30,7 +30,9 @@ The Dashboard will ask for the private portfolio passcode. The Worker exchanges 
 - Latest value and day change: Market Radar's public NSE bhavcopy data, matched by ISIN to the NSE symbol.
 - Prices are official end-of-day closes, not live intraday quotes. The widget must display the source date.
 - Mutual funds are intentionally out of scope.
-- Groww access tokens expire daily at 6:00 AM. The Worker requests a token when its edge cache misses. If Groww requires a fresh manual approval in its console, the endpoint reports that authentication error; no unattended-approval assumption is made.
+- Groww access tokens expire daily at 6:00 AM IST. The token checksum timestamp is Unix time in seconds. The Worker requests a token when its edge cache misses. If Groww requires a fresh manual approval in its console, the endpoint reports that authentication error; no unattended-approval assumption is made.
+- NSE symbol mapping uses the `ISIN NUMBER` and `SYMBOL` columns in `universe.csv`; the parser supports quoted company names containing commas.
+- Market prices come from `market.breadth.stocks` in `data.json` (`symbol`, `price`, `previous_close`, `as_of`). Missing prices produce a partial response and suppress overall current value/return rather than presenting an incomplete total.
 
 ## Routes
 
