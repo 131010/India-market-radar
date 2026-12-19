@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install requests
-        run: pip install requests
+        run: pip install requests pypdf
       - name: Run offline tests
         run: python -m unittest discover -s tests -p 'test_bse_financials.py' -v
       - name: Probe live BSE Integrated Filing RSS/XBRL (manual dispatch only)
