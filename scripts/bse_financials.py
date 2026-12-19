@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 
 import requests
 from pypdf import PdfReader
+from scripts.bse_xbrl_mapping import parse_xbrl_rows
 try:
     # Package import when loaded by tests or as a module.
     from scripts.bse_pdf_statements import extract_statement_pages
@@ -230,19 +231,38 @@ def run(session, limit=5, days=7):
     rss_response.raise_for_status()
     rss_records = parse_feed(rss_response.content, limit=limit)
     xbrl_results = []
+    xbrl_candidate_rows = []
+    instance_cache = {}
     for record in rss_records:
         instance_url = xbrl_instance_url(record["link"])
         item = {**record, "instance_url": instance_url}
         if not instance_url:
             item["result"] = "no_supported_xbrl_link"
         else:
-            document = session.get(instance_url, headers=HEADERS, timeout=TIMEOUT)
-            item["http_status"] = document.status_code
-            document.raise_for_status()
-            if len(document.content) > MAX_INSTANCE_BYTES:
+            if instance_url not in instance_cache:
+                document = session.get(instance_url, headers=HEADERS, timeout=TIMEOUT)
+                document.raise_for_status()
+                instance_cache[instance_url] = {
+                    "status": document.status_code,
+                    "content": document.content,
+                }
+            cached = instance_cache[instance_url]
+            item["http_status"] = cached["status"]
+            if len(cached["content"]) > MAX_INSTANCE_BYTES:
                 item["result"] = "instance_over_size_limit"
             else:
-                item["inventory"] = inspect_xbrl_instance(document.content)
+                item["inventory"] = inspect_xbrl_instance(cached["content"])
+                code_match = re.search(r"\((\d{6})\)", record.get("title", ""))
+                symbol = code_match.group(1) if code_match else "UNKNOWN"
+                mapped = parse_xbrl_rows(
+                    cached["content"], symbol=symbol,
+                    basis_text=(record.get("description", "") + " " + record.get("title", "")),
+                    source_url=instance_url,
+                )
+                item["mapped_row_count"] = len(mapped.get("rows", []))
+                item["mapping_diagnostics"] = mapped.get("mapping_diagnostics", [])
+                item["mapping_reason"] = mapped.get("reason")
+                xbrl_candidate_rows.extend(mapped.get("rows", []))
                 item["result"] = "xbrl_xml_parsed"
         xbrl_results.append(item)
     announcements = discover_announcements(session, limit=limit, days=days)
@@ -262,6 +282,8 @@ def run(session, limit=5, days=7):
         "rss_records_checked": len(rss_records),
         "xbrl_instances_parsed": sum(r.get("result") == "xbrl_xml_parsed" for r in xbrl_results),
         "xbrl_records": xbrl_results,
+        "xbrl_candidate_row_count": len(xbrl_candidate_rows),
+        "xbrl_candidate_rows": xbrl_candidate_rows[:30],
         "announcements": {k: v for k, v in announcements.items() if k != "records"},
         "announcement_records": announcements["records"],
         "pdf_probes": pdf_results,
