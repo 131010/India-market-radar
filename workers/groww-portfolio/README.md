@@ -1,0 +1,41 @@
+# Private Groww portfolio Worker
+
+This Worker is a separate service from the Market Radar news-ingestion Worker. It is not deployed by GitHub Pages and contains no credentials.
+
+## Required Cloudflare Worker secrets
+
+Set these using the Cloudflare dashboard or `wrangler secret put`:
+
+- `GROWW_API_KEY`: Groww API key
+- `GROWW_API_SECRET`: Groww API secret
+- `PORTFOLIO_ACCESS_CODE`: a new, long random passcode used only to unlock the private widget
+- `SESSION_SIGNING_SECRET`: a separate random signing secret (32+ random bytes)
+
+Do not put any of these values in GitHub, source files, chat, or browser JavaScript.
+
+## Deploy
+
+Create a new Worker named `market-radar-groww-portfolio`, deploy `worker.js`, then add the four secrets above. Configure a Cloudflare rate-limit rule for `POST /session` (for example, 5 requests per minute per IP) before enabling browser access. The Worker must remain separate from the existing news Worker.
+
+Health check: `GET /health`
+
+## Authentication
+
+The Dashboard will ask for the private portfolio passcode. The Worker exchanges it for an 8-hour signed session token. The Groww key, secret and Groww access token are never returned to the browser. The session token is held only for the browser session.
+
+## Data and limitations
+
+- Holdings: Groww `GET /v1/holdings/user` (Free plan).
+- Invested value: quantity × average price.
+- Latest value and day change: Market Radar's public NSE bhavcopy data, matched by ISIN to the NSE symbol.
+- Prices are official end-of-day closes, not live intraday quotes. The widget must display the source date.
+- Mutual funds are intentionally out of scope.
+- Groww access tokens expire daily at 6:00 AM. The Worker requests a token when its edge cache misses. If Groww requires a fresh manual approval in its console, the endpoint reports that authentication error; no unattended-approval assumption is made.
+
+## Routes
+
+- `GET /health` — non-sensitive health check.
+- `POST /session` with JSON `{"passcode":"..."}` — exchange passcode for short-lived session.
+- `GET /portfolio` with `Authorization: Bearer <session-token>` — private portfolio summary.
+
+Allowed browser origin is restricted to `https://131010.github.io`.
