@@ -211,7 +211,10 @@ def inspect_pdf_attachment(session, record):
         "result": "pdf_text_extracted", "pages": len(reader.pages),
         "financial_result_indicators": [term for term in terms if term in normalized.lower()],
         "likely_financial_results": bool(RESULT_TERMS.search(normalized)),
-        "text_preview": normalized[:1800],\n        "statement_pages": statement_pages,\n        "statement_page_count": len(statement_pages),\n        "extracted_line_item_count": sum(page["line_item_count"] for page in statement_pages),
+        "text_preview": normalized[:1800],
+        "statement_pages": statement_pages,
+        "statement_page_count": len(statement_pages),
+        "extracted_line_item_count": sum(page["line_item_count"] for page in statement_pages),
     })
     return result
 
