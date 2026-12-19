@@ -43,5 +43,10 @@ jobs:
           companies="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/companies?q=RELIANCE&limit=10")"
           echo "$companies" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; rows=d.get("companies") or []; assert any(str(x.get("symbol","")).upper()=="RELIANCE" for x in rows), "RELIANCE not found in NSE company search"; print("Company search: OK")'
 
+          directory="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/companies?limit=1000&offset=0&all=true")"
+          echo "$directory" | python -c 'import json,sys; d=json.load(sys.stdin); rows=d.get("companies") or []; assert d.get("ok") is True, d; assert (d.get("total") or 0) >= 3000, d; assert len(rows) == 1000, len(rows); assert all(x.get("master_source") for x in rows), "master_source missing"; print("Full NSE directory page 1: OK; total active records:", d["total"])'
+          directory2="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/companies?limit=1000&offset=1000&all=true")"
+          echo "$directory2" | python -c 'import json,sys; d=json.load(sys.stdin); rows=d.get("companies") or []; assert d.get("ok") is True, d; assert len(rows) == 1000, len(rows); print("Full NSE directory page 2: OK")'
+
           financials="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/company-financials?symbol=RELIANCE&statement=income&period_type=annual")"
           echo "$financials" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert d.get("company"), "Financial API responded but company metadata is missing"; print("Financial API: OK; statement rows:", len(d.get("statements") or []))'
