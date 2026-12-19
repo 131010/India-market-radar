@@ -35,4 +35,10 @@ jobs:
       - name: Install dependencies
         run: pip install requests nse-xbrl==0.1.1 pandas yfinance
       - name: Run NSE financial mapping and transport tests
-        run: python -m unittest discover -s tests -p 'test_*.py' -v
+        run: python -m unittest discover -s tests -p 'test_financial_normalization.py' -v
+      - name: Run existing NSE financial tests
+        run: python tests/test_nse_financials.py
+      - name: Run existing BSE financial tests
+        run: python tests/test_bse_financials.py
+      - name: Run BSE XBRL mapping tests
+        run: python tests/test_bse_xbrl_mapping.py
