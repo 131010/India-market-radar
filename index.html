@@ -764,6 +764,22 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .dash-head .hub-lead{margin:0;max-width:680px}
 .dash-meta{font:10px var(--m);color:var(--mut);text-align:right}
 .dash-section{margin-top:22px}
+#mrGrowwCard{margin-top:18px;background:#101b2b;border:1px solid var(--line);border-radius:12px;padding:18px}
+.mr-groww-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mr-groww-title{font:700 16px var(--h);margin:0}
+.mr-groww-sub{font-size:10px;color:var(--mut);margin:5px 0 0}
+.mr-groww-btn{border:1px solid rgba(121,181,255,.4);background:rgba(59,130,255,.13);color:#a9ceff;border-radius:8px;padding:8px 13px;font:700 11px var(--b);cursor:pointer}
+.mr-groww-btn:disabled{opacity:.55;cursor:wait}
+.mr-groww-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.mr-groww-metric{min-width:0;padding:13px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:9px}
+.mr-groww-metric small{display:block;color:var(--mut);font-size:10px;margin-bottom:8px}
+.mr-groww-metric strong{display:block;font:700 clamp(16px,2vw,22px) var(--m);overflow-wrap:anywhere}
+.mr-groww-metric .mr-groww-pct{display:block;font:600 10px var(--m);color:var(--mut);margin-top:5px}
+.mr-groww-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--mut);font-size:10px}
+.mr-groww-status{font-size:11px;color:var(--mut);margin-top:12px;line-height:1.5}
+.mr-groww-status.error{color:#ff8999}
+@media(max-width:760px){.mr-groww-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.mr-groww-metrics{grid-template-columns:1fr}}
 .dash-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
 .dash-section-head h2{font-size:16px;margin:0}
 .dash-link{border:0;background:none;color:#79b5ff;font:600 11px var(--b);padding:5px 0;cursor:pointer}
@@ -867,6 +883,20 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
     <div><div class="eyebrow">MARKET RADAR · MARKET INTELLIGENCE</div><h1>Market dashboard</h1><p class="hub-lead">A live view of market context, stock reactions, sector activity and the latest market headlines.</p></div>
     <div class="dash-meta" id="dashUpdated">Waiting for production data…</div>
   </div>
+  <section id="mrGrowwCard" aria-label="My Investments">
+    <div class="mr-groww-head">
+      <div><h2 class="mr-groww-title">My Investments</h2><p class="mr-groww-sub">Groww stocks · NSE end-of-day valuation · Mutual funds not included</p></div>
+      <button type="button" class="mr-groww-btn" id="mrGrowwAction" onclick="mrGrowwUnlock()">Unlock portfolio</button>
+    </div>
+    <div class="mr-groww-metrics" aria-live="polite">
+      <div class="mr-groww-metric"><small>Invested</small><strong id="mrGrowwInvested">••••••</strong></div>
+      <div class="mr-groww-metric"><small>Current Value</small><strong id="mrGrowwCurrent">••••••</strong></div>
+      <div class="mr-groww-metric"><small>Day Change</small><strong id="mrGrowwDay">••••••</strong><span class="mr-groww-pct" id="mrGrowwDayPct"></span></div>
+      <div class="mr-groww-metric"><small>Overall Return</small><strong id="mrGrowwReturn">••••••</strong><span class="mr-groww-pct" id="mrGrowwReturnPct"></span></div>
+    </div>
+    <div class="mr-groww-status" id="mrGrowwStatus">Your portfolio is locked. Unlock to view your authorised Groww stock holdings.</div>
+    <div class="mr-groww-foot"><span id="mrGrowwSource">Source: Groww holdings + NSE official bhavcopy</span><span id="mrGrowwAsOf">Prices: not loaded</span></div>
+  </section>
   <section class="dash-section" style="margin-top:0">
     <div class="dash-section-head"><h2>Market overview</h2><span class="dash-meta">Latest available index quote · daily change · 30-session trend</span></div>
     <div class="dash-index-grid" id="dashIndices"></div>
@@ -3551,5 +3581,98 @@ document.addEventListener("click",function(event){
 </script>
 <script>go('homehub');</script>
 <script src="feed-health.js" defer></script>
+
+<script>
+/* ===== Private Groww portfolio widget: Dashboard only ===== */
+(function(){
+  const API = "https://market-radar-groww-portfolio.hanshulrao789.workers.dev";
+  let sessionToken = null;
+  let sessionExpiresAt = 0;
+  const el = id => document.getElementById(id);
+  const money = value => value == null || !Number.isFinite(Number(value))
+    ? "—"
+    : Number(value).toLocaleString("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2,maximumFractionDigits:2});
+  const signedMoney = value => {
+    if(value == null || !Number.isFinite(Number(value))) return "—";
+    const n = Number(value);
+    return (n > 0 ? "+" : n < 0 ? "−" : "") + money(Math.abs(n));
+  };
+  const signedPct = value => value == null || !Number.isFinite(Number(value))
+    ? "—"
+    : (Number(value) > 0 ? "+" : "") + Number(value).toFixed(2) + "%";
+  function status(message,isError){
+    const node=el("mrGrowwStatus");
+    if(!node)return;
+    node.textContent=message;
+    node.classList.toggle("error",!!isError);
+  }
+  function resetValues(){
+    ["mrGrowwInvested","mrGrowwCurrent","mrGrowwDay","mrGrowwReturn"].forEach(id=>{if(el(id))el(id).textContent="••••••";});
+    ["mrGrowwDayPct","mrGrowwReturnPct"].forEach(id=>{if(el(id))el(id).textContent="";});
+    if(el("mrGrowwAsOf"))el("mrGrowwAsOf").textContent="Prices: not loaded";
+  }
+  function showPortfolio(data){
+    const complete=data.status==="ok" && data.current_value!=null;
+    el("mrGrowwInvested").textContent=money(data.invested);
+    el("mrGrowwCurrent").textContent=complete?money(data.current_value):"Unavailable";
+    el("mrGrowwDay").textContent=complete?signedMoney(data.day_change):"Unavailable";
+    el("mrGrowwDayPct").textContent=complete?signedPct(data.day_change_pct):"";
+    el("mrGrowwReturn").textContent=complete?signedMoney(data.overall_return):"Unavailable";
+    el("mrGrowwReturnPct").textContent=complete?signedPct(data.overall_return_pct):"";
+    if(el("mrGrowwAsOf"))el("mrGrowwAsOf").textContent="EOD prices as of "+(data.market_as_of||"date unavailable");
+    if(el("mrGrowwSource"))el("mrGrowwSource").textContent="Source: "+(data.source||"Groww + NSE bhavcopy")+" · stocks only";
+    if(data.status==="partial"){
+      status("Partial pricing: "+Number(data.unpriced_count||0)+" holding(s) could not be priced. Complete current value, day change and overall return are hidden to avoid misleading totals.",true);
+    }else{
+      status("Portfolio loaded · "+Number(data.holdings_count||0)+" stock holding(s) · session expires in up to 8 hours.",false);
+    }
+    el("mrGrowwAction").textContent="Refresh portfolio";
+  }
+  async function fetchPortfolio(){
+    const r=await fetch(API+"/portfolio",{method:"GET",headers:{Authorization:"Bearer "+sessionToken},cache:"no-store"});
+    const data=await r.json().catch(()=>({}));
+    if(r.status===401){
+      sessionToken=null;sessionExpiresAt=0;resetValues();
+      throw new Error("Your session has expired. Unlock your portfolio again.");
+    }
+    if(!r.ok)throw new Error(data.error||("Portfolio request failed (HTTP "+r.status+")."));
+    showPortfolio(data);
+  }
+  window.mrGrowwUnlock=async function(){
+    const button=el("mrGrowwAction");
+    if(!button||button.disabled)return;
+    button.disabled=true;
+    try{
+      if(!sessionToken||Date.now()>=sessionExpiresAt){
+        sessionToken=null;sessionExpiresAt=0;resetValues();
+        const passcode=window.prompt("Enter your private Portfolio Access Code:");
+        if(passcode===null){status("Portfolio remains locked.",false);return;}
+        if(!passcode){status("Enter your access code to unlock the portfolio.",true);return;}
+        status("Authenticating securely…",false);
+        const auth=await fetch(API+"/session",{
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({passcode})
+        });
+        const authData=await auth.json().catch(()=>({}));
+        if(auth.status===429)throw new Error("Too many unlock attempts. Please wait before trying again.");
+        if(!auth.ok)throw new Error(authData.error||("Authentication failed (HTTP "+auth.status+")."));
+        if(!authData.token)throw new Error("The Worker did not return a session token.");
+        sessionToken=authData.token;
+        sessionExpiresAt=Date.now()+Number(authData.expires_in||28800)*1000;
+      }
+      status("Loading your Groww holdings and NSE closing prices…",false);
+      await fetchPortfolio();
+    }catch(error){
+      status(error&&error.message?error.message:"Could not load the portfolio.",true);
+    }finally{
+      button.disabled=false;
+      if(!sessionToken)button.textContent="Unlock portfolio";
+      else button.textContent="Refresh portfolio";
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
