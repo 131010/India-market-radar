@@ -28,6 +28,7 @@ STATEMENT_PATTERNS = {
         r"statement\s+of\s+profit\s+and\s+loss",
         r"profit\s+and\s+loss",
         r"revenue\s+from\s+operations",
+        r"(?:unaudited\s+)?(?:standalone\s+|consolidated\s+)?financial\s+results",
     ),
     "balance_sheet": (
         r"balance\s+sheet",
