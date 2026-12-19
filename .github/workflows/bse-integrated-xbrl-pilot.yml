@@ -1,5 +1,4 @@
 name: Pilot BSE Integrated Filing XBRL
-# PR validation is enabled on the default-branch workflow.
 
 on:
   workflow_dispatch:
@@ -26,10 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install requests
+      - name: Install requests and PDF parser
         run: pip install requests pypdf
       - name: Run offline tests
         run: python -m unittest discover -s tests -p 'test_bse_financials.py' -v
-      - name: Probe live BSE Integrated Filing RSS/XBRL (manual dispatch only)
+      - name: Probe live BSE XBRL and announcement PDF routes
         if: github.event_name == 'workflow_dispatch'
         run: python scripts/bse_financials.py --limit "${{ inputs.limit }}" --days 7
