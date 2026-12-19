@@ -680,6 +680,83 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 @media(max-width:860px){#page-simple .sv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#page-simple .sv-search-wrap{max-width:100%}}
 @media(max-width:600px){#page-simple .sv{padding:20px 13px 40px}#page-simple .sv-th-grid{grid-template-columns:1fr}#page-simple .sv-top{flex-direction:column;gap:8px}#page-simple .sv-price-col{text-align:left}#page-simple .sv-price-row{justify-content:flex-start}#page-simple .sv-foot{flex-direction:column;align-items:stretch}#page-simple .sv-act{justify-content:flex-end}}
 
+/* News Intelligence · high-readability stream & pagination */
+#page-news .nw{max-width:1360px;margin:0 auto;padding:28px 28px 52px}
+#page-news .nw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+#page-news .nw-head h1{font:750 clamp(26px,3vw,36px)/1.12 var(--b);letter-spacing:-.035em;margin:4px 0 6px}
+#page-news .nw-lead{margin:0;color:var(--mut);font-size:13.5px;max-width:64ch;line-height:1.5}
+#page-news .nw-head-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#page-news .nw-status{display:inline-flex;align-items:center;gap:7px;font:600 11px var(--m);color:#7fe0b6;background:#102920;border:1px solid #1f5540;border-radius:8px;padding:7px 11px;white-space:nowrap}
+#page-news .nw-status.warn{color:#f2cb7a;background:#261f12;border-color:#5a4722}
+#page-news .nw-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+#page-news .nw-refresh{border:1px solid #2e435e;background:#142237;color:#dce8f5;border-radius:8px;padding:7px 13px;font:600 12px var(--b);cursor:pointer;transition:background .15s,border-color .15s}
+#page-news .nw-refresh:hover{background:#1c304b;border-color:#4b7bb4;color:#fff}
+#page-news .nw-refresh:disabled{opacity:.6;cursor:wait}
+
+#page-news .nw-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;padding:12px 14px;margin-bottom:16px;border-radius:11px;background:#0c1726;border:1px solid var(--line)}
+#page-news .nw-search-wrap{position:relative;flex:1 1 260px;min-width:210px;max-width:380px}
+#page-news .nw-search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#6f85a1;pointer-events:none}
+#page-news .nw-search-wrap input{width:100%;padding:8px 12px 8px 34px;border-radius:8px;border:1px solid #293a50;background:#08121f;color:var(--ink);font-size:13px;transition:border-color .15s,box-shadow .15s}
+#page-news .nw-search-wrap input:focus{border-color:#3b8ef3;box-shadow:0 0 0 3px rgba(40,121,232,.16)}
+
+#page-news .nw-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#page-news .nw-tabs{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+#page-news .nw-tab{display:inline-flex;align-items:center;gap:6px;border:1px solid #293a50;background:#101c2d;color:#b8c9dd;border-radius:8px;padding:7px 11px;font:600 12px var(--b);cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+#page-news .nw-tab:hover{background:#16263c;border-color:#3e5c82;color:#fff}
+#page-news .nw-tab.on{background:#173e70;border-color:#3e95ff;color:#fff}
+#page-news .nw-cnt{font:700 10.5px var(--m);padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.08);color:#c7d5e7}
+#page-news .nw-tab.on .nw-cnt{background:rgba(62,149,255,.28);color:#fff}
+
+#page-news .nw-select{padding:7px 10px;border-radius:8px;border:1px solid #293a50;background:#101c2d;color:#dce8f5;font:600 12px var(--b);max-width:210px;cursor:pointer}
+#page-news .nw-select:focus{border-color:#3e95ff;outline:none}
+
+#page-news .nw-view-tog{display:inline-flex;border:1px solid #293a50;border-radius:8px;overflow:hidden;background:#08121f}
+#page-news .nw-view-btn{border:0;background:transparent;color:#9bb0c9;padding:7px 11px;font:600 12px var(--b);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .14s,color .14s}
+#page-news .nw-view-btn:hover{color:#fff;background:#142237}
+#page-news .nw-view-btn.on{background:#2879e8;color:#fff}
+
+#page-news .nw-list{display:flex;flex-direction:column;gap:12px}
+#page-news .nw-list.is-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+
+#page-news .nw-card{--nw-c:#38bdf8;position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:12px;background:var(--surf-solid);border:1px solid var(--line);border-left:3.5px solid var(--nw-c);min-width:0;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+#page-news .nw-card:hover{background:#122033;border-color:color-mix(in srgb,var(--nw-c) 45%,var(--line-hi));border-left-color:var(--nw-c);transform:translateY(-1px)}
+#page-news .nw-card.is-filing{--nw-c:#2879e8}
+
+#page-news .nw-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#page-news .nw-badges{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+#page-news .nw-src{font:700 10.5px/1.2 var(--m);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.32);white-space:nowrap}
+#page-news .nw-card.is-filing .nw-src{background:rgba(40,121,232,.18);color:#8ec0ff;border-color:rgba(40,121,232,.38)}
+#page-news .nw-subj{font:600 11px/1.3 var(--b);padding:2px 8px;border-radius:5px;background:#16253a;color:#cbd8e8;border:1px solid #263952;max-width:100%;word-break:break-word}
+#page-news .nw-time{font:500 11.5px var(--m);color:#8fa1b8;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+#page-news .nw-title{margin:0;font:700 16.5px/1.42 var(--b);letter-spacing:-.01em;color:#f2f6fc;max-width:92ch}
+#page-news .nw-title a{color:inherit;text-decoration:none;transition:color .14s}
+#page-news .nw-title a:hover{color:#79b5ff;text-decoration:underline;text-underline-offset:3px}
+
+#page-news .nw-body{font:400 14px/1.62 var(--b);color:#c2d0e0;max-width:96ch;white-space:pre-line;word-break:break-word}
+#page-news .nw-body.is-clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#page-news .nw-card.is-grid .nw-title{font-size:15.5px}
+
+#page-news .nw-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
+#page-news .nw-toggle{border:0;background:transparent;color:#79b5ff;font:600 12.5px var(--b);padding:2px 0;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+#page-news .nw-toggle:hover{color:#a8ceff;text-decoration:underline}
+#page-news .nw-ext{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:7px;border:1px solid #2e435e;background:#142237;color:#dce8f5;font:600 12px var(--b);text-decoration:none;margin-left:auto;transition:background .14s,border-color .14s,color .14s}
+#page-news .nw-ext:hover{background:#1d324e;border-color:#4b7bb4;color:#fff}
+#page-news .nw-nolink{font:500 11.5px var(--b);color:#7388a2;margin-left:auto}
+
+#page-news .nw-pager{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding:14px 18px;border-radius:11px;background:#0c1726;border:1px solid var(--line)}
+#page-news .nw-pager-info{font:500 12.5px var(--m);color:#a8bad0}
+#page-news .nw-btn-primary{border:1px solid #3c8df7;background:#2879e8;color:#fff;border-radius:8px;padding:8px 16px;font:600 12.5px var(--b);cursor:pointer;box-shadow:0 4px 12px rgba(40,121,232,.26);transition:filter .14s,transform .14s}
+#page-news .nw-btn-primary:hover{filter:brightness(1.09);transform:translateY(-1px)}
+#page-news .nw-btn-ghost{border:1px solid #2e435e;background:#142237;color:#dce8f5;border-radius:8px;padding:8px 15px;font:600 12.5px var(--b);cursor:pointer;transition:background .14s,border-color .14s}
+#page-news .nw-btn-ghost:hover{background:#1c304b;border-color:#4b7bb4;color:#fff}
+
+#page-news .nw-note{margin-top:16px;padding:11px 14px;border-radius:10px;background:#0b1523;border:1px solid var(--line);color:#8fa1b8;font-size:12px;line-height:1.55}
+#page-news .nw-empty{padding:36px 20px;text-align:center;border-radius:12px;background:var(--surf-solid);border:1px dashed var(--line-hi);color:#9eb2ca;font-size:13.5px}
+
+@media(max-width:1050px){#page-news .nw-list.is-grid{grid-template-columns:1fr}}
+@media(max-width:720px){#page-news .nw{padding:20px 13px 40px}#page-news .nw-search-wrap{max-width:100%}#page-news .nw-card{padding:14px 15px}#page-news .nw-title{font-size:15.5px}#page-news .nw-body{font-size:13.5px}#page-news .nw-select{max-width:100%}}
+
 /* Market terminal dashboard */
 #page-homehub{padding-top:30px}
 .dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px}
@@ -937,22 +1014,48 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 
 <!-- NEWS INTELLIGENCE: existing live Worker-powered stream, moved intact -->
 <main id="page-news" class="page">
-  <div class="wrap" style="padding-top:112px;padding-bottom:40px">
-    <div class="eyebrow">Live headlines · original publishers · exchange updates</div>
-    <h1>News Intelligence</h1>
-    <p class="lead">Follow incoming market news and exchange filings. Headlines continue to load from the existing live news service.</p>
-    <div class="spot-card" id="liveNewsPanel" style="padding:22px;margin:0 0 30px;border-color:rgba(0,229,255,.24)">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-        <div><div class="eyebrow">Incoming market updates</div><h2 style="margin:0">Latest market news</h2></div>
-        <span id="liveNewsStatus" class="mono" style="font-size:11px;color:var(--mut)">NEWS STREAM · SETUP PENDING</span>
+  <section class="nw">
+    <div class="nw-head">
+      <div>
+        <div class="eyebrow">Live headlines · Exchange filings</div>
+        <h1>News Intelligence</h1>
+        <p class="nw-lead">Follow incoming market news and NSE/BSE announcements in a comfortable reading layout. Open any original publisher link to verify filings.</p>
       </div>
-      <div id="liveNewsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
-        <div style="padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:13px">The headline stream will appear here after the news ingestion service is deployed and connected.</div>
+      <div class="nw-head-right">
+        <span id="liveNewsStatus" class="nw-status warn">NEWS STREAM · CONNECTING</span>
+        <button type="button" class="nw-refresh" id="liveNewsRefresh" onclick="pollLiveNews(true)">Refresh</button>
       </div>
-      <div style="margin-top:12px;color:var(--mut);font-size:11px">Headlines link to their original publishers. Feed timing depends on the source and its refresh interval.</div>
     </div>
-    <div class="spot-card" style="margin-top:18px"><h3>How to use this page</h3><p class="sub" style="margin-bottom:0">Open the original source for verification. News timing depends on the publisher and the existing ingestion schedule; a headline is not a trading recommendation.</p></div>
-  </div>
+
+    <div class="nw-toolbar">
+      <div class="nw-search-wrap">
+        <svg class="nw-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="nwSearch" type="search" placeholder="Search headlines, company or subject…" oninput="nwSetQuery(this.value)" aria-label="Search market news">
+      </div>
+      <div class="nw-controls">
+        <div class="nw-tabs" role="group" aria-label="News category">
+          <button type="button" class="nw-tab on" data-nwf="all" onclick="nwSetFilter('all')">All <span class="nw-cnt" id="nwCntAll">0</span></button>
+          <button type="button" class="nw-tab" data-nwf="filing" onclick="nwSetFilter('filing')">NSE/BSE Filings <span class="nw-cnt" id="nwCntFiling">0</span></button>
+          <button type="button" class="nw-tab" data-nwf="news" onclick="nwSetFilter('news')">Market News <span class="nw-cnt" id="nwCntNews">0</span></button>
+        </div>
+        <select id="nwSource" class="nw-select" onchange="nwSetSource(this.value)" aria-label="Filter by source">
+          <option value="all">All sources</option>
+        </select>
+        <div class="nw-view-tog" role="group" aria-label="Layout view">
+          <button type="button" class="nw-view-btn on" data-nwv="list" onclick="nwSetView('list')">Reading list</button>
+          <button type="button" class="nw-view-btn" data-nwv="grid" onclick="nwSetView('grid')">2-col grid</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="liveNewsList" class="nw-list">
+      <div class="nw-empty">Loading incoming headlines from the live news service…</div>
+    </div>
+
+    <div id="nwPager" class="nw-pager" hidden></div>
+
+    <div class="nw-note">Headlines link directly to their original publishers when a document-specific URL is available. Feed timing depends on each publisher and the refresh schedule; headlines are informational and not trading recommendations.</div>
+  </section>
 </main>
 
 <!-- ====================================================================== -->
@@ -3071,6 +3174,10 @@ window.addEventListener("online", pollData);
 // Set this to the deployed Cloudflare Worker URL ending in /news.
 // The Worker keeps the Supabase service-role key server-side.
 const LIVE_NEWS_API = "https://india-market-radar.hanshulrao789.workers.dev/news";
+const NW_PAGE_STEP = 25;
+let LIVE_NEWS_ITEMS = [], nwFilter = "all", nwSource = "all", nwQuery = "", nwView = "list", nwLimit = NW_PAGE_STEP;
+const nwExpanded = new Set();
+
 function escNews(value){
   return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -3081,46 +3188,194 @@ function newsTime(iso){
   if(Number.isNaN(d.getTime())) return "Time unavailable";
   return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
 }
-async function pollLiveNews(){
-  const status = $("liveNewsStatus"), list = $("liveNewsList");
-  if(!LIVE_NEWS_API){
-    if(status) status.textContent = "NEWS STREAM · SETUP PENDING";
+function nwIsFiling(item){
+  return /^(NSE|BSE)\b/i.test(String(item && item.source || ""));
+}
+function nwParseItem(item, idx){
+  const rawSummary = String(item.summary || "");
+  const subjectMatch = /\|\s*SUBJECT:\s*(.+)$/i.exec(rawSummary);
+  const subject = subjectMatch ? subjectMatch[1].trim() : "";
+  const detail = rawSummary.replace(/\|\s*SUBJECT:.*$/i, "").trim();
+  const generic = /corporate-filings-announcements\/?$/i.test(item.source_url || "");
+  const url = !generic && /^https?:\/\//i.test(item.source_url || "") ? String(item.source_url) : "";
+  const key = String(item.id != null ? item.id : (item.source || "") + "|" + (item.title || "") + "|" + (item.published_at || idx));
+  const isFiling = nwIsFiling(item);
+  return { item, key, subject, detail, url, isFiling, source: String(item.source || "Unknown source"), title: String(item.title || "") };
+}
+function nwTimeLabel(item){
+  const ts = newsTime(item.published_at);
+  const age = item.published_at ? relAge(item.published_at) : "";
+  const prefix = item.date_source === "first_seen" ? "first seen " : "";
+  return age && ts !== "Time unavailable" ? (prefix + age + " · " + ts) : (prefix + ts);
+}
+function nwSetFilter(f){
+  nwFilter = f;
+  nwLimit = NW_PAGE_STEP;
+  document.querySelectorAll("#page-news .nw-tab").forEach(b => b.classList.toggle("on", b.dataset.nwf === f));
+  renderLiveNews();
+}
+function nwSetSource(src){
+  nwSource = src || "all";
+  nwLimit = NW_PAGE_STEP;
+  renderLiveNews();
+}
+function nwSetQuery(val){
+  nwQuery = String(val || "");
+  nwLimit = NW_PAGE_STEP;
+  renderLiveNews();
+}
+function nwSetView(v){
+  nwView = v === "grid" ? "grid" : "list";
+  document.querySelectorAll("#page-news .nw-view-btn").forEach(b => b.classList.toggle("on", b.dataset.nwv === nwView));
+  const list = $("liveNewsList");
+  if(list) list.classList.toggle("is-grid", nwView === "grid");
+}
+function nwToggleExpand(key){
+  if(nwExpanded.has(key)) nwExpanded.delete(key);
+  else nwExpanded.add(key);
+  renderLiveNews();
+}
+function nwLoadMore(step){
+  nwLimit = step === "all" ? Math.max(LIVE_NEWS_ITEMS.length, NW_PAGE_STEP) : (nwLimit + Number(step || NW_PAGE_STEP));
+  renderLiveNews();
+}
+function nwCollapse(){
+  nwLimit = NW_PAGE_STEP;
+  renderLiveNews();
+  const page = $("page-news");
+  if(page) page.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function nwSyncSources(){
+  const sel = $("nwSource");
+  if(!sel) return;
+  const counts = new Map();
+  LIVE_NEWS_ITEMS.forEach(p => counts.set(p.source, (counts.get(p.source) || 0) + 1));
+  const sources = Array.from(counts.entries()).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if(nwSource !== "all" && !counts.has(nwSource)) nwSource = "all";
+  sel.innerHTML = '<option value="all">All sources ('+LIVE_NEWS_ITEMS.length+')</option>' +
+    sources.map(([src,cnt]) => '<option value="'+escNews(src)+'"'+(nwSource===src?" selected":"")+'>'+escNews(src)+' ('+cnt+')</option>').join("");
+}
+function renderDashNews(){
+  const dashNews = $("dashNews");
+  if(!dashNews) return;
+  if(!LIVE_NEWS_ITEMS.length){
+    dashNews.innerHTML = '<div class="dash-empty">No headlines have been ingested yet.</div>';
     return;
   }
+  dashNews.innerHTML = LIVE_NEWS_ITEMS.slice(0,5).map(p => {
+    const headline = p.url
+      ? '<a href="'+escNews(p.url)+'" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;font-weight:700">'+escNews(p.title)+'</a>'
+      : '<span style="color:var(--ink);font-weight:700">'+escNews(p.title)+'</span>';
+    const shortSubj = p.subject ? escNews(p.subject.slice(0, 72)) : "";
+    const shortDet = p.detail ? escNews(p.detail.slice(0, 120)) : "";
+    const when = (p.item.date_source === "first_seen" ? "first seen " : "") + newsTime(p.item.published_at);
+    return '<article style="padding:11px;border:1px solid var(--line);border-radius:9px;min-width:0">'+
+      '<div style="font:600 10px var(--m);color:var(--cyan);margin-bottom:6px">'+escNews(p.source)+' · '+escNews(when)+'</div>'+
+      (shortSubj ? '<div style="display:inline-block;font:600 10px var(--m);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin-bottom:6px">'+shortSubj+'</div>' : '')+
+      '<div style="font-size:12px;line-height:1.45">'+headline+'</div>'+
+      (shortDet ? '<div style="font-size:11px;line-height:1.45;color:var(--mut);margin-top:5px">'+shortDet+'</div>' : '')+'</article>';
+  }).join("");
+}
+function renderLiveNews(){
+  const list = $("liveNewsList"), pager = $("nwPager");
+  if(!list) return;
+  list.classList.toggle("is-grid", nwView === "grid");
+
+  const filingCount = LIVE_NEWS_ITEMS.filter(p => p.isFiling).length;
+  const newsCount = LIVE_NEWS_ITEMS.length - filingCount;
+  const setCnt = (id, v) => { const el = $(id); if(el) el.textContent = String(v); };
+  setCnt("nwCntAll", LIVE_NEWS_ITEMS.length);
+  setCnt("nwCntFiling", filingCount);
+  setCnt("nwCntNews", newsCount);
+
+  if(!LIVE_NEWS_ITEMS.length){
+    list.innerHTML = '<div class="nw-empty">No headlines have been ingested yet. Check the Worker logs and configured RSS feeds.</div>';
+    if(pager) pager.hidden = true;
+    return;
+  }
+
+  const q = nwQuery.trim().toLowerCase();
+  const filtered = LIVE_NEWS_ITEMS.filter(p => {
+    if(nwFilter === "filing" && !p.isFiling) return false;
+    if(nwFilter === "news" && p.isFiling) return false;
+    if(nwSource !== "all" && p.source !== nwSource) return false;
+    if(q && !(p.title + " " + p.source + " " + p.subject + " " + p.detail).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if(!filtered.length){
+    list.innerHTML = '<div class="nw-empty">No headlines match your current search or filter. Try clearing the search or choosing <b>All</b>.</div>';
+    if(pager) pager.hidden = true;
+    return;
+  }
+
+  const shown = filtered.slice(0, nwLimit);
+  list.innerHTML = shown.map(p => {
+    const titleHtml = p.url
+      ? '<a href="'+escNews(p.url)+'" target="_blank" rel="noopener noreferrer">'+escNews(p.title)+'</a>'
+      : '<span>'+escNews(p.title)+'</span>';
+    const isLong = p.detail.length > 220 || (p.detail.match(/\n/g) || []).length >= 3;
+    const expanded = nwExpanded.has(p.key);
+    const keyAttr = escNews(p.key).replace(/'/g, "&#39;");
+    const toggleBtn = isLong
+      ? '<button type="button" class="nw-toggle" data-nwkey="'+keyAttr+'" onclick="nwToggleExpand(this.dataset.nwkey)">'+(expanded ? 'Show less ▴' : 'Read full note ▾')+'</button>'
+      : '<span></span>';
+    const linkHtml = p.url
+      ? '<a class="nw-ext" href="'+escNews(p.url)+'" target="_blank" rel="noopener noreferrer">Open source ↗</a>'
+      : '<span class="nw-nolink">'+(p.isFiling ? 'Exchange disclosure · no direct PDF link' : 'No direct article link')+'</span>';
+    return '<article class="nw-card'+(p.isFiling ? ' is-filing' : '')+'">'+
+      '<div class="nw-meta"><div class="nw-badges"><span class="nw-src">'+escNews(p.source)+'</span>'+
+      (p.subject ? '<span class="nw-subj">'+escNews(p.subject)+'</span>' : '')+
+      '</div><span class="nw-time">'+escNews(nwTimeLabel(p.item))+'</span></div>'+
+      '<h3 class="nw-title">'+titleHtml+'</h3>'+
+      (p.detail ? '<div class="nw-body'+(isLong && !expanded ? ' is-clamped' : '')+'">'+escNews(p.detail)+'</div>' : '')+
+      '<div class="nw-foot">'+toggleBtn+linkHtml+'</div></article>';
+  }).join("");
+
+  if(pager){
+    if(filtered.length > NW_PAGE_STEP){
+      pager.hidden = false;
+      const remaining = filtered.length - shown.length;
+      pager.innerHTML = '<span class="nw-pager-info">Showing '+shown.length+' of '+filtered.length+' headlines</span>'+
+        (remaining > 0
+          ? '<button type="button" class="nw-btn-primary" onclick="nwLoadMore('+NW_PAGE_STEP+')">Load '+Math.min(NW_PAGE_STEP, remaining)+' more</button>'+
+            '<button type="button" class="nw-btn-ghost" onclick="nwLoadMore(\'all\')">Show all ('+filtered.length+')</button>'
+          : '<button type="button" class="nw-btn-ghost" onclick="nwCollapse()">Collapse to '+NW_PAGE_STEP+'</button>');
+    }else{
+      pager.hidden = false;
+      pager.innerHTML = '<span class="nw-pager-info">Showing all '+filtered.length+' headlines</span>';
+    }
+  }
+}
+async function pollLiveNews(manual){
+  const status = $("liveNewsStatus"), refreshBtn = $("liveNewsRefresh");
+  if(!LIVE_NEWS_API){
+    if(status){ status.textContent = "NEWS STREAM · SETUP PENDING"; status.classList.add("warn"); }
+    return;
+  }
+  if(manual && refreshBtn){ refreshBtn.disabled = true; refreshBtn.textContent = "Refreshing…"; }
   try{
-    const response = await fetch(LIVE_NEWS_API,{cache:"no-store"});
+    const sep = LIVE_NEWS_API.includes("?") ? "&" : "?";
+    const response = await fetch(LIVE_NEWS_API + sep + "limit=250", {cache:"no-store"});
     if(!response.ok) throw new Error("HTTP "+response.status);
     const payload = await response.json();
     const items = Array.isArray(payload.items) ? payload.items : [];
-    if(!list) return;
-    if(!items.length){
-      list.innerHTML = '<div style="padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:13px">No headlines have been ingested yet. Check the Worker logs and configured RSS feeds.</div>';
-    }else{
-      list.innerHTML = items.map(item => {
-        const title = escNews(item.title);
-        const source = escNews(item.source);
-        // NSE items without a document of their own point at the generic announcements page: show them as plain text.
-        const generic = /corporate-filings-announcements\/?$/i.test(item.source_url || "");
-        const url = !generic && /^https?:\/\//i.test(item.source_url || "") ? escNews(item.source_url) : "";
-        const subjectMatch = /\|\s*SUBJECT:\s*(.+)$/i.exec(item.summary || "");
-        const subject = subjectMatch ? escNews(subjectMatch[1].trim().slice(0, 90)) : "";
-        const detail = item.summary ? escNews(String(item.summary).replace(/\|\s*SUBJECT:.*$/i, "").trim().slice(0, 140)) : "";
-        const when = (item.date_source === "first_seen" ? "first seen " : "") + newsTime(item.published_at);
-        const headline = url
-          ? '<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;font-weight:700">'+title+'</a>'
-          : '<span style="color:var(--ink);font-weight:700">'+title+'</span>';
-        return '<article style="padding:14px;border:1px solid var(--line);border-radius:12px;min-width:0">'+
-          '<div style="font:600 10px var(--m);color:var(--cyan);margin-bottom:7px">'+source+' · '+escNews(when)+'</div>'+
-          (subject ? '<div style="display:inline-block;font:600 10px var(--m);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-bottom:7px">'+subject+'</div>' : '')+
-          '<div style="font-size:13px;line-height:1.5">'+headline+'</div>'+
-          (detail ? '<div style="font-size:12px;line-height:1.45;color:var(--mut);margin-top:6px">'+detail+'</div>' : '')+'</article>';
-      }).join("");
+    LIVE_NEWS_ITEMS = items.map(nwParseItem);
+    nwSyncSources();
+    renderLiveNews();
+    renderDashNews();
+    if(status){
+      status.classList.remove("warn");
+      status.textContent = "CONNECTED · "+LIVE_NEWS_ITEMS.length+" ITEMS · "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"});
     }
-    if(status) status.textContent = "CONNECTED · "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"});
-    const dashNews=$("dashNews");if(dashNews)dashNews.innerHTML=Array.from(list.children).slice(0,5).map(node=>node.outerHTML).join("")||'<div class="dash-empty">No headlines have been ingested yet.</div>';
   }catch(error){
     console.warn("Live news stream unavailable:",error);
-    if(status) status.textContent = "NEWS STREAM · RECONNECTING";
+    if(status){
+      status.classList.add("warn");
+      status.textContent = "NEWS STREAM · RECONNECTING";
+    }
+  }finally{
+    if(manual && refreshBtn){ refreshBtn.disabled = false; refreshBtn.textContent = "Refresh"; }
   }
 }
 pollLiveNews();
