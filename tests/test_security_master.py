@@ -28,6 +28,8 @@ class Session:
 
 main_csv = "SYMBOL,NAME OF COMPANY,SERIES,ISIN NUMBER\nABC,ABC LIMITED,EQ,INE000A01000\n"
 original = m.requests.Session
+original_main_min, original_sme_min = m.MIN_MAIN_ROWS, m.MIN_SME_ROWS
+m.MIN_MAIN_ROWS, m.MIN_SME_ROWS = 1, 1
 try:
     session = Session([Response(403), Response(200, main_csv)])
     m.requests.Session = lambda: session
@@ -50,4 +52,38 @@ try:
     print("PASS security master refreshes NSE session after HTTP 403")
 finally:
     m.requests.Session = original
+    m.MIN_MAIN_ROWS, m.MIN_SME_ROWS = original_main_min, original_sme_min
+
+# A missing required SME source must fail closed instead of using universe.csv.
+class MissingSmeSession:
+    def __init__(self):
+        self.headers = {}
+        self.calls = []
+    def get(self, url, **kwargs):
+        self.calls.append((url, kwargs.get("headers", {})))
+        if url in (m.NSE_HOME, m.NSE_REPORTS):
+            return Response(200, "NSE")
+        if url == m.EQUITY_URL:
+            return Response(200, main_csv)
+        if url == m.SME_EQUITY_URL:
+            return Response(503, "temporarily unavailable")
+        if url == m.ETF_URL:
+            return Response(200, "Symbol,Underlying Asset,ISINNumber\\nNIFTYBEES,Nifty 50,INF204KB14I2\\n")
+        return Response(404)
+
+original_sleep = m.time.sleep
+try:
+    m.requests.Session = lambda: MissingSmeSession()
+    m.time.sleep = lambda _seconds: None
+    try:
+        m.load_equity_list("universe.csv")
+        raise AssertionError("incomplete main-board + SME download was accepted")
+    except RuntimeError as exc:
+        assert "both official NSE main-board and SME masters are required" in str(exc)
+    print("PASS missing SME master fails closed; legacy universe fallback is not silently used")
+finally:
+    m.requests.Session = original
+    m.time.sleep = original_sleep
+    m.MIN_MAIN_ROWS, m.MIN_SME_ROWS = original_main_min, original_sme_min
+
 print("ALL SECURITY MASTER TESTS PASSED")

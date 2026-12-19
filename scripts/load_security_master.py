@@ -1,5 +1,5 @@
 """Load the NSE security master into public.stocks; never overwrite radar-maintained sector."""
-import argparse, io, os, sys
+import argparse, io, os, sys, time
 import pandas as pd
 import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -31,23 +31,53 @@ def prime_nse_session(session):
             continue
     return False
 MIN_ROWS = 1500
+MIN_MAIN_ROWS = 1500
+MIN_SME_ROWS = 100
 SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4, "SZ": 5}
 MASTER_SOURCES = ("nse_equity_l", "nse_sme_equity_l", "nse_etf", "repo_universe_csv")
 
 def _download_master(session, url, source):
-    for attempt in (1, 2):
-        response = session.get(url, headers=ARCHIVE_HEADERS, timeout=30)
-        if response.status_code == 403 and attempt == 1:
-            print(f"{source} returned HTTP 403; refreshing NSE session and retrying once.")
-            prime_nse_session(session)
-            continue
-        response.raise_for_status()
-        frame = pd.read_csv(io.StringIO(response.text))
-        frame.columns = [str(column).strip().replace("_", " ").upper() for column in frame.columns]
-        frame = frame.loc[:, ~frame.columns.duplicated()]
-        frame["_MASTER_SOURCE"] = source
-        return frame
-    raise RuntimeError(f"{source} download failed after session refresh")
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            response = session.get(url, headers=ARCHIVE_HEADERS, timeout=60)
+            if response.status_code == 403:
+                last_error = RuntimeError(f"HTTP 403 on attempt {attempt}")
+                print(f"{source} returned HTTP 403; refreshing NSE session.")
+                prime_nse_session(session)
+                time.sleep(attempt * 2)
+                continue
+            if response.status_code == 429 or response.status_code >= 500:
+                last_error = RuntimeError(f"HTTP {response.status_code} on attempt {attempt}")
+                time.sleep(attempt * 3)
+                continue
+            response.raise_for_status()
+            frame = pd.read_csv(io.StringIO(response.text), dtype=str)
+            frame.columns = [str(column).strip().replace("_", " ").upper() for column in frame.columns]
+            frame = frame.loc[:, ~frame.columns.duplicated()]
+            frame["_MASTER_SOURCE"] = source
+            return frame
+        except Exception as exc:
+            last_error = exc
+            if attempt < 3:
+                print(f"{source} request failed on attempt {attempt}: {type(exc).__name__}; retrying.")
+                if isinstance(exc, requests.RequestException):
+                    prime_nse_session(session)
+                time.sleep(attempt * 3)
+    raise RuntimeError(f"{source} download failed after 3 attempts: {type(last_error).__name__}: {last_error}")
+
+
+def validate_source(frame, source, minimum_rows):
+    required = ("SYMBOL", "NAME OF COMPANY", "SERIES", "ISIN NUMBER")
+    missing = [column for column in required if column not in frame.columns]
+    if missing:
+        raise ValueError(f"{source} missing required columns {missing}; found {list(frame.columns)}")
+    symbols = frame["SYMBOL"].astype(str).str.strip().str.upper()
+    symbols = symbols[~symbols.isin(("", "NAN", "NONE"))]
+    unique_count = int(symbols.nunique())
+    if unique_count < minimum_rows:
+        raise ValueError(f"{source} has only {unique_count} unique symbols; minimum required is {minimum_rows}")
+    return frame
 
 
 def normalize_etf_master(frame):
@@ -70,29 +100,52 @@ def normalize_etf_master(frame):
     return frame
 
 
-def load_equity_list(fallback_path):
+def load_equity_list(fallback_path, allow_fallback=False):
+    session = requests.Session()
+    session.headers.update(UA)
+    if not prime_nse_session(session):
+        print("Warning: NSE landing page did not establish a session; security-master downloads will still be attempted.")
+
     try:
-        session = requests.Session()
-        session.headers.update(UA)
-        if not prime_nse_session(session):
-            print("Warning: NSE landing page did not establish a session; security-master downloads will still be attempted.")
-        main = _download_master(session, EQUITY_URL, "nse_equity_l")
-        sme = _download_master(session, SME_EQUITY_URL, "nse_sme_equity_l")
-        etf_raw = _download_master(session, ETF_URL, "nse_etf")
-        etf = normalize_etf_master(etf_raw)
-        frame = pd.concat([main, sme, etf], ignore_index=True, sort=False)
-        source, live = "nse_equity_sme_etf", True
-        print(f"Downloaded main-board rows: {len(main)}; SME rows: {len(sme)}; ETF rows: {len(etf)}.")
+        # Main-board and SME are both mandatory. A partial download must never be
+        # reported as the complete NSE company universe.
+        main = validate_source(
+            _download_master(session, EQUITY_URL, "nse_equity_l"),
+            "nse_equity_l", MIN_MAIN_ROWS,
+        )
+        sme = validate_source(
+            _download_master(session, SME_EQUITY_URL, "nse_sme_equity_l"),
+            "nse_sme_equity_l", MIN_SME_ROWS,
+        )
     except Exception as exc:
-        print(f"Could not download all NSE security masters ({type(exc).__name__}: {exc}); using {fallback_path}")
-        frame, source, live = pd.read_csv(fallback_path), "repo_universe_csv", False
+        if allow_fallback:
+            print(f"Required NSE master download failed ({type(exc).__name__}: {exc}); explicit fallback enabled: {fallback_path}")
+            frame = pd.read_csv(fallback_path, dtype=str)
+            frame["_MASTER_SOURCE"] = "repo_universe_csv"
+            return frame, "repo_universe_csv", False
+        raise RuntimeError(
+            "Refusing to use the legacy universe fallback: both official NSE main-board "
+            f"and SME masters are required. Root cause: {type(exc).__name__}: {exc}"
+        ) from exc
+
+    frames = [main, sme]
+    try:
+        etf = normalize_etf_master(_download_master(session, ETF_URL, "nse_etf"))
+        frames.append(etf)
+        print(f"Optional ETF master downloaded: {len(etf)} rows.")
+    except Exception as exc:
+        print(f"Optional ETF master unavailable ({type(exc).__name__}: {exc}); main-board and SME coverage remains valid.")
+
+    frame = pd.concat(frames, ignore_index=True, sort=False)
+    source = "nse_equity_sme_etf" if len(frames) == 3 else "nse_equity_sme"
+    print(f"Downloaded main-board rows: {len(main)}; SME rows: {len(sme)}.")
     frame.columns = [
         "_MASTER_SOURCE" if str(column).strip().upper() == "_MASTER_SOURCE"
         else str(column).strip().replace("_", " ").upper()
         for column in frame.columns
     ]
     frame = frame.loc[:, ~frame.columns.duplicated()]
-    return frame, source, live
+    return frame, source, True
 
 def _clean(value):
     if value is None or (isinstance(value, float) and pd.isna(value)): return None
@@ -146,9 +199,10 @@ def main():
     parser.add_argument("--export-universe", help="write parsed master to a local CSV (only with --dry-run)")
     parser.add_argument("--universe-file", default="universe.csv")
     parser.add_argument("--nifty500-file", default="nifty500.csv")
+    parser.add_argument("--allow-fallback", action="store_true", help="explicitly allow the legacy repo universe if official NSE main-board or SME downloads fail")
     args = parser.parse_args()
     if args.export_universe and not args.dry_run: parser.error("--export-universe is only allowed with --dry-run")
-    frame, source, live = load_equity_list(args.universe_file)
+    frame, source, live = load_equity_list(args.universe_file, allow_fallback=args.allow_fallback)
     rows = build_rows(frame, load_industries(args.nifty500_file), mdlib.utc_now().isoformat(), source)
     if "_MASTER_SOURCE" in frame.columns:
         print(f"Raw symbols by source: {frame.groupby('_MASTER_SOURCE')['SYMBOL'].nunique().to_dict()}")
@@ -172,7 +226,10 @@ def main():
         written = mdlib.upsert_in_chunks(client, "stocks", rows, "symbol")
         current = {r["symbol"] for r in rows}
         deactivated = 0
-        previous_master = [r["symbol"] for r in (client.table("stocks").select("symbol").in_("master_source", list(MASTER_SOURCES)).eq("active", True).execute().data or [])] if known_master else []
+        loaded_sources = sorted(set(frame["_MASTER_SOURCE"].dropna().astype(str))) if "_MASTER_SOURCE" in frame.columns else []
+        previous_master = [r["symbol"] for r in (
+            client.table("stocks").select("symbol").in_("master_source", loaded_sources).eq("active", True).execute().data or []
+        )] if known_master and loaded_sources else []
         gone = [symbol for symbol in previous_master if symbol not in current]
         if live and gone and len(rows) >= 0.9 * (len(previous_master) or len(rows)):
             for batch in mdlib.chunked(gone, 100):
