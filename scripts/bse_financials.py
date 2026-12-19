@@ -158,9 +158,11 @@ def main():
     for key, value in result.items():
         print(f"{key}: {value}")
     if result["feed_records_checked"] == 0:
-        raise SystemExit("BSE RSS returned no records")
+        print("outcome: empty_feed (valid HTTP response; no filings currently exposed by the RSS snapshot)")
+        return
     if result["xbrl_instances_parsed"] == 0:
-        raise SystemExit("No BSE Integrated Filing XBRL instances could be parsed")
+        raise SystemExit("Feed contained records, but no BSE Integrated Filing XBRL instances could be parsed")
+    print("outcome: xbrl_instances_parsed")
 
 
 if __name__ == "__main__":
