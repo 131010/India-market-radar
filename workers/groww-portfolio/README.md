@@ -15,7 +15,7 @@ Do not put any of these values in GitHub, source files, chat, or browser JavaScr
 
 ## Deploy
 
-Create a new Worker named `market-radar-groww-portfolio`, deploy `worker.js`, then add the four secrets above. Configure a Cloudflare rate-limit rule before enabling browser access: match URI path `/session` and method `POST`, then limit to 5 requests per 60 seconds per IP (block or managed challenge after the threshold). The Worker must remain separate from the existing news Worker.
+Create a separate Worker named `market-radar-groww-portfolio` using this folder's Wrangler configuration (`wrangler.toml`). For Cloudflare Workers Builds connected to this repository, set **Root directory** to `workers/groww-portfolio`, leave **Build command** blank, and set **Deploy command** to `npx wrangler deploy`. This prevents the repository-root `wrangler.toml` (which belongs to `india-market-radar`) from being used. After the first successful deployment, add the four secrets above in this Worker’s Settings → Variables and Secrets. Configure a Cloudflare rate-limit rule before enabling browser access: match URI path `/session` and method `POST`, then limit to 5 requests per 60 seconds per IP (block or managed challenge after the threshold). The Worker must remain separate from the existing news Worker.
 
 Health check: `GET /health`
 
