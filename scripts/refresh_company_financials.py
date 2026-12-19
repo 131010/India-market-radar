@@ -137,17 +137,17 @@ def main():
     state_rows = []
     state_start = 0
     while True:
-        page = client.table("company_financial_refresh_state").select("symbol,last_success_at").range(state_start, state_start + PAGE_SIZE - 1).execute().data or []
+        page = client.table("company_financial_refresh_state").select("symbol,last_success_at,last_attempt_at").range(state_start, state_start + PAGE_SIZE - 1).execute().data or []
         state_rows.extend(page)
         if len(page) < PAGE_SIZE:
             break
         state_start += PAGE_SIZE
-    last_success = {r["symbol"]: r.get("last_success_at") for r in state_rows}
+    state_by_symbol = {r["symbol"]: r for r in state_rows}
     cutoff = datetime.now(timezone.utc) - timedelta(hours=max(0, args.refresh_hours))
     selected = []
     for stock in stocks:
-        symbol = stock["symbol"]
-        stamp = last_success.get(symbol)
+        state = state_by_symbol.get(stock["symbol"], {})
+        stamp = state.get("last_attempt_at")
         fresh = False
         if stamp and not args.force:
             try:
@@ -156,16 +156,23 @@ def main():
                 pass
         if not fresh:
             selected.append(stock)
-    # Resume with companies never attempted and then the oldest attempts first.
+    # Prioritise known missing examples, then never-attempted symbols, then
+    # the oldest attempts. This also makes chained batches resumable.
+    priority = {"SWIGGY", "AARTIDRUGS", "AARTIIND", "AARTIPHARM", "AARTISURF", "RELIANCE"}
     selected.sort(key=lambda stock: (
-        last_success.get(stock["symbol"]) is not None,
-        last_success.get(stock["symbol"]) or "",
+        stock["symbol"] not in priority,
+        state_by_symbol.get(stock["symbol"], {}).get("last_attempt_at") is not None,
+        state_by_symbol.get(stock["symbol"], {}).get("last_attempt_at") or "",
         stock["symbol"],
     ))
     if args.limit > 0:
         selected = selected[:args.limit]
 
     print(f"Active NSE symbols: {len(stocks)}; selected for refresh: {len(selected)}")
+    output_path = os.environ.get("GITHUB_OUTPUT")
+    if output_path:
+        with open(output_path, "a", encoding="utf-8") as output_file:
+            output_file.write(f"batch_selected={len(selected)}\\n")
     run_id = mdlib.start_run(client, "company_financials")
     total_written = 0
     successes = 0
@@ -205,21 +212,32 @@ def main():
                         batch, on_conflict="symbol,statement,period_type,basis,period_end"
                     ).execute()
                     written += len(result.data or batch)
-                status = "success" if written else ("partial" if errors else "no_data")
+                status = (
+                    "success" if written and not errors else
+                    "partial" if written else
+                    "error" if errors else
+                    "no_data"
+                )
                 error_text = "; ".join(errors)[:1000] if errors else None
-                client.table("company_financial_refresh_state").upsert({
+                state_update = {
                     "symbol": symbol,
                     "last_attempt_at": attempted,
-                    "last_success_at": datetime.now(timezone.utc).isoformat() if written else None,
-                    "provider": PROVIDER,
+                    "provider": ", ".join(sorted({row.get("provider", PROVIDER) for row in rows})) or PROVIDER,
                     "status": status,
                     "statements_written": written,
                     "error": error_text,
                     "updated_at": datetime.now(timezone.utc).isoformat(),
-                }, on_conflict="symbol").execute()
+                }
+                # Keep the last known successful timestamp when a later retry
+                # returns no data; an unsuccessful attempt must not erase it.
+                if written:
+                    state_update["last_success_at"] = datetime.now(timezone.utc).isoformat()
+                client.table("company_financial_refresh_state").upsert(
+                    state_update, on_conflict="symbol"
+                ).execute()
                 total_written += written
                 successes += 1 if written else 0
-                failures += 1 if errors and not written else 0
+                failures += 1 if status in ("partial", "error") else 0
                 print(f"[{index}/{len(selected)}] {symbol}: {written} periods; {status}", flush=True)
             except Exception as exc:
                 failures += 1
