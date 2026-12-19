@@ -5,7 +5,8 @@ class FinancialNormalisationTests(unittest.TestCase):
     def test_balance_sheet_mapping_preserves_raw_values_and_units(self):
         raw = {"Accounts Payable":2686700000000,"Accounts Receivable":595640000000,
                "Cash And Cash Equivalents":1817230000000,
-               "Cash Cash Equivalents And Short Term Investments":3279970000000,\n               "Cash Equivalents":38750000000,"Cash Financial":1334520000000,
+               "Cash Cash Equivalents And Short Term Investments":3279970000000,
+               "Cash Equivalents":38750000000,"Cash Financial":1334520000000,
                "Common Stock Equity":9444040000000,"Available For Sale Securities":1632380000000,
                "Capital Lease Obligations":203700000000,"Mystery Field":123}
         row = {"statement":"balance_sheet","currency":"INR",
@@ -14,7 +15,9 @@ class FinancialNormalisationTests(unittest.TestCase):
         self.assertEqual(result["metrics"]["accounts_payable"],2686700000000)
         self.assertEqual(result["metrics"]["accounts_receivable"],595640000000)
         self.assertEqual(result["metrics"]["cash_and_cash_equivalents"],1817230000000)
-        self.assertEqual(result["metrics"]["cash_and_short_term_investments"],3279970000000)\n        self.assertEqual(result["metrics"]["cash_equivalents"],38750000000)\n        self.assertEqual(result["metrics"]["cash_financial"],1334520000000)
+        self.assertEqual(result["metrics"]["cash_and_short_term_investments"],3279970000000)
+        self.assertEqual(result["metrics"]["cash_equivalents"],38750000000)
+        self.assertEqual(result["metrics"]["cash_financial"],1334520000000)
         self.assertEqual(result["metrics"]["total_equity"],9444040000000)
         self.assertEqual(result["metrics"]["investments"],1632380000000)
         self.assertEqual(result["metrics"]["lease_liabilities"],203700000000)
