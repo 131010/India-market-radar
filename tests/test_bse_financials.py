@@ -56,6 +56,9 @@ from scripts.bse_financials import parse_feed, xbrl_instance_url, inspect_xbrl_i
 
 
 class BSEIntegratedFilingTests(unittest.TestCase):
+    def test_empty_rss_is_a_valid_empty_snapshot(self):
+        self.assertEqual(parse_feed(b"<rss><channel></channel></rss>"), [])
+
     def test_parse_rss_and_atom(self):
         rss = b"""<rss><channel><item><title>Issuer result</title><link>https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/a.html</link><pubDate>2026-12-19</pubDate></item></channel></rss>"""
         atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Issuer result</title><link href="https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/b.html"/><updated>2026-12-19</updated></entry></feed>"""
