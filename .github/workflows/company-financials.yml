@@ -1,15 +1,20 @@
 name: Refresh NSE company financial statements
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/refresh_company_financials.py'
+      - '.github/workflows/company-financials.yml'
   schedule:
     # Run after the Indian market close; statements are provider-delayed, not tick data.
     - cron: '30 14 * * 1-5'
   workflow_dispatch:
     inputs:
       limit:
-        description: 'Maximum companies to refresh (0 = entire active NSE universe)'
+        description: 'Companies per resumable batch (50 recommended)'
         required: false
-        default: '0'
+        default: '50'
       force:
         description: 'Ignore refresh age and refetch selected companies'
         type: boolean
@@ -19,13 +24,23 @@ on:
         description: 'Optional comma-separated NSE symbols (e.g. RELIANCE)'
         required: false
         default: ''
+      refresh_hours:
+        description: 'Skip symbols attempted within this many hours'
+        required: false
+        default: '20'
+      backfill:
+        description: 'Continue chained full-universe batches'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: company-financial-statements
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -35,9 +50,10 @@ jobs:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       NSE_COOKIE: ${{ secrets.NSE_COOKIE }}
-      LIMIT: ${{ inputs.limit || '0' }}
-      FORCE: ${{ inputs.force && '--force' || '' }}
+      LIMIT: ${{ inputs.limit || '50' }}
+      FORCE: ${{ (inputs.force || github.event_name == 'push') && '--force' || '' }}
       SYMBOLS: ${{ inputs.symbols }}
+      REFRESH_HOURS: ${{ inputs.refresh_hours || '20' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,4 +63,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Refresh annual and quarterly statements for active NSE companies
-        run: python scripts/refresh_company_financials.py --limit "$LIMIT" --symbols "$SYMBOLS" $FORCE
+        id: refresh
+        run: python scripts/refresh_company_financials.py --limit "$LIMIT" --refresh-hours "$REFRESH_HOURS" --symbols "$SYMBOLS" $FORCE
+
+      - name: Continue full-universe backfill with the next batch
+        if: success() && steps.refresh.outputs.batch_selected == '50' && (github.event_name == 'push' || inputs.backfill == true) && !inputs.symbols
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run company-financials.yml --ref main -f limit=50 -f force=false -f refresh_hours=168 -f backfill=true
