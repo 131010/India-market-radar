@@ -9,7 +9,7 @@ from datetime import date, datetime, timezone
 
 
 PROVIDER = "NSE Integrated Filing XBRL"
-MAX_FILINGS_PER_SYMBOL = 4
+MAX_FILINGS_PER_SYMBOL = 20
 # NSE's listing endpoint can be slower than the 12s limit previously used.
 # Keep the connect timeout bounded while allowing a realistic response window.
 REQUEST_TIMEOUT = (8, 18)
