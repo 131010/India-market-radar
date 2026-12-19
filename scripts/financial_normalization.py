@@ -163,7 +163,7 @@ def normalize_statement_row(row):
             candidates[metric].append((str(name), value))
     metrics = {}
     for metric, choices in candidates.items():
-        choices.sort(key=lambda pair: (0 if _key(pair[0]) == _key(metric) else 1, _key(pair[0])))
+        choices.sort(key=lambda pair: (0 if pair[0] == metric else 1, _key(pair[0])))
         metrics[metric] = choices[0][1]
         if len(choices) > 1:
             warnings.append({"type":"duplicate_alias","metric":metric,
