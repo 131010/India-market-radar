@@ -34,9 +34,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install requests
-        run: pip install requests
+        run: pip install requests pypdf
       - name: Run offline diagnostic unit tests
         run: python -m unittest discover -s tests -p 'test_bse_financials.py' -v
       - name: Probe live BSE announcements API (manual dispatch only)
         if: github.event_name == 'workflow_dispatch'
-        run: python scripts/diagnose_bse_financials.py --scrip-code "${{ inputs.scrip_code }}" --days "${{ inputs.days }}" --limit "${{ inputs.limit }}"
+        run: python scripts/diagnose_bse_financials.py --scrip-code "${{ inputs.scrip_code }}" --days "${{ inputs.days }}" --limit "${{ inputs.limit }}" --pdf-probe-limit 2
