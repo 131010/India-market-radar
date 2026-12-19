@@ -566,6 +566,119 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 @media(max-width:760px){body{padding-left:0}nav.sidebar{width:238px;transform:translateX(-100%);transition:transform .2s ease;box-shadow:18px 0 40px #0008}nav.sidebar.mobile-open{transform:translateX(0)}#pg{left:0}.subnav{padding:0 13px;min-height:62px}.subnav-inner{grid-template-columns:1fr auto;gap:7px}.top-actions{gap:6px}.cmd-btn{font-size:0;padding:8px 10px}.cmd-btn kbd{font-size:9px;margin:0}.demo-pill{display:none}.regime-bar{justify-content:flex-start;overflow-x:auto}main.page{padding:20px 13px 45px}.sv,.fno{padding:20px 13px 45px}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-menu{display:inline-flex;align-items:center;justify-content:center}}
 @media(max-width:430px){.hub-grid{grid-template-columns:1fr}.crumb{font-size:10px}.live-pill{font-size:0;padding:7px}.live-pill .dot{margin:0}.regime-bar{font-size:8px}}
 
+/* Today's Stocks · lively research card redesign */
+#page-simple .sv{max-width:1480px;margin:0 auto;padding:28px 28px 48px}
+#page-simple .sv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+#page-simple .sv-head h1{font:750 clamp(26px,3vw,36px)/1.12 var(--b);letter-spacing:-.035em;margin:4px 0 6px}
+#page-simple .sv-head .sv-lead{margin:0;color:var(--mut);font-size:13px;max-width:66ch}
+#page-simple .sv-sub{margin:0;font:600 11px var(--m);color:#9eb3cc;background:#0f1c2e;border:1px solid var(--line);border-radius:8px;padding:7px 11px;white-space:nowrap}
+
+#page-simple .sv-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#page-simple .sv-kpi{position:relative;text-align:left;padding:13px 15px 12px;border-radius:11px;background:var(--surf-solid);border:1px solid var(--line);border-bottom:2px solid var(--kpi-c,#2879e8);color:var(--ink);cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease;overflow:hidden}
+#page-simple .sv-kpi::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at 100% 0%,color-mix(in srgb,var(--kpi-c,#2879e8) 12%,transparent),transparent 70%);pointer-events:none}
+#page-simple .sv-kpi:hover{transform:translateY(-2px);background:#132236;border-color:color-mix(in srgb,var(--kpi-c,#2879e8) 55%,var(--line-hi))}
+#page-simple .sv-kpi.on{background:color-mix(in srgb,var(--kpi-c,#2879e8) 12%,var(--surf-solid));border-color:color-mix(in srgb,var(--kpi-c,#2879e8) 70%,#fff 10%)}
+#page-simple .sv-kpi small{display:block;font:700 10px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;color:#9eb2ca;margin-bottom:7px}
+#page-simple .sv-kpi strong{display:block;font:700 clamp(22px,2.2vw,28px)/1 var(--m);color:var(--kpi-c,#e9f0f8);font-variant-numeric:tabular-nums}
+#page-simple .sv-kpi span{display:block;font:500 11px/1.3 var(--b);color:var(--mut);margin-top:5px}
+#page-simple .sv-kpi-early{--kpi-c:#25c281}
+#page-simple .sv-kpi-part{--kpi-c:#e8b65b}
+#page-simple .sv-kpi-late{--kpi-c:#f06469}
+#page-simple .sv-kpi-leak{--kpi-c:#f59e0b}
+
+#page-simple .sv-how{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 14px;margin:0 0 14px;border-radius:10px;background:linear-gradient(90deg,rgba(40,121,232,.11),rgba(16,27,43,.92) 55%);border:1px solid rgba(40,121,232,.26);font-size:12px;color:#b8c8dc;line-height:1.45}
+#page-simple .sv-how b{color:#79b5ff;font-weight:700;white-space:nowrap}
+#page-simple .sv-leg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11.5px;color:#cfdbed}
+#page-simple .sv-leg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+#page-simple .sv-how-note{color:#8fa1b8;font-size:11.5px}
+
+#page-simple .sv-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#page-simple .sv-search-wrap{position:relative;flex:1 1 280px;max-width:420px}
+#page-simple .sv-tools input{width:100%;padding:10px 12px 10px 36px;border-radius:8px;border:1px solid #293a50;background:#0c1726;color:var(--ink);font-size:13px;transition:border-color .15s,box-shadow .15s}
+#page-simple .sv-tools input:focus{border-color:#3b8ef3;box-shadow:0 0 0 3px rgba(40,121,232,.16)}
+#page-simple .sv-search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#6f85a1;pointer-events:none}
+
+#page-simple .sv-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+#page-simple .sv-chips button{display:inline-flex;align-items:center;gap:7px;border-radius:8px;border:1px solid #293a50;background:#101c2d;color:#b8c9dd;padding:7px 11px;min-height:36px;font:600 12px var(--b);transition:background .15s,border-color .15s,color .15s}
+#page-simple .sv-chips button:hover{background:#16263c;border-color:#3e5c82;color:#fff}
+#page-simple .sv-chips button.on{background:#173e70;color:#fff;border-color:#3e95ff}
+#page-simple .sv-chip-cnt{font:700 10.5px var(--m);padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.08);color:#c7d5e7}
+#page-simple .sv-chips button.on .sv-chip-cnt{background:rgba(62,149,255,.28);color:#fff}
+
+#page-simple .sv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+#page-simple .sv-card{--sv-accent:#2879e8;position:relative;display:flex;flex-direction:column;gap:11px;margin:0;padding:16px 16px 14px;border-radius:12px;background:var(--surf-solid);border:1px solid var(--line);border-left:3.5px solid var(--sv-accent);overflow:hidden;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+#page-simple .sv-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at 0% 0%,color-mix(in srgb,var(--sv-accent) 10%,transparent),transparent 62%)}
+#page-simple .sv-card:hover{transform:translateY(-2px);background:#122033;border-color:color-mix(in srgb,var(--sv-accent) 42%,var(--line-hi));border-left-color:var(--sv-accent);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+#page-simple .sv-card-early{--sv-accent:#25c281}
+#page-simple .sv-card-part{--sv-accent:#e8b65b}
+#page-simple .sv-card-late{--sv-accent:#f06469}
+
+#page-simple .sv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+#page-simple .sv-id{min-width:0}
+#page-simple .sv-sym-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#page-simple .sv-sym{font:800 17px/1.15 var(--m);letter-spacing:-.01em;color:#f4f8fd}
+#page-simple .sv-rank{font:700 10.5px/1 var(--m);color:#8ec0ff;background:rgba(40,121,232,.18);border:1px solid rgba(40,121,232,.36);border-radius:5px;padding:3px 6px}
+#page-simple .sv-leak-tag{font:700 10px/1 var(--b);color:#ffc96c;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.38);border-radius:5px;padding:3px 6px;white-space:nowrap}
+#page-simple .sv-top .sv-co{display:block;color:var(--mut);font-size:12px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px}
+
+#page-simple .sv-price-col{text-align:right;flex-shrink:0}
+#page-simple .sv-price-row{display:flex;align-items:baseline;justify-content:flex-end;gap:7px}
+#page-simple .sv-price{font:700 17px/1.15 var(--m);color:#f3f7fc;font-variant-numeric:tabular-nums}
+#page-simple .sv-mv{font:700 11.5px/1 var(--m);font-variant-numeric:tabular-nums}
+#page-simple .sv-mv.up{color:#25c281}
+#page-simple .sv-mv.dn{color:#f06469}
+#page-simple .sv-mv.flat{color:#8fa1b8}
+#page-simple .sv-status-tag{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:3px 8px;border-radius:5px;font:700 11px/1.2 var(--b)}
+#page-simple .sv-status-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+#page-simple .sv-status-early{background:rgba(37,194,129,.14);color:#65e4b0;border:1px solid rgba(37,194,129,.34)}
+#page-simple .sv-status-part{background:rgba(232,182,91,.14);color:#f2cb7a;border:1px solid rgba(232,182,91,.36)}
+#page-simple .sv-status-late{background:rgba(240,100,105,.15);color:#f79296;border:1px solid rgba(240,100,105,.36)}
+
+#page-simple .sv-meter{position:relative;z-index:1;display:grid;gap:5px}
+#page-simple .sv-meter-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#9bb0c9}
+#page-simple .sv-meter-head strong{font:700 11.5px var(--m);color:var(--sv-accent);font-variant-numeric:tabular-nums}
+#page-simple .sv-meter-head strong.na{color:#7c90a8;font-weight:600}
+#page-simple .sv-track{height:6px;border-radius:99px;background:#1a293d;overflow:hidden}
+#page-simple .sv-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--sv-accent) 75%,#fff 10%),var(--sv-accent));transition:width .35s ease}
+
+#page-simple .sv-th{display:flex;flex-direction:column;gap:9px;margin:0;flex:1;position:relative;z-index:1}
+#page-simple .sv-takeaways{display:grid;gap:6px}
+#page-simple .sv-th-for,#page-simple .sv-th-watch{margin:0;padding:7px 10px;border-radius:7px;font-size:12px;line-height:1.42}
+#page-simple .sv-th-for{background:rgba(37,194,129,.10);border:1px solid rgba(37,194,129,.22);border-left:3px solid #25c281;color:#9cefd0}
+#page-simple .sv-th-for b{color:#35d492;text-transform:uppercase;font:700 10px var(--m);letter-spacing:.06em;margin-right:6px}
+#page-simple .sv-th-watch{background:rgba(232,182,91,.10);border:1px solid rgba(232,182,91,.24);border-left:3px solid #e8b65b;color:#f5d79b}
+#page-simple .sv-th-watch b{color:#f0be63;text-transform:uppercase;font:700 10px var(--m);letter-spacing:.06em;margin-right:6px}
+
+#page-simple .sv-th-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#page-simple .sv-sig{background:#0c1726;border:1px solid #1e2f46;border-left:2.5px solid #4e6582;border-radius:7px;padding:7px 9px;font-size:11.5px;line-height:1.42;color:#cdd9e8}
+#page-simple .sv-sig small{display:block;color:#7f96b2;font:700 9.5px/1.2 var(--m);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+#page-simple .sv-sig.tone-pos{border-left-color:#25c281}
+#page-simple .sv-sig.tone-warn{border-left-color:#e8b65b}
+#page-simple .sv-sig.tone-neg{border-left-color:#f06469}
+#page-simple .sv-sig.tone-info{border-left-color:#2879e8}
+
+#page-simple .sv-th-na{font-size:11px;color:#7c90a8;margin-top:auto;padding-top:2px}
+#page-simple .sv-th-na b{color:#9cb0c8;font-weight:600}
+
+#page-simple .sv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:1;margin-top:2px}
+#page-simple .sv-score{font:500 11px var(--m);color:#8fa1b8}
+#page-simple .sv-score strong{color:#e9f0f8;font-size:12.5px;margin-left:4px}
+#page-simple .sv-act{display:flex;gap:8px;flex-shrink:0}
+#page-simple .sv-act button{padding:7px 13px;border-radius:7px;font:600 12px/1.2 var(--b);cursor:pointer;transition:transform .14s ease,filter .14s ease,border-color .14s ease,background .14s ease}
+#page-simple .sv-act button:hover{transform:translateY(-1px)}
+#page-simple .sv-btn-ghost{background:#142237;border:1px solid #2e435e;color:#dce8f5}
+#page-simple .sv-btn-ghost:hover{background:#1b2d47;border-color:#4b7bb4;color:#fff}
+#page-simple .sv-btn-primary{background:#2879e8;border:1px solid #3c8df7;color:#fff;box-shadow:0 4px 12px rgba(40,121,232,.28)}
+#page-simple .sv-btn-primary:hover{filter:brightness(1.09)}
+
+#page-simple .sv-empty{grid-column:1/-1;text-align:center;padding:38px 20px;border-radius:12px;background:var(--surf-solid);border:1px dashed var(--line-hi);color:#9eb2ca;font-size:13px}
+#page-simple .sv-more{margin-top:20px;padding:12px 16px;border-radius:10px;background:#0c1726;border:1px solid var(--line);color:#8fa1b8;font-size:12px;line-height:1.7}
+#page-simple .sv-more a{color:#79b5ff;text-decoration:none;font-weight:600}
+#page-simple .sv-more a:hover{text-decoration:underline}
+
+@media(max-width:1100px){#page-simple .sv-list{grid-template-columns:1fr}#page-simple .sv-top .sv-co{max-width:100%}}
+@media(max-width:860px){#page-simple .sv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#page-simple .sv-search-wrap{max-width:100%}}
+@media(max-width:600px){#page-simple .sv{padding:20px 13px 40px}#page-simple .sv-th-grid{grid-template-columns:1fr}#page-simple .sv-top{flex-direction:column;gap:8px}#page-simple .sv-price-col{text-align:left}#page-simple .sv-price-row{justify-content:flex-start}#page-simple .sv-foot{flex-direction:column;align-items:stretch}#page-simple .sv-act{justify-content:flex-end}}
 
 /* Market terminal dashboard */
 #page-homehub{padding-top:30px}
@@ -734,11 +847,20 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <div class="nse-pager"><span id="nse-page-info">—</span><div><button class="btn ghost sm" id="nse-prev" onclick="nsePage(-1)" disabled>Previous</button><button class="btn ghost sm" id="nse-next" onclick="nsePage(1)" disabled>Next</button></div></div>
 <p class="nse-foot">Directory fields: company name, NSE symbol, listing series, ISIN and industry where available. Prices and financial statements are shown only in their respective live-data modules; inclusion here does not imply those datasets are available.</p></section></main>
 <main id="page-simple" class="page">
-<section class="sv"><h1>Today’s Stocks</h1><p class="sv-sub" id="svSub"></p>
-<div class="sv-how"><b>How to read this:</b> “Still early” means most of the move has not happened yet. “Mostly priced in” means you may be arriving late. Each card explains the measured signals behind its rank; unavailable data is identified explicitly.</div>
-<div class="sv-tools"><input id="svQ" type="search" placeholder="Search a stock, e.g. TATASTEEL" oninput="svQ=this.value;renderSimple()" aria-label="Search a stock">
-<div class="sv-chips" role="group" aria-label="Filter"><button data-f="all" class="on" onclick="svSet('all')">All</button><button data-f="early" onclick="svSet('early')">🟢 Still early</button><button data-f="part" onclick="svSet('part')">🟡 Partly priced in</button><button data-f="late" onclick="svSet('late')">🔴 Mostly priced in</button><button data-f="leak" onclick="svSet('leak')">⚠ Moved before the news</button></div></div>
-<div id="svList" class="sv-list"></div><div class="sv-more">Explore: <a onclick="go('screener')">Screener</a> · <a onclick="go('home')">3D Radar</a> · <a onclick="go('fno')">F&amp;O Strategies</a> · <a onclick="go('methodology')">Formula Sandbox</a> · <a onclick="go('watchlist')">My Watchlist</a> · <a onclick="openHelp()">Word guide</a><br>Information only, not investment advice.</div></section></main>
+<section class="sv">
+<div class="sv-head">
+  <div><div class="eyebrow">MARKET INTELLIGENCE · DAILY SIGNAL</div><h1>Today’s Stocks</h1><p class="sv-lead">Stocks in the news ranked by business quality, timing and how much of the usual price move has already happened.</p></div>
+  <p class="sv-sub" id="svSub"></p>
+</div>
+<div class="sv-kpis" id="svStats" aria-label="Stock signal summary"></div>
+<div class="sv-how"><b>How to read this</b><span class="sv-leg"><i style="background:#25c281"></i>Still early</span><span class="sv-leg"><i style="background:#e8b65b"></i>Partly priced in</span><span class="sv-leg"><i style="background:#f06469"></i>Mostly priced in</span><span class="sv-leg"><i style="background:#f59e0b"></i>Moved before news</span><span class="sv-how-note">Each card lists measured signals behind its rank; unavailable data is marked explicitly.</span></div>
+<div class="sv-tools">
+  <div class="sv-search-wrap"><svg class="sv-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="svQ" type="search" placeholder="Search a stock, e.g. TATASTEEL" oninput="svQ=this.value;renderSimple()" aria-label="Search a stock"></div>
+  <div class="sv-chips" role="group" aria-label="Filter"><button data-f="all" class="on" onclick="svSet('all')">All <span class="sv-chip-cnt" id="svCntAll">0</span></button><button data-f="early" onclick="svSet('early')">Still early <span class="sv-chip-cnt" id="svCntEarly">0</span></button><button data-f="part" onclick="svSet('part')">Partly priced in <span class="sv-chip-cnt" id="svCntPart">0</span></button><button data-f="late" onclick="svSet('late')">Mostly priced in <span class="sv-chip-cnt" id="svCntLate">0</span></button><button data-f="leak" onclick="svSet('leak')">Moved before news <span class="sv-chip-cnt" id="svCntLeak">0</span></button></div>
+</div>
+<div id="svList" class="sv-list"></div>
+<div class="sv-more">Explore: <a onclick="go('screener')">Screener</a> · <a onclick="go('home')">3D Radar</a> · <a onclick="go('fno')">F&amp;O Strategies</a> · <a onclick="go('methodology')">Formula Sandbox</a> · <a onclick="go('watchlist')">My Watchlist</a> · <a onclick="openHelp()">Word guide</a><br>Information only, not investment advice.</div>
+</section></main>
 <main id="page-fno" class="page"><div class="fno"><h1>F&amp;O Strategies</h1><p class="sub">Explore option strategies and their expiry payoffs.</p><div class="note">Educational tool with sample premiums only. Check current NSE lot size and live option prices before trading.</div><div class="chips" id="fno-sl"></div><div class="two"><div class="card"><div class="row"><div><label>Nifty level (spot)</label><input id="fno-sp" type="number" value="24000" oninput="fnoLoad(true)"></div><div><label>Lot size</label><input id="fno-lot" type="number" value="75" oninput="fnoDraw()"></div></div><div class="sc"><svg id="fno-ch" viewBox="0 0 640 300" width="100%"></svg></div><div id="fno-hv" class="sub">Move over graph to see expiry P&amp;L.</div><div class="stats" id="fno-st"></div></div><div class="card"><h2 id="fno-sn"></h2><div id="fno-sw" class="sub"></div><h2>Trade legs</h2><ol id="fno-stp"></ol><table id="fno-lg"></table><p class="sub" id="fno-sr"></p></div></div></div></main>
 <main id="page-home" class="page">
   <section class="hero">
@@ -2751,40 +2873,60 @@ function relAge(iso){
 }
 
 let svF="all",svQ="";
-function svSet(f){svF=f;document.querySelectorAll(".sv-chips button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));renderSimple()}
-function svEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function svBand(s){return s.priced_in<40?"early":s.priced_in<85?"part":"late"}
-
 const svNum=v=>v!=null&&v!==""&&String(v).toLowerCase()!=="n/a"&&Number.isFinite(Number(v));
 function svEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function svBand(s){return Number(s.priced_in)<40?"early":Number(s.priced_in)<85?"part":"late"}
-function svSet(f){svF=f;document.querySelectorAll(".sv-chips button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));renderSimple()}
+function svSet(f){svF=f;document.querySelectorAll("#page-simple .sv-chips button, #page-simple .sv-kpi").forEach(b=>b.classList.toggle("on",b.dataset.f===f));renderSimple()}
+function svFmtPrice(v){if(!svNum(v))return "₹—";return "₹"+Number(v).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function svNamed(s){const hl=s.headlines||[];if(!hl.length)return false;const toks=String(s.name||"").toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>=4);const sym=String(s.symbol||"").toLowerCase();return hl.some(h=>{const words=String(h.t||"").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);return words.includes(sym)||toks.some(t=>words.includes(t))})}
 function svThesis(s,rank,total){
  const rows=[],good=[],watch=[],na=[],h=s.headlines||[],sources=svNum(s.sources_raw)?Number(s.sources_raw):null;
- const add=(label,body)=>rows.push('<div class="sv-sig"><small>'+label+'</small>'+body+'</div>');
+ const add=(label,body,tone="neu")=>rows.push('<div class="sv-sig tone-'+tone+'"><small>'+label+'</small>'+body+'</div>');
  let catalyst=h.length+" headline"+(h.length===1?"":"s")+(sources==null?"; source count unavailable":" from "+sources+" source"+(sources===1?"":"s"));
- if(h[0])catalyst+=". Lead: “"+svEsc(String(h[0].t||"").slice(0,120))+"”";
- if(!h.length){catalyst="No current headline supplied for this stock.";na.push("current news headline")}
- else if(!svNamed(s)){catalyst+=". No headline explicitly names this company or ticker; catalyst match is unconfirmed.";watch.push("news match is unconfirmed")}
- else if(sources>=2)good.push("news coverage from "+sources+" sources");
- add("Catalyst",svEsc(catalyst));
- if(svNum(s.mv_raw)){let p="Move since news: "+Number(s.mv_raw).toFixed(1)+"%";if(svNum(s.alpha_raw))p+="; excess vs Nifty: "+Number(s.alpha_raw).toFixed(1)+"%";add("Price reaction",svEsc(p))}else na.push("price move since news");
- if(svNum(s.priced_in)){add("Priced-in estimate",svEsc("About "+Math.round(s.priced_in)+"% of the typical move has occurred."));if(s.priced_in<40)good.push("only "+Math.round(s.priced_in)+"% of typical move priced in");if(s.priced_in>=85)watch.push("around "+Math.round(s.priced_in)+"% of typical move already priced in")}else na.push("priced-in estimate");
- const trend=[];if(svNum(s.rsi_raw))trend.push("RSI "+Number(s.rsi_raw).toFixed(0));if(svNum(s.d50_raw))trend.push(Number(s.d50_raw).toFixed(1)+"% vs 50-DMA");if(svNum(s.d200_raw))trend.push(Number(s.d200_raw).toFixed(1)+"% vs 200-DMA");if(trend.length)add("Momentum & trend",svEsc(trend.join(" · ")));else na.push("RSI / moving averages");
- if(svNum(s.vol_raw)){add("Volume",svEsc(Number(s.vol_raw).toFixed(1)+"x 20-day average"+(s.vol_persist?", persistent":"")));if(s.vol_raw>=1.5)good.push("volume "+Number(s.vol_raw).toFixed(1)+"x average")}else na.push("volume");
- if(svNum(s.quality_raw)){add("Fundamentals",svEsc("Business-quality score "+Number(s.quality_raw).toFixed(1)+"/10"));if(s.quality_raw>=6.5)good.push("business quality "+Number(s.quality_raw).toFixed(1)+"/10");if(s.quality_raw<4)watch.push("weak business-quality score")}else na.push("fundamentals score");
- if(svNum(s.pe)){add("Valuation", "P/E "+svEsc(s.pe)+(svNum(s.pe_peer)?" vs peer P/E "+svEsc(s.pe_peer):"; peer comparison unavailable"));if(!svNum(s.pe_peer))na.push("peer P/E")}else na.push("P/E");
- const lead=(good.length?'<p class="sv-th-for"><b>For</b> '+svEsc(good.slice(0,3).join("; "))+'</p>':"")+(watch.length?'<p class="sv-th-watch"><b>Watch</b> '+svEsc(watch.slice(0,3).join("; "))+'</p>':"");
- const score=Number(s.quality||6)+Number(s.timing||5)-Number(s.priced_in||50)/40-(s.leaky?3:0);
- return '<div class="sv-th">'+lead+'<div class="sv-th-grid">'+rows.join("")+'</div><div class="sv-th-meta">Rank #'+rank+' of '+total+' · indicative score '+score.toFixed(1)+'</div><div class="sv-th-na">'+(na.length?'<b>Not available:</b> '+svEsc(na.join("; ")): "Tracked signals shown above.")+'</div></div>';
+ let catTone="info";
+ if(h[0])catalyst+=". Lead: “"+svEsc(String(h[0].t||"").slice(0,115))+"”";
+ if(!h.length){catalyst="No current headline supplied for this stock.";na.push("current news headline");catTone="neu";}
+ else if(!svNamed(s)){catalyst+=". No headline explicitly names this company or ticker; catalyst match is unconfirmed.";watch.push("news match is unconfirmed");catTone="warn";}
+ else if(sources>=2){good.push("news coverage from "+sources+" sources");catTone="pos";}
+ add("Catalyst",svEsc(catalyst),catTone);
+ if(svNum(s.mv_raw)){const mv=Number(s.mv_raw);let p="Move since news: "+(mv>0?"+":"")+mv.toFixed(1)+"%";if(svNum(s.alpha_raw))p+="; vs Nifty: "+(Number(s.alpha_raw)>0?"+":"")+Number(s.alpha_raw).toFixed(1)+"%";add("Price reaction",svEsc(p),mv>0?"pos":mv<0?"neg":"neu")}else na.push("price move since news");
+ if(svNum(s.priced_in)){if(s.priced_in<40)good.push("only "+Math.round(s.priced_in)+"% of typical move priced in");if(s.priced_in>=85)watch.push("around "+Math.round(s.priced_in)+"% of typical move already priced in")}else na.push("priced-in estimate");
+ const trend=[];let trendTone="info";if(svNum(s.rsi_raw))trend.push("RSI "+Number(s.rsi_raw).toFixed(0));if(svNum(s.d50_raw)){const d50=Number(s.d50_raw);trend.push((d50>0?"+":"")+d50.toFixed(1)+"% vs 50-DMA");trendTone=d50>=0?"pos":"warn";}if(svNum(s.d200_raw))trend.push((Number(s.d200_raw)>0?"+":"")+Number(s.d200_raw).toFixed(1)+"% vs 200-DMA");if(trend.length)add("Momentum & trend",svEsc(trend.join(" · ")),trendTone);else na.push("RSI / moving averages");
+ if(svNum(s.vol_raw)){const vx=Number(s.vol_raw);add("Volume",svEsc(vx.toFixed(1)+"x 20-day average"+(s.vol_persist?", persistent":"")),vx>=1.5?"pos":vx<0.7?"warn":"neu");if(vx>=1.5)good.push("volume "+vx.toFixed(1)+"x average")}else na.push("volume");
+ if(svNum(s.quality_raw)){const q=Number(s.quality_raw);add("Fundamentals",svEsc("Business-quality score "+q.toFixed(1)+"/10"),q>=6.5?"pos":q<4?"neg":"warn");if(q>=6.5)good.push("business quality "+q.toFixed(1)+"/10");if(q<4)watch.push("weak business-quality score")}else na.push("fundamentals score");
+ if(svNum(s.pe)){add("Valuation", "P/E "+svEsc(s.pe)+(svNum(s.pe_peer)?" vs peer P/E "+svEsc(s.pe_peer):"; peer comparison unavailable"),svNum(s.pe_peer)?(Number(s.pe)<=Number(s.pe_peer)?"pos":"warn"):"neu");if(!svNum(s.pe_peer))na.push("peer P/E")}else na.push("P/E");
+ const takeaways=(good.length||watch.length)?'<div class="sv-takeaways">'+(good.length?'<p class="sv-th-for"><b>For</b>'+svEsc(good.slice(0,3).join("; "))+'</p>':"")+(watch.length?'<p class="sv-th-watch"><b>Watch</b>'+svEsc(watch.slice(0,3).join("; "))+'</p>':"")+'</div>':"";
+ return '<div class="sv-th">'+takeaways+'<div class="sv-th-grid">'+rows.join("")+'</div>'+(na.length?'<div class="sv-th-na"><b>Not available:</b> '+svEsc(na.join("; "))+'</div>':"")+'</div>';
 }
 function renderSimple(){
- const box=$("svList");if(!box)return;const lab={early:["t-b","🟢 Still early"],part:["t-a","🟡 Partly priced in"],late:["t-r","🔴 Mostly priced in"]},q=svQ.trim().toLowerCase();
+ const box=$("svList");if(!box)return;
+ const lab={early:["sv-status-early","Still early"],part:["sv-status-part","Partly priced in"],late:["sv-status-late","Mostly priced in"]},q=svQ.trim().toLowerCase();
  const sorted=[...STOCKS].sort((a,b)=>(Number(b.quality)+Number(b.timing)-Number(b.priced_in)/40-(b.leaky?3:0))-(Number(a.quality)+Number(a.timing)-Number(a.priced_in)/40-(a.leaky?3:0))),ranks={};sorted.forEach((s,i)=>ranks[s.symbol]=i+1);
+ const counts={all:sorted.length,early:0,part:0,late:0,leak:0};
+ sorted.forEach(s=>{counts[svBand(s)]++;if(s.leaky)counts.leak++;});
+ const setTxt=(id,v)=>{const el=$(id);if(el)el.textContent=String(v);};
+ setTxt("svCntAll",counts.all);setTxt("svCntEarly",counts.early);setTxt("svCntPart",counts.part);setTxt("svCntLate",counts.late);setTxt("svCntLeak",counts.leak);
+ const statsBox=$("svStats");
+ if(statsBox){
+  statsBox.innerHTML=[
+   ["early","sv-kpi-early","Still early",counts.early,"Below 40% priced in"],
+   ["part","sv-kpi-part","Partly priced in",counts.part,"40%–84% priced in"],
+   ["late","sv-kpi-late","Mostly priced in",counts.late,"85%+ priced in"],
+   ["leak","sv-kpi-leak","Moved before news",counts.leak,"Pre-news price/volume"]
+  ].map(([k,cls,title,num,sub])=>'<button type="button" class="sv-kpi '+cls+(svF===k?" on":"")+'" data-f="'+k+'" onclick="svSet(\''+k+'\')"><small>'+title+'</small><strong>'+num+'</strong><span>'+sub+'</span></button>').join("");
+ }
  const list=sorted.filter(s=>(svF==="all"||(svF==="leak"?s.leaky:svBand(s)===svF))&&(!q||(s.symbol+" "+s.name).toLowerCase().includes(q)));
  $("svSub").textContent=(LIVE_META&&LIVE_META.scan_ist?"Last checked "+LIVE_META.scan_ist+" IST":"Sample data shown")+" · "+STOCKS.length+" stocks in the news";
- box.innerHTML=list.length?list.map(s=>{const b=svBand(s),sym=svEsc(s.symbol);return '<article class="sv-card"><div class="sv-top"><div><b>'+sym+'</b><small>'+svEsc(s.name)+' · '+svEsc(s.sector)+'</small></div><div><span class="tag '+lab[b][0]+'">'+lab[b][1]+'</span><small>₹'+svEsc(s.price)+'</small></div></div>'+svThesis(s,ranks[s.symbol],STOCKS.length)+'<div class="sv-act"><button onclick="openDrawer(\''+sym+'\')">Details</button><button onclick="openReport(\''+sym+'\')">Full report</button></div></article>'}).join(""):'<div class="sv-empty">No stocks match. Try All or clear the search.</div>';
+ box.innerHTML=list.length?list.map(s=>{
+  const b=svBand(s),sym=svEsc(s.symbol),rank=ranks[s.symbol];
+  const score=Number(s.quality||6)+Number(s.timing||5)-Number(s.priced_in||50)/40-(s.leaky?3:0);
+  const mvHtml=svNum(s.mv_raw)?'<span class="sv-mv '+(Number(s.mv_raw)>0?"up":Number(s.mv_raw)<0?"dn":"flat")+'">'+(Number(s.mv_raw)>0?"+":"")+Number(s.mv_raw).toFixed(1)+'%</span>':"";
+  const hasRawPriced=svNum(s.priced_in_raw);
+  const pct=svNum(s.priced_in)?Math.max(0,Math.min(100,Math.round(Number(s.priced_in)))):0;
+  const meterLabel=hasRawPriced?(pct+"%"):(svNum(s.priced_in)?(pct+"% est."):"Unavailable");
+  const meterHtml='<div class="sv-meter"><div class="sv-meter-head"><span>Priced-in estimate</span><strong class="'+(svNum(s.priced_in)?"":"na")+'">'+meterLabel+'</strong></div><div class="sv-track"><i style="width:'+(svNum(s.priced_in)?pct:0)+'%"></i></div></div>';
+  return '<article class="sv-card sv-card-'+b+'"><div class="sv-top"><div class="sv-id"><div class="sv-sym-row"><b class="sv-sym">'+sym+'</b><span class="sv-rank">#'+rank+'</span>'+(s.leaky?'<span class="sv-leak-tag">⚠ Pre-news move</span>':"")+'</div><small class="sv-co">'+svEsc(s.name)+' · '+svEsc(s.sector)+'</small></div><div class="sv-price-col"><div class="sv-price-row"><span class="sv-price">'+svFmtPrice(s.price)+'</span>'+mvHtml+'</div><span class="sv-status-tag '+lab[b][0]+'">'+lab[b][1]+'</span></div></div>'+meterHtml+svThesis(s,rank,STOCKS.length)+'<div class="sv-foot"><span class="sv-score">Rank #'+rank+' of '+STOCKS.length+' · score<strong>'+score.toFixed(1)+'</strong></span><div class="sv-act"><button class="sv-btn-ghost" onclick="openDrawer(\''+sym+'\')">Details</button><button class="sv-btn-primary" onclick="openReport(\''+sym+'\')">Full report</button></div></div></article>';
+ }).join(""):'<div class="sv-empty">No stocks match your current filter. Try <b>All</b> or clear the search.</div>';
 }
 
 function mapLiveStock(s, defaultMode){
