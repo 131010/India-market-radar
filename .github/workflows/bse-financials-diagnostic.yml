@@ -1,19 +1,18 @@
-name: Diagnose BSE financial-results feed
+name: Diagnose BSE financial-results announcements API
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/diagnose_bse_financials.py'
-      - '.github/workflows/bse-financials-diagnostic.yml'
   workflow_dispatch:
     inputs:
-      symbol:
-        description: 'Optional company name or BSE scrip code (blank checks latest feed items)'
+      scrip_code:
+        description: 'Optional BSE numeric scrip code (blank checks recent market-wide results)'
         required: false
         default: ''
+      days:
+        description: 'Recent date window (1-30 days)'
+        required: false
+        default: '7'
       limit:
-        description: 'Number of matching feed entries to display'
+        description: 'Number of sample records to display'
         required: false
         default: '5'
   pull_request:
@@ -38,6 +37,6 @@ jobs:
         run: pip install requests
       - name: Run offline diagnostic unit tests
         run: python -m unittest discover -s tests -p 'test_bse_financials.py' -v
-      - name: Probe live BSE feed after merge or manual dispatch
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        run: python scripts/diagnose_bse_financials.py --symbol "${{ inputs.symbol || '' }}" --limit "${{ inputs.limit || '5' }}"
+      - name: Probe live BSE announcements API (manual dispatch only)
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/diagnose_bse_financials.py --scrip-code "${{ inputs.scrip_code }}" --days "${{ inputs.days }}" --limit "${{ inputs.limit }}"
