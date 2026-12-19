@@ -764,20 +764,37 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .dash-head .hub-lead{margin:0;max-width:680px}
 .dash-meta{font:10px var(--m);color:var(--mut);text-align:right}
 .dash-section{margin-top:22px}
-#mrGrowwCard{margin-top:18px;background:#101b2b;border:1px solid var(--line);border-radius:12px;padding:18px}
-.mr-groww-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.mr-groww-title{font:700 16px var(--h);margin:0}
-.mr-groww-sub{font-size:10px;color:var(--mut);margin:5px 0 0}
-.mr-groww-btn{border:1px solid rgba(121,181,255,.4);background:rgba(59,130,255,.13);color:#a9ceff;border-radius:8px;padding:8px 13px;font:700 11px var(--b);cursor:pointer}
-.mr-groww-btn:disabled{opacity:.55;cursor:wait}
-.mr-groww-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
-.mr-groww-metric{min-width:0;padding:13px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:9px}
-.mr-groww-metric small{display:block;color:var(--mut);font-size:10px;margin-bottom:8px}
-.mr-groww-metric strong{display:block;font:700 clamp(16px,2vw,22px) var(--m);overflow-wrap:anywhere}
-.mr-groww-metric .mr-groww-pct{display:block;font:600 10px var(--m);color:var(--mut);margin-top:5px}
-.mr-groww-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--mut);font-size:10px}
-.mr-groww-status{font-size:11px;color:var(--mut);margin-top:12px;line-height:1.5}
-.mr-groww-status.error{color:#ff8999}
+#mrGrowwCard{position:relative;overflow:hidden;margin-top:18px;background:linear-gradient(135deg,rgba(40,121,232,.07) 0%,#101b2b 42%,#0e1827 100%);border:1px solid #243750;border-left:3.5px solid #2879e8;border-radius:12px;padding:18px 20px}
+#mrGrowwCard::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at 0% 0%,rgba(40,121,232,.11),transparent 62%)}
+.mr-groww-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mr-groww-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mr-groww-ico{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(40,121,232,.24),rgba(37,194,129,.14));border:1px solid rgba(40,121,232,.36);color:#8ec0ff}
+.mr-groww-eyebrow{font:700 9.5px/1.2 var(--m);letter-spacing:.12em;text-transform:uppercase;color:#69aaf3;margin-bottom:2px}
+.mr-groww-title{font:700 17px/1.2 var(--b);letter-spacing:-.02em;color:#f2f6fc;margin:0}
+.mr-groww-sub{font:400 11.5px/1.4 var(--b);color:var(--mut);margin:3px 0 0}
+.mr-groww-btn{border:1px solid #3c8df7;background:#2879e8;color:#fff;border-radius:8px;padding:9px 16px;font:650 12px/1.2 var(--b);cursor:pointer;box-shadow:0 4px 14px rgba(40,121,232,.28);transition:filter .15s,transform .15s,background .15s;white-space:nowrap}
+.mr-groww-btn:hover{filter:brightness(1.09);transform:translateY(-1px)}
+.mr-groww-btn.is-unlocked{background:#142237;border-color:#2e435e;color:#dce8f5;box-shadow:none}
+.mr-groww-btn.is-unlocked:hover{background:#1b2d47;border-color:#4b7bb4;color:#fff}
+.mr-groww-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.mr-groww-metrics{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.mr-groww-metric{--mg-c:#2879e8;position:relative;overflow:hidden;min-width:0;padding:14px 15px 13px;background:#0c1726;border:1px solid #1f3148;border-bottom:2px solid #28405d;border-radius:10px;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.mr-groww-metric:hover{transform:translateY(-2px);background:#0f1d30;border-color:#304b6d}
+.mr-groww-metric small{display:block;color:#8fa6c2;font:700 10px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.mr-groww-metric-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mr-groww-metric strong{display:block;font:700 clamp(17px,1.9vw,22px)/1.15 var(--m);color:#f3f7fc;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mr-groww-metric .mr-groww-pct{display:inline-flex;align-items:center;font:700 11px/1.1 var(--m);padding:3px 7px;border-radius:5px;background:rgba(143,161,184,.12);color:#b8c8dc;border:1px solid rgba(143,161,184,.2);font-variant-numeric:tabular-nums}
+.mr-groww-metric .mr-groww-pct:empty{display:none}
+.mr-groww-metric.is-pos{border-bottom-color:#25c281;background:linear-gradient(180deg,rgba(37,194,129,.08) 0%,#0c1726 70%);border-color:rgba(37,194,129,.28)}
+.mr-groww-metric.is-pos strong{color:#25c281}
+.mr-groww-metric.is-pos .mr-groww-pct{background:rgba(37,194,129,.14);color:#65e4b0;border-color:rgba(37,194,129,.34)}
+.mr-groww-metric.is-neg{border-bottom-color:#f06469;background:linear-gradient(180deg,rgba(240,100,105,.09) 0%,#0c1726 70%);border-color:rgba(240,100,105,.30)}
+.mr-groww-metric.is-neg strong{color:#f06469}
+.mr-groww-metric.is-neg .mr-groww-pct{background:rgba(240,100,105,.15);color:#f79296;border-color:rgba(240,100,105,.34)}
+.mr-groww-foot{position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;color:#7e93ad;font:500 10.5px var(--m)}
+.mr-groww-status{position:relative;z-index:1;font:500 11.5px/1.45 var(--b);color:#9eb5cf;background:rgba(40,121,232,.09);border:1px solid rgba(40,121,232,.22);border-radius:8px;padding:8px 11px;margin-top:12px}
+.mr-groww-status:empty{display:none}
+.mr-groww-status.error{color:#f8a1a6;background:rgba(240,100,105,.10);border-color:rgba(240,100,105,.32)}
 .mr-groww-modal[hidden]{display:none}
 .mr-groww-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px}
 .mr-groww-modal-backdrop{position:absolute;inset:0;background:rgba(2,8,18,.78);backdrop-filter:blur(5px)}
@@ -906,17 +923,24 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   </div>
   <section id="mrGrowwCard" aria-label="My Investments">
     <div class="mr-groww-head">
-      <div><h2 class="mr-groww-title">My Investments</h2><p class="mr-groww-sub">Groww stocks · NSE end-of-day valuation · Mutual funds not included</p></div>
+      <div class="mr-groww-brand">
+        <div class="mr-groww-ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
+        <div>
+          <div class="mr-groww-eyebrow">Private portfolio</div>
+          <h2 class="mr-groww-title">My Investments</h2>
+          <p class="mr-groww-sub">Groww stocks · NSE end-of-day valuation · Mutual funds not included</p>
+        </div>
+      </div>
       <button type="button" class="mr-groww-btn" id="mrGrowwAction" onclick="mrGrowwUnlock()">Unlock portfolio</button>
     </div>
     <div class="mr-groww-metrics" aria-live="polite">
-      <div class="mr-groww-metric"><small>Invested</small><strong id="mrGrowwInvested">••••••</strong></div>
-      <div class="mr-groww-metric"><small>Current Value</small><strong id="mrGrowwCurrent">••••••</strong></div>
-      <div class="mr-groww-metric"><small>Day Change</small><strong id="mrGrowwDay">••••••</strong><span class="mr-groww-pct" id="mrGrowwDayPct"></span></div>
-      <div class="mr-groww-metric"><small>Overall Return</small><strong id="mrGrowwReturn">••••••</strong><span class="mr-groww-pct" id="mrGrowwReturnPct"></span></div>
+      <div class="mr-groww-metric"><small>Invested</small><div class="mr-groww-metric-row"><strong id="mrGrowwInvested">••••••</strong></div></div>
+      <div class="mr-groww-metric"><small>Current Value</small><div class="mr-groww-metric-row"><strong id="mrGrowwCurrent">••••••</strong></div></div>
+      <div class="mr-groww-metric" id="mrGrowwDayBox"><small>Day Change</small><div class="mr-groww-metric-row"><strong id="mrGrowwDay">••••••</strong><span class="mr-groww-pct" id="mrGrowwDayPct"></span></div></div>
+      <div class="mr-groww-metric" id="mrGrowwReturnBox"><small>Overall Return</small><div class="mr-groww-metric-row"><strong id="mrGrowwReturn">••••••</strong><span class="mr-groww-pct" id="mrGrowwReturnPct"></span></div></div>
     </div>
-    <div class="mr-groww-status" id="mrGrowwStatus">Your portfolio is locked. Unlock to view your authorised Groww stock holdings.</div>
-    <div class="mr-groww-foot"><span id="mrGrowwSource">Source: Groww holdings + NSE official bhavcopy</span><span id="mrGrowwAsOf">Prices: not loaded</span></div>
+    <div class="mr-groww-status" id="mrGrowwStatus"></div>
+    <div class="mr-groww-foot"><span id="mrGrowwAsOf">Prices: not loaded</span></div>
   </section>
 
   <div id="mrGrowwModal" class="mr-groww-modal" hidden>
@@ -3650,9 +3674,21 @@ document.addEventListener("click",function(event){
     node.textContent=message;
     node.classList.toggle("error",!!isError);
   }
+  function applyTone(boxId, value, enabled){
+    const box = el(boxId);
+    if(!box) return;
+    const n = Number(value);
+    const active = enabled && value != null && Number.isFinite(n);
+    box.classList.toggle("is-pos", active && n > 0);
+    box.classList.toggle("is-neg", active && n < 0);
+  }
   function resetValues(){
     ["mrGrowwInvested","mrGrowwCurrent","mrGrowwDay","mrGrowwReturn"].forEach(id=>{if(el(id))el(id).textContent="••••••";});
     ["mrGrowwDayPct","mrGrowwReturnPct"].forEach(id=>{if(el(id))el(id).textContent="";});
+    applyTone("mrGrowwDayBox", null, false);
+    applyTone("mrGrowwReturnBox", null, false);
+    const btn = el("mrGrowwAction");
+    if(btn){ btn.textContent="Unlock portfolio"; btn.classList.remove("is-unlocked"); }
     if(el("mrGrowwAsOf"))el("mrGrowwAsOf").textContent="Prices: not loaded";
   }
   function showPortfolio(data){
@@ -3663,14 +3699,16 @@ document.addEventListener("click",function(event){
     el("mrGrowwDayPct").textContent=complete?signedPct(data.day_change_pct):"";
     el("mrGrowwReturn").textContent=complete?signedMoney(data.overall_return):"Unavailable";
     el("mrGrowwReturnPct").textContent=complete?signedPct(data.overall_return_pct):"";
+    applyTone("mrGrowwDayBox", data.day_change, complete);
+    applyTone("mrGrowwReturnBox", data.overall_return, complete);
     if(el("mrGrowwAsOf"))el("mrGrowwAsOf").textContent="EOD prices as of "+(data.market_as_of||"date unavailable");
-    if(el("mrGrowwSource"))el("mrGrowwSource").textContent="Source: "+(data.source||"Groww + NSE bhavcopy")+" · stocks only";
     if(data.status==="partial"){
       status("Partial pricing: "+Number(data.unpriced_count||0)+" holding(s) could not be priced. Complete current value, day change and overall return are hidden to avoid misleading totals.",true);
     }else{
       status("Portfolio loaded · "+Number(data.holdings_count||0)+" stock holding(s) · session expires in up to 8 hours.",false);
     }
-    el("mrGrowwAction").textContent="Refresh portfolio";
+    const btn = el("mrGrowwAction");
+    if(btn){ btn.textContent="Refresh portfolio"; btn.classList.add("is-unlocked"); }
   }
   async function fetchPortfolio(){
     const r=await fetch(API+"/portfolio",{method:"GET",headers:{Authorization:"Bearer "+sessionToken},cache:"no-store"});
