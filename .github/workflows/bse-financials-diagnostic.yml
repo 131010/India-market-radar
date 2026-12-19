@@ -1,6 +1,11 @@
 name: Diagnose BSE financial-results feed
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/diagnose_bse_financials.py'
+      - '.github/workflows/bse-financials-diagnostic.yml'
   workflow_dispatch:
     inputs:
       symbol:
@@ -33,6 +38,5 @@ jobs:
         run: pip install requests
       - name: Run offline diagnostic unit tests
         run: python -m unittest discover -s tests -p 'test_bse_financials.py' -v
-      - name: Probe live BSE feed (manual dispatch only)
-        if: github.event_name == 'workflow_dispatch'
-        run: python scripts/diagnose_bse_financials.py --symbol "${{ inputs.symbol }}" --limit "${{ inputs.limit }}"
+      - name: Probe live BSE feed after merge or manual dispatch
+        run: python scripts/diagnose_bse_financials.py --symbol "${{ inputs.symbol || '' }}" --limit "${{ inputs.limit || '5' }}"
