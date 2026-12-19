@@ -129,6 +129,9 @@ class NSEFinancialMappingTests(unittest.TestCase):
         self.assertIsNone(error)
         self.assertTrue(rows)
         self.assertEqual(session.headers["Cookie"], "session-cookie=secret")
+        page_calls = [call for call in session.calls if "corporate-integrated-filing" in call[1]]
+        self.assertEqual(len(page_calls), 1)
+        self.assertEqual(page_calls[0][1], "https://www.nseindia.in/companies-listing/corporate-integrated-filing")
         api_calls = [call for call in session.calls if call[1].endswith("/api/integrated-filing-results")]
         self.assertEqual(len(api_calls), 1)
         self.assertEqual(api_calls[0][1], "https://www.nseindia.in/api/integrated-filing-results")
