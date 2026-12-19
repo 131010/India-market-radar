@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 
 import requests
 from pypdf import PdfReader
+from scripts.bse_pdf_statements import extract_statement_pages
 
 RSS_URL = "https://www.bseindia.com/Data/XML/FinancialResultsFeed.aspx"
 ANNOUNCEMENTS_URL = "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"
@@ -201,6 +202,7 @@ def inspect_pdf_attachment(session, record):
         result["result"] = "not_pdf"
         return result
     reader = PdfReader(BytesIO(response.content))
+    statement_pages = extract_statement_pages(reader)
     extracted = " ".join((page.extract_text() or "") for page in reader.pages[:3])
     normalized = " ".join(extracted.split())
     terms = ("financial results", "revenue from operations", "profit before tax",
@@ -210,6 +212,9 @@ def inspect_pdf_attachment(session, record):
         "financial_result_indicators": [term for term in terms if term in normalized.lower()],
         "likely_financial_results": bool(RESULT_TERMS.search(normalized)),
         "text_preview": normalized[:1800],
+        "statement_pages": statement_pages,
+        "statement_page_count": len(statement_pages),
+        "extracted_line_item_count": sum(page["line_item_count"] for page in statement_pages),
     })
     return result
 
