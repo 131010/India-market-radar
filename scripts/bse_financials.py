@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 import requests
 from pypdf import PdfReader
-from bse_pdf_statements import extract_statement_pages
+from scripts.bse_pdf_statements import extract_statement_pages
 
 RSS_URL = "https://www.bseindia.com/Data/XML/FinancialResultsFeed.aspx"
 ANNOUNCEMENTS_URL = "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"
