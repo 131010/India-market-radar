@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: 'Maximum RSS filings to inspect (1-20)'
+        description: 'Maximum RSS and announcement filings to inspect (1-20)'
         required: false
         default: '5'
+  pull_request:
+    paths:
+      - 'scripts/bse_financials.py'
+      - 'tests/test_bse_financials.py'
+      - '.github/workflows/bse-integrated-xbrl-pilot.yml'
 
 permissions:
   contents: read
@@ -20,9 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install requests
+      - name: Install requests and PDF parser
         run: pip install requests pypdf
       - name: Run offline tests
         run: python -m unittest discover -s tests -p 'test_bse_financials.py' -v
-      - name: Probe live BSE Integrated Filing RSS/XBRL
-        run: python scripts/bse_financials.py --limit "${{ inputs.limit }}"
+      - name: Probe live BSE XBRL and announcement PDF routes
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/bse_financials.py --limit "${{ inputs.limit }}" --days 7
