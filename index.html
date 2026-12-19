@@ -859,7 +859,6 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <div class="sv-chips" role="group" aria-label="Filter"><button data-f="all" class="on" onclick="svSet('all')">All <span class="sv-chip-cnt" id="svCntAll">0</span></button><button data-f="early" onclick="svSet('early')">Still early <span class="sv-chip-cnt" id="svCntEarly">0</span></button><button data-f="part" onclick="svSet('part')">Partly priced in <span class="sv-chip-cnt" id="svCntPart">0</span></button><button data-f="late" onclick="svSet('late')">Mostly priced in <span class="sv-chip-cnt" id="svCntLate">0</span></button><button data-f="leak" onclick="svSet('leak')">Moved before news <span class="sv-chip-cnt" id="svCntLeak">0</span></button></div>
 </div>
 <div id="svList" class="sv-list"></div>
-<div class="sv-more">Explore: <a onclick="go('screener')">Screener</a> · <a onclick="go('home')">3D Radar</a> · <a onclick="go('fno')">F&amp;O Strategies</a> · <a onclick="go('methodology')">Formula Sandbox</a> · <a onclick="go('watchlist')">My Watchlist</a> · <a onclick="openHelp()">Word guide</a><br>Information only, not investment advice.</div>
 </section></main>
 <main id="page-fno" class="page"><div class="fno"><h1>F&amp;O Strategies</h1><p class="sub">Explore option strategies and their expiry payoffs.</p><div class="note">Educational tool with sample premiums only. Check current NSE lot size and live option prices before trading.</div><div class="chips" id="fno-sl"></div><div class="two"><div class="card"><div class="row"><div><label>Nifty level (spot)</label><input id="fno-sp" type="number" value="24000" oninput="fnoLoad(true)"></div><div><label>Lot size</label><input id="fno-lot" type="number" value="75" oninput="fnoDraw()"></div></div><div class="sc"><svg id="fno-ch" viewBox="0 0 640 300" width="100%"></svg></div><div id="fno-hv" class="sub">Move over graph to see expiry P&amp;L.</div><div class="stats" id="fno-st"></div></div><div class="card"><h2 id="fno-sn"></h2><div id="fno-sw" class="sub"></div><h2>Trade legs</h2><ol id="fno-stp"></ol><table id="fno-lg"></table><p class="sub" id="fno-sr"></p></div></div></div></main>
 <main id="page-home" class="page">
@@ -1306,20 +1305,6 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <div id="staleBanner" hidden role="status" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:10px 16px;background:#7a4b00;color:#fff;font-size:13px;text-align:center"></div>
 <div id="toast"></div>
 
-<footer>
-  <div class="wrap">
-    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
-      <button class="s-tab" onclick="go('home')">Home</button>
-      <button class="s-tab" onclick="go('screener')">Screener</button>
-      <button class="s-tab" onclick="go('sectors')">Sectors</button>
-      <button class="s-tab" onclick="go('silent')">Hidden Gems</button>
-      <button class="s-tab" onclick="go('leakage')">Early Movers</button>
-      <button class="s-tab" onclick="go('track')">Track Record</button>
-      <button class="s-tab" onclick="go('about')">About &amp; Disclaimer</button>
-    </div>
-    <p><b>Market Radar</b> · Automated news &amp; price-action analytics for informational purposes only — not SEBI-registered investment advice. This demo uses sample data. A live version would use public RSS feeds, NSE data and Yahoo Finance.</p>
-  </div>
-</footer>
 
 <script>
 const LS={get(k){try{return window["local"+"Storage"].getItem(k)}catch(e){return null}},set(k,v){try{window["local"+"Storage"].setItem(k,v)}catch(e){}}};
