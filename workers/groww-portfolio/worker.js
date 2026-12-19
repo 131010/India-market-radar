@@ -73,7 +73,8 @@ async function growwToken(env) {
   // Cache is edge-local; cache key changes at UTC date boundary. The token
   // itself is never returned to the browser.
   const cache = caches.default;
-  const cacheKey = new Request("https://portfolio-token-cache.internal/" + new Date().toISOString().slice(0,10));
+  const ist = new Date(Date.now() + 330 * 60 * 1000);
+  const cacheKey = new Request("https://portfolio-token-cache.internal/" + ist.toISOString().slice(0,10) + "-" + (ist.getUTCHours() >= 6 ? "post6" : "pre6"));
   const hit = await cache.match(cacheKey);
   if (hit) return (await hit.json()).access_token;
 
@@ -88,8 +89,14 @@ async function growwToken(env) {
   const body = await res.json().catch(()=>({}));
   const token = body.access_token || body.token || body.data?.access_token;
   if (!res.ok || !token) throw new Error("Groww token request failed (" + res.status + "): " + (body.message || body.error || "No access token returned. Check daily API-key approval in Groww."));
+  // Groww invalidates API tokens at 06:00 IST. Do not cache across that boundary.
+  const istNow = new Date(Date.now() + 330 * 60 * 1000);
+  const nextSix = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate(), 6, 0, 0));
+  if (istNow.getUTCHours() >= 6) nextSix.setUTCDate(nextSix.getUTCDate() + 1);
+  const secondsToBoundary = Math.max(60, Math.floor((nextSix.getTime() - istNow.getTime()) / 1000) - 60);
+  const ttl = Math.min(TOKEN_CACHE_SECONDS, secondsToBoundary);
   await cache.put(cacheKey, new Response(JSON.stringify({access_token:token}), {
-    headers:{"content-type":"application/json","cache-control":"public, max-age="+TOKEN_CACHE_SECONDS}
+    headers:{"content-type":"application/json","cache-control":"public, max-age="+ttl}
   }));
   return token;
 }
@@ -142,21 +149,22 @@ async function buildPortfolio(env) {
     });
   }
   const valued = rows.filter(x=>x.current_value !== null);
-  const invested = valued.reduce((a,x)=>a+x.invested,0);
+  const invested = rows.reduce((a,x)=>a+x.invested,0);
   const current = valued.reduce((a,x)=>a+x.current_value,0);
   const day = valued.reduce((a,x)=>a+x.day_change,0);
   const previous = current-day;
   const latestDates = [...new Set(valued.map(x=>x.price_as_of).filter(Boolean))];
+  const complete = unpriced === 0 && valued.length === rows.length;
   return {
     status: unpriced ? "partial" : "ok",
     source:"Groww holdings + NSE official bhavcopy",
     market_as_of:latestDates.sort().at(-1) || breadth.as_of || null,
     holdings_count:rows.length, valued_count:valued.length,
-    invested:Number(invested.toFixed(2)), current_value:Number(current.toFixed(2)),
-    overall_return:Number((current-invested).toFixed(2)),
-    overall_return_pct:invested ? Number(((current/invested-1)*100).toFixed(2)) : null,
-    day_change:Number(day.toFixed(2)),
-    day_change_pct:previous ? Number((day/previous*100).toFixed(2)) : null,
+    invested:Number(invested.toFixed(2)), current_value:complete?Number(current.toFixed(2)):null,
+    overall_return:complete?Number((current-invested).toFixed(2)):null,
+    overall_return_pct:complete && invested ? Number(((current/invested-1)*100).toFixed(2)) : null,
+    day_change:complete?Number(day.toFixed(2)):null,
+    day_change_pct:complete && previous ? Number((day/previous*100).toFixed(2)) : null,
     unpriced_count:unpriced, unmapped_count:unmapped,
     rows
   };
