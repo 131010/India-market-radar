@@ -172,7 +172,7 @@ def main():
     output_path = os.environ.get("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8") as output_file:
-            output_file.write(f"batch_selected={len(selected)}\\n")
+            output_file.write(f"batch_selected={len(selected)}\n")
     run_id = mdlib.start_run(client, "company_financials")
     total_written = 0
     successes = 0
