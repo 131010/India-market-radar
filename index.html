@@ -3093,6 +3093,19 @@ async function nseReload(){if(NSE_LOADING)return;NSE_LOADING=true;$("nse-meta").
 function nseFiltered(){const q=NSE_QUERY.toLowerCase();return NSE_DIRECTORY.filter(c=>{const s=nseSegment(c),ok=NSE_FILTER==="all"||(NSE_FILTER==="main"&&s==="Main board")||(NSE_FILTER==="sme"&&s==="SME")||(NSE_FILTER==="etf"&&s==="ETF");return ok&&(!q||[c.symbol,c.company_name,c.isin,c.industry].some(v=>String(v||"").toLowerCase().includes(q)));}).sort((a,b)=>(a.company_name||a.symbol).localeCompare(b.company_name||b.symbol));}
 function nseRender(){const a=nseFiltered(),pages=Math.max(1,Math.ceil(a.length/NSE_PAGE_SIZE));NSE_PAGE=Math.min(NSE_PAGE,pages-1);const start=NSE_PAGE*NSE_PAGE_SIZE,shown=a.slice(start,start+NSE_PAGE_SIZE);$("nse-summary").textContent=a.length.toLocaleString("en-IN")+" matching securities · "+NSE_DIRECTORY.length.toLocaleString("en-IN")+" active NSE records loaded";$("nse-rows").innerHTML=shown.length?shown.map(c=>'<tr><td>'+nseEsc(c.company_name||c.symbol)+'</td><td class="mono">'+nseEsc(c.symbol)+'</td><td>'+nseEsc(nseSegment(c))+'</td><td class="mono">'+nseEsc(c.series||"—")+'</td><td class="mono">'+nseEsc(c.isin||"—")+'</td><td>'+nseEsc(c.industry||"—")+'</td><td><a href="#" data-symbol="'+encodeURIComponent(c.symbol)+'" onclick="event.preventDefault();nseOpenFinancials(this.dataset.symbol)">Financials</a></td></tr>').join(""):'<tr><td colspan="7">No securities match.</td></tr>';$("nse-page-info").textContent="Showing "+(a.length?start+1:0)+"–"+Math.min(start+NSE_PAGE_SIZE,a.length)+" of "+a.length+" · Page "+(NSE_PAGE+1)+" / "+pages;$("nse-prev").disabled=NSE_PAGE===0;$("nse-next").disabled=NSE_PAGE>=pages-1;}
 function nseOpenFinancials(s){go("financials");setTimeout(()=>{$("fin-company").value=decodeURIComponent(s);finLoad();},100);}function nseSetFilter(f){NSE_FILTER=f;NSE_PAGE=0;document.querySelectorAll("[data-nse-filter]").forEach(b=>b.classList.toggle("on",b.dataset.nseFilter===f));nseRender();}function nseSearchChanged(){NSE_QUERY=$("nse-q").value;NSE_PAGE=0;nseRender();}function nsePage(d){NSE_PAGE+=d;nseRender();$("page-nse-universe").scrollIntoView({behavior:"smooth",block:"start"});}
+// Capture the NSE navigation click before inline handlers; this also avoids stale/blocked inline-handler behaviour.
+document.addEventListener("click",function(event){
+ const button=event.target.closest('.nav-btn[data-page="nse-universe"]');
+ if(!button)return;
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ try{go("nse-universe");}
+ catch(error){
+  console.error("NSE Universe navigation failed:",error);
+  const meta=document.getElementById("nse-meta");
+  if(meta)meta.textContent="Could not open NSE Universe: "+(error&&error.message?error.message:"navigation error");
+ }
+},true);
 </script>
 <script>go('homehub');</script>
 <script src="feed-health.js" defer></script>
