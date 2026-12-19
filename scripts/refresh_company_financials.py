@@ -18,6 +18,7 @@ import yfinance as yf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdlib  # noqa: E402
 from nse_financials import fetch_nse_annual_statements  # noqa: E402
+from financial_normalization import normalize_statement_row, SCHEMA_VERSION  # noqa: E402
 
 STATEMENTS = (
     ("income", "annual", "income_stmt"),
@@ -229,6 +230,10 @@ def main():
                     print(f"  {symbol}: Yahoo supplied {len(fallback_rows)} rows for missing categories", flush=True)
                 else:
                     print(f"  {symbol}: NSE supplied all six statement/frequency categories; Yahoo not needed", flush=True)
+                # Add canonical classifications without modifying raw provider values.
+                for row in rows:
+                    row['normalized_data'] = normalize_statement_row(row)
+                    row['normalization_version'] = SCHEMA_VERSION
                 written = 0
                 for offset in range(0, len(rows), 100):
                     batch = rows[offset:offset + 100]
