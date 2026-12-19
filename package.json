@@ -1,0 +1,19 @@
+{
+  "name": "india-market-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "See which Indian stocks are in the news and whether the price has already reacted. Plain-English guides on every page.",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js && node --check feed-health.js",
+    "start": "node server.js",
+    "lint": "node --check server.js && node --check feed-health.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

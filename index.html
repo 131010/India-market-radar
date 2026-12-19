@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#030307">
 <link rel="canonical" href="https://131010.github.io/India-market-radar/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📡%3C/text%3E%3C/svg%3E">
-<title>India Market Radar: Indian stock news, explained simply</title>
+<title>Market Radar: Indian stock news, explained simply</title>
 <meta name="description" content="See which Indian stocks are in the news and whether the price has already reacted. Plain-English guides on every page.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://131010.github.io/India-market-radar/">
-<meta property="og:title" content="India Market Radar — Has the price already reacted to the news?">
+<meta property="og:title" content="Market Radar — Has the price already reacted to the news?">
 <meta property="og:description" content="Which Indian stocks are in the news, and has the price already reacted? Explained simply.">
 <meta property="og:image" content="https://131010.github.io/India-market-radar/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -510,7 +510,7 @@ main.page{max-width:1060px;margin:0 auto;padding:24px 16px 60px;min-height:60vh}
 @media(max-width:900px){nav{overflow-x:auto}.nav-center{flex:0 0 auto}.nav-right{display:none}}
 @media(max-width:600px){main.page{padding:20px 12px 48px}.hub-grid{grid-template-columns:1fr}}
 
-/* India Market Radar · redesigned dark research workspace */
+/* Market Radar · redesigned dark research workspace */
 :root{--bg:#080e18;--surf:rgba(16,27,43,.96);--surf-solid:#101b2b;--surf2:#142236;--line:#223248;--line-hi:#30445e;--ink:#e9f0f8;--mut:#8fa1b8;--blue:#2879e8;--grn:#25c281;--red:#f06469;--amb:#e8b65b;--h:Inter,ui-sans-serif,system-ui,sans-serif;--b:Inter,ui-sans-serif,system-ui,sans-serif;--m:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--b);padding-left:238px;overflow-x:hidden}
 .bg-mesh{opacity:.2;background:radial-gradient(circle at 82% 10%,rgba(40,121,232,.14),transparent 42%),radial-gradient(circle at 10% 85%,rgba(37,194,129,.06),transparent 45%)}
@@ -636,7 +636,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 
 <!-- Redesigned navigation shell; all production page modules and data logic remain unchanged -->
 <nav class="sidebar" id="siteSidebar" aria-label="Primary navigation">
- <div class="brand" onclick="go('homehub')" aria-label="India Market Radar home"><div class="brand-mark"></div><span class="logo">INDIA MARKET RADAR<small>Market intelligence</small></span><button class="sidebar-close" type="button" aria-label="Close navigation" onclick="event.stopPropagation();toggleMobileMenu(false)">×</button></div>
+ <div class="brand" onclick="go('homehub')" aria-label="Market Radar home"><div class="brand-mark"></div><span class="logo">MARKET RADAR<small>Market intelligence</small></span><button class="sidebar-close" type="button" aria-label="Close navigation" onclick="event.stopPropagation();toggleMobileMenu(false)">×</button></div>
  <div class="side-label">Workspace</div>
  <div class="nav-center" role="navigation" aria-label="Main pages">
   <button class="nav-btn active" data-page="homehub" onclick="go('homehub')"><i>▦</i>Dashboard</button>
@@ -665,7 +665,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
  <div class="sidebottom"><div><span class="statusdot"></span><b>Data pipeline connected</b></div><div class="side-updated">Production data refreshes automatically</div><div class="side-legal">Market information for research and education.</div></div>
 </nav>
 <header class="subnav" role="banner"><div class="wrap subnav-inner">
- <div class="crumb"><button class="mobile-menu" id="mobileMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteSidebar" onclick="toggleMobileMenu()">☰</button><b>India Market Radar</b><span>/</span><span id="currentPageLabel">Dashboard</span></div>
+ <div class="crumb"><button class="mobile-menu" id="mobileMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteSidebar" onclick="toggleMobileMenu()">☰</button><b>Market Radar</b><span>/</span><span id="currentPageLabel">Dashboard</span></div>
  <div class="top-actions"><button class="cmd-btn" onclick="openCmd()"><span>Search stocks, sectors &amp; pages</span> <kbd>⌘K</kbd></button><span class="live-pill" id="livePill"><span class="dot"></span> <span id="pillTxt">NSE · IST</span></span><span class="demo-pill" data-tip="Live and illustrative modules are labelled within their respective pages.">DATA STATUS</span></div>
  <div class="regime-bar"><span data-tip="Visual mood preview only; does not change market data.">MARKET MOOD:</span><button class="reg-btn on" onclick="setRegime('calm', this)">Calm</button><button class="reg-btn" onclick="setRegime('rally', this)">Rising</button><button class="reg-btn" onclick="setRegime('volatile', this)">Volatile</button></div>
 </div></header>
@@ -674,7 +674,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <!-- ====================================================================== -->
 <main id="page-homehub" class="page active">
   <div class="dash-head">
-    <div><div class="eyebrow">INDIA MARKET RADAR · MARKET INTELLIGENCE</div><h1>Market dashboard</h1><p class="hub-lead">A live view of market context, stock reactions, sector activity and the latest market headlines.</p></div>
+    <div><div class="eyebrow">MARKET RADAR · MARKET INTELLIGENCE</div><h1>Market dashboard</h1><p class="hub-lead">A live view of market context, stock reactions, sector activity and the latest market headlines.</p></div>
     <div class="dash-meta" id="dashUpdated">Waiting for production data…</div>
   </div>
   <section class="dash-section" style="margin-top:0">
@@ -702,7 +702,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
     <div class="dash-events-grid"><div class="dash-event"><b>Corporate results &amp; filings</b><p>Use the Event Guide to inspect tracked company announcements. A verified forward results calendar is not currently part of the live data feed.</p></div><div class="dash-event"><b>Policy &amp; macro events</b><p>Macro event dates are not currently supplied by the production data pipeline; no unverified dates are displayed here.</p></div><div class="dash-event"><b>Company-specific catalysts</b><p>Review live headlines and exchange disclosures in News Intelligence and the Stock Research pages.</p></div></div>
   </section>
   <section class="dash-section">
-    <div class="dash-section-head"><h2>Explore India Market Radar</h2><span class="dash-meta">Research tools</span></div>
+    <div class="dash-section-head"><h2>Explore Market Radar</h2><span class="dash-meta">Research tools</span></div>
     <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')" style="text-align:left;color:inherit;cursor:pointer"><b>Today’s Stocks</b><p>Review the full tracked stock list and price-versus-news signals.</p></button><button class="dash-explore" onclick="go('dossier')" style="text-align:left;color:inherit;cursor:pointer"><b>Stock Research</b><p>Open company-level charts, headlines, scores and peer context.</p></button><button class="dash-explore" onclick="go('fno')" style="text-align:left;color:inherit;cursor:pointer"><b>F&amp;O Intelligence</b><p>Explore option strategies and expiry payoff profiles.</p></button><button class="dash-explore" onclick="go('watchlist')" style="text-align:left;color:inherit;cursor:pointer"><b>Watchlist</b><p>Keep track of selected companies in this browser.</p></button><button class="dash-explore" onclick="go('silent')" style="text-align:left;color:inherit;cursor:pointer"><b>Hidden Gems</b><p>Find quieter companies with limited news coverage.</p></button><button class="dash-explore" onclick="go('methodology')" style="text-align:left;color:inherit;cursor:pointer"><b>Insights &amp; Methodology</b><p>Understand the scoring approach, assumptions and limitations.</p></button></div>
   </section>
 </main>
@@ -1144,7 +1144,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       <div class="spot-card">
         <h3>Why I Built This</h3>
         <p style="color:#c6c9da;font-size:14.5px">Most apps show headlines in one feed and charts in another. By the time an everyday investor sees an order win or USFDA approval across five portals, much of the move may already be in the price — or early buyers may already have pushed it up.</p>
-        <p style="color:#c6c9da;font-size:14.5px">India Market Radar is designed to pair NSE-listed equities with public news feeds, Nifty 500 peer tables and Yahoo Finance data. This demo uses sample data only.</p>
+        <p style="color:#c6c9da;font-size:14.5px">Market Radar is designed to pair NSE-listed equities with public news feeds, Nifty 500 peer tables and Yahoo Finance data. This demo uses sample data only.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
           <a class="btn ghost sm" href="https://github.com/131010/India-market-radar" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
@@ -1153,7 +1153,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 
     <div class="spot-card" style="border-color:rgba(255,43,74,.38);background:rgba(255,43,74,.07)">
       <h3 style="color:#ff7e92">Important: please read this first</h3>
-      <p style="margin:0;color:#e4cad0;font-size:14px">India Market Radar is an automated news and price-action research dashboard built strictly for educational and informational purposes. It is <b>not</b> a SEBI-registered Investment Adviser (IA) or Research Analyst (RA) service, nor a recommendation to buy, sell, or hold any security. In this demo, all stocks, prices, headlines and scores are sample data. In a live version, feeds and prices would come from public endpoints and may be delayed or inaccurate. Always verify filings on NSE/BSE and consult a SEBI-registered advisor before investing.</p>
+      <p style="margin:0;color:#e4cad0;font-size:14px">Market Radar is an automated news and price-action research dashboard built strictly for educational and informational purposes. It is <b>not</b> a SEBI-registered Investment Adviser (IA) or Research Analyst (RA) service, nor a recommendation to buy, sell, or hold any security. In this demo, all stocks, prices, headlines and scores are sample data. In a live version, feeds and prices would come from public endpoints and may be delayed or inaccurate. Always verify filings on NSE/BSE and consult a SEBI-registered advisor before investing.</p>
     </div>
   </div>
 </main>
@@ -1195,7 +1195,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       <button class="s-tab" onclick="go('track')">Track Record</button>
       <button class="s-tab" onclick="go('about')">About &amp; Disclaimer</button>
     </div>
-    <p><b>India Market Radar</b> · Automated news &amp; price-action analytics for informational purposes only — not SEBI-registered investment advice. This demo uses sample data. A live version would use public RSS feeds, NSE data and Yahoo Finance.</p>
+    <p><b>Market Radar</b> · Automated news &amp; price-action analytics for informational purposes only — not SEBI-registered investment advice. This demo uses sample data. A live version would use public RSS feeds, NSE data and Yahoo Finance.</p>
   </div>
 </footer>
 
@@ -2164,7 +2164,7 @@ function exportSnapshotPNG(){
   ctx.strokeRect(28,28,1144,574);
 
   ctx.fillStyle = "#3b82ff"; ctx.font = '700 20px "JetBrains Mono", monospace';
-  ctx.fillText("INDIA MARKET RADAR · STOCK NEWS & PRICE SNAPSHOT", 64, 86);
+  ctx.fillText("MARKET RADAR · STOCK NEWS & PRICE SNAPSHOT", 64, 86);
 
   ctx.fillStyle = "#ffffff"; ctx.font = '800 62px "Unbounded", sans-serif';
   ctx.fillText(s.symbol, 64, 166);
@@ -2195,7 +2195,7 @@ function exportSnapshotPNG(){
   ctx.fillText("131010.github.io/India-market-radar  ·  For informational research only, not SEBI investment advice.", 64, 562);
 
   const a = document.createElement("a");
-  a.download = `${s.symbol}-india-market-radar.png`;
+  a.download = `${s.symbol}-market-radar.png`;
   a.href = cv.toDataURL("image/png");
   a.click();
   toast(`Saved ${s.symbol} 1200×630 Share Card (PNG)`);
