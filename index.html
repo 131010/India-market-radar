@@ -764,12 +764,11 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .dash-head .hub-lead{margin:0;max-width:680px}
 .dash-meta{font:10px var(--m);color:var(--mut);text-align:right}
 .dash-section{margin-top:22px}
-#mrGrowwCard{position:relative;overflow:hidden;margin-top:18px;background:linear-gradient(135deg,rgba(40,121,232,.07) 0%,#101b2b 42%,#0e1827 100%);border:1px solid #243750;border-left:3.5px solid #2879e8;border-radius:12px;padding:18px 20px}
-#mrGrowwCard::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at 0% 0%,rgba(40,121,232,.11),transparent 62%)}
+#mrGrowwCard{position:relative;overflow:hidden;margin-top:18px;background:linear-gradient(135deg,rgba(40,121,232,.07) 0%,#101b2b 46%,#0d1726 100%);border:1px solid #243750;border-left:3.5px solid #2879e8;border-radius:12px;padding:18px 20px 15px}
+#mrGrowwCard::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(460px circle at 0% 0%,rgba(40,121,232,.11),transparent 62%)}
 .mr-groww-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .mr-groww-brand{display:flex;align-items:center;gap:12px;min-width:0}
 .mr-groww-ico{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(40,121,232,.24),rgba(37,194,129,.14));border:1px solid rgba(40,121,232,.36);color:#8ec0ff}
-.mr-groww-eyebrow{font:700 9.5px/1.2 var(--m);letter-spacing:.12em;text-transform:uppercase;color:#69aaf3;margin-bottom:2px}
 .mr-groww-title{font:700 17px/1.2 var(--b);letter-spacing:-.02em;color:#f2f6fc;margin:0}
 .mr-groww-sub{font:400 11.5px/1.4 var(--b);color:var(--mut);margin:3px 0 0}
 .mr-groww-btn{border:1px solid #3c8df7;background:#2879e8;color:#fff;border-radius:8px;padding:9px 16px;font:650 12px/1.2 var(--b);cursor:pointer;box-shadow:0 4px 14px rgba(40,121,232,.28);transition:filter .15s,transform .15s,background .15s;white-space:nowrap}
@@ -777,24 +776,59 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .mr-groww-btn.is-unlocked{background:#142237;border-color:#2e435e;color:#dce8f5;box-shadow:none}
 .mr-groww-btn.is-unlocked:hover{background:#1b2d47;border-color:#4b7bb4;color:#fff}
 .mr-groww-btn:disabled{opacity:.55;cursor:wait;transform:none}
-.mr-groww-metrics{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
-.mr-groww-metric{--mg-c:#2879e8;position:relative;overflow:hidden;min-width:0;padding:14px 15px 13px;background:#0c1726;border:1px solid #1f3148;border-bottom:2px solid #28405d;border-radius:10px;transition:transform .16s ease,border-color .16s ease,background .16s ease}
-.mr-groww-metric:hover{transform:translateY(-2px);background:#0f1d30;border-color:#304b6d}
-.mr-groww-metric small{display:block;color:#8fa6c2;font:700 10px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-.mr-groww-metric-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.mr-groww-metric strong{display:block;font:700 clamp(17px,1.9vw,22px)/1.15 var(--m);color:#f3f7fc;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.mr-groww-metric .mr-groww-pct{display:inline-flex;align-items:center;font:700 11px/1.1 var(--m);padding:3px 7px;border-radius:5px;background:rgba(143,161,184,.12);color:#b8c8dc;border:1px solid rgba(143,161,184,.2);font-variant-numeric:tabular-nums}
+
+.mr-groww-body{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:14px;margin-top:16px;align-items:stretch}
+.mr-groww-hero{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:16px 18px 12px;border-radius:10px;background:linear-gradient(180deg,rgba(15,29,48,.92) 0%,#0b1524 100%);border:1px solid #1f3148}
+.mr-groww-hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.mr-groww-label{display:block;color:#8fa6c2;font:700 10px/1.2 var(--m);letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.mr-groww-big{display:inline-flex;align-items:baseline;font:700 clamp(26px,2.9vw,36px)/1.08 var(--m);letter-spacing:-.02em;color:#f4f8fd;font-variant-numeric:tabular-nums}
+.mr-groww-big .mr-dec{font-size:.62em;color:#87a0bd;font-weight:600;margin-left:1px}
+.mr-groww-hero-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.mr-groww-delta-pill{display:inline-flex;align-items:center;gap:4px;font:700 11.5px/1.15 var(--m);padding:4px 8px;border-radius:6px;background:rgba(143,161,184,.12);color:#b8c8dc;border:1px solid rgba(143,161,184,.2);font-variant-numeric:tabular-nums}
+.mr-groww-delta-pill:empty{display:none}
+.mr-groww-delta-pill.is-pos{background:rgba(37,194,129,.14);color:#5be2ab;border-color:rgba(37,194,129,.34)}
+.mr-groww-delta-pill.is-neg{background:rgba(240,100,105,.15);color:#f79296;border-color:rgba(240,100,105,.36)}
+.mr-groww-inv-ref{font:500 11.5px/1.2 var(--b);color:#8fa1b8}
+.mr-groww-inv-ref strong{font:600 12px var(--m);color:#cfdceb;font-variant-numeric:tabular-nums;margin-left:4px}
+
+.mr-groww-chart{margin-top:12px;width:100%}
+.mr-groww-chart svg{display:block;width:100%;height:112px;overflow:visible}
+
+.mr-groww-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mr-groww-metric{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0;padding:14px 16px;background:#0c1726;border:1px solid #1f3148;border-left:3px solid #355072;border-radius:10px;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.mr-groww-metric:hover{transform:translateY(-1px);background:#0f1d30;border-color:#304b6d}
+.mr-groww-metric-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mr-groww-metric small{display:block;color:#8fa6c2;font:700 10px/1.2 var(--m);letter-spacing:.09em;text-transform:uppercase;margin:0}
+.mr-groww-arrow{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:700 12px/1 var(--b);background:rgba(143,161,184,.12);color:#9eb3cc}
+.mr-groww-metric-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mr-groww-metric strong{display:inline-flex;align-items:baseline;font:700 clamp(20px,2vw,25px)/1.1 var(--m);color:#f3f7fc;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mr-groww-metric strong .mr-dec{font-size:.66em;opacity:.72;font-weight:600;margin-left:1px}
+.mr-groww-metric .mr-groww-pct{display:inline-flex;align-items:center;font:700 11.5px/1.1 var(--m);padding:4px 8px;border-radius:6px;background:rgba(143,161,184,.12);color:#b8c8dc;border:1px solid rgba(143,161,184,.2);font-variant-numeric:tabular-nums}
 .mr-groww-metric .mr-groww-pct:empty{display:none}
-.mr-groww-metric.is-pos{border-bottom-color:#25c281;background:linear-gradient(180deg,rgba(37,194,129,.08) 0%,#0c1726 70%);border-color:rgba(37,194,129,.28)}
+.mr-groww-metric.is-pos{border-left-color:#25c281;background:linear-gradient(135deg,rgba(37,194,129,.09) 0%,#0c1726 68%);border-color:rgba(37,194,129,.26)}
 .mr-groww-metric.is-pos strong{color:#25c281}
+.mr-groww-metric.is-pos .mr-groww-arrow{background:rgba(37,194,129,.16);color:#3ae09d}
 .mr-groww-metric.is-pos .mr-groww-pct{background:rgba(37,194,129,.14);color:#65e4b0;border-color:rgba(37,194,129,.34)}
-.mr-groww-metric.is-neg{border-bottom-color:#f06469;background:linear-gradient(180deg,rgba(240,100,105,.09) 0%,#0c1726 70%);border-color:rgba(240,100,105,.30)}
+.mr-groww-metric.is-neg{border-left-color:#f06469;background:linear-gradient(135deg,rgba(240,100,105,.10) 0%,#0c1726 68%);border-color:rgba(240,100,105,.28)}
 .mr-groww-metric.is-neg strong{color:#f06469}
+.mr-groww-metric.is-neg .mr-groww-arrow{background:rgba(240,100,105,.16);color:#f78085}
 .mr-groww-metric.is-neg .mr-groww-pct{background:rgba(240,100,105,.15);color:#f79296;border-color:rgba(240,100,105,.34)}
-.mr-groww-foot{position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;color:#7e93ad;font:500 10.5px var(--m)}
-.mr-groww-status{position:relative;z-index:1;font:500 11.5px/1.45 var(--b);color:#9eb5cf;background:rgba(40,121,232,.09);border:1px solid rgba(40,121,232,.22);border-radius:8px;padding:8px 11px;margin-top:12px}
+
+.mr-groww-bar-wrap{display:grid;gap:4px}
+.mr-groww-bar{height:5px;border-radius:99px;background:#19293e;overflow:hidden;display:flex}
+.mr-groww-bar i{display:block;height:100%;transition:width .4s ease}
+.mr-groww-bar-cap{display:flex;justify-content:space-between;font:500 10px var(--m);color:#758aa5}
+
+.mr-groww-status{position:relative;z-index:1;font:500 11.5px/1.45 var(--b);color:#9eb5cf;background:rgba(40,121,232,.09);border:1px solid rgba(40,121,232,.22);border-radius:8px;padding:8px 11px;margin-top:11px}
 .mr-groww-status:empty{display:none}
 .mr-groww-status.error{color:#f8a1a6;background:rgba(240,100,105,.10);border-color:rgba(240,100,105,.32)}
+
+.mr-groww-foot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.06);color:#7e93ad;font:500 10.5px var(--m)}
+.mr-groww-meta{display:inline-flex;align-items:center;gap:7px;color:#8fa6c2}
+.mr-groww-meta:empty{display:none}
+.mr-groww-meta::before{content:"";width:6px;height:6px;border-radius:50%;background:#25c281;box-shadow:0 0 6px #25c281}
+
+@media(max-width:900px){.mr-groww-body{grid-template-columns:1fr}}
 .mr-groww-modal[hidden]{display:none}
 .mr-groww-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px}
 .mr-groww-modal-backdrop{position:absolute;inset:0;background:rgba(2,8,18,.78);backdrop-filter:blur(5px)}
@@ -926,21 +960,63 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       <div class="mr-groww-brand">
         <div class="mr-groww-ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
         <div>
-          <div class="mr-groww-eyebrow">Private portfolio</div>
           <h2 class="mr-groww-title">My Investments</h2>
           <p class="mr-groww-sub">Groww stocks · NSE end-of-day valuation · Mutual funds not included</p>
         </div>
       </div>
       <button type="button" class="mr-groww-btn" id="mrGrowwAction" onclick="mrGrowwUnlock()">Unlock portfolio</button>
     </div>
-    <div class="mr-groww-metrics" aria-live="polite">
-      <div class="mr-groww-metric"><small>Invested</small><div class="mr-groww-metric-row"><strong id="mrGrowwInvested">••••••</strong></div></div>
-      <div class="mr-groww-metric"><small>Current Value</small><div class="mr-groww-metric-row"><strong id="mrGrowwCurrent">••••••</strong></div></div>
-      <div class="mr-groww-metric" id="mrGrowwDayBox"><small>Day Change</small><div class="mr-groww-metric-row"><strong id="mrGrowwDay">••••••</strong><span class="mr-groww-pct" id="mrGrowwDayPct"></span></div></div>
-      <div class="mr-groww-metric" id="mrGrowwReturnBox"><small>Overall Return</small><div class="mr-groww-metric-row"><strong id="mrGrowwReturn">••••••</strong><span class="mr-groww-pct" id="mrGrowwReturnPct"></span></div></div>
+
+    <div class="mr-groww-body" aria-live="polite">
+      <div class="mr-groww-hero">
+        <div class="mr-groww-hero-top">
+          <div>
+            <span class="mr-groww-label">Current Value</span>
+            <div class="mr-groww-big" id="mrGrowwCurrent">••••••</div>
+            <div class="mr-groww-hero-meta">
+              <span class="mr-groww-delta-pill" id="mrGrowwHeroPill"></span>
+              <span class="mr-groww-inv-ref">Invested <strong id="mrGrowwInvested">••••••</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="mr-groww-chart" id="mrGrowwChart" aria-label="Portfolio value progression chart"></div>
+      </div>
+
+      <div class="mr-groww-side">
+        <div class="mr-groww-metric" id="mrGrowwDayBox">
+          <div class="mr-groww-metric-head">
+            <small>Day Change</small>
+            <span class="mr-groww-arrow" id="mrGrowwDayArrow" aria-hidden="true">—</span>
+          </div>
+          <div class="mr-groww-metric-row">
+            <strong id="mrGrowwDay">••••••</strong>
+            <span class="mr-groww-pct" id="mrGrowwDayPct"></span>
+          </div>
+          <div class="mr-groww-bar-wrap">
+            <div class="mr-groww-bar"><i id="mrGrowwDayBar" style="width:0%;background:#355072"></i></div>
+            <div class="mr-groww-bar-cap"><span id="mrGrowwPrevLbl">Prev close: —</span><span>Daily move</span></div>
+          </div>
+        </div>
+
+        <div class="mr-groww-metric" id="mrGrowwReturnBox">
+          <div class="mr-groww-metric-head">
+            <small>Overall Return</small>
+            <span class="mr-groww-arrow" id="mrGrowwReturnArrow" aria-hidden="true">—</span>
+          </div>
+          <div class="mr-groww-metric-row">
+            <strong id="mrGrowwReturn">••••••</strong>
+            <span class="mr-groww-pct" id="mrGrowwReturnPct"></span>
+          </div>
+          <div class="mr-groww-bar-wrap">
+            <div class="mr-groww-bar" id="mrGrowwRetBar"><i style="width:0%;background:#2879e8"></i></div>
+            <div class="mr-groww-bar-cap"><span>Cost basis</span><span id="mrGrowwRetRatio">—</span></div>
+          </div>
+        </div>
+      </div>
     </div>
+
     <div class="mr-groww-status" id="mrGrowwStatus"></div>
-    <div class="mr-groww-foot"><span id="mrGrowwAsOf">Prices: not loaded</span></div>
+    <div class="mr-groww-foot"><span class="mr-groww-meta" id="mrGrowwMeta"></span><span id="mrGrowwAsOf">Prices: not loaded</span></div>
   </section>
 
   <div id="mrGrowwModal" class="mr-groww-modal" hidden>
@@ -3674,42 +3750,182 @@ document.addEventListener("click",function(event){
     node.textContent=message;
     node.classList.toggle("error",!!isError);
   }
-  function applyTone(boxId, value, enabled){
-    const box = el(boxId);
-    if(!box) return;
+  const compactMoney = value => value == null || !Number.isFinite(Number(value))
+    ? "—"
+    : "₹" + Math.round(Number(value)).toLocaleString("en-IN");
+  function setSplitMoney(id, text){
+    const node = el(id);
+    if(!node) return;
+    const str = String(text || "");
+    const m = /^([^.]*?)(\.\d{2})$/.exec(str);
+    if(m){
+      node.innerHTML = m[1] + '<span class="mr-dec">' + m[2] + '</span>';
+    }else{
+      node.textContent = str;
+    }
+  }
+  function renderChart(invested, prevClose, current){
+    const wrap = el("mrGrowwChart");
+    if(!wrap) return;
+    const ok = [invested, prevClose, current].every(v => v != null && Number.isFinite(Number(v)));
+    if(!ok){
+      wrap.innerHTML = '<svg viewBox="0 0 460 112" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Unlock portfolio to view value progression">' +
+        '<line x1="28" y1="62" x2="432" y2="62" stroke="#28405d" stroke-width="1.5" stroke-dasharray="5 5"/>' +
+        '<circle cx="48" cy="62" r="4" fill="#101b2b" stroke="#3b5a80" stroke-width="2"/>' +
+        '<circle cx="230" cy="62" r="4" fill="#101b2b" stroke="#3b5a80" stroke-width="2"/>' +
+        '<circle cx="412" cy="62" r="4" fill="#101b2b" stroke="#3b5a80" stroke-width="2"/>' +
+        '<text x="48" y="88" text-anchor="middle" fill="#6f85a1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">INVESTED</text>' +
+        '<text x="230" y="88" text-anchor="middle" fill="#6f85a1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">PREV CLOSE</text>' +
+        '<text x="412" y="88" text-anchor="middle" fill="#6f85a1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">CURRENT</text>' +
+        '<text x="230" y="42" text-anchor="middle" fill="#5e7694" font-family="Inter,system-ui,sans-serif" font-size="11">Value progression appears after unlock</text>' +
+      '</svg>';
+      return;
+    }
+    const vals = [Number(invested), Number(prevClose), Number(current)];
+    const min = Math.min(...vals), max = Math.max(...vals);
+    const span = Math.max(max - min, Math.max(Math.abs(max) * 0.02, 1));
+    const padLow = min - span * 0.18, padHigh = max + span * 0.22;
+    const mapY = v => Number((80 - ((v - padLow) / (padHigh - padLow)) * 54).toFixed(1));
+    const pts = [
+      {x:54, y:mapY(vals[0]), lbl:"INVESTED", val:compactMoney(vals[0])},
+      {x:230, y:mapY(vals[1]), lbl:"PREV CLOSE", val:compactMoney(vals[1])},
+      {x:406, y:mapY(vals[2]), lbl:"TODAY EOD", val:compactMoney(vals[2])}
+    ];
+    const isUp = vals[2] >= vals[0];
+    const stroke = isUp ? "#25c281" : "#f06469";
+    const gradId = "mrGrowwAreaGrad";
+    const dLine = "M "+pts[0].x+" "+pts[0].y+
+      " C "+(pts[0].x+68)+" "+pts[0].y+", "+(pts[1].x-68)+" "+pts[1].y+", "+pts[1].x+" "+pts[1].y+
+      " C "+(pts[1].x+68)+" "+pts[1].y+", "+(pts[2].x-68)+" "+pts[2].y+", "+pts[2].x+" "+pts[2].y;
+    const dArea = dLine + " L "+pts[2].x+" 84 L "+pts[0].x+" 84 Z";
+    const baseY = pts[0].y;
+    wrap.innerHTML = '<svg viewBox="0 0 460 112" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Portfolio value from invested cost through previous close to today">' +
+      '<defs><linearGradient id="'+gradId+'" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="'+stroke+'" stop-opacity="0.28"/>' +
+      '<stop offset="100%" stop-color="'+stroke+'" stop-opacity="0.0"/>' +
+      '</linearGradient></defs>' +
+      '<line x1="32" y1="'+baseY+'" x2="428" y2="'+baseY+'" stroke="#345073" stroke-width="1" stroke-dasharray="4 4"/>' +
+      pts.map(p => '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+p.x+'" y2="84" stroke="rgba(143,161,184,0.16)" stroke-width="1"/>').join("") +
+      '<path d="'+dArea+'" fill="url(#'+gradId+')"/>' +
+      '<path d="'+dLine+'" fill="none" stroke="'+stroke+'" stroke-width="2.6" stroke-linecap="round"/>' +
+      pts.map((p,i) => {
+        const last = i === 2;
+        const valY = Math.max(13, p.y - 11);
+        return (last ? '<circle cx="'+p.x+'" cy="'+p.y+'" r="9" fill="'+stroke+'" fill-opacity="0.2"/>' : '') +
+          '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(last?4.5:3.8)+'" fill="#0b1524" stroke="'+(i===0?"#69aaf3":stroke)+'" stroke-width="2.2"/>' +
+          '<text x="'+p.x+'" y="'+valY+'" text-anchor="middle" fill="'+(last?stroke:"#dce8f5")+'" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="700" font-size="11">'+p.val+'</text>' +
+          '<text x="'+p.x+'" y="102" text-anchor="middle" fill="#7c93ae" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" letter-spacing="0.5">'+p.lbl+'</text>';
+      }).join("") +
+    '</svg>';
+  }
+  function applyTone(boxId, arrowId, value, enabled){
+    const box = el(boxId), arrow = el(arrowId);
     const n = Number(value);
     const active = enabled && value != null && Number.isFinite(n);
-    box.classList.toggle("is-pos", active && n > 0);
-    box.classList.toggle("is-neg", active && n < 0);
+    if(box){
+      box.classList.toggle("is-pos", active && n > 0);
+      box.classList.toggle("is-neg", active && n < 0);
+    }
+    if(arrow){
+      arrow.textContent = !active ? "—" : n > 0 ? "↗" : n < 0 ? "↘" : "→";
+    }
   }
   function resetValues(){
-    ["mrGrowwInvested","mrGrowwCurrent","mrGrowwDay","mrGrowwReturn"].forEach(id=>{if(el(id))el(id).textContent="••••••";});
+    setSplitMoney("mrGrowwCurrent","••••••");
+    if(el("mrGrowwInvested"))el("mrGrowwInvested").textContent="••••••";
+    setSplitMoney("mrGrowwDay","••••••");
+    setSplitMoney("mrGrowwReturn","••••••");
     ["mrGrowwDayPct","mrGrowwReturnPct"].forEach(id=>{if(el(id))el(id).textContent="";});
-    applyTone("mrGrowwDayBox", null, false);
-    applyTone("mrGrowwReturnBox", null, false);
+    const pill = el("mrGrowwHeroPill");
+    if(pill){ pill.textContent=""; pill.className="mr-groww-delta-pill"; }
+    applyTone("mrGrowwDayBox","mrGrowwDayArrow", null, false);
+    applyTone("mrGrowwReturnBox","mrGrowwReturnArrow", null, false);
+    if(el("mrGrowwDayBar")){ el("mrGrowwDayBar").style.width="0%"; el("mrGrowwDayBar").style.background="#355072"; }
+    if(el("mrGrowwPrevLbl"))el("mrGrowwPrevLbl").textContent="Prev close: —";
+    if(el("mrGrowwRetBar"))el("mrGrowwRetBar").innerHTML='<i style="width:0%;background:#2879e8"></i>';
+    if(el("mrGrowwRetRatio"))el("mrGrowwRetRatio").textContent="—";
+    if(el("mrGrowwMeta"))el("mrGrowwMeta").textContent="";
     const btn = el("mrGrowwAction");
     if(btn){ btn.textContent="Unlock portfolio"; btn.classList.remove("is-unlocked"); }
     if(el("mrGrowwAsOf"))el("mrGrowwAsOf").textContent="Prices: not loaded";
+    renderChart(null, null, null);
   }
   function showPortfolio(data){
     const complete=data.status==="ok" && data.current_value!=null;
-    el("mrGrowwInvested").textContent=money(data.invested);
-    el("mrGrowwCurrent").textContent=complete?money(data.current_value):"Unavailable";
-    el("mrGrowwDay").textContent=complete?signedMoney(data.day_change):"Unavailable";
+    const invested = Number(data.invested);
+    const current = Number(data.current_value);
+    const day = Number(data.day_change);
+    const ret = Number(data.overall_return);
+    const prev = complete && Number.isFinite(current) && Number.isFinite(day) ? (current - day) : null;
+
+    if(el("mrGrowwInvested"))el("mrGrowwInvested").textContent=money(data.invested);
+    setSplitMoney("mrGrowwCurrent", complete?money(data.current_value):"Unavailable");
+    setSplitMoney("mrGrowwDay", complete?signedMoney(data.day_change):"Unavailable");
     el("mrGrowwDayPct").textContent=complete?signedPct(data.day_change_pct):"";
-    el("mrGrowwReturn").textContent=complete?signedMoney(data.overall_return):"Unavailable";
+    setSplitMoney("mrGrowwReturn", complete?signedMoney(data.overall_return):"Unavailable");
     el("mrGrowwReturnPct").textContent=complete?signedPct(data.overall_return_pct):"";
-    applyTone("mrGrowwDayBox", data.day_change, complete);
-    applyTone("mrGrowwReturnBox", data.overall_return, complete);
+
+    applyTone("mrGrowwDayBox","mrGrowwDayArrow", data.day_change, complete);
+    applyTone("mrGrowwReturnBox","mrGrowwReturnArrow", data.overall_return, complete);
+
+    const pill = el("mrGrowwHeroPill");
+    if(pill){
+      if(complete && Number.isFinite(ret)){
+        const cls = ret > 0 ? "is-pos" : ret < 0 ? "is-neg" : "";
+        pill.className = "mr-groww-delta-pill " + cls;
+        pill.textContent = (ret > 0 ? "↗ " : ret < 0 ? "↘ " : "") + signedMoney(ret) + " (" + signedPct(data.overall_return_pct) + ")";
+      }else{
+        pill.className = "mr-groww-delta-pill";
+        pill.textContent = "";
+      }
+    }
+
+    const dayBar = el("mrGrowwDayBar");
+    if(dayBar){
+      if(complete && Number.isFinite(Number(data.day_change_pct))){
+        const dp = Number(data.day_change_pct);
+        dayBar.style.width = Math.max(4, Math.min(100, Math.abs(dp) * 16)) + "%";
+        dayBar.style.background = dp > 0 ? "#25c281" : dp < 0 ? "#f06469" : "#3b5a80";
+      }else{
+        dayBar.style.width = "0%";
+      }
+    }
+    if(el("mrGrowwPrevLbl"))el("mrGrowwPrevLbl").textContent = prev != null ? ("Prev close: " + money(prev)) : "Prev close: —";
+
+    const retBar = el("mrGrowwRetBar");
+    if(retBar){
+      if(complete && invested > 0 && current >= 0){
+        const total = Math.max(invested, current);
+        if(ret >= 0){
+          const basePct = (invested / total) * 100;
+          const gainPct = (ret / total) * 100;
+          retBar.innerHTML = '<i style="width:'+basePct.toFixed(1)+'%;background:#2f65ad"></i><i style="width:'+Math.max(gainPct>0?2:0,gainPct).toFixed(1)+'%;background:#25c281"></i>';
+        }else{
+          const curPct = (current / total) * 100;
+          const lossPct = (Math.abs(ret) / total) * 100;
+          retBar.innerHTML = '<i style="width:'+curPct.toFixed(1)+'%;background:#2f65ad"></i><i style="width:'+Math.max(lossPct>0?2:0,lossPct).toFixed(1)+'%;background:#f06469"></i>';
+        }
+        if(el("mrGrowwRetRatio"))el("mrGrowwRetRatio").textContent = ((current / invested) * 100).toFixed(1) + "% of cost";
+      }else{
+        retBar.innerHTML = '<i style="width:0%;background:#2879e8"></i>';
+        if(el("mrGrowwRetRatio"))el("mrGrowwRetRatio").textContent = "—";
+      }
+    }
+
+    renderChart(complete ? invested : null, prev, complete ? current : null);
+
+    const hCount = Number(data.holdings_count || 0);
+    if(el("mrGrowwMeta"))el("mrGrowwMeta").textContent = hCount + " stock holding" + (hCount === 1 ? "" : "s") + " · session active";
     if(el("mrGrowwAsOf"))el("mrGrowwAsOf").textContent="EOD prices as of "+(data.market_as_of||"date unavailable");
     if(data.status==="partial"){
       status("Partial pricing: "+Number(data.unpriced_count||0)+" holding(s) could not be priced. Complete current value, day change and overall return are hidden to avoid misleading totals.",true);
     }else{
-      status("Portfolio loaded · "+Number(data.holdings_count||0)+" stock holding(s) · session expires in up to 8 hours.",false);
+      status("",false);
     }
     const btn = el("mrGrowwAction");
     if(btn){ btn.textContent="Refresh portfolio"; btn.classList.add("is-unlocked"); }
   }
+  renderChart(null, null, null);
   async function fetchPortfolio(){
     const r=await fetch(API+"/portfolio",{method:"GET",headers:{Authorization:"Bearer "+sessionToken},cache:"no-store"});
     const data=await r.json().catch(()=>({}));
