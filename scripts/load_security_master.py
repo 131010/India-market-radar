@@ -200,6 +200,7 @@ def main():
     parser.add_argument("--universe-file", default="universe.csv")
     parser.add_argument("--nifty500-file", default="nifty500.csv")
     parser.add_argument("--allow-fallback", action="store_true", help="explicitly allow the legacy repo universe if official NSE main-board or SME downloads fail")
+    parser.add_argument("--no-deactivate", action="store_true", help="do not deactivate existing stock rows during an initial universe load")
     args = parser.parse_args()
     if args.export_universe and not args.dry_run: parser.error("--export-universe is only allowed with --dry-run")
     frame, source, live = load_equity_list(args.universe_file, allow_fallback=args.allow_fallback)
@@ -231,7 +232,7 @@ def main():
             client.table("stocks").select("symbol").in_("master_source", loaded_sources).eq("active", True).execute().data or []
         )] if known_master and loaded_sources else []
         gone = [symbol for symbol in previous_master if symbol not in current]
-        if live and gone and len(rows) >= 0.9 * (len(previous_master) or len(rows)):
+        if live and not args.no_deactivate and gone and len(rows) >= 0.9 * (len(previous_master) or len(rows)):
             for batch in mdlib.chunked(gone, 100):
                 client.table("stocks").update({"active": False}).in_("symbol", batch).execute()
             deactivated = len(gone)
