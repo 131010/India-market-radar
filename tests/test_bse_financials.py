@@ -134,3 +134,67 @@ class BSEAnnouncementFallbackTests(unittest.TestCase):
         self.assertEqual(result["result"], "pdf_text_extracted")
         self.assertTrue(result["likely_financial_results"])
         self.assertIn("revenue from operations", result["financial_result_indicators"])
+
+
+from scripts.bse_pdf_statements import (
+    parse_numeric_token, extract_statement_page,
+)
+
+
+class BSEPDFStatementExtractionTests(unittest.TestCase):
+    def test_parses_indian_grouped_and_parenthesized_values(self):
+        self.assertEqual(parse_numeric_token("1,23,456.78"), 123456.78)
+        self.assertEqual(parse_numeric_token("(12,345.00)"), -12345.0)
+        self.assertIsNone(parse_numeric_token("—"))
+
+    def test_extracts_income_statement_line_items(self):
+        text = """
+        Unaudited Standalone Financial Results
+        Revenue from operations 5,757.38 4,705.33
+        Other income 24.27 23.97
+        Total income 5,781.65 4,681.36
+        Cost of materials consumed 4,113.38 2,951.61
+        Employee benefits expense 449.08 647.18
+        Finance costs 82.24 9.10
+        Profit before tax 300.00 250.00
+        Net profit 220.00 180.00
+        Basic earnings per share 2.20 1.80
+        """
+        result = extract_statement_page(text, 4)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["statement"], "income")
+        self.assertEqual(result["basis"], "standalone")
+        self.assertGreaterEqual(result["line_item_count"], 7)
+        revenue = next(x for x in result["line_items"] if x["metric"] == "revenue_from_operations")
+        self.assertEqual(revenue["values"], [5757.38, 4705.33])
+
+    def test_extracts_balance_sheet_and_cash_flow_pages(self):
+        balance = """
+        Consolidated Balance Sheet
+        Assets 1000 900
+        Total assets 1000 900
+        Total liabilities 600 550
+        Share capital 100 100
+        Other equity 300 250
+        Borrowings 200 200
+        """
+        cash = """
+        Standalone Cash Flow Statement
+        Net cash from operating activities 100 80
+        Net cash used in investing activities (40) (30)
+        Net cash from financing activities (20) (10)
+        Cash and cash equivalents 50 40
+        Total cash flow 40 40
+        """
+        b = extract_statement_page(balance, 7)
+        c = extract_statement_page(cash, 8)
+        self.assertEqual(b["statement"], "balance_sheet")
+        self.assertEqual(b["basis"], "consolidated")
+        self.assertEqual(c["statement"], "cash_flow")
+        self.assertEqual(c["basis"], "standalone")
+
+    def test_rejects_cover_letter_and_weak_page(self):
+        cover = "Dear Sir, Please find attached the unaudited financial results for your records."
+        weak = "Revenue from operations 100 90"
+        self.assertIsNone(extract_statement_page(cover, 1))
+        self.assertIsNone(extract_statement_page(weak, 2))
