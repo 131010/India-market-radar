@@ -17,7 +17,7 @@ XML = b"""<xbrl xmlns="urn:bse" xmlns:xbrli="http://www.xbrl.org/2003/instance">
   <RevenueFromOperations contextRef="annual" unitRef="INR" decimals="0">800</RevenueFromOperations>
   <Assets contextRef="instant" unitRef="INR" decimals="0">1000</Assets>
   <Assets contextRef="instant_annual" unitRef="INR" decimals="0">900</Assets>
-</xbrli:xbrl>"""
+</xbrl>"""
 
 
 class BSEXBRLMappingTests(unittest.TestCase):
