@@ -12,9 +12,9 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: 'Maximum companies to refresh (0 = entire active NSE universe)'
+        description: 'Companies per resumable batch (50 recommended)'
         required: false
-        default: '0'
+        default: '50'
       force:
         description: 'Ignore refresh age and refetch selected companies'
         type: boolean
@@ -40,7 +40,7 @@ permissions:
 
 concurrency:
   group: company-financial-statements
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -67,7 +67,7 @@ jobs:
         run: python scripts/refresh_company_financials.py --limit "$LIMIT" --refresh-hours "$REFRESH_HOURS" --symbols "$SYMBOLS" $FORCE
 
       - name: Continue full-universe backfill with the next batch
-        if: success() && steps.refresh.outputs.batch_selected == '50' && (github.event_name == 'push' || inputs.backfill == true) && inputs.symbols == ''
+        if: success() && steps.refresh.outputs.batch_selected == '50' && (github.event_name == 'push' || inputs.backfill == true) && !inputs.symbols
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run company-financials.yml --ref main -f limit=50 -f force=false -f refresh_hours=168 -f backfill=true
