@@ -78,7 +78,7 @@ async function growwToken(env) {
   const hit = await cache.match(cacheKey);
   if (hit) return (await hit.json()).access_token;
 
-  const timestamp = String(Date.now());
+  const timestamp = String(Math.floor(Date.now() / 1000));
   const checksumBytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(env.GROWW_API_SECRET + timestamp));
   const checksum = Array.from(new Uint8Array(checksumBytes), b => b.toString(16).padStart(2,"0")).join("");
   const res = await fetch(BASE + "/v1/token/api/access", {
@@ -106,7 +106,20 @@ async function getJson(url, headers = {}) {
   return res.json();
 }
 function parseCsvLine(line) {
-  return line.split(",").map(x=>x.trim().replace(/^"|"$/g,""));
+  // RFC-4180-compatible parser: company names can contain commas and quotes.
+  const fields = [];
+  let value = "", quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (quoted && line[i + 1] === '"') { value += '"'; i++; }
+      else quoted = !quoted;
+    } else if (ch === "," && !quoted) {
+      fields.push(value.trim()); value = "";
+    } else value += ch;
+  }
+  fields.push(value.trim());
+  return fields;
 }
 async function buildPortfolio(env) {
   const token = await growwToken(env);
