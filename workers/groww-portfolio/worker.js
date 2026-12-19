@@ -93,7 +93,7 @@ async function growwToken(env) {
   const istNow = new Date(Date.now() + 330 * 60 * 1000);
   const nextSix = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate(), 6, 0, 0));
   if (istNow.getUTCHours() >= 6) nextSix.setUTCDate(nextSix.getUTCDate() + 1);
-  const secondsToBoundary = Math.max(60, Math.floor((nextSix.getTime() - istNow.getTime()) / 1000) - 60);
+  const secondsToBoundary = Math.max(1, Math.floor((nextSix.getTime() - istNow.getTime()) / 1000) - 60);
   const ttl = Math.min(TOKEN_CACHE_SECONDS, secondsToBoundary);
   await cache.put(cacheKey, new Response(JSON.stringify({access_token:token}), {
     headers:{"content-type":"application/json","cache-control":"public, max-age="+ttl}
