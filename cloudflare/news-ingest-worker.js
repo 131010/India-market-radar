@@ -457,6 +457,7 @@ export default {
       }, { headers: cors });
     }
 
+    // Paginated, public-field-only directory for the complete active NSE universe.
     if (url.pathname === "/companies" && request.method === "GET") {
       if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Company search is not configured" }, { status: 503, headers: cors });
       const requestedLimit = Number(url.searchParams.get("limit") || 40);

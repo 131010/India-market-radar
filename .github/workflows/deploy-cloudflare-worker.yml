@@ -1,6 +1,10 @@
 name: Deploy India Market Radar Cloudflare Worker
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'cloudflare/news-ingest-worker.js'
   workflow_dispatch:
 
 permissions:
