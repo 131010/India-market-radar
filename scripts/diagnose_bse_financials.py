@@ -34,7 +34,7 @@ ATTACHMENT_HEADERS["Sec-Fetch-Site"] = "same-origin"
 
 
 def _safe_attachment_url(filename):
-    if not filename or "/" in filename or "\\\\" in filename or ".." in filename:
+    if not filename or "/" in filename or chr(92) in filename or ".." in filename:
         return None
     url = ATTACHMENT_BASE + filename
     parsed = urlparse(url)
