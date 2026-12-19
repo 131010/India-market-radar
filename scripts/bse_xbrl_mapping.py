@@ -197,6 +197,7 @@ def parse_xbrl_rows(content, symbol, basis_text, source_url, fetched_at=None):
                 slot[metric] = candidate
 
     rows = []
+    diagnostics = []
     for (statement, period_type, period_end), metrics in sorted(grouped.items()):
         if not metrics:
             continue
@@ -216,13 +217,15 @@ def parse_xbrl_rows(content, symbol, basis_text, source_url, fetched_at=None):
             "provider": PROVIDER,
             "source_url": source_url,
             "fetched_at": fetched_at,
-            "_mapping_diagnostics": {
-                "mapped_fact_count": len(metrics),
-                "fact_names": {key: item["fact_name"] for key, item in metrics.items()},
-            },
+        })
+        diagnostics.append({
+            "statement": statement, "period_type": period_type,
+            "period_end": period_end, "mapped_fact_count": len(metrics),
+            "fact_names": {key: item["fact_name"] for key, item in metrics.items()},
         })
     return {
         "rows": rows,
+        "mapping_diagnostics": diagnostics,
         "fact_count": sum(len(row["data"]) for row in rows),
         "periods": sorted({row["period_end"] for row in rows}),
         "unit_ids": sorted(units),
