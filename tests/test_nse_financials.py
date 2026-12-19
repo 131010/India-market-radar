@@ -141,6 +141,26 @@ class NSEFinancialMappingTests(unittest.TestCase):
         self.assertEqual(api_calls[0][2]["period_ended"], "all")
         self.assertEqual(next(r for r in rows if r["statement"] == "income")["data"]["revenue"], 1234.0)
 
+    def test_partial_nse_coverage_does_not_suppress_yahoo_fallback(self):
+        from scripts.refresh_company_financials import missing_statement_fallback
+
+        nse_rows = [
+            {"statement": "income", "period_type": "quarterly", "provider": "NSE"},
+            {"statement": "balance_sheet", "period_type": "quarterly", "provider": "NSE"},
+        ]
+        yahoo_rows = [
+            {"statement": "income", "period_type": "quarterly", "provider": "Yahoo"},
+            {"statement": "income", "period_type": "annual", "provider": "Yahoo"},
+            {"statement": "balance_sheet", "period_type": "annual", "provider": "Yahoo"},
+            {"statement": "cash_flow", "period_type": "quarterly", "provider": "Yahoo"},
+        ]
+        merged = missing_statement_fallback(nse_rows, yahoo_rows)
+        self.assertEqual(len(merged), 5)
+        self.assertEqual(
+            [(r["statement"], r["period_type"]) for r in merged if r["provider"] == "Yahoo"],
+            [("income", "annual"), ("balance_sheet", "annual"), ("cash_flow", "quarterly")],
+        )
+
     def test_nse_missing_cookie_is_reported_without_network(self):
         import scripts.nse_financials as nse_module
         rows, error = nse_module.fetch_nse_annual_statements("TESTCO", "Test Company", "")

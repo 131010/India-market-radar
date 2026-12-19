@@ -1,7 +1,8 @@
-"""Refresh company statements, prioritising NSE Integrated Filing XBRL.
+"""Refresh statements for every active NSE issuer using complementary sources.
 
-Exchange-reported XBRL is the primary source. Yahoo Finance is a fallback only
-when NSE provides no parseable statements. Empty responses never become zeroes.
+NSE XBRL is preferred. Yahoo fills statement/period categories absent from NSE;
+a partial NSE response must not suppress otherwise available Yahoo statements.
+Empty responses never become zeroes.
 """
 import argparse
 import os
@@ -90,6 +91,20 @@ def statement_rows(symbol, frame, statement, period_type, fetched_at):
     return rows
 
 
+def missing_statement_fallback(primary_rows, fallback_rows):
+    """Keep NSE rows authoritative and add Yahoo rows only for missing categories.
+
+    Coverage is assessed independently for income, balance sheet and cash flow,
+    each at annual and quarterly frequency. This avoids the old all-or-nothing
+    fallback, where one NSE row prevented every other statement from being tried.
+    """
+    covered = {(row["statement"], row["period_type"]) for row in primary_rows}
+    return list(primary_rows) + [
+        row for row in fallback_rows
+        if (row["statement"], row["period_type"]) not in covered
+    ]
+
+
 def fetch_symbol(symbol):
     ticker = yf.Ticker(symbol + ".NS")
     fetched_at = datetime.now(timezone.utc).isoformat()
@@ -156,11 +171,9 @@ def main():
                 pass
         if not fresh:
             selected.append(stock)
-    # Prioritise known missing examples, then never-attempted symbols, then
-    # the oldest attempts. This also makes chained batches resumable.
-    priority = {"SWIGGY", "AARTIDRUGS", "AARTIIND", "AARTIPHARM", "AARTISURF", "RELIANCE"}
+    # Process the entire active NSE universe fairly: never-attempted issuers
+    # first, then the oldest attempts. No company-specific allowlist or priority.
     selected.sort(key=lambda stock: (
-        stock["symbol"] not in priority,
         state_by_symbol.get(stock["symbol"], {}).get("last_attempt_at") is not None,
         state_by_symbol.get(stock["symbol"], {}).get("last_attempt_at") or "",
         stock["symbol"],
@@ -199,12 +212,23 @@ def main():
                     errors.append(f"NSE XBRL: {type(exc).__name__}: {str(exc)[:180]}")
                     print(f"  {symbol}: NSE XBRL skipped: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
 
-                # Yahoo remains a fallback, not the primary financial source.
-                if not rows:
-                    print(f"  {symbol}: no NSE data; trying Yahoo Finance fallback", flush=True)
+                # Fill each missing statement/frequency category independently.
+                # An NSE income row must not prevent Yahoo from supplying an
+                # absent balance sheet, cash flow, or annual/quarterly category.
+                covered = {(row["statement"], row["period_type"]) for row in rows}
+                missing = {(statement, period_type) for statement, period_type, _ in STATEMENTS} - covered
+                if missing:
+                    print(f"  {symbol}: NSE coverage {len(covered)}/6 categories; Yahoo checking missing categories", flush=True)
                     yahoo_rows, yahoo_errors = fetch_symbol(symbol)
-                    rows.extend(yahoo_rows)
+                    fallback_rows = [
+                        row for row in yahoo_rows
+                        if (row["statement"], row["period_type"]) in missing
+                    ]
+                    rows = missing_statement_fallback(rows, fallback_rows)
                     errors.extend(yahoo_errors)
+                    print(f"  {symbol}: Yahoo supplied {len(fallback_rows)} rows for missing categories", flush=True)
+                else:
+                    print(f"  {symbol}: NSE supplied all six statement/frequency categories; Yahoo not needed", flush=True)
                 written = 0
                 for offset in range(0, len(rows), 100):
                     batch = rows[offset:offset + 100]
