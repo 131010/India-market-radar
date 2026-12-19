@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+.sv-th{display:grid;gap:9px;margin:10px 0}.sv-th-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sv-sig{background:rgba(255,255,255,.025);border:1px solid var(--line);border-left:3px solid #64748b;border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.5;color:#c4c9dc}.sv-sig small{display:block;color:var(--mut);font-size:10px;text-transform:uppercase;margin-bottom:3px}.sv-th-for{color:#25c281;font-size:12px}.sv-th-watch{color:#ffb020;font-size:12px}.sv-th-meta,.sv-th-na{font-size:11px;color:var(--mut)}.rpt-back{max-width:1700px;margin:0 auto 6px}.rpt-back[hidden]{display:none}.rpt-back button{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surf-solid);color:inherit;cursor:pointer}body.report-ctx #page-dossier .wrap{padding-top:8px!important}@media(max-width:700px){.sv-th-grid{grid-template-columns:1fr}}
 :root{
   --bg:#030307;
   --surf:rgba(13,14,22,.82);
@@ -734,7 +735,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <p class="nse-foot">Directory fields: company name, NSE symbol, listing series, ISIN and industry where available. Prices and financial statements are shown only in their respective live-data modules; inclusion here does not imply those datasets are available.</p></section></main>
 <main id="page-simple" class="page">
 <section class="sv"><h1>Today’s Stocks</h1><p class="sv-sub" id="svSub"></p>
-<div class="sv-how"><b>How to read this:</b> “Still early” means most of the move has not happened yet. “Mostly priced in” means you may be arriving late. Tap Details for reasons.</div>
+<div class="sv-how"><b>How to read this:</b> “Still early” means most of the move has not happened yet. “Mostly priced in” means you may be arriving late. Each card explains the measured signals behind its rank; unavailable data is identified explicitly.</div>
 <div class="sv-tools"><input id="svQ" type="search" placeholder="Search a stock, e.g. TATASTEEL" oninput="svQ=this.value;renderSimple()" aria-label="Search a stock">
 <div class="sv-chips" role="group" aria-label="Filter"><button data-f="all" class="on" onclick="svSet('all')">All</button><button data-f="early" onclick="svSet('early')">🟢 Still early</button><button data-f="part" onclick="svSet('part')">🟡 Partly priced in</button><button data-f="late" onclick="svSet('late')">🔴 Mostly priced in</button><button data-f="leak" onclick="svSet('leak')">⚠ Moved before the news</button></div></div>
 <div id="svList" class="sv-list"></div><div class="sv-more">Explore: <a onclick="go('screener')">Screener</a> · <a onclick="go('home')">3D Radar</a> · <a onclick="go('fno')">F&amp;O Strategies</a> · <a onclick="go('methodology')">Formula Sandbox</a> · <a onclick="go('watchlist')">My Watchlist</a> · <a onclick="openHelp()">Word guide</a><br>Information only, not investment advice.</div></section></main>
@@ -911,7 +912,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <!-- ====================================================================== -->
 <!-- PAGE 03: STOCK REPORT                                                  -->
 <!-- ====================================================================== -->
-<main id="page-dossier" class="page">
+<main id="page-dossier" class="page"><div class="rpt-back" id="rptBack" hidden><button type="button" onclick="reportBack()">← Back to Today’s Stocks</button></div>
   <div class="wrap" style="padding-top:112px">
     <div class="eyebrow">Company-level research · price action · news · peer context</div>
     <h1>Stock Research</h1>
@@ -1435,6 +1436,7 @@ const EVENT_PLAYBOOK = {
 let curPage = "home";
 let heroMode = "heat";
 let curDossier = "BEL";
+let reportCtx = null;
 let sortCol = "heat", sortDir = -1;
 let selectedSector = "Defence";
 let curEventKey = "Order win";
@@ -1457,16 +1459,19 @@ document.addEventListener("keydown", event => {
   if(event.key === "Escape") toggleMobileMenu(false);
 });
 
-function go(page, param){
+function go(page, param, opts){
+  opts=opts||{};
+  if(!opts.ctx&&reportCtx){reportCtx=null;setReportChrome(false)}
+  const navPage=opts.navAs||page;
   toggleMobileMenu(false);
   curPage = page;
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".nav-btn, .s-tab").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+  document.querySelectorAll(".nav-btn, .s-tab").forEach(b => b.classList.toggle("active", b.dataset.page === navPage));
   $("page-" + page).classList.add("active");
   const pageLabel = $("currentPageLabel");
-  const navLabel = document.querySelector('.nav-btn[data-page="' + page + '"]');
+  const navLabel = document.querySelector('.nav-btn[data-page="' + navPage + '"]');
   if(pageLabel) pageLabel.textContent = navLabel ? navLabel.textContent.trim() : page;
-  window.scrollTo({top:0, behavior:"smooth"});
+  window.scrollTo({top:opts.scrollY!=null?opts.scrollY:0,behavior:opts.instant?"auto":"smooth"});
   if(param && page === "dossier") curDossier = param;
 
   requestAnimationFrame(() => {
@@ -1484,8 +1489,17 @@ function go(page, param){
     if(page === "watchlist"){ renderWatchlist(); }
     if(page === "methodology"){ runSandbox(); }
     if(page === "about"){ renderTelemetry(); }
+    if(opts.scrollY!=null)window.scrollTo({top:opts.scrollY,behavior:"auto"});
   });
 }
+
+
+function setReportChrome(on){document.body.classList.toggle("report-ctx",!!on);const b=$("rptBack");if(b)b.hidden=!on}
+function openReport(sym){const from=reportCtx?reportCtx.from:curPage,y=window.scrollY;let hist=true;try{if(!reportCtx){history.replaceState({imr:"page",page:from,y},"");history.pushState({imr:"report",sym,from},"")}else history.replaceState({imr:"report",sym,from},"")}catch(e){hist=false}reportCtx={sym,from,y,hist};setReportChrome(true);go("dossier",sym,{ctx:true,navAs:from,instant:true})}
+function openStockReport(sym){if(curPage==="simple")openReport(sym);else go("dossier",sym)}
+function leaveReport(st){const x=reportCtx,from=st&&st.page||x&&x.from||"simple",y=st&&st.y!=null?st.y:x?x.y:0;reportCtx=null;setReportChrome(false);go(from,undefined,{instant:true,scrollY:y})}
+function reportBack(){if(reportCtx&&reportCtx.hist&&history.state&&history.state.imr==="report")history.back();else leaveReport()}
+addEventListener("popstate",e=>{const s=e.state;if(s&&s.imr==="report"){reportCtx={sym:s.sym,from:s.from,y:0,hist:true};setReportChrome(true);go("dossier",s.sym,{ctx:true,navAs:s.from,instant:true})}else if(reportCtx||document.body.classList.contains("report-ctx")||s&&s.imr==="page")leaveReport(s)});
 
 function setRegime(reg, btn){
   document.body.setAttribute("data-regime", reg);
@@ -1954,7 +1968,7 @@ function openDrawer(sym){
     <p style="font-size:14px;color:#d6d8e6;margin-bottom:16px">${esc(s.headlines[0].t)}</p>
     ${sparkSVG(s.ser, lateColor(s.priced_in))}
     <div style="display:flex;gap:8px;margin-top:20px">
-      <button class="btn" style="flex:1;justify-content:center" onclick="closeDrawer();go('dossier','${s.symbol}')">Open full Stock Report →</button>
+      <button class="btn" style="flex:1;justify-content:center" onclick="closeDrawer();openStockReport('${s.symbol}')">Open full Stock Report →</button>
       <button class="btn ghost" onclick="toggleWatch('${s.symbol}');openDrawer('${s.symbol}')">${watchlist.includes(s.symbol)?'✓ Saved':'+ Watch'}</button>
     </div>
   `;
@@ -1966,6 +1980,7 @@ function closeDrawer(){ $("drawerBg").classList.remove("on"); $("drawer").classL
 /* ==================== PAGE 03: STOCK REPORT ==================== */
 function openDossier(sym){
   curDossier = sym;
+  if(reportCtx){reportCtx.sym=sym;try{history.replaceState({imr:"report",sym,from:reportCtx.from},"")}catch(e){}}
   const s = getStock(sym);
   $("dosPicker").innerHTML = STOCKS.map(x => `<option value="${x.symbol}" ${x.symbol===sym?'selected':''}>${x.symbol} — ${x.name}</option>`).join("");
   $("dosName").textContent = s.name;
@@ -2670,7 +2685,7 @@ tickClock();el.querySelectorAll("[data-count]").forEach(countUp)}
 function reveal(page){const pg=$("page-"+page);if(!pg)return;const io=window._rv||(window._rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const t=e.target;setTimeout(()=>t.style.transitionDelay="",800);window._rv.unobserve(t)}}),{threshold:.06}));
 pg.querySelectorAll(".guide,.spot-card,.sec-tile,.kpi-row > *,.setup-card,.leak-row,.controls-bar,.table-wrap,.chap,.ev-pills").forEach((el,i)=>{if(el.classList.contains("rv"))return;el.classList.add("rv");el.style.transitionDelay=(i%6)*70+"ms";io.observe(el)})}
 
-const _go=go;go=function(page,param){_go(page,param);$("moreBtn").classList.toggle("active",MORE_PAGES.includes(page));closeMore();setTimeout(()=>{updateStrip(page);reveal(page)},60)};
+const _go=go;go=function(page,param,opts){_go(page,param,opts);$("moreBtn").classList.toggle("active",MORE_PAGES.includes(page));closeMore();setTimeout(()=>{updateStrip(page);reveal(page)},60)};
 if(typeof renderTerminal==="function"){const _rt=renderTerminal;renderTerminal=function(){_rt();if(curPage==="screener")updateStrip("screener")}}
 if(typeof renderWatchlist==="function"){const _rw=renderWatchlist;renderWatchlist=function(){_rw();if(curPage==="watchlist")updateStrip("watchlist")}}
 const _od=openDossier;openDossier=function(sym){_od(sym);plainDossier();if(curPage==="dossier")updateStrip("dossier")};
@@ -2739,7 +2754,39 @@ let svF="all",svQ="";
 function svSet(f){svF=f;document.querySelectorAll(".sv-chips button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));renderSimple()}
 function svEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function svBand(s){return s.priced_in<40?"early":s.priced_in<85?"part":"late"}
-function renderSimple(){const box=$("svList");if(!box)return;const lab={early:["t-b","🟢 Still early"],part:["t-a","🟡 Partly priced in"],late:["t-r","🔴 Mostly priced in"]};const q=svQ.trim().toLowerCase();const list=[...STOCKS].filter(s=>(svF==="all"||(svF==="leak"?s.leaky:svBand(s)===svF))&&(!q||(s.symbol+" "+s.name).toLowerCase().includes(q))).sort((a,b)=>((b.leaky?-3:0)+b.quality+b.timing-b.priced_in/40)-((a.leaky?-3:0)+a.quality+a.timing-a.priced_in/40));const when=(typeof LIVE_META!=="undefined"&&LIVE_META&&LIVE_META.scan_ist)?"Last checked "+LIVE_META.scan_ist+" IST":"Sample data shown";$("svSub").textContent=when+" · "+STOCKS.length+" stocks in the news · best opportunities first";box.innerHTML=list.length?list.map(s=>{const b=svBand(s),sym=svEsc(s.symbol),why=svEsc(s.event)+" news. Since then the stock is "+(s.alpha>=0?"up ":"down ")+Math.abs(s.alpha).toFixed(1)+"% compared with Nifty 50, and about "+Math.round(s.priced_in)+"% of its usual move has happened."+(s.leaky?" ⚠ Price started rising before the news.":"");return '<article class="sv-card"><div class="sv-top"><div><b>'+sym+'</b><small>'+svEsc(s.name)+' · '+svEsc(s.sector)+'</small></div><div><span class="tag '+lab[b][0]+'">'+lab[b][1]+'</span><small>₹'+svEsc(s.price)+'</small></div></div><p class="sv-why">'+why+'</p><div class="sv-facts"><span>Business quality: <b>'+Number(s.quality).toFixed(1)+'/10</b></span><span>Good time: <b>'+Number(s.timing).toFixed(1)+'/10</b></span></div><div class="sv-act"><button onclick="openDrawer(\''+sym+'\')">Details</button><button onclick="go(\'dossier\',\''+sym+'\')">Full report</button></div></article>'}).join(""):'<div class="sv-empty">No stocks match. Try All or clear the search.</div>'}
+
+const svNum=v=>v!=null&&v!==""&&String(v).toLowerCase()!=="n/a"&&Number.isFinite(Number(v));
+function svEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function svBand(s){return Number(s.priced_in)<40?"early":Number(s.priced_in)<85?"part":"late"}
+function svSet(f){svF=f;document.querySelectorAll(".sv-chips button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));renderSimple()}
+function svNamed(s){const hl=s.headlines||[];if(!hl.length)return false;const toks=String(s.name||"").toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>=4);const sym=String(s.symbol||"").toLowerCase();return hl.some(h=>{const words=String(h.t||"").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);return words.includes(sym)||toks.some(t=>words.includes(t))})}
+function svThesis(s,rank,total){
+ const rows=[],good=[],watch=[],na=[],h=s.headlines||[],sources=svNum(s.sources_raw)?Number(s.sources_raw):null;
+ const add=(label,body)=>rows.push('<div class="sv-sig"><small>'+label+'</small>'+body+'</div>');
+ let catalyst=h.length+" headline"+(h.length===1?"":"s")+(sources==null?"; source count unavailable":" from "+sources+" source"+(sources===1?"":"s"));
+ if(h[0])catalyst+=". Lead: “"+svEsc(String(h[0].t||"").slice(0,120))+"”";
+ if(!h.length){catalyst="No current headline supplied for this stock.";na.push("current news headline")}
+ else if(!svNamed(s)){catalyst+=". No headline explicitly names this company or ticker; catalyst match is unconfirmed.";watch.push("news match is unconfirmed")}
+ else if(sources>=2)good.push("news coverage from "+sources+" sources");
+ add("Catalyst",svEsc(catalyst));
+ if(svNum(s.mv)){let p="Move since news: "+Number(s.mv).toFixed(1)+"%";if(svNum(s.alpha))p+="; excess vs Nifty: "+Number(s.alpha).toFixed(1)+"%";add("Price reaction",svEsc(p))}else na.push("price move since news");
+ if(svNum(s.priced_in)){add("Priced-in estimate",svEsc("About "+Math.round(s.priced_in)+"% of the typical move has occurred."));if(s.priced_in<40)good.push("only "+Math.round(s.priced_in)+"% of typical move priced in");if(s.priced_in>=85)watch.push("around "+Math.round(s.priced_in)+"% of typical move already priced in")}else na.push("priced-in estimate");
+ const trend=[];if(svNum(s.rsi))trend.push("RSI "+Number(s.rsi).toFixed(0));if(svNum(s.d50))trend.push(Number(s.d50).toFixed(1)+"% vs 50-DMA");if(svNum(s.d200))trend.push(Number(s.d200).toFixed(1)+"% vs 200-DMA");if(trend.length)add("Momentum & trend",svEsc(trend.join(" · ")));else na.push("RSI / moving averages");
+ if(svNum(s.vol_x)){add("Volume",svEsc(Number(s.vol_x).toFixed(1)+"x 20-day average"+(s.vol_persist?", persistent":"")));if(s.vol_x>=1.5)good.push("volume "+Number(s.vol_x).toFixed(1)+"x average")}else na.push("volume");
+ if(svNum(s.quality_raw)){add("Fundamentals",svEsc("Business-quality score "+Number(s.quality_raw).toFixed(1)+"/10"));if(s.quality_raw>=6.5)good.push("business quality "+Number(s.quality_raw).toFixed(1)+"/10");if(s.quality_raw<4)watch.push("weak business-quality score")}else na.push("fundamentals score");
+ if(svNum(s.pe)){add("Valuation", "P/E "+svEsc(s.pe)+(svNum(s.pe_peer)?" vs peer P/E "+svEsc(s.pe_peer):"; peer comparison unavailable"));if(!svNum(s.pe_peer))na.push("peer P/E")}else na.push("P/E");
+ const lead=(good.length?'<p class="sv-th-for"><b>For</b> '+svEsc(good.slice(0,3).join("; "))+'</p>':"")+(watch.length?'<p class="sv-th-watch"><b>Watch</b> '+svEsc(watch.slice(0,3).join("; "))+'</p>':"");
+ const score=Number(s.quality||6)+Number(s.timing||5)-Number(s.priced_in||50)/40-(s.leaky?3:0);
+ return '<div class="sv-th">'+lead+'<div class="sv-th-grid">'+rows.join("")+'</div><div class="sv-th-meta">Rank #'+rank+' of '+total+' · indicative score '+score.toFixed(1)+'</div><div class="sv-th-na">'+(na.length?'<b>Not available:</b> '+svEsc(na.join("; ")): "Tracked signals shown above.")+'</div></div>';
+}
+function renderSimple(){
+ const box=$("svList");if(!box)return;const lab={early:["t-b","🟢 Still early"],part:["t-a","🟡 Partly priced in"],late:["t-r","🔴 Mostly priced in"]},q=svQ.trim().toLowerCase();
+ const sorted=[...STOCKS].sort((a,b)=>(Number(b.quality)+Number(b.timing)-Number(b.priced_in)/40-(b.leaky?3:0))-(Number(a.quality)+Number(a.timing)-Number(a.priced_in)/40-(a.leaky?3:0))),ranks={};sorted.forEach((s,i)=>ranks[s.symbol]=i+1);
+ const list=sorted.filter(s=>(svF==="all"||(svF==="leak"?s.leaky:svBand(s)===svF))&&(!q||(s.symbol+" "+s.name).toLowerCase().includes(q)));
+ $("svSub").textContent=(LIVE_META&&LIVE_META.scan_ist?"Last checked "+LIVE_META.scan_ist+" IST":"Sample data shown")+" · "+STOCKS.length+" stocks in the news";
+ box.innerHTML=list.length?list.map(s=>{const b=svBand(s),sym=svEsc(s.symbol);return '<article class="sv-card"><div class="sv-top"><div><b>'+sym+'</b><small>'+svEsc(s.name)+' · '+svEsc(s.sector)+'</small></div><div><span class="tag '+lab[b][0]+'">'+lab[b][1]+'</span><small>₹'+svEsc(s.price)+'</small></div></div>'+svThesis(s,ranks[s.symbol],STOCKS.length)+'<div class="sv-act"><button onclick="openDrawer(\''+sym+'\')">Details</button><button onclick="openReport(\''+sym+'\')">Full report</button></div></article>'}).join(""):'<div class="sv-empty">No stocks match. Try All or clear the search.</div>';
+}
+
 function mapLiveStock(s, defaultMode){
   const qRows = s.quality || [];
   const defaultMetrics = { roce:[15,15], margin:[14,14], debt:[75,75], cf:[75,75], val:[65,65] };
@@ -2758,10 +2805,13 @@ function mapLiveStock(s, defaultMode){
     priced_in_raw: s.priced_in,
     heat: s.heat || 5,
     mentions: s.mentions || 1,
-    sources: s.sources || 1,
+    sources: s.sources != null ? s.sources : null,
+    sources_raw: s.sources,
     quality: s.quality_score != null ? s.quality_score : 6.0,
     quality_raw: s.quality_score,
+    quality_raw: s.quality_score,
     timing: s.timing_score != null ? s.timing_score : 5.0,
+    timing_raw: s.timing_score,
     rsi: s.rsi != null ? s.rsi : 50,
     d50: s.d50 != null ? s.d50 : 0,
     d200: s.d200 != null ? s.d200 : 0,
@@ -2782,9 +2832,11 @@ function mapLiveStock(s, defaultMode){
     news_ix: s.news_index != null ? s.news_index : 13,
     candles: s.candles || null,
     candle_news_ix: s.candle_news_index,
+    age_days:s.news_age_days,
     headlines: (s.headlines || []).map(h => ({
       t: h.title,
       src: h.source,
+      roundup:!!h.roundup,
       age: relAge(h.published),
       url: h.link || ""
     }))
@@ -2797,6 +2849,7 @@ function applyLiveData(j){
   DASH_MARKET = j.market || null;
   const heatMapped = j.stocks.map(s => mapLiveStock(s, "heat"));
   const silentMapped = (j.silent_stocks || []).map(s => mapLiveStock(s, "silent"));
+  const openSym=reportCtx?reportCtx.sym:null;
   STOCKS = [...heatMapped, ...silentMapped];
 
   const ist = new Date(j.generated_at).toLocaleString("en-IN", {
@@ -2837,7 +2890,7 @@ function applyLiveData(j){
 
   // Re-anchor selections and re-render active views
   scatterSelected = STOCKS[0];
-  curDossier = STOCKS[0].symbol;
+  curDossier = openSym && STOCKS.some(x=>x.symbol===openSym) ? openSym : STOCKS[0].symbol;
   selectedSector = STOCKS[0].sector;
   renderHome();
   renderDashboard();
@@ -2850,6 +2903,8 @@ function applyLiveData(j){
   if(curPage === "leakage") renderLeakage();
   if(curPage === "watchlist") renderWatchlist();
   if(curPage === "about") renderTelemetry();
+  if(curPage === "simple") renderSimple();
+  if(openSym&&!STOCKS.some(x=>x.symbol===openSym)){toast("This stock is no longer in Today’s list.");reportBack();}
 }
 
 /* Auto-refresh: poll data.json every 5 min, on tab focus and on reconnect. Re-render only when generated_at changes. */
