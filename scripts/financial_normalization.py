@@ -183,6 +183,6 @@ def normalize_statement_row(row):
     source_unit = row.get("unit") or "provider_native"
     return {"schema_version":SCHEMA_VERSION,"statement":statement,
         "currency":row.get("currency"),"source_unit":source_unit,
-        "value_unit":("INR" if row.get("currency")=="INR" and "absolute INR" in source_unit.lower() else "provider_native"),
+        "value_unit":("INR" if row.get("currency")=="INR" and "absolute inr" in source_unit.lower() else "provider_native"),
         "period_end":row.get("period_end"),"basis":row.get("basis"),
         "metrics":metrics,"sections":sections,"unmapped":unmapped,"warnings":warnings}
