@@ -51,5 +51,33 @@ class BSEAnnouncementsDiagnosticTests(unittest.TestCase):
         self.assertTrue(_safe_attachment_url("result.pdf").startswith("https://www.bseindia.com/"))
 
 
+
+from scripts.bse_financials import parse_feed, xbrl_instance_url, inspect_xbrl_instance
+
+
+class BSEIntegratedFilingTests(unittest.TestCase):
+    def test_parse_rss_and_atom(self):
+        rss = b"""<rss><channel><item><title>Issuer result</title><link>https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/a.html</link><pubDate>2026-12-19</pubDate></item></channel></rss>"""
+        atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Issuer result</title><link href="https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/b.html"/><updated>2026-12-19</updated></entry></feed>"""
+        self.assertEqual(parse_feed(rss)[0]["title"], "Issuer result")
+        self.assertTrue(parse_feed(atom)[0]["link"].endswith("b.html"))
+
+    def test_html_link_maps_to_sibling_xml(self):
+        url = "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/a.html"
+        self.assertEqual(xbrl_instance_url(url), "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/a.xml")
+
+    def test_rejects_untrusted_or_unexpected_links(self):
+        self.assertIsNone(xbrl_instance_url("https://evil.example/a.html"))
+        self.assertIsNone(xbrl_instance_url("https://www.bseindia.com/other/a.html"))
+        self.assertIsNone(xbrl_instance_url("http://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/a.html"))
+
+    def test_inventory_counts_contexts_and_facts(self):
+        xml = b"""<xbrl xmlns="urn:issuer" xmlns:xbrli="http://www.xbrl.org/2003/instance"><xbrli:context id="c1"><xbrli:entity><xbrli:identifier scheme="x">500325</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2026-09-30</xbrli:instant></xbrli:period></xbrli:context><xbrli:unit id="INR"><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unit><Revenue contextRef="c1" unitRef="INR" decimals="0">12345</Revenue></xbrl>"""
+        result = inspect_xbrl_instance(xml)
+        self.assertEqual(result["context_count"], 1)
+        self.assertEqual(result["fact_count"], 1)
+        self.assertEqual(result["fact_samples"][0]["name"], "Revenue")
+
+
 if __name__ == "__main__":
     unittest.main()
