@@ -471,9 +471,7 @@ export default {
         headers: {
           "apikey": env.SUPABASE_SERVICE_ROLE_KEY,
           "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
-          "Prefer": "count=exact",
-          "Range-Unit": "items",
-          "Range": offset + "-" + (offset + limit - 1)
+          "Prefer": "count=exact"
         }
       });
       if (!response.ok) return Response.json({ ok: false, error: "Company search unavailable" }, { status: 502, headers: cors });
