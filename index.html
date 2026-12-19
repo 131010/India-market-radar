@@ -2769,10 +2769,10 @@ function svThesis(s,rank,total){
  else if(!svNamed(s)){catalyst+=". No headline explicitly names this company or ticker; catalyst match is unconfirmed.";watch.push("news match is unconfirmed")}
  else if(sources>=2)good.push("news coverage from "+sources+" sources");
  add("Catalyst",svEsc(catalyst));
- if(svNum(s.mv)){let p="Move since news: "+Number(s.mv).toFixed(1)+"%";if(svNum(s.alpha))p+="; excess vs Nifty: "+Number(s.alpha).toFixed(1)+"%";add("Price reaction",svEsc(p))}else na.push("price move since news");
+ if(svNum(s.mv_raw)){let p="Move since news: "+Number(s.mv_raw).toFixed(1)+"%";if(svNum(s.alpha_raw))p+="; excess vs Nifty: "+Number(s.alpha_raw).toFixed(1)+"%";add("Price reaction",svEsc(p))}else na.push("price move since news");
  if(svNum(s.priced_in)){add("Priced-in estimate",svEsc("About "+Math.round(s.priced_in)+"% of the typical move has occurred."));if(s.priced_in<40)good.push("only "+Math.round(s.priced_in)+"% of typical move priced in");if(s.priced_in>=85)watch.push("around "+Math.round(s.priced_in)+"% of typical move already priced in")}else na.push("priced-in estimate");
- const trend=[];if(svNum(s.rsi))trend.push("RSI "+Number(s.rsi).toFixed(0));if(svNum(s.d50))trend.push(Number(s.d50).toFixed(1)+"% vs 50-DMA");if(svNum(s.d200))trend.push(Number(s.d200).toFixed(1)+"% vs 200-DMA");if(trend.length)add("Momentum & trend",svEsc(trend.join(" · ")));else na.push("RSI / moving averages");
- if(svNum(s.vol_x)){add("Volume",svEsc(Number(s.vol_x).toFixed(1)+"x 20-day average"+(s.vol_persist?", persistent":"")));if(s.vol_x>=1.5)good.push("volume "+Number(s.vol_x).toFixed(1)+"x average")}else na.push("volume");
+ const trend=[];if(svNum(s.rsi_raw))trend.push("RSI "+Number(s.rsi_raw).toFixed(0));if(svNum(s.d50_raw))trend.push(Number(s.d50_raw).toFixed(1)+"% vs 50-DMA");if(svNum(s.d200_raw))trend.push(Number(s.d200_raw).toFixed(1)+"% vs 200-DMA");if(trend.length)add("Momentum & trend",svEsc(trend.join(" · ")));else na.push("RSI / moving averages");
+ if(svNum(s.vol_raw)){add("Volume",svEsc(Number(s.vol_raw).toFixed(1)+"x 20-day average"+(s.vol_persist?", persistent":"")));if(s.vol_raw>=1.5)good.push("volume "+Number(s.vol_raw).toFixed(1)+"x average")}else na.push("volume");
  if(svNum(s.quality_raw)){add("Fundamentals",svEsc("Business-quality score "+Number(s.quality_raw).toFixed(1)+"/10"));if(s.quality_raw>=6.5)good.push("business quality "+Number(s.quality_raw).toFixed(1)+"/10");if(s.quality_raw<4)watch.push("weak business-quality score")}else na.push("fundamentals score");
  if(svNum(s.pe)){add("Valuation", "P/E "+svEsc(s.pe)+(svNum(s.pe_peer)?" vs peer P/E "+svEsc(s.pe_peer):"; peer comparison unavailable"));if(!svNum(s.pe_peer))na.push("peer P/E")}else na.push("P/E");
  const lead=(good.length?'<p class="sv-th-for"><b>For</b> '+svEsc(good.slice(0,3).join("; "))+'</p>':"")+(watch.length?'<p class="sv-th-watch"><b>Watch</b> '+svEsc(watch.slice(0,3).join("; "))+'</p>':"");
@@ -2798,8 +2798,10 @@ function mapLiveStock(s, defaultMode){
     mode: s.mode || defaultMode,
     price: s.price || 0,
     mv: s.move_since_news != null ? s.move_since_news : 0,
+    mv_raw:s.move_since_news,
     nifty: s.nifty_move != null ? s.nifty_move : 0,
     alpha: s.alpha_since_news != null ? s.alpha_since_news : (s.move_since_news || 0),
+    alpha_raw:s.alpha_since_news,
     usual: s.usual_move,
     priced_in: s.priced_in != null ? s.priced_in : 50,
     priced_in_raw: s.priced_in,
@@ -2809,14 +2811,17 @@ function mapLiveStock(s, defaultMode){
     sources_raw: s.sources,
     quality: s.quality_score != null ? s.quality_score : 6.0,
     quality_raw: s.quality_score,
-    quality_raw: s.quality_score,
     timing: s.timing_score != null ? s.timing_score : 5.0,
     timing_raw: s.timing_score,
     rsi: s.rsi != null ? s.rsi : 50,
+    rsi_raw:s.rsi,
     d50: s.d50 != null ? s.d50 : 0,
+    d50_raw:s.d50,
     d200: s.d200 != null ? s.d200 : 0,
+    d200_raw:s.d200,
     hg: s.high_gap != null ? s.high_gap : 0,
     vol_x: s.volume_x != null ? s.volume_x : 1.0,
+    vol_raw:s.volume_x,
     vol_persist: !!s.vol_persist,
     close_str: s.close_str != null ? s.close_str : 0.5,
     leaky: !!s.leaky,
