@@ -1,6 +1,13 @@
 name: Validate company financial ingestion
 
 on:
+  push:
+    paths:
+      - 'scripts/nse_financials.py'
+      - 'scripts/refresh_company_financials.py'
+      - 'scripts/financial_normalization.py'
+      - 'tests/test_*.py'
+      - '.github/workflows/company-financials-tests.yml'
   pull_request:
     paths:
       - 'scripts/nse_financials.py'
