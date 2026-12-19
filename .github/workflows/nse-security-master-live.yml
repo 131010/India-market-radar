@@ -1,0 +1,52 @@
+name: Load complete NSE security universe
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type APPLY to upsert the official NSE main-board, SME and ETF universe into Supabase"
+        required: true
+        type: choice
+        options:
+          - APPLY
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nse-security-master-live
+  cancel-in-progress: false
+
+jobs:
+  load-universe:
+    if: ${{ inputs.confirm == 'APPLY' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Upsert complete official NSE security universe
+        run: python scripts/load_security_master.py --no-deactivate
+      - name: Verify active NSE master coverage in Supabase
+        run: |
+          python - <<'PY'
+          import os
+          from supabase import create_client
+          client = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SECRET_KEY"])
+          sources = ["nse_equity_l", "nse_sme_equity_l", "nse_etf"]
+          for source in sources:
+              result = client.table("stocks").select("symbol", count="exact", head=True).eq("master_source", source).eq("active", True).execute()
+              print(f"{source}: {result.count or 0} active records")
+          total = client.table("stocks").select("symbol", count="exact", head=True).eq("exchange", "NSE").eq("active", True).execute()
+          print(f"Total active NSE stocks: {total.count or 0}")
+          if (total.count or 0) < 3000:
+              raise SystemExit("Verification failed: fewer than 3,000 active NSE records.")
+          PY
