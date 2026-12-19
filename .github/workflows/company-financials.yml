@@ -51,7 +51,7 @@ jobs:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       NSE_COOKIE: ${{ secrets.NSE_COOKIE }}
       LIMIT: ${{ inputs.limit || '50' }}
-      FORCE: ${{ inputs.force && '--force' || '' }}
+      FORCE: ${{ (inputs.force || github.event_name == 'push') && '--force' || '' }}
       SYMBOLS: ${{ inputs.symbols }}
       REFRESH_HOURS: ${{ inputs.refresh_hours || '20' }}
     steps:
